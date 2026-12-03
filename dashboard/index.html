@@ -9,18 +9,93 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <style>
   html, body { margin: 0; padding: 0; height: 100%; }
-  body { background: #123a9e; color: #fff; font-family: system-ui, sans-serif;
-         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
-  img { width: 128px; height: 128px; border-radius: 28px; }
+  body { background: linear-gradient(160deg, #1d6fe0, #0f3aa8); color: #fff; font-family: system-ui, sans-serif;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; overflow: hidden; }
   h1 { font-size: 22px; margin: 0; font-weight: 700; }
-  a.open { background: #fff; color: #123a9e; text-decoration: none; font-weight: 700; font-size: 17px;
-           padding: 14px 28px; border-radius: 999px; }
+  a.open { background: #fff; color: #0f3aa8; text-decoration: none; font-weight: 700; font-size: 17px;
+           padding: 14px 28px; border-radius: 999px; animation: btnPulse 2.4s ease-out infinite; }
   p.hint { color: rgba(255,255,255,.75); font-size: 13px; margin: 0 24px; text-align: center; }
+  .stage { position: relative; width: 190px; height: 190px; }
+  .stage img.appicon { width: 120px; height: 120px; border-radius: 28px; display: block; }
+  .loadbar { width: 130px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); overflow: hidden; position: relative; }
+  .loadbar > div { position: absolute; top: 0; left: 0; height: 100%; width: 42%; border-radius: 2px;
+                   background: linear-gradient(90deg, rgba(255,255,255,0), #fff, rgba(255,255,255,0)); animation: shimmer 1.5s ease-in-out infinite; }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes glowPulse { 0%,100% { opacity:.55; transform:scale(1); } 50% { opacity:.95; transform:scale(1.12); } }
+  @keyframes rise { 0% { transform: translateY(12px); opacity:0; } 18% { opacity:1; } 100% { transform: translateY(-52px); opacity:0; } }
+  @keyframes boltFlash { 0%,100% { opacity:.5; transform:scale(1); } 7% { opacity:1; transform:scale(1.22); } 14% { opacity:.65; transform:scale(1.02); } 21% { opacity:1; transform:scale(1.14); } 30% { opacity:.5; transform:scale(1); } }
+  @keyframes shimmer { 0% { transform: translateX(-110%);} 100% { transform: translateX(320%);} }
+  @keyframes btnPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.45);} 55% { box-shadow: 0 0 0 13px rgba(255,255,255,0);} }
 </style>
 </head>
 <body>
-<img src="icon-512.png" alt="">
+<div class="stage">
+  <div style="position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.55) 0%,rgba(125,211,252,0) 68%);animation:glowPulse 2.6s ease-in-out infinite;"></div>
+  <svg width="190" height="190" viewBox="0 0 190 190" style="position:absolute;inset:0;animation:spinSlow 46s linear infinite;">
+    <g stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0.55">
+      <line x1="95" y1="6" x2="95" y2="26"/><line x1="95" y1="164" x2="95" y2="184"/>
+      <line x1="6" y1="95" x2="26" y2="95"/><line x1="164" y1="95" x2="184" y2="95"/>
+      <line x1="32" y1="32" x2="46" y2="46"/><line x1="144" y1="144" x2="158" y2="158"/>
+      <line x1="158" y1="32" x2="144" y2="46"/><line x1="46" y1="144" x2="32" y2="158"/>
+    </g>
+  </svg>
+  <svg width="190" height="190" viewBox="0 0 190 190" style="position:absolute;inset:0;">
+    <circle cx="95" cy="95" r="79" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="7 9"/>
+  </svg>
+  <svg width="190" height="190" viewBox="0 0 190 190" style="position:absolute;inset:0;clip-path:inset(0 0 50% 0);">
+    <g>
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" path="M95,16 A79,79 0 1,1 95,174 A79,79 0 1,1 95,16"/>
+      <g transform="translate(-32,-21)">
+        <path d="M3,20 C5,13 12,9.5 22,7.8 C33,5.9 45,6.8 53,10.5 C59,13.2 61.5,16 62,20 Z" fill="#2f6df6"/>
+        <path d="M21,9.2 C31,7.3 42,7.9 50,11.2 L49,12.6 C40,9.9 30,9.7 22,11.2 Z" fill="#0b1220"/>
+        <rect x="2.2" y="14.5" width="2.8" height="2" rx="1" fill="#f87171"/>
+        <circle cx="16" cy="20" r="5.6" fill="#0f172a"/><circle cx="16" cy="20" r="2.2" fill="#94a3b8"/>
+        <circle cx="49" cy="20" r="5.6" fill="#0f172a"/><circle cx="49" cy="20" r="2.2" fill="#94a3b8"/>
+      </g>
+    </g>
+    <g>
+      <animateMotion dur="10s" begin="-5s" repeatCount="indefinite" rotate="auto" path="M95,16 A79,79 0 1,1 95,174 A79,79 0 1,1 95,16"/>
+      <g transform="translate(-33,-21)">
+        <polygon points="3,20 9,12.5 24,5 38,5 50,12.8 60,13.5 63,20" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+        <polygon points="13,11.8 25,6.4 36,6.4 46,12" fill="#1e293b"/>
+        <circle cx="15" cy="20" r="5.6" fill="#0f172a"/><circle cx="15" cy="20" r="2.2" fill="#94a3b8"/>
+        <circle cx="50" cy="20" r="5.6" fill="#0f172a"/><circle cx="50" cy="20" r="2.2" fill="#94a3b8"/>
+      </g>
+    </g>
+  </svg>
+  <span style="position:absolute;left:38px;bottom:26px;width:7px;height:7px;border-radius:50%;background:#fde68a;animation:rise 3.1s ease-in infinite;"></span>
+  <span style="position:absolute;left:78px;bottom:18px;width:5px;height:5px;border-radius:50%;background:#93c5fd;animation:rise 2.6s ease-in infinite .7s;"></span>
+  <span style="position:absolute;left:118px;bottom:24px;width:6px;height:6px;border-radius:50%;background:#fde68a;animation:rise 3.4s ease-in infinite 1.3s;"></span>
+  <span style="position:absolute;left:148px;bottom:34px;width:5px;height:5px;border-radius:50%;background:#bae6fd;animation:rise 2.9s ease-in infinite 1.9s;"></span>
+  <div style="position:absolute;inset:35px;animation:bob 3.2s ease-in-out infinite;">
+    <img class="appicon" src="icon-512.png" alt="">
+    <svg width="30" height="30" viewBox="0 0 24 24" style="position:absolute;top:-7px;right:-9px;animation:boltFlash 2.8s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(125,211,252,.9));"><path d="M13 2 L4.5 13.5 H11 L9.8 22 L19 9.5 H12.5 Z" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="1"/></svg>
+  </div>
+  <svg width="190" height="190" viewBox="0 0 190 190" style="position:absolute;inset:0;clip-path:inset(50% 0 0 0);">
+    <g>
+      <animateMotion dur="10s" repeatCount="indefinite" rotate="auto" path="M95,16 A79,79 0 1,1 95,174 A79,79 0 1,1 95,16"/>
+      <g transform="translate(-32,-21)">
+        <path d="M3,20 C5,13 12,9.5 22,7.8 C33,5.9 45,6.8 53,10.5 C59,13.2 61.5,16 62,20 Z" fill="#2f6df6"/>
+        <path d="M21,9.2 C31,7.3 42,7.9 50,11.2 L49,12.6 C40,9.9 30,9.7 22,11.2 Z" fill="#0b1220"/>
+        <rect x="2.2" y="14.5" width="2.8" height="2" rx="1" fill="#f87171"/>
+        <circle cx="16" cy="20" r="5.6" fill="#0f172a"/><circle cx="16" cy="20" r="2.2" fill="#94a3b8"/>
+        <circle cx="49" cy="20" r="5.6" fill="#0f172a"/><circle cx="49" cy="20" r="2.2" fill="#94a3b8"/>
+      </g>
+    </g>
+    <g>
+      <animateMotion dur="10s" begin="-5s" repeatCount="indefinite" rotate="auto" path="M95,16 A79,79 0 1,1 95,174 A79,79 0 1,1 95,16"/>
+      <g transform="translate(-33,-21)">
+        <polygon points="3,20 9,12.5 24,5 38,5 50,12.8 60,13.5 63,20" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+        <polygon points="13,11.8 25,6.4 36,6.4 46,12" fill="#1e293b"/>
+        <circle cx="15" cy="20" r="5.6" fill="#0f172a"/><circle cx="15" cy="20" r="2.2" fill="#94a3b8"/>
+        <circle cx="50" cy="20" r="5.6" fill="#0f172a"/><circle cx="50" cy="20" r="2.2" fill="#94a3b8"/>
+      </g>
+    </g>
+  </svg>
+</div>
 <h1>Household Hub</h1>
+<div class="loadbar"><div></div></div>
 <a class="open" href="https://script.google.com/macros/s/AKfycbw5ZpUBaAv785d3IXUlw3tQ7TSRjARd5mXtyLoZC6DrJUm0uO8EI9A3lMHE12dDEZGM/exec">Open Household Hub</a>
 <p class="hint">To install: Chrome menu (&#8942;) &rarr; Install app</p>
 <script>
@@ -28,7 +103,7 @@
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (standalone && !sessionStorage.getItem('went')) {
     sessionStorage.setItem('went', '1');
-    setTimeout(function () { location.replace('https://script.google.com/macros/s/AKfycbw5ZpUBaAv785d3IXUlw3tQ7TSRjARd5mXtyLoZC6DrJUm0uO8EI9A3lMHE12dDEZGM/exec'); }, 400);
+    setTimeout(function () { location.replace('https://script.google.com/macros/s/AKfycbw5ZpUBaAv785d3IXUlw3tQ7TSRjARd5mXtyLoZC6DrJUm0uO8EI9A3lMHE12dDEZGM/exec'); }, 1800);
   }
 </script>
 </body>
