@@ -5,17 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meal Ratings</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#e11d48">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1748c2">
+<link rel="icon" href="icon-192.png" type="image/png">
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #ffe4e6; }
-  iframe { border: 0; width: 100%; height: 100%; display: block; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body { background: #123a9e; color: #fff; font-family: system-ui, sans-serif;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  img { width: 128px; height: 128px; border-radius: 28px; }
+  h1 { font-size: 22px; margin: 0; font-weight: 700; }
+  a.open { background: #fff; color: #123a9e; text-decoration: none; font-weight: 700; font-size: 17px;
+           padding: 14px 28px; border-radius: 999px; }
+  p.hint { color: rgba(255,255,255,.75); font-size: 13px; margin: 0 24px; text-align: center; }
 </style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbzUZ15hxK2OYBj5McsE4v35Kd-LdnlIjW2J1ZWYo565uWT9o7n5IQdH2Z3WrRBHWwxi/exec?authuser=raymegan628@gmail.com" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+<img src="icon-512.png" alt="">
+<h1>Meal Ratings</h1>
+<a class="open" href="https://script.google.com/macros/s/AKfycbzUZ15hxK2OYBj5McsE4v35Kd-LdnlIjW2J1ZWYo565uWT9o7n5IQdH2Z3WrRBHWwxi/exec">Open Meal Ratings</a>
+<p class="hint">To install: Chrome menu (&#8942;) &rarr; Install app</p>
 <script>
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone && !sessionStorage.getItem('went')) {
+    sessionStorage.setItem('went', '1');
+    setTimeout(function () { location.replace('https://script.google.com/macros/s/AKfycbzUZ15hxK2OYBj5McsE4v35Kd-LdnlIjW2J1ZWYo565uWT9o7n5IQdH2Z3WrRBHWwxi/exec'); }, 400);
+  }
 </script>
 </body>
 </html>
