@@ -100,11 +100,11 @@
 <p class="hint">To install: Chrome menu (&#8942;) &rarr; Install app</p>
 <script>
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: window-controls-overlay)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || window.navigator.standalone === true;
   var navType = 'navigate';
   try { var navEntry = performance.getEntriesByType('navigation')[0]; if (navEntry && navEntry.type) navType = navEntry.type; } catch (e) {}
-  if (standalone && navType !== 'back_forward') {
+  if (navType !== 'back_forward') {
     setTimeout(function () { location.replace('https://script.google.com/macros/s/AKfycbw5ZpUBaAv785d3IXUlw3tQ7TSRjARd5mXtyLoZC6DrJUm0uO8EI9A3lMHE12dDEZGM/exec'); }, 1800);
+    setTimeout(function () { location.href = 'https://script.google.com/macros/s/AKfycbw5ZpUBaAv785d3IXUlw3tQ7TSRjARd5mXtyLoZC6DrJUm0uO8EI9A3lMHE12dDEZGM/exec'; }, 6000);
   }
 </script>
 </body>
