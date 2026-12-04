@@ -98,9 +98,11 @@
 <p class="hint">To install: Chrome menu (&#8942;) &rarr; Install app</p>
 <script>
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
-  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (standalone && !sessionStorage.getItem('went')) {
-    sessionStorage.setItem('went', '1');
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: window-controls-overlay)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || window.navigator.standalone === true;
+  var lastWent = 0;
+  try { lastWent = +sessionStorage.getItem('went') || 0; } catch (e) {}
+  if (standalone && Date.now() - lastWent > 10000) {
+    try { sessionStorage.setItem('went', String(Date.now())); } catch (e) {}
     setTimeout(function () { location.replace('https://script.google.com/macros/s/AKfycbzMUE_wI9JOFS_6GnljA2uBct-w-gRxSpqnnC1v5ZIBJXSm-kQHnDNvZiiPe3AKFak/exec'); }, 1800);
   }
 </script>
