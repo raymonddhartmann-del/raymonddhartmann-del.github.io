@@ -124,9 +124,36 @@ APPS = [
             "hand work off, ask for a status, or leave a note the whole trio will pick up."
         ),
     },
+    {
+        "id": "black-knight",
+        "section": "Black Knight Tactics",
+        "name": "Black Knight Tactics",
+        "shortName": "Black Knight",
+        "tagline": "Command the Black Knight in a pocket tactics battle",
+        "folder": "../black-knight/",
+        "installUrl": "../black-knight/?install=1",
+        "icon": "../black-knight/icon-512-v2.png",
+        "primaryCategory": "Games",
+        "categories": ["Games", "Lifestyle"],
+        "audience": "Ray",
+        "logNote": "The version log covers this game from v1 — its complete history is here.",
+        "description": (
+            "A Fire Emblem-lite tactics game built for the house, starring the Black Knight from "
+            "Ray's favorite Radiant games. Command the Black Knight, a lance knight and an archer "
+            "across an 8x6 battlefield on two maps — the Forest Road and the Fort at Dusk — against "
+            "soldiers, brigands, hunters and a boss on each map. Tap a unit, pick a tile, then attack "
+            "or wait: the weapon triangle (sword beats axe beats lance beats sword) and a full "
+            "damage, hit and counter forecast decide every fight before you commit, forests and "
+            "forts give cover, and the Black Knight carries one Eclipse strike per map for the "
+            "moment that matters. Clear a map in as few turns as you can — your best result is "
+            "saved on the device — and if the Black Knight falls, the battle is lost. A private "
+            "household game, made to be finished in a few minutes on the phone."
+        ),
+    },
 ]
 
 CATEGORIES = [
+    {"name": "Games", "blurb": "Playable games, built for the house"},
     {"name": "Lifestyle", "blurb": "Running the house, day to day"},
     {"name": "Metrics", "blurb": "Charts, trackers & the numbers that matter"},
     {"name": "Food & Grocery", "blurb": "Meals, shopping & nutrition"},

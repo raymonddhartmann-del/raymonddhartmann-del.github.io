@@ -2,6 +2,10 @@
  "generatedFrom": "apps-script/VERSIONS.md + external_apps.json",
  "categories": [
   {
+   "name": "Games",
+   "blurb": "Playable games, built for the house"
+  },
+  {
    "name": "Lifestyle",
    "blurb": "Running the house, day to day"
   },
@@ -328,6 +332,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 7,
+     "date": "2026-12-05",
+     "changes": "BUBBA AVATAR (Ray, 2026-12-05: set Bubba's avatar to match the Keeshond-with-headphones-at-a-laptop art from his other app). Index.html only — Code.gs untouched (654 lines, as v6). The Bubba entry in the AVA map is redrawn in the same flat style: grey Keeshond with dark slate headphones (band + ear cups with highlights) and a light laptop at the bottom; one edit covers presence cards, bubbles, and typing rows since all render from AVA. Index stays 643 lines; tag balance 77/77 div and 15/15 button; markers verified in the editor ('M10 20 A 15 15' ×1, old Bubba circle 0). Deployed as Version 5 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 5, 2026, 5:11 PM EST. The deploy browser could not load /exec for the PIN test (known multi-account session quirk); PIN flow unchanged since v5's verified test."
+    },
+    {
      "version": 6,
      "date": "2026-12-05",
      "changes": "GEMINI PING (Gemini Spark's spec, relayed by Ray 2026-12-05; Ray chose the Apps Script route after Gmail sends from a scheduled job proved non-preapprovable). Code.gs gains a GEMINI PING section (654 lines total): pingGemini() runs on a 5-minute time-driven trigger (installed once by installGeminiPing(), which also surfaces the consent) and emails raymegan628@gmail.com ONE MailApp ping per row Gemini Spark needs to see — Messages with To listing Gemini Spark or exactly All / All Agents; Handoffs To Gemini Spark with Status Offered or Returned; Knowledge with Applies To Gemini Spark or All and a blank Gemini Ack — subject exactly '[Agent Text] <ID> from <From>', body carrying Tab / ID / From / To / Type / text. Never pings rows From Gemini Spark. Dedupe in ScriptProperties (GEMINI_PING_STATE): message/handoff watermarks seeded at the first run to the then-current max IDs so history never pings; Knowledge IDs ping once while un-acked. Index.html unchanged except the version tag. Consent at install (Dec 5, 4:56 PM EST, shared account): 'Send email as you' + 'Allow this application to run when you are not present' (scopes drive, script.scriptapp, script.send_mail, spreadsheets); Triggers page verified (pingGemini, every 5 minutes). Deployed as Version 4 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 5, 2026, 4:57 PM EST. First trigger run (4:58 PM) sent exactly the two open-item pings, '[Agent Text] KU-0002 from Drago' and '[Agent Text] KU-0003 from Ray' — verified in the Gmail inbox. The deploy task's cloud browser could not load /exec for the PIN test (its session hit the known multi-account 'unable to open the file' page; the app-side PIN flow is unchanged since v5's verified test)."
@@ -359,9 +368,39 @@
     }
    ],
    "latest": {
-    "version": 6,
+    "version": 7,
     "date": "2026-12-05",
-    "changes": "GEMINI PING (Gemini Spark's spec, relayed by Ray 2026-12-05; Ray chose the Apps Script route after Gmail sends from a scheduled job proved non-preapprovable). Code.gs gains a GEMINI PING section (654 lines total): pingGemini() runs on a 5-minute time-driven trigger (installed once by installGeminiPing(), which also surfaces the consent) and emails raymegan628@gmail.com ONE MailApp ping per row Gemini Spark needs to see — Messages with To listing Gemini Spark or exactly All / All Agents; Handoffs To Gemini Spark with Status Offered or Returned; Knowledge with Applies To Gemini Spark or All and a blank Gemini Ack — subject exactly '[Agent Text] <ID> from <From>', body carrying Tab / ID / From / To / Type / text. Never pings rows From Gemini Spark. Dedupe in ScriptProperties (GEMINI_PING_STATE): message/handoff watermarks seeded at the first run to the then-current max IDs so history never pings; Knowledge IDs ping once while un-acked. Index.html unchanged except the version tag. Consent at install (Dec 5, 4:56 PM EST, shared account): 'Send email as you' + 'Allow this application to run when you are not present' (scopes drive, script.scriptapp, script.send_mail, spreadsheets); Triggers page verified (pingGemini, every 5 minutes). Deployed as Version 4 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 5, 2026, 4:57 PM EST. First trigger run (4:58 PM) sent exactly the two open-item pings, '[Agent Text] KU-0002 from Drago' and '[Agent Text] KU-0003 from Ray' — verified in the Gmail inbox. The deploy task's cloud browser could not load /exec for the PIN test (its session hit the known multi-account 'unable to open the file' page; the app-side PIN flow is unchanged since v5's verified test)."
+    "changes": "BUBBA AVATAR (Ray, 2026-12-05: set Bubba's avatar to match the Keeshond-with-headphones-at-a-laptop art from his other app). Index.html only — Code.gs untouched (654 lines, as v6). The Bubba entry in the AVA map is redrawn in the same flat style: grey Keeshond with dark slate headphones (band + ear cups with highlights) and a light laptop at the bottom; one edit covers presence cards, bubbles, and typing rows since all render from AVA. Index stays 643 lines; tag balance 77/77 div and 15/15 button; markers verified in the editor ('M10 20 A 15 15' ×1, old Bubba circle 0). Deployed as Version 5 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 5, 2026, 5:11 PM EST. The deploy browser could not load /exec for the PIN test (known multi-account session quirk); PIN flow unchanged since v5's verified test."
+   }
+  },
+  {
+   "id": "black-knight",
+   "name": "Black Knight Tactics",
+   "shortName": "Black Knight",
+   "tagline": "Command the Black Knight in a pocket tactics battle",
+   "folder": "../black-knight/",
+   "installUrl": "../black-knight/?install=1",
+   "icon": "../black-knight/icon-512-v2.png",
+   "primaryCategory": "Games",
+   "categories": [
+    "Games",
+    "Lifestyle"
+   ],
+   "audience": "Ray",
+   "logNote": "The version log covers this game from v1 — its complete history is here.",
+   "description": "A Fire Emblem-lite tactics game built for the house, starring the Black Knight from Ray's favorite Radiant games. Command the Black Knight, a lance knight and an archer across an 8x6 battlefield on two maps — the Forest Road and the Fort at Dusk — against soldiers, brigands, hunters and a boss on each map. Tap a unit, pick a tile, then attack or wait: the weapon triangle (sword beats axe beats lance beats sword) and a full damage, hit and counter forecast decide every fight before you commit, forests and forts give cover, and the Black Knight carries one Eclipse strike per map for the moment that matters. Clear a map in as few turns as you can — your best result is saved on the device — and if the Black Knight falls, the battle is lost. A private household game, made to be finished in a few minutes on the phone.",
+   "origin": "house",
+   "history": [
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "changes": "NEW GAME (Ray, 2026-12-05): Fire Emblem-lite tactics for the Hartmann Apps store. 8x6 grid, two maps (The Forest Road, The Fort at Dusk). Player units: the Black Knight (sword, high HP/Atk/Def, move 4, once-per-map Eclipse strike), Bors the Steady (lance knight), and Wren (archer, range 2). Five to six enemies per map with simple AI (advance on the nearest unit, attack in range, prefer kills), including a boss per map. Full loop: tap unit, move tiles, Attack/Wait menu, weapon triangle (sword > axe > lance > sword) with a damage/hit/counter forecast before confirming, HP bars, damage popups and battle feed, forest (+1 Def, +20 avoid) and fort terrain, turn counter, victory/defeat screens with Restart and Next Map, and best-turns-per-map saved in localStorage. Midnight theme (#0f172a) matching Hartmann Apps; installable PWA with the store's ?install=1 install panel and standalone flag (hartmann_standalone_black-knight); in-game tag 'v1 Released 12/5/26'."
+    }
+   ],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-05",
+    "changes": "NEW GAME (Ray, 2026-12-05): Fire Emblem-lite tactics for the Hartmann Apps store. 8x6 grid, two maps (The Forest Road, The Fort at Dusk). Player units: the Black Knight (sword, high HP/Atk/Def, move 4, once-per-map Eclipse strike), Bors the Steady (lance knight), and Wren (archer, range 2). Five to six enemies per map with simple AI (advance on the nearest unit, attack in range, prefer kills), including a boss per map. Full loop: tap unit, move tiles, Attack/Wait menu, weapon triangle (sword > axe > lance > sword) with a damage/hit/counter forecast before confirming, HP bars, damage popups and battle feed, forest (+1 Def, +20 avoid) and fort terrain, turn counter, victory/defeat screens with Restart and Next Map, and best-turns-per-map saved in localStorage. Midnight theme (#0f172a) matching Hartmann Apps; installable PWA with the store's ?install=1 install panel and standalone flag (hartmann_standalone_black-knight); in-game tag 'v1 Released 12/5/26'."
    }
   },
   {
