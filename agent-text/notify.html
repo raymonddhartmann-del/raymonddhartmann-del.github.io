@@ -72,13 +72,18 @@
       }
       var j = sub.toJSON();
       statusEl.textContent = "Pairing this device…";
-      var body = new URLSearchParams({
+      /* v4: deliver the subscription by TOP-LEVEL NAVIGATION to the app
+         (doGet ?pair=...). The old cross-origin fetch POST never executed
+         doPost on Ray's phone (anonymous / third-party cookie blocking);
+         a first-party navigation carries the Google session. */
+      statusEl.textContent = "Taking you to Google to finish pairing…";
+      var payload = {
         action: "pair", code: code,
         endpoint: j.endpoint, p256dh: (j.keys || {}).p256dh || "", auth: (j.keys || {}).auth || "",
         device: deviceLabel()
-      });
-      await fetch(EXEC_URL, { method: "POST", mode: "no-cors", credentials: "include", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
-      statusEl.innerHTML = "<span class='ok'>✓ Paired. This device will now get Agent Text push notifications. You can close this page and go back to the app.</span>";
+      };
+      location.href = EXEC_URL + "?pair=" + encodeURIComponent(JSON.stringify(payload));
+      return;
     } catch (e) {
       statusEl.innerHTML = "<span class='err'>Something went wrong: " + (e && e.message ? e.message : e) + ". Try again, or ask Drago.</span>";
       btn.disabled = false;
