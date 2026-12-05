@@ -112,6 +112,48 @@
   @keyframes bShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } }
   .hitflash { animation: bFlash .38s ease; }
   @keyframes bFlash { 0% { filter: brightness(4) saturate(.2) drop-shadow(0 0 12px #fff); } 45% { filter: brightness(1.6) hue-rotate(-45deg) drop-shadow(0 0 10px #ef4444); } 100% { filter: brightness(1) drop-shadow(0 6px 8px rgba(0,0,0,.6)); } }
+  /* ===== v3: campaign screens ===== */
+  .tile.river { background: #1d4e6b; }
+  .tile.bridge { background: #1d4e6b; }
+  .tile.shrine { background: #57534e; }
+  .tile.healhl::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(74,222,128,.45); box-shadow: inset 0 0 0 2px rgba(187,247,208,.9); }
+  .healpop { position: absolute; z-index: 5; top: 2px; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 15px; color: #bbf7d0; text-shadow: 0 1px 4px #000, 0 0 8px #16a34a; animation: dmgUp 1.1s ease forwards; pointer-events: none; }
+  #objLine { margin-top: 8px; text-align: center; font-size: 12.5px; font-weight: 700; color: #fde68a; background: #292524; border: 1px solid #57534e; border-radius: 8px; padding: 5px 8px; }
+  .fscreen { display: none; position: fixed; inset: 0; z-index: 45; background: #020617; flex-direction: column; align-items: center; justify-content: center; padding: 22px; text-align: center; }
+  .fscreen.on { display: flex; }
+  .fscreen h1.gameTitle { font-size: 34px; margin: 0 0 4px; font-weight: 900; letter-spacing: .02em; color: #f8fafc; text-shadow: 0 0 24px rgba(220,38,38,.55); }
+  .fscreen .tagline { color: #94a3b8; font-size: 14px; line-height: 1.55; max-width: 340px; }
+  .fscreen .menuBtns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; width: 100%; max-width: 300px; }
+  .fscreen button.act { min-width: 0; }
+  .fscreen .foot { margin-top: 20px; font-size: 11.5px; color: #64748b; line-height: 1.6; max-width: 330px; }
+  .fscreen .heroSprite { width: 120px; height: 150px; }
+  .fscreen .heroSprite svg { width: 100%; height: 100%; }
+  #chapCard { background: radial-gradient(ellipse at 50% 35%, #1e293b, #020617 75%); cursor: pointer; }
+  #chapCard .chKicker { color: #f59e0b; font-size: 13px; font-weight: 800; letter-spacing: .22em; }
+  #chapCard .chName { font-size: 30px; font-weight: 900; margin-top: 8px; line-height: 1.2; }
+  #chapCard .chObj { color: #cbd5e1; margin-top: 12px; font-size: 14px; }
+  #chapCard .chTap { color: #64748b; margin-top: 30px; font-size: 12.5px; }
+  /* dialogue */
+  #dlg { display: none; position: fixed; inset: 0; z-index: 46; flex-direction: column; background: #020617; }
+  #dlg.on { display: flex; }
+  #dlg .dlgBg { position: relative; flex: 1; overflow: hidden; }
+  #dlg .dlgBg .bBg { position: absolute; inset: 0; }
+  #dlg .dlgBg .bBg svg { width: 100%; height: 100%; display: block; }
+  #dlg .dlgSprite { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); width: 34%; max-width: 170px; z-index: 2; }
+  #dlg .dlgSprite svg { width: 100%; display: block; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6)); }
+  #dlg .dlgBox { background: #0b1220; border-top: 2px solid #b45309; padding: 14px 16px 18px; min-height: 148px; }
+  #dlg .dlgName { font-weight: 900; font-size: 15px; color: #fbbf24; letter-spacing: .03em; }
+  #dlg .dlgText { margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: #f1f5f9; min-height: 52px; }
+  #dlg.narr .dlgText { text-align: center; font-style: italic; color: #cbd5e1; }
+  #dlg .dlgBtns { display: flex; gap: 8px; margin-top: 10px; }
+  /* world map */
+  #worldScr .mapWrap { width: 100%; max-width: 400px; }
+  #worldScr .mapWrap svg { width: 100%; display: block; }
+  #worldScr h2, #completeScr h2 { margin: 4px 0 6px; font-size: 24px; }
+  #completeScr .statTable { margin-top: 10px; font-size: 14px; line-height: 1.9; color: #cbd5e1; }
+  #completeScr .statTable b { color: #f8fafc; }
+  #lvlpop { display: none; position: fixed; left: 50%; top: 16%; transform: translateX(-50%); z-index: 55; background: #78350f; border: 1.5px solid #facc15; color: #fef3c7; border-radius: 12px; padding: 10px 18px; font-weight: 800; font-size: 14px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.6); pointer-events: none; }
+  .bUnit.big { width: 44%; max-width: 260px; }
 </style>
 </head>
 <body>
@@ -130,6 +172,7 @@
     <div class="pill">BEST<b id="hudBest">—</b></div>
   </div>
   <div class="phase player" id="phaseBar">PLAYER PHASE</div>
+  <div id="objLine">Objective: Defeat all enemies</div>
   <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
   <div id="board"></div>
   <div id="panel"></div>
@@ -139,8 +182,64 @@
     <button class="act dark" id="restartBtn">Restart Map</button>
   </div>
   <div id="feed"></div>
-  <div class="vtag">v2 Released 12/5/26</div>
+  <div class="vtag">v3 Released 12/5/26</div>
 </div>
+
+<div class="fscreen" id="titleScr">
+  <div class="heroSprite" id="titleHero"></div>
+  <h1 class="gameTitle">Black Knight Tactics</h1>
+  <div class="tagline">The Hollow Crown — a four-chapter campaign. The empire he once served is waking what the Stones were made to seal. He rides to stop it.</div>
+  <div class="menuBtns">
+    <button class="act" id="btnContinue" style="display:none">Continue Campaign</button>
+    <button class="act gold" id="btnNewCamp">New Campaign</button>
+    <button class="act dark" id="btnFree">Free Battle</button>
+    <div id="freePick" style="display:none"></div>
+  </div>
+  <div class="foot">Casual mode: a knight who falls in battle returns for the next chapter, wounded but alive. Only the Black Knight's fall ends a chapter.<br>Free Battle plays any chapter's map on its own, best turns saved as before.</div>
+</div>
+
+<div class="fscreen" id="chapCard">
+  <div class="chKicker" id="chapKicker">CHAPTER 1</div>
+  <div class="chName" id="chapName">The Forest Road</div>
+  <div class="chObj" id="chapObj"></div>
+  <div class="chTap">Tap to begin</div>
+</div>
+
+<div id="dlg">
+  <div class="dlgBg"><div class="bBg" id="dlgBg"></div><div class="dlgSprite" id="dlgSprite"></div></div>
+  <div class="dlgBox">
+    <div class="dlgName" id="dlgName"></div>
+    <div class="dlgText" id="dlgText"></div>
+    <div class="dlgBtns">
+      <button class="act" id="dlgNext" style="flex:1">Next &raquo;</button>
+      <button class="act dark" id="dlgSkip" style="flex:0 0 auto;min-width:90px">Skip</button>
+    </div>
+  </div>
+</div>
+
+<div class="fscreen" id="worldScr">
+  <h2>The Road of Stones</h2>
+  <div class="tagline" id="worldSub">The continent of Vael — what was sealed is stirring.</div>
+  <div class="mapWrap" id="worldMap"></div>
+  <div class="menuBtns">
+    <button class="act" id="btnBeginChap">Begin Chapter</button>
+    <button class="act dark" id="btnWorldTitle">Title Screen</button>
+  </div>
+</div>
+
+<div class="fscreen" id="completeScr">
+  <h2>Campaign Complete</h2>
+  <div class="tagline">The seal holds. Vael sleeps — for now.</div>
+  <div class="statTable" id="completeStats"></div>
+  <div class="tagline" style="margin-top:12px;font-size:12.5px">Black Knight Tactics — a household game. Thanks for playing.</div>
+  <div class="menuBtns">
+    <button class="act gold" id="btnCompNew">New Campaign</button>
+    <button class="act dark" id="btnCompFree">Free Battle</button>
+    <button class="act dark" id="btnCompTitle">Title Screen</button>
+  </div>
+</div>
+
+<div id="lvlpop"></div>
 
 <div id="battle" aria-hidden="true">
   <div class="bScene" id="bScene">
@@ -186,7 +285,8 @@ var WPN = {
   axe:   { name: 'Axe',   glyph: '\u2692', beats: 'lance' },
   lance: { name: 'Lance', glyph: '\u2020', beats: 'sword' },
   bow:   { name: 'Bow',   glyph: '\u27B9', beats: null },
-  tome:  { name: 'Tome',  glyph: '\u273A', beats: null }
+  tome:  { name: 'Tome',  glyph: '\u273A', beats: null },
+  staff: { name: 'Staff', glyph: '\u271A', beats: null }
 };
 function tri(aw, dw) {
   if (!aw || !dw || aw === dw) return 0;
@@ -197,23 +297,86 @@ function tri(aw, dw) {
 /* ============ v2: names, humanoid sprites, terrain art ============ */
 function wpnName(u) {
   if (u.bk) return 'Alondite';
+  if (u.id === 'mira') return 'Heal Staff';
+  if (u.id === 'ash') return 'Fire';
+  if (u.id === 'malachar') return 'Dark Grasp';
   switch (u.wpn) {
     case 'sword': return u.boss ? 'Steel Sword' : 'Iron Sword';
     case 'axe': return u.boss ? 'Steel Axe' : 'Iron Axe';
     case 'lance': return 'Iron Lance';
     case 'bow': return 'Iron Bow';
     case 'tome': return 'Flux';
+    case 'staff': return 'Heal Staff';
   }
-  return wpnName(u);
+  return '—';
 }
 function classOf(u) {
   if (u.cls) return u.cls;
   if (u.boss) return 'Commander';
   return u.name;
 }
+/* ============ v3: sprites for the new faces ============ */
+function staffSprite(u) {
+  var s = '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<ellipse cx="24" cy="56" rx="12" ry="3" fill="rgba(0,0,0,.35)"/>';
+  s += '<path d="M15 24 L33 24 L38 55 L10 55 Z" fill="#f8fafc"/>' +
+       '<path d="M15 24 L33 24 L36 40 L12 40 Z" fill="#fef3c7"/>' +
+       '<path d="M24 24 L24 55" stroke="#d97706" stroke-width="1.6"/>' +
+       '<rect x="14" y="21" width="20" height="6" rx="3" fill="#facc15"/>';
+  s += '<line x1="38" y1="52" x2="38" y2="14" stroke="#92400e" stroke-width="2.4"/>' +
+       '<circle cx="38" cy="10" r="4.6" fill="#fef08a"><animate attributeName="r" values="4.6;5.6;4.6" dur="1.8s" repeatCount="indefinite"/></circle>' +
+       '<circle cx="38" cy="10" r="2.2" fill="#fff7ed"/>' +
+       '<path d="M34 10 h8 M38 6 v8" stroke="#f59e0b" stroke-width="1.4"/>';
+  s += '<circle cx="24" cy="12" r="5.8" fill="#e8b98a"/>' +
+       '<path d="M17.5 12.5 A6.8 6.8 0 0 1 30.5 12.5 L30 8 A7 7 0 0 0 18 8 Z" fill="#a16207"/>' +
+       '<circle cx="21.8" cy="12.2" r=".95" fill="#292524"/><circle cx="26.2" cy="12.2" r=".95" fill="#292524"/>' +
+       '<path d="M21.8 15.8 Q24 17.4 26.2 15.8" fill="none" stroke="#92400e" stroke-width="1"/>';
+  s += '</svg>';
+  return s;
+}
+function ashSprite(u) {
+  var s = '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<ellipse cx="24" cy="56" rx="12" ry="3" fill="rgba(0,0,0,.35)"/>';
+  s += '<path d="M15 24 L33 24 L38 55 L10 55 Z" fill="#7c2d12"/>' +
+       '<path d="M24 24 L24 55" stroke="#f97316" stroke-width="1.6"/>' +
+       '<rect x="14" y="21" width="20" height="20" rx="3" fill="#9a3412" stroke="#f97316" stroke-width="1.6"/>';
+  s += '<rect x="33" y="25" width="12" height="10" rx="1.5" fill="#450a0a" stroke="#f97316" stroke-width="1.2"/>' +
+       '<path d="M8 22 Q4 28 8 33 Q13 28 8 22 Z" fill="#f97316"><animate attributeName="opacity" values="1;.55;1" dur="1.1s" repeatCount="indefinite"/></path>' +
+       '<path d="M8.8 26 Q6.8 29.5 8.8 32 Q11.4 29.5 8.8 26 Z" fill="#fde047"/>' +
+       '<circle cx="39" cy="30" r="1" fill="#facc15"/>';
+  s += '<circle cx="24" cy="12" r="5.8" fill="#e8b98a"/>' +
+       '<path d="M17 11 Q18 3 24 3 Q31 3 30.5 11 Q27 6.5 24 9 Q20.5 6.5 17 11 Z" fill="#dc2626"/>' +
+       '<circle cx="21.8" cy="12.2" r=".95" fill="#292524"/><circle cx="26.2" cy="12.2" r=".95" fill="#292524"/>' +
+       '<path d="M21.5 16.2 L26.5 15.4" stroke="#7c2d12" stroke-width="1.3"/>';
+  s += '</svg>';
+  return s;
+}
+function malacharSprite(u) {
+  var s = '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<ellipse cx="24" cy="56" rx="14" ry="3.4" fill="rgba(0,0,0,.5)"/>';
+  s += '<path d="M11 14 Q2 30 4 54 L13 54 Q10 32 14 19 Z" fill="#1e1b4b"/><path d="M37 14 Q46 30 44 54 L35 54 Q38 32 34 19 Z" fill="#1e1b4b"/>';
+  s += '<rect x="17" y="40" width="5.5" height="11" fill="#17141f"/><rect x="25.5" y="40" width="5.5" height="11" fill="#17141f"/>' +
+       '<rect x="16" y="50" width="7" height="4" rx="1" fill="#0c0a12"/><rect x="25" y="50" width="7" height="4" rx="1" fill="#0c0a12"/>';
+  s += '<rect x="12" y="20" width="24" height="22" rx="4" fill="#17141f" stroke="#7c3aed" stroke-width="1.8"/>' +
+       '<polygon points="24,25 28.5,33 24,41 19.5,33" fill="#7c3aed" opacity=".9"/>' +
+       '<circle cx="24" cy="33" r="2.4" fill="#e9d5ff"><animate attributeName="r" values="2.4;3.2;2.4" dur="1.5s" repeatCount="indefinite"/></circle>';
+  /* claw arm, raised */
+  s += '<path d="M35 24 Q44 18 45 8" fill="none" stroke="#17141f" stroke-width="4.6" stroke-linecap="round"/>' +
+       '<path d="M45 8 l-4.5 -3.4 M45 8 l-.8 -5.4 M45 8 l3.8 -3.8" stroke="#d8b4fe" stroke-width="1.7" stroke-linecap="round"/>' +
+       '<circle cx="8" cy="27" r="4" fill="#7c3aed" opacity=".85"><animate attributeName="r" values="4;5;4" dur="1.5s" repeatCount="indefinite"/></circle>';
+  s += '<path d="M14 6 L6 -1 L12 10 Z" fill="#17141f" stroke="#7c3aed"/><path d="M34 6 L42 -1 L36 10 Z" fill="#17141f" stroke="#7c3aed"/>' +
+       '<rect x="14.5" y="3" width="19" height="18" rx="4" fill="#0c0a12" stroke="#7c3aed" stroke-width="1.7"/>' +
+       '<rect x="17.8" y="10.8" width="4.4" height="2.8" rx="1.4" fill="#c084fc"/><rect x="25.8" y="10.8" width="4.4" height="2.8" rx="1.4" fill="#c084fc"/>' +
+       '<path d="M19 17.5 Q24 15.8 29 17.5" fill="none" stroke="#7c3aed" stroke-width="1.2"/>';
+  s += '</svg>';
+  return s;
+}
 /* Humanoid sprite: viewBox 0 0 48 60. Bold flat shapes, weapon in the
    figure's right hand (viewer's right). Scene flips defenders via CSS. */
 function spriteSVG(u) {
+  if (u.wpn === 'staff') return staffSprite(u);
+  if (u.id === 'ash') return ashSprite(u);
+  if (u.id === 'malachar') return malacharSprite(u);
   var player = u.side === 'player';
   var accent = player ? '#60a5fa' : '#f87171';
   var skin = '#e8b98a';
@@ -300,7 +463,23 @@ function pine(cx, base, sc, dark) {
 function terrainSVG(x, y, t) {
   var s = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">';
   var h = hash2(x, y);
-  if (t === 'forest') {
+  if (t === 'river') {
+    s += '<rect width="48" height="48" fill="#155e75"/>' +
+         '<path d="M0 10 Q12 5 24 10 T48 10 M0 24 Q12 19 24 24 T48 24 M0 38 Q12 33 24 38 T48 38" fill="none" stroke="#38bdf8" stroke-width="2.2" opacity=".8"/>' +
+         '<path d="M0 17 Q12 12 24 17 T48 17 M0 31 Q12 26 24 31 T48 31" fill="none" stroke="#a5f3fc" stroke-width="1.2" opacity=".55"/>';
+  } else if (t === 'bridge') {
+    s += '<rect width="48" height="48" fill="#155e75"/>' +
+         '<path d="M0 10 Q12 5 24 10 T48 10 M0 38 Q12 33 24 38 T48 38" fill="none" stroke="#38bdf8" stroke-width="2" opacity=".7"/>' +
+         '<rect x="0" y="14" width="48" height="20" fill="#92600f"/>' +
+         '<path d="M8 14 V34 M18 14 V34 M28 14 V34 M38 14 V34" stroke="#5f3d08" stroke-width="2.4"/>' +
+         '<rect x="0" y="14" width="48" height="2.6" fill="#b45309"/><rect x="0" y="31.4" width="48" height="2.6" fill="#b45309"/>';
+  } else if (t === 'shrine') {
+    s += '<rect width="48" height="48" fill="#57534e"/>' +
+         '<circle cx="24" cy="25" r="17" fill="#e7e5e4" stroke="#a8a29e" stroke-width="2"/>' +
+         '<circle cx="24" cy="25" r="12.5" fill="none" stroke="#38bdf8" stroke-width="1.4" opacity=".85"/>' +
+         '<path d="M20 36 V14 Q24 9 28 14 V36 Z" fill="#d6d3d1" stroke="#78716c" stroke-width="1.4"/>' +
+         '<path d="M24 16 l2.2 4.4 4.8.7 -3.5 3.4.8 4.8 -4.3 -2.3 -4.3 2.3.8 -4.8 -3.5 -3.4 4.8 -.7 Z" fill="#38bdf8"><animate attributeName="opacity" values="1;.45;1" dur="2s" repeatCount="indefinite"/></path>';
+  } else if (t === 'forest') {
     s += '<ellipse cx="24" cy="42" rx="19" ry="4.5" fill="rgba(0,0,0,.3)"/>' +
          pine(13 + h, 43, 1.05, true) + pine(30 - h, 45, 1.3, false) + pine(40, 40, 0.8, true);
   } else if (t === 'fort') {
@@ -324,7 +503,15 @@ function terrainSVG(x, y, t) {
 }
 function sceneBgSVG(t) {
   var s = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
-  if (t === 'fort') {
+  if (t === 'shrine') {
+    s += '<rect width="400" height="300" fill="#1e293b"/>' +
+      '<rect width="400" height="200" fill="#334155"/>' +
+      '<circle cx="200" cy="118" r="52" fill="#e7e5e4" opacity=".16"/>' +
+      '<path d="M168 205 V92 Q200 66 232 92 V205 Z" fill="#d6d3d1" stroke="#78716c" stroke-width="4"/>' +
+      '<path d="M132 205 V122 Q148 108 164 122 V205 Z M236 205 V122 Q252 108 268 122 V205 Z" fill="#a8a29e" stroke="#78716c" stroke-width="3"/>' +
+      '<path d="M200 96 l6.6 13.4 14.8 2.1 -10.7 10.4 2.5 14.7 -13.2 -6.9 -13.2 6.9 2.5 -14.7 -10.7 -10.4 14.8 -2.1 Z" fill="#38bdf8"/>' +
+      '<rect y="205" width="400" height="95" fill="#44403c"/><ellipse cx="200" cy="248" rx="150" ry="20" fill="none" stroke="#38bdf8" stroke-width="3" opacity=".5"/>';
+  } else if (t === 'fort') {
     s += '<rect width="400" height="300" fill="#f59e0b" opacity=".28"/><rect width="400" height="205" fill="#7c6a55"/>' +
       '<path d="M0 120 H400 M0 160 H400 M60 80 V120 M150 80 V120 M240 80 V120 M330 80 V120 M100 120 V160 M210 120 V160 M310 120 V160" stroke="#57534e" stroke-width="3"/>' +
       '<rect x="0" y="62" width="44" height="20" fill="#78716c"/><rect x="88" y="62" width="44" height="20" fill="#78716c"/><rect x="176" y="62" width="44" height="20" fill="#78716c"/><rect x="264" y="62" width="44" height="20" fill="#78716c"/><rect x="352" y="62" width="44" height="20" fill="#78716c"/>' +
@@ -346,40 +533,67 @@ function sceneBgSVG(t) {
   return s;
 }
 
+/* ============ v3: roster + campaign maps ============ */
+var ROSTER = {
+  bk:     { id: 'bk', name: 'Black Knight', cls: 'Knight', wpn: 'sword', base: { hp: 38, atk: 13, def: 9 }, move: 4, range: 1, joinCh: 1, joinLv: 1, bk: true },
+  bors:   { id: 'bors', name: 'Bors the Steady', cls: 'Lance Knight', wpn: 'lance', base: { hp: 30, atk: 10, def: 7 }, move: 4, range: 1, joinCh: 1, joinLv: 1 },
+  wren:   { id: 'wren', name: 'Wren', cls: 'Archer', wpn: 'bow', base: { hp: 24, atk: 10, def: 4 }, move: 5, range: 2, joinCh: 1, joinLv: 1 },
+  mira:   { id: 'mira', name: 'Sister Mira', cls: 'Cleric', wpn: 'staff', base: { hp: 20, atk: 8, def: 4 }, move: 5, range: 1, joinCh: 2, joinLv: 2 },
+  ash:    { id: 'ash', name: 'Ash', cls: 'Fire Mage', wpn: 'tome', base: { hp: 22, atk: 12, def: 3 }, move: 5, range: 2, joinCh: 3, joinLv: 4 }
+};
+function P(id, x, y) { var r = ROSTER[id]; return { id: id, name: r.name, cls: r.cls, wpn: r.wpn, hp: r.base.hp, atk: r.base.atk, def: r.base.def, move: r.move, range: r.range, x: x, y: y, bk: !!r.bk }; }
 var MAPS = [
   {
-    name: 'The Forest Road',
-    forests: ['2,1', '5,1', '1,3', '6,3', '3,4'],
-    forts: ['7,0'],
-    players: [
-      { id: 'bk', name: 'Black Knight', face: '\u265E', cls: 'Knight', wpn: 'sword', hp: 38, atk: 13, def: 9, move: 4, range: 1, x: 0, y: 5, bk: true },
-      { id: 'lance', name: 'Bors the Steady', face: '\u265C', cls: 'Lance Knight', wpn: 'lance', hp: 30, atk: 10, def: 7, move: 4, range: 1, x: 1, y: 4 },
-      { id: 'archer', name: 'Wren', face: '\u2658', cls: 'Archer', wpn: 'bow', hp: 24, atk: 10, def: 4, move: 5, range: 2, x: 0, y: 3 }
-    ],
+    name: 'The Forest Road', chapter: 'Chapter 1', objective: { type: 'rout', text: 'Defeat all enemies' }, bg: 'forest',
+    forests: ['2,1', '5,1', '1,3', '6,3', '3,4'], forts: ['7,0'], rivers: [], bridges: [], shrines: [],
+    players: [P('bk', 0, 5), P('bors', 1, 4), P('wren', 0, 3)],
     enemies: [
-      { name: 'Soldier', face: '\u265F', wpn: 'lance', hp: 22, atk: 8, def: 4, move: 4, range: 1, x: 6, y: 1 },
-      { name: 'Brigand', face: '\u265F', wpn: 'axe', hp: 26, atk: 10, def: 3, move: 4, range: 1, x: 7, y: 2 },
-      { name: 'Hunter', face: '\u265F', wpn: 'bow', hp: 20, atk: 8, def: 2, move: 5, range: 2, x: 5, y: 0 },
-      { name: 'Mercenary', face: '\u265F', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 6, y: 4 },
-      { name: 'Captain Rook', face: '\u265C', wpn: 'lance', hp: 32, atk: 11, def: 6, move: 4, range: 1, x: 7, y: 0, boss: true }
+      { name: 'Soldier', wpn: 'lance', hp: 22, atk: 8, def: 4, move: 4, range: 1, x: 6, y: 1 },
+      { name: 'Brigand', wpn: 'axe', hp: 26, atk: 10, def: 3, move: 4, range: 1, x: 7, y: 2 },
+      { name: 'Hunter', wpn: 'bow', hp: 20, atk: 8, def: 2, move: 5, range: 2, x: 5, y: 0 },
+      { name: 'Mercenary', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 6, y: 4 },
+      { name: 'Captain Rook', wpn: 'lance', hp: 32, atk: 11, def: 6, move: 4, range: 1, x: 7, y: 0, boss: true }
     ]
   },
   {
-    name: 'The Fort at Dusk',
-    forests: ['1,1', '4,2', '6,4', '2,4'],
-    forts: ['7,0', '0,0'],
-    players: [
-      { id: 'bk', name: 'Black Knight', face: '\u265E', cls: 'Knight', wpn: 'sword', hp: 40, atk: 14, def: 10, move: 4, range: 1, x: 0, y: 5, bk: true },
-      { id: 'lance', name: 'Bors the Steady', face: '\u265C', cls: 'Lance Knight', wpn: 'lance', hp: 32, atk: 11, def: 8, move: 4, range: 1, x: 1, y: 5 },
-      { id: 'archer', name: 'Wren', face: '\u2658', cls: 'Archer', wpn: 'bow', hp: 26, atk: 11, def: 5, move: 5, range: 2, x: 0, y: 4 }
-    ],
+    name: 'The Fort at Dusk', chapter: 'Chapter 2', objective: { type: 'boss', text: 'Defeat General Vane' }, bg: 'fort',
+    forests: ['1,1', '4,2', '6,4', '2,4'], forts: ['7,0', '0,0'], rivers: [], bridges: [], shrines: [],
+    players: [P('bk', 0, 5), P('bors', 1, 5), P('wren', 0, 4), P('mira', 1, 4)],
     enemies: [
-      { name: 'Soldier', face: '\u265F', wpn: 'lance', hp: 24, atk: 9, def: 5, move: 4, range: 1, x: 5, y: 1 },
-      { name: 'Brigand', face: '\u265F', wpn: 'axe', hp: 28, atk: 11, def: 3, move: 4, range: 1, x: 6, y: 3 },
-      { name: 'Hunter', face: '\u265F', wpn: 'bow', hp: 22, atk: 9, def: 3, move: 5, range: 2, x: 4, y: 0 },
-      { name: 'Mercenary', face: '\u265F', wpn: 'sword', hp: 26, atk: 10, def: 5, move: 5, range: 1, x: 7, y: 4 },
-      { name: 'Dark Mage', face: '\u265F', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 6, y: 0 },
-      { name: 'General Vane', face: '\u265C', wpn: 'axe', hp: 38, atk: 13, def: 8, move: 4, range: 1, x: 7, y: 1, boss: true }
+      { name: 'Soldier', wpn: 'lance', hp: 24, atk: 9, def: 5, move: 4, range: 1, x: 5, y: 1 },
+      { name: 'Brigand', wpn: 'axe', hp: 28, atk: 11, def: 3, move: 4, range: 1, x: 6, y: 3 },
+      { name: 'Hunter', wpn: 'bow', hp: 22, atk: 9, def: 3, move: 5, range: 2, x: 4, y: 0 },
+      { name: 'Mercenary', wpn: 'sword', hp: 26, atk: 10, def: 5, move: 5, range: 1, x: 7, y: 4 },
+      { name: 'Dark Mage', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 6, y: 0 },
+      { name: 'General Vane', wpn: 'axe', hp: 38, atk: 13, def: 8, move: 4, range: 1, x: 7, y: 1, boss: true }
+    ]
+  },
+  {
+    name: 'The Shrine of Stones', chapter: 'Chapter 3', objective: { type: 'seize', text: 'Seize the shrine' }, bg: 'shrine', seize: '7,1',
+    forests: ['1,1', '2,4', '6,4'], forts: [], rivers: ['4,0', '4,1', '4,3', '4,4', '4,5'], bridges: ['4,2'], shrines: ['7,1'],
+    players: [P('bk', 0, 5), P('bors', 1, 5), P('wren', 0, 4), P('mira', 1, 4), P('ash', 0, 3)],
+    enemies: [
+      { name: 'Soldier', wpn: 'lance', hp: 26, atk: 10, def: 5, move: 4, range: 1, x: 5, y: 2 },
+      { name: 'Brigand', wpn: 'axe', hp: 30, atk: 12, def: 4, move: 4, range: 1, x: 6, y: 3 },
+      { name: 'Hunter', wpn: 'bow', hp: 24, atk: 10, def: 3, move: 5, range: 2, x: 5, y: 5 },
+      { name: 'Mercenary', wpn: 'sword', hp: 28, atk: 11, def: 5, move: 5, range: 1, x: 6, y: 1 },
+      { name: 'Dark Mage', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 5, y: 0 },
+      { name: 'Acolyte', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 7, y: 4 },
+      { id: 'sable', name: 'Hierophant Sable', cls: 'Dark Hierophant', wpn: 'tome', hp: 34, atk: 14, def: 5, move: 4, range: 2, x: 7, y: 0, boss: true }
+    ]
+  },
+  {
+    name: 'The Hollow Altar', chapter: 'Chapter 4', objective: { type: 'boss', text: 'Defeat Malachar, the Hollow King' }, bg: 'shrine',
+    forests: ['1,1', '6,4', '2,4'], forts: ['0,0', '7,5'], rivers: [], bridges: [], shrines: ['4,2'],
+    players: [P('bk', 0, 5), P('bors', 1, 5), P('wren', 0, 4), P('mira', 1, 4), P('ash', 0, 3)],
+    enemies: [
+      { name: 'Soldier', wpn: 'lance', hp: 28, atk: 11, def: 6, move: 4, range: 1, x: 5, y: 1 },
+      { name: 'Brigand', wpn: 'axe', hp: 32, atk: 13, def: 4, move: 4, range: 1, x: 6, y: 3 },
+      { name: 'Hunter', wpn: 'bow', hp: 26, atk: 11, def: 4, move: 5, range: 2, x: 4, y: 0 },
+      { name: 'Mercenary', wpn: 'sword', hp: 30, atk: 12, def: 6, move: 5, range: 1, x: 7, y: 4 },
+      { name: 'Dark Mage', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 6, y: 0 },
+      { name: 'Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 5, y: 5 },
+      { id: 'malachar', name: 'Malachar', cls: 'The Hollow King', wpn: 'tome', hp: 52, atk: 16, def: 9, move: 5, range: 2, x: 7, y: 2, boss: true, malachar: true }
     ]
   }
 ];
@@ -393,12 +607,16 @@ function unitAt(x, y) {
   return null;
 }
 function terrainAt(x, y) {
-  if (state.map.forts.indexOf(key(x, y)) !== -1) return 'fort';
-  if (state.map.forests.indexOf(key(x, y)) !== -1) return 'forest';
+  var m = state.map, k = key(x, y);
+  if (m.bridges && m.bridges.indexOf(k) !== -1) return 'bridge';
+  if (m.rivers && m.rivers.indexOf(k) !== -1) return 'river';
+  if (m.shrines && m.shrines.indexOf(k) !== -1) return 'shrine';
+  if (m.forts.indexOf(k) !== -1) return 'fort';
+  if (m.forests.indexOf(k) !== -1) return 'forest';
   return 'plain';
 }
-function terrDef(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : (t === 'fort' ? 2 : 0); }
-function terrAvo(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 20 : (t === 'fort' ? 20 : 0); }
+function terrDef(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : ((t === 'fort' || t === 'shrine') ? 2 : 0); }
+function terrAvo(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 20 : ((t === 'fort' || t === 'shrine') ? 20 : 0); }
 function reachable(u) {
   /* BFS over move points; other units block passing, own tile included. */
   var seen = {}, q = [{ x: u.x, y: u.y, c: 0 }]; seen[key(u.x, u.y)] = 0;
@@ -408,6 +626,7 @@ function reachable(u) {
     for (var i = 0; i < 4; i++) {
       var nx = cur.x + dirs[i][0], ny = cur.y + dirs[i][1], nc = cur.c + 1;
       if (!inB(nx, ny) || nc > u.move || seen[key(nx, ny)] !== undefined) continue;
+      if (terrainAt(nx, ny) === 'river') continue; /* the river cannot be entered or crossed */
       var occ = unitAt(nx, ny);
       if (occ && occ !== u) continue;
       seen[key(nx, ny)] = nc; q.push({ x: nx, y: ny, c: nc });
@@ -416,6 +635,7 @@ function reachable(u) {
   return seen;
 }
 function forecast(att, def, eclipse) {
+  if (att.wpn === 'staff') return { dmg: 0, hit: 0, tri: 0, canCounter: false, cdmg: 0, chit: 0 };
   var t = tri(att.wpn, def.wpn);
   var dmg, hit;
   if (eclipse) { dmg = Math.max(1, att.atk * 2 - def.def - terrDef(def)); hit = 90; }
@@ -424,7 +644,7 @@ function forecast(att, def, eclipse) {
     hit = 88 + t * 15 - terrAvo(def);
   }
   hit = Math.max(40, Math.min(100, hit));
-  var canCounter = def.hp > dmg && dist(att, def) === def.range;
+  var canCounter = def.wpn !== 'staff' && def.hp > dmg && dist(att, def) === def.range;
   var cdmg = 0, chit = 0;
   if (canCounter) {
     var ct = tri(def.wpn, att.wpn);
@@ -472,7 +692,7 @@ function planCombat(att, def, eclipse) {
   var a = rollStrike(att, def, eclipse);
   var defAfter = def.hp - a.dmg;
   var counter = null;
-  if (defAfter > 0 && dist(att, def) === def.range) counter = rollStrike(def, att, false);
+  if (defAfter > 0 && def.wpn !== 'staff' && dist(att, def) === def.range) counter = rollStrike(def, att, false);
   return { a: a, counter: counter };
 }
 function logHit(att, def, o, eclipse, isCounter) {
@@ -588,6 +808,7 @@ async function playScene(att, def, plan, eclipse) {
   var L = document.getElementById('bLeft'), R = document.getElementById('bRight');
   document.getElementById('bBg').innerHTML = sceneBgSVG(terrainAt(def.x, def.y));
   L.innerHTML = spriteSVG(att); R.innerHTML = spriteSVG(def);
+  L.classList.toggle('big', !!att.malachar); R.classList.toggle('big', !!def.malachar);
   L._u = att; R._u = def;
   L.classList.remove('fallen'); R.classList.remove('fallen');
   document.getElementById('bFx').innerHTML = '';
@@ -604,15 +825,50 @@ async function playScene(att, def, plan, eclipse) {
   }
   B.classList.remove('on'); B.setAttribute('aria-hidden', 'true');
 }
+/* ============ v3: XP and levels ============ */
+function showLvlPop(u, gains) {
+  var el = document.getElementById('lvlpop');
+  if (!el) return;
+  el.textContent = u.name + ' — LEVEL ' + u.lv + '! ' + gains;
+  el.style.display = 'block';
+  setTimeout(function () { el.style.display = 'none'; }, 2600);
+}
+function gainXP(u, amt) {
+  if (!u || u.side !== 'player' || !u.id) return;
+  u.xp = (u.xp || 0) + amt;
+  var leveled = false;
+  while (u.xp >= 100) {
+    u.xp -= 100; u.lv = (u.lv || 1) + 1; leveled = true;
+    u.maxhp += 1; u.hp = Math.min(u.maxhp, u.hp + 1);
+    var gains = '+1 HP';
+    if (u.lv % 2 === 0) { u.atk += 1; gains += ', +1 Atk'; } else { u.def += 1; gains += ', +1 Def'; }
+    log(u.name + ' grew to level ' + u.lv + '! (' + gains + ')');
+    showLvlPop(u, gains);
+  }
+  if (leveled) persistUnit(u);
+}
+function xpFor(att, killed) { gainXP(att, killed ? 60 : 20); }
+function showHealFx(u, amt) {
+  var el = document.querySelector('.tile[data-x="' + u.x + '"][data-y="' + u.y + '"]');
+  if (!el) return;
+  var s = document.createElement('div'); s.className = 'healpop';
+  s.textContent = '+' + amt;
+  el.appendChild(s);
+  setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1100);
+}
 async function resolveCombat(att, def, eclipse) {
   var plan = planCombat(att, def, eclipse);
-  if (scenesOn()) { await playScene(att, def, plan, eclipse); return; }
-  applyInstant(att, def, plan.a, eclipse, false);
-  if (def.hp <= 0) log(def.name + ' falls!');
-  else if (plan.counter) {
-    applyInstant(def, att, plan.counter, false, true);
-    if (att.hp <= 0) log(att.name + ' falls!');
+  if (scenesOn()) { await playScene(att, def, plan, eclipse); }
+  else {
+    applyInstant(att, def, plan.a, eclipse, false);
+    if (def.hp <= 0) log(def.name + ' falls!');
+    else if (plan.counter) {
+      applyInstant(def, att, plan.counter, false, true);
+      if (att.hp <= 0) log(att.name + ' falls!');
+    }
   }
+  if (plan.a.hit) xpFor(att, def.hp <= 0);
+  if (plan.counter && plan.counter.hit) xpFor(def, att.hp <= 0);
 }
 function strike(att, def, eclipse) { return resolveCombat(att, def, eclipse); }
 
@@ -634,17 +890,309 @@ function bestKey(n) { return 'bk_best_map' + n; }
 function getBest(n) { try { var v = localStorage.getItem(bestKey(n)); return v ? parseInt(v, 10) : null; } catch (e) { return null; } }
 function setBest(n, t) { try { localStorage.setItem(bestKey(n), '' + t); } catch (e) {} }
 
-function startMap(n) {
+/* ============ v3: campaign persistence ============ */
+var CAMP_KEY = 'bk_campaign_v3';
+var campaign = null;      /* {ch, units:{id:{lv,xp}}, turns:{n:t}, complete} */
+var campSnapshot = null;  /* campaign deep copy at chapter start, for Retry */
+function loadCampaign() {
+  try { var v = localStorage.getItem(CAMP_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+}
+function saveCampaign() {
+  try { if (campaign) localStorage.setItem(CAMP_KEY, JSON.stringify(campaign)); } catch (e) {}
+}
+function newCampaign() {
+  campaign = { ch: 1, units: {}, turns: {}, complete: false };
+  saveCampaign();
+  return campaign;
+}
+function statsFor(id, lv) {
+  var r = ROSTER[id], hp = r.base.hp + (lv - 1), atk = r.base.atk, def = r.base.def;
+  for (var L = 2; L <= lv; L++) { if (L % 2 === 0) atk += 1; else def += 1; }
+  return { hp: hp, atk: atk, def: def };
+}
+function ensureCampUnit(id) {
+  if (!campaign.units[id]) {
+    campaign.units[id] = { lv: ROSTER[id].joinLv, xp: 0 };
+    saveCampaign();
+  }
+  return campaign.units[id];
+}
+function persistUnit(u) {
+  if (!state || state.mode2 !== 'campaign' || !u.id || !campaign) return;
+  var cu = ensureCampUnit(u.id);
+  cu.lv = u.lv; cu.xp = u.xp;
+  saveCampaign();
+}
+function buildPlayers(mapNum, mode2) {
+  var m = MAPS[mapNum - 1];
+  return m.players.map(function (p) {
+    var c = Object.assign({}, p);
+    c.side = 'player'; c.acted = false;
+    if (mode2 === 'campaign' && campaign) {
+      var cu = ensureCampUnit(p.id);
+      var st = statsFor(p.id, cu.lv);
+      c.maxhp = st.hp; c.hp = st.hp; c.atk = st.atk; c.def = st.def;
+      c.lv = cu.lv; c.xp = cu.xp;
+    } else {
+      var lv = mapNum === 1 ? 1 : (mapNum === 2 ? 3 : (mapNum === 3 ? 5 : 7));
+      var st2 = statsFor(p.id, lv);
+      c.maxhp = st2.hp; c.hp = st2.hp; c.atk = st2.atk; c.def = st2.def;
+      c.lv = lv; c.xp = 0;
+    }
+    return c;
+  });
+}
+
+/* ============ v3: the story of the Hollow Crown (original) ============ */
+var SPEAKERS = {
+  bk:   { name: 'Black Knight', unit: { id: 'bk', name: 'Black Knight', wpn: 'sword', bk: true, side: 'player' } },
+  bors: { name: 'Bors', unit: { id: 'bors', name: 'Bors the Steady', wpn: 'lance', side: 'player' } },
+  wren: { name: 'Wren', unit: { id: 'wren', name: 'Wren', wpn: 'bow', side: 'player' } },
+  mira: { name: 'Sister Mira', unit: { id: 'mira', name: 'Sister Mira', wpn: 'staff', side: 'player' } },
+  ash:  { name: 'Ash', unit: { id: 'ash', name: 'Ash', wpn: 'tome', side: 'player' } },
+  rook: { name: 'Captain Rook', unit: { id: 'rook', name: 'Captain Rook', wpn: 'lance', side: 'enemy', boss: true } },
+  vane: { name: 'General Vane', unit: { id: 'vane', name: 'General Vane', wpn: 'axe', side: 'enemy', boss: true } },
+  sable:{ name: 'Hierophant Sable', unit: { id: 'sable', name: 'Hierophant Sable', wpn: 'tome', side: 'enemy', boss: true } },
+  mal:  { name: 'Malachar', unit: { id: 'malachar', name: 'Malachar', wpn: 'tome', side: 'enemy', boss: true, malachar: true } }
+};
+var STORY = {
+  1: {
+    bg: 'forest',
+    intro: [
+      { sp: null, text: 'Long ago, five Stones were set into the earth of Vael to seal the Hollow King beneath it. One stood in the kingdom of Aveline. This spring, the Empire of Korvath came for it.' },
+      { sp: null, text: 'Korvath knights hunt the forest road, seeking the Stone-bearer who fled the capital. They do not know the road is watched.' },
+      { sp: 'rook', text: 'Search the treeline! The bearer cannot have gone far. The Emperor wants that Stone — and what sleeps under it stays none of our concern.' },
+      { sp: 'bk', text: 'It was my concern, once. I carried their orders. I dug where they told me to dig.' },
+      { sp: 'bk', text: 'No more. Rook. Call your men off this road, or I will.' },
+      { sp: 'rook', text: 'That armor— the Emperor\u2019s own Black Knight? Traitor! Take him!' },
+      { sp: 'bors', text: 'You\u2019ll not take him alone, Captain. Bors of the Aveline guard — my lance is his, for what he did at the gate.' },
+      { sp: 'wren', text: 'And my bow, I suppose. Somebody has to keep you two from getting surrounded. Name\u2019s Wren. Try to keep up.' },
+      { sp: 'bk', text: 'Then we hold the road. All of it. (Units who fall return next chapter — only my fall ends the battle.)' }
+    ],
+    outro: [
+      { sp: 'rook', text: 'Enough— fall back! The Emperor will hear of this, Knight. He\u2019ll hear everything.' },
+      { sp: 'bors', text: 'The bearer reached the abbey safe, thanks to you. But look there — do you see it?' },
+      { sp: null, text: 'Far to the north, a pillar of grey light rises and dies — the light a Stone makes when it cracks.' },
+      { sp: 'wren', text: 'That\u2019s not a good kind of light, is it.' },
+      { sp: 'bk', text: 'No. Aveline\u2019s Stone is whole — but another has broken. Korvath is not gathering the Stones. They are breaking them, one by one.' },
+      { sp: 'bk', text: 'There is a garrison fort on the road north, held by refugees and one stubborn sister. If the empire moves, it moves there first. We ride at dusk.' }
+    ]
+  },
+  2: {
+    bg: 'fort',
+    intro: [
+      { sp: null, text: 'The fort at dusk. Behind its old walls, Sister Mira shelters the road\u2019s refugees. Before them, drawn up in the failing light, stands General Vane.' },
+      { sp: 'mira', text: 'These people have nothing you want, General. No Stone, no soldiers. Only soup, and children, and the old.' },
+      { sp: 'vane', text: 'What I want, Sister, is the road. And roads are cleared. You have until the light dies.' },
+      { sp: 'bk', text: 'The light is dying, Vane. So is your errand. I know — I once ran it for you.' },
+      { sp: 'vane', text: 'The Black Knight. The Emperor weeps for you, did you know? Weeps, and sharpens knives. I\u2019ll bring him your helm.' },
+      { sp: 'mira', text: 'Then I stand with the Knight. My staff mends what your axes break, General. It will be busy tonight.' },
+      { sp: 'wren', text: 'Mira, stay behind us and keep the wounded breathing. Bors — the gate. Knight — he\u2019s yours.' },
+      { sp: 'bk', text: 'Defeat Vane. The fort does not fall while I stand in it.' }
+    ],
+    outro: [
+      { sp: 'vane', text: 'Ha— there it is. The old terror. Very well, Knight... the fort is yours. My master has what he came for elsewhere.' },
+      { sp: null, text: 'Vane falls back into the dark in good order, unhurried — a man retreating from a battle he no longer needs to win.' },
+      { sp: 'mira', text: 'Elsewhere? What did he mean— oh. Oh, look. To the east.' },
+      { sp: null, text: 'On the eastern horizon, a second pillar of grey light climbs the night and shatters like glass. A second Stone has broken.' },
+      { sp: 'ash', text: 'Two down. Whoever you lot are, you\u2019re late — I felt that one go from the Shrine itself.' },
+      { sp: 'bk', text: 'You guard the Shrine of Stones.' },
+      { sp: 'ash', text: 'Ash. I guard what\u2019s left of it. Come and see. Bring the sister — and your famous sword. You\u2019ll both want to see what\u2019s waiting there.' }
+    ]
+  },
+  3: {
+    bg: 'shrine',
+    intro: [
+      { sp: null, text: 'The Shrine of Stones, where the five were blessed before they were scattered. A river cuts the shrine grounds; one old bridge crosses it. Something has been here before you.' },
+      { sp: 'ash', text: 'The shrine stone is whole — the last whole one, far as I can tell. That\u2019s why they\u2019ve come. That, and what\u2019s under it.' },
+      { sp: 'sable', text: 'Children at the altar. How dutiful. Step away from the stone, little firebrand. The Hollow King has been patient for six hundred years. He can be patient a moment more — but I cannot.' },
+      { sp: 'mira', text: 'That voice— the dark around him moves wrong. Like water around a stone.' },
+      { sp: 'bk', text: 'Sable. The Emperor\u2019s hierophant. So it was never the Emperor\u2019s war at all.' },
+      { sp: 'sable', text: 'The Emperor is a door, Knight. You of all men should know what it is to be a thing used to open one.' },
+      { sp: 'bk', text: 'Ash — the shrine. If one of us stands upon the stone and claims it, its ward wakes and this ground is ours. The rest — keep them off him.' },
+      { sp: 'ash', text: 'Claim the shrine? I\u2019ve swept its steps for three years. Watch me. (Seize: end a move on the shrine tile, then choose Seize.)' }
+    ],
+    outro: [
+      { sp: null, text: 'The shrine stone answers with a low, clear note, like a bell under water. Wards wake along the river, blue and patient. Sable\u2019s dark recoils from them.' },
+      { sp: 'sable', text: 'So the stone chooses its keepers. No matter. Three are broken, and broken is enough. He does not need the door opened, fools — only unlocked.' },
+      { sp: 'wren', text: 'He\u2019s running. Let him — where\u2019s he running TO?' },
+      { sp: 'bk', text: 'Beneath us. The Hollow Altar, where the seal was first spoken. He means to finish it there, over the King\u2019s own grave.' },
+      { sp: 'mira', text: 'Then we go down into the dark after him. All of us. Together.' },
+      { sp: 'ash', text: 'Finally, a plan with some fire in it. Lead on, Knight.' }
+    ]
+  },
+  4: {
+    bg: 'shrine',
+    intro: [
+      { sp: null, text: 'The Hollow Altar. Below the shrine, below the world, a hall of black stone where five voices once sang a king into sleep. Three Stones are broken. The song is very thin now.' },
+      { sp: 'sable', text: 'You came. Of course you came — he remembers you, Knight. You held the spade at the first breaking. His faithful hound.' },
+      { sp: 'bk', text: 'I held it. I will answer for it. But not to you — and not kneeling.' },
+      { sp: null, text: 'The dark gathers on the altar, and gathers, and stands up. What wears the crown of the Hollow King is tall, and horned, and very nearly a man.' },
+      { sp: 'mal', text: 'LITTLE KNIGHT. YOU BROKE MY CHAINS LINK BY LINK, AND NOW YOU COME TO RATTLE THEM. COME THEN. LET THE HAND THAT FREED ME BE THE FIRST I TAKE.' },
+      { sp: 'bors', text: 'Steady, all. Shields up. He\u2019s only a king — we\u2019ve unseated one of those before breakfast, near enough.' },
+      { sp: 'mira', text: 'My light is yours. All of you — I will keep you standing.' },
+      { sp: 'bk', text: 'What I began with a spade, I end with a sword. Malachar — your reign stays buried. Attack!' }
+    ],
+    outro: [
+      { sp: null, text: 'The Hollow King comes apart like smoke from a snuffed candle — not slain, for such things are not slain, but sung back down by a shrine stone\u2019s ward and five stubborn voices raised together.' },
+      { sp: 'sable', text: 'It... it is quiet in my head. For the first time in years — quiet. What have I done? What did I almost—' },
+      { sp: 'bk', text: 'You were a door, Sable. Doors do not choose. But men can close. See that you do.' },
+      { sp: 'wren', text: 'The light\u2019s changing down here. Is that— is that sunrise, underground?' },
+      { sp: 'mira', text: 'It is the seal, mending. The Stones that remain are singing again. Vael will keep.' },
+      { sp: 'ash', text: 'And the famous Black Knight? What does a legend do after he saves the world before breakfast?' },
+      { sp: 'bk', text: 'Breakfast, Ash. Bors mentioned breakfast. After that... the road home, like anyone else.' },
+      { sp: null, text: 'THE END — The Hollow Crown' }
+    ]
+  }
+};
+
+/* ============ v3: dialogue engine ============ */
+var dlgResolve = null, dlgLines = null, dlgIdx = 0, dlgBgT = 'plain';
+function dlgShowLine() {
+  var L = dlgLines[dlgIdx];
+  var dlg = document.getElementById('dlg');
+  var spEl = document.getElementById('dlgSprite'), nm = document.getElementById('dlgName'), tx = document.getElementById('dlgText');
+  if (!L.sp) {
+    dlg.classList.add('narr'); spEl.innerHTML = ''; nm.textContent = '';
+    tx.textContent = L.text;
+  } else {
+    dlg.classList.remove('narr');
+    var sp = SPEAKERS[L.sp];
+    spEl.innerHTML = spriteSVG(sp.unit);
+    nm.textContent = sp.name;
+    tx.textContent = L.text;
+  }
+}
+function playDialogue(lines, bgT) {
+  return new Promise(function (res) {
+    dlgResolve = res; dlgLines = lines; dlgIdx = 0; dlgBgT = bgT || 'plain';
+    document.getElementById('dlgBg').innerHTML = sceneBgSVG(dlgBgT);
+    document.getElementById('dlg').classList.add('on');
+    dlgShowLine();
+  });
+}
+function dlgAdvance() {
+  if (!dlgResolve) return;
+  dlgIdx++;
+  if (dlgIdx >= dlgLines.length) dlgFinish();
+  else dlgShowLine();
+}
+function dlgFinish() {
+  document.getElementById('dlg').classList.remove('on');
+  var r = dlgResolve; dlgResolve = null; dlgLines = null;
+  if (r) r();
+}
+function skipDialogue() { if (dlgResolve) dlgFinish(); }
+
+/* ============ v3: chapter flow + screens ============ */
+function showScreen(id) {
+  ['titleScr', 'chapCard', 'worldScr', 'completeScr'].forEach(function (s) {
+    var el = document.getElementById(s); if (el) el.classList.toggle('on', s === id);
+  });
+}
+function chapterCard(n) {
+  return new Promise(function (res) {
+    var m = MAPS[n - 1];
+    document.getElementById('chapKicker').textContent = 'CHAPTER ' + n;
+    document.getElementById('chapName').textContent = m.name;
+    document.getElementById('chapObj').textContent = 'Objective: ' + m.objective.text;
+    showScreen('chapCard');
+    var card = document.getElementById('chapCard');
+    function done() { card.removeEventListener('click', done); showScreen(null); res(); }
+    card.addEventListener('click', done);
+  });
+}
+async function startCampaignChapter(n) {
+  if (!campaign) newCampaign();
+  campaign.ch = n; saveCampaign();
+  campSnapshot = JSON.parse(JSON.stringify(campaign));
+  showScreen(null);
+  await chapterCard(n);
+  await playDialogue(STORY[n].intro, STORY[n].bg);
+  startMap(n, 'campaign');
+}
+function worldMapSVG() {
+  var nodes = [{ x: 62, y: 196 }, { x: 148, y: 148 }, { x: 238, y: 108 }, { x: 322, y: 62 }];
+  var s = '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<rect width="400" height="250" rx="14" fill="#0c2d4d"/>';
+  s += '<path d="M52 210 Q38 150 66 118 Q58 74 104 58 Q140 30 196 44 Q238 20 292 40 Q348 34 366 82 Q392 128 366 168 Q372 214 322 226 Q240 244 160 232 Q96 240 52 210 Z" fill="#2f5d23" stroke="#65a30d" stroke-width="2.5"/>';
+  s += '<path d="M110 84 l13 -20 13 20 Z M136 92 l11 -16 11 16 Z M282 178 l12 -18 12 18 Z" fill="#a8a29e"/>';
+  s += '<ellipse cx="112" cy="168" rx="26" ry="13" fill="#166534"/><ellipse cx="300" cy="104" rx="30" ry="14" fill="#166534"/>';
+  s += '<path d="M62 196 Q110 168 148 148 T238 108 T322 62" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>';
+  var cur = campaign ? campaign.ch : 1, done = campaign && campaign.complete;
+  for (var i = 0; i < 4; i++) {
+    var nd = nodes[i], st = done || (i + 1) < cur ? 'done' : ((i + 1) === cur ? 'cur' : 'lock');
+    if (st === 'done') s += '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="11" fill="#b45309" stroke="#facc15" stroke-width="2"/><path d="M' + (nd.x - 5) + ' ' + nd.y + ' l3.4 3.6 6 -7" fill="none" stroke="#fff7ed" stroke-width="2.4"/>';
+    else if (st === 'cur') s += '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="12" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2.4"><animate attributeName="r" values="12;14.5;12" dur="1.6s" repeatCount="indefinite"/></circle><text x="' + nd.x + '" y="' + (nd.y + 4.5) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="#dbeafe">' + (i + 1) + '</text>';
+    else s += '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="10" fill="#334155" stroke="#64748b" stroke-width="2"/><text x="' + nd.x + '" y="' + (nd.y + 4) + '" text-anchor="middle" font-size="11" fill="#94a3b8">' + (i + 1) + '</text>';
+    s += '<text x="' + nd.x + '" y="' + (nd.y + 26) + '" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">' + MAPS[i].name + '</text>';
+  }
+  s += '</svg>';
+  return s;
+}
+function showWorld() {
+  document.getElementById('worldMap').innerHTML = worldMapSVG();
+  var cur = campaign ? campaign.ch : 1;
+  document.getElementById('btnBeginChap').textContent = campaign && campaign.complete ? 'Replay Final Chapter' : 'Begin Chapter ' + cur + ' — ' + MAPS[cur - 1].name;
+  showScreen('worldScr');
+}
+function showComplete() {
+  var rows = '';
+  var total = 0;
+  for (var n = 1; n <= 4; n++) {
+    var t = campaign.turns[n];
+    if (t) { total += t; rows += 'Chapter ' + n + ' — ' + MAPS[n - 1].name + ': <b>' + t + ' turns</b><br>'; }
+  }
+  rows += 'Total: <b>' + total + ' turns</b><br>';
+  Object.keys(ROSTER).forEach(function (id) {
+    var cu = campaign.units[id];
+    if (cu) rows += ROSTER[id].name + ': <b>Lv ' + cu.lv + '</b><br>';
+  });
+  document.getElementById('completeStats').innerHTML = rows;
+  showScreen('completeScr');
+}
+function showTitle() {
+  document.getElementById('titleHero').innerHTML = spriteSVG({ id: 'bk', name: 'Black Knight', wpn: 'sword', bk: true, side: 'player' });
+  var sv = loadCampaign();
+  var bc = document.getElementById('btnContinue');
+  bc.style.display = sv ? 'block' : 'none';
+  if (sv) bc.textContent = sv.complete ? 'Continue (Campaign Complete)' : 'Continue Campaign — Chapter ' + sv.ch;
+  showScreen('titleScr');
+}
+async function onChapterVictory() {
+  var n = state.mapNum;
+  campaign.turns[n] = state.turn;
+  state.players.forEach(function (u) { persistUnit(u); });
+  if (n >= 4) {
+    campaign.complete = true; campaign.ch = 4; saveCampaign();
+    await playDialogue(STORY[4].outro, STORY[4].bg);
+    showComplete();
+    return;
+  }
+  campaign.ch = n + 1; saveCampaign();
+  await playDialogue(STORY[n].outro, STORY[n].bg);
+  showWorld();
+}
+function onChapterDefeat() {
+  if (state.mode2 === 'campaign') {
+    showOverlay('Defeat\u2026', 'The Black Knight has fallen. The chapter is lost — but the campaign remembers where it began.', false, 'Retry Chapter');
+  } else {
+    showOverlay('Defeat\u2026', 'The Black Knight has fallen. The battle is lost — but a knight rises again.', false, 'Try Again');
+  }
+}
+
+function startMap(n, mode2) {
   var m = MAPS[n - 1];
   state = {
-    mapNum: n, map: m, turn: 1, phase: 'player',
-    players: m.players.map(function (u) { var c = Object.assign({}, u); c.maxhp = c.hp; c.acted = false; c.side = 'player'; return c; }),
-    enemies: m.enemies.map(function (u) { var c = Object.assign({}, u); c.maxhp = c.hp; c.side = 'enemy'; return c; }),
+    mapNum: n, map: m, turn: 1, phase: 'player', mode2: mode2 || 'free',
+    players: buildPlayers(n, mode2 || 'free'),
+    enemies: m.enemies.map(function (u) { var c = Object.assign({}, u); c.maxhp = c.hp; c.side = 'enemy'; c.lv = 0; return c; }),
     sel: null, moves: null, mode: 'idle', from: null, eclipseUsed: false, eclipseArmed: false, target: null,
     feed: [], over: false, busy: false
   };
   document.getElementById('overlay').style.display = 'none';
-  log('Map ' + n + ': ' + m.name + '. Defeat all enemies!');
+  showScreen(null);
+  log((m.chapter || ('Map ' + n)) + ': ' + m.name + '. Objective: ' + m.objective.text + '.');
   if (n === 1) log('Forests give +1 Def and +20 avoid. \u2694 beats \u2692 beats \u2020 beats \u2694.');
   render();
 }
@@ -653,7 +1201,8 @@ function render() {
   document.getElementById('hudTurn').textContent = state.turn;
   document.getElementById('hudFoes').textContent = state.enemies.filter(function (e) { return e.hp > 0; }).length;
   var b = getBest(state.mapNum);
-  document.getElementById('hudBest').textContent = b ? b + ' turns' : '—';
+  document.getElementById('hudBest').textContent = state.mode2 === 'campaign' ? '—' : (b ? b + ' turns' : '—');
+  document.getElementById('objLine').textContent = 'Objective: ' + state.map.objective.text;
   var pb = document.getElementById('phaseBar');
   pb.textContent = state.phase === 'player' ? 'PLAYER PHASE' : 'ENEMY PHASE';
   pb.className = 'phase ' + state.phase;
@@ -665,6 +1214,10 @@ function render() {
     if (state.mode === 'target') {
       var tu = unitAt(x, y);
       if (tu && tu.side === 'enemy' && state.sel && dist(state.sel, tu) === state.sel.range) cls += ' atk';
+    }
+    if (state.mode === 'heal') {
+      var hu = unitAt(x, y);
+      if (hu && hu.side === 'player' && hu !== state.sel && hu.hp < hu.maxhp && dist(state.sel, hu) === 1) cls += ' healhl';
     }
     if (state.sel && state.sel.x === x && state.sel.y === y) cls += ' sel';
     if (t === 'plain' && (x + y) % 2 === 0) cls += ' alt';
@@ -708,20 +1261,35 @@ function renderPanel() {
       '<div class="ustats">Tap one of your units (blue / black) to move it. After moving, attack an enemy in range or Wait. The Black Knight has one Eclipse strike per map.</div>';
     return;
   }
-  var head = '<div class="uname">' + u.name + (u.cls ? ' — ' + u.cls : '') + '</div>' +
-    '<div class="ustats">' + hpText(u) + ' &middot; ' + WPN[u.wpn].name + ' &middot; Atk ' + u.atk + ' &middot; Def ' + u.def + ' &middot; Move ' + u.move + ' &middot; Range ' + u.range + '</div>';
+  var head = '<div class="uname">' + u.name + (u.cls ? ' — ' + u.cls : '') + (u.lv ? ' &middot; Lv ' + u.lv : '') + '</div>' +
+    '<div class="ustats">' + hpText(u) + ' &middot; ' + WPN[u.wpn].name + ' &middot; Atk ' + u.atk + ' &middot; Def ' + u.def + ' &middot; Move ' + u.move + ' &middot; Range ' + u.range + (u.side === 'player' && u.xp !== undefined ? ' &middot; XP ' + u.xp + '/100' : '') + '</div>';
   if (state.mode === 'menu') {
-    var foes = state.enemies.filter(function (e) { return e.hp > 0 && dist(u, e) === u.range; });
+    var foes = u.wpn === 'staff' ? [] : state.enemies.filter(function (e) { return e.hp > 0 && dist(u, e) === u.range; });
+    var allies = u.wpn === 'staff' ? state.players.filter(function (e) { return e.hp > 0 && e !== u && e.hp < e.maxhp && dist(u, e) === 1; }) : [];
+    var canSeize = state.map.objective.type === 'seize' && key(u.x, u.y) === state.map.seize;
     head += '<div class="btnrow">';
     if (foes.length) head += '<button class="act red" id="btnAttack">Attack</button>';
     if (u.bk && !state.eclipseUsed && foes.length) head += '<button class="act gold" id="btnEclipse">Eclipse</button>';
+    if (allies.length) head += '<button class="act" id="btnHeal" style="background:#22c55e;color:#052e16">Heal</button>';
+    if (canSeize) head += '<button class="act gold" id="btnSeize">Seize</button>';
     head += '<button class="act" id="btnWait">Wait</button><button class="act dark" id="btnCancel">Cancel</button></div>';
     p.innerHTML = head;
     if (foes.length) document.getElementById('btnAttack').addEventListener('click', function () { state.eclipseArmed = false; state.mode = 'target'; render(); });
     var eb = document.getElementById('btnEclipse');
     if (eb) eb.addEventListener('click', function () { state.eclipseArmed = true; state.mode = 'target'; render(); });
+    var hb = document.getElementById('btnHeal');
+    if (hb) hb.addEventListener('click', function () { state.mode = 'heal'; render(); });
+    var sb = document.getElementById('btnSeize');
+    if (sb) sb.addEventListener('click', doSeize);
     document.getElementById('btnWait').addEventListener('click', function () { endUnit(u); });
     document.getElementById('btnCancel').addEventListener('click', cancelMove);
+    return;
+  }
+  if (state.mode === 'heal') {
+    head += '<div class="ustats" style="margin-top:6px">Tap a wounded ally beside Mira to heal ' + (10 + u.atk) + ' HP.</div>' +
+      '<div class="btnrow"><button class="act dark" id="btnBackM">Back</button></div>';
+    p.innerHTML = head;
+    document.getElementById('btnBackM').addEventListener('click', function () { state.mode = 'menu'; render(); });
     return;
   }
   if (state.mode === 'target') {
@@ -747,6 +1315,9 @@ function onTile(e) {
     if (u && u.side === 'player' && !u.acted) { selectUnit(u); return; }
     return;
   }
+  if (state.mode === 'heal' && state.sel && u && u.side === 'player' && u !== state.sel && u.hp < u.maxhp && dist(state.sel, u) === 1) {
+    doHeal(state.sel, u); return;
+  }
   if (state.mode === 'target' && state.sel && u && u.side === 'enemy' && dist(state.sel, u) === state.sel.range) {
     state.target = u; state.mode = 'forecast'; render(); return;
   }
@@ -756,6 +1327,25 @@ function selectUnit(u) { state.sel = u; state.moves = reachable(u); state.mode =
 function cancelMove() {
   if (state.from && state.sel) { state.sel.x = state.from.x; state.sel.y = state.from.y; }
   state.from = null; state.sel = null; state.moves = null; state.mode = 'idle'; state.eclipseArmed = false; render();
+}
+function doHeal(healer, ally) {
+  var amt = Math.min(10 + healer.atk, ally.maxhp - ally.hp);
+  ally.hp += amt;
+  log(healer.name + ' heals ' + ally.name + ' for ' + amt + ' HP.');
+  state.mode = 'idle';
+  render();
+  showHealFx(ally, amt);
+  gainXP(healer, 25);
+  endUnit(healer);
+}
+function doSeize() {
+  var u = state.sel;
+  if (!u || state.map.objective.type !== 'seize' || key(u.x, u.y) !== state.map.seize) return;
+  log(u.name + ' stands upon the shrine stone and claims it — the ward wakes!');
+  state.over = true;
+  state.sel = null; state.moves = null; state.mode = 'idle';
+  render();
+  victoryFlow();
 }
 function endUnit(u) {
   u.acted = true; state.sel = null; state.moves = null; state.mode = 'idle'; state.from = null; state.eclipseArmed = false;
@@ -775,28 +1365,37 @@ async function doFight() {
   if (!checkEnd() && att.hp > 0) endUnit(att);
   else if (!state.over) { state.sel = null; render(); }
 }
+function victoryFlow() {
+  if (state.mode2 === 'campaign' && campaign) { onChapterVictory(); return; }
+  var prev = getBest(state.mapNum);
+  if (!prev || state.turn < prev) setBest(state.mapNum, state.turn);
+  showOverlay('Victory!', 'Map ' + state.mapNum + ' cleared in ' + state.turn + ' turn' + (state.turn === 1 ? '' : 's') + '. Best: ' + getBest(state.mapNum) + ' turns.', state.mapNum < MAPS.length, 'Replay Map');
+  render();
+}
 function checkEnd() {
   if (state.over) return true;
   var bk = state.players.filter(function (p) { return p.bk; })[0];
-  if (state.enemies.length === 0) {
+  var obj = state.map.objective.type;
+  var won = false;
+  if (obj === 'rout' && state.enemies.length === 0) won = true;
+  if (obj === 'boss' && !state.enemies.some(function (e) { return e.boss && e.hp > 0; })) won = true;
+  if (won) {
     state.over = true;
-    var prev = getBest(state.mapNum);
-    if (!prev || state.turn < prev) setBest(state.mapNum, state.turn);
-    showOverlay('Victory!', 'Map ' + state.mapNum + ' cleared in ' + state.turn + ' turn' + (state.turn === 1 ? '' : 's') + '. Best: ' + getBest(state.mapNum) + ' turns.', state.mapNum < MAPS.length);
-    render(); return true;
+    victoryFlow();
+    return true;
   }
   if (!bk || state.players.length === 0) {
     state.over = true;
-    showOverlay('Defeat…', 'The Black Knight has fallen. The battle is lost — but a knight rises again.', false);
+    onChapterDefeat();
     render(); return true;
   }
   return false;
 }
-function showOverlay(title, text, hasNext) {
+function showOverlay(title, text, hasNext, restartLabel) {
   document.getElementById('ovTitle').textContent = title;
   document.getElementById('ovText').textContent = text;
   document.getElementById('ovNext').style.display = hasNext ? 'block' : 'none';
-  document.getElementById('ovRestart').textContent = hasNext ? 'Replay Map' : 'Try Again';
+  document.getElementById('ovRestart').textContent = restartLabel || 'Play Again';
   document.getElementById('overlay').style.display = 'flex';
 }
 function enemyPhase() {
@@ -859,9 +1458,51 @@ document.getElementById('endTurnBtn').addEventListener('click', function () {
   state.sel = null; state.moves = null; state.mode = 'idle'; state.from = null;
   enemyPhase();
 });
-document.getElementById('restartBtn').addEventListener('click', function () { startMap(state.mapNum); });
-document.getElementById('ovRestart').addEventListener('click', function () { startMap(state.mapNum); });
-document.getElementById('ovNext').addEventListener('click', function () { startMap(Math.min(MAPS.length, state.mapNum + 1)); });
+document.getElementById('restartBtn').addEventListener('click', function () { retryChapter(); });
+document.getElementById('ovRestart').addEventListener('click', function () {
+  document.getElementById('overlay').style.display = 'none';
+  if (state && state.mode2 === 'campaign') retryChapter();
+  else startMap(state.mapNum, 'free');
+});
+document.getElementById('ovNext').addEventListener('click', function () { startMap(Math.min(MAPS.length, state.mapNum + 1), 'free'); });
+function retryChapter() {
+  if (state && state.mode2 === 'campaign' && campSnapshot) {
+    campaign = JSON.parse(JSON.stringify(campSnapshot));
+    saveCampaign();
+    startMap(state.mapNum, 'campaign');
+  } else if (state) {
+    startMap(state.mapNum, 'free');
+  }
+}
+/* ============ v3: screen button wiring ============ */
+document.getElementById('dlgNext').addEventListener('click', dlgAdvance);
+document.getElementById('dlgSkip').addEventListener('click', skipDialogue);
+document.getElementById('btnNewCamp').addEventListener('click', function () { newCampaign(); startCampaignChapter(1); });
+document.getElementById('btnContinue').addEventListener('click', function () {
+  campaign = loadCampaign();
+  if (!campaign) { newCampaign(); startCampaignChapter(1); return; }
+  if (campaign.complete) { showComplete(); return; }
+  showWorld();
+});
+document.getElementById('btnFree').addEventListener('click', function () {
+  var fp = document.getElementById('freePick');
+  if (fp.style.display !== 'none' && fp.innerHTML) { fp.style.display = 'none'; return; }
+  fp.innerHTML = MAPS.map(function (m, i) {
+    return '<button class="act dark" data-free="' + (i + 1) + '" style="margin-top:8px;width:100%">' + m.chapter + ' — ' + m.name + '</button>';
+  }).join('');
+  fp.style.display = 'block';
+  Array.prototype.forEach.call(fp.querySelectorAll('[data-free]'), function (b) {
+    b.addEventListener('click', function () { startMap(parseInt(b.getAttribute('data-free'), 10), 'free'); });
+  });
+});
+document.getElementById('btnBeginChap').addEventListener('click', function () {
+  if (!campaign) campaign = loadCampaign() || newCampaign();
+  startCampaignChapter(campaign.complete ? 4 : campaign.ch);
+});
+document.getElementById('btnWorldTitle').addEventListener('click', showTitle);
+document.getElementById('btnCompNew').addEventListener('click', function () { newCampaign(); startCampaignChapter(1); });
+document.getElementById('btnCompFree').addEventListener('click', function () { showTitle(); document.getElementById('btnFree').click(); });
+document.getElementById('btnCompTitle').addEventListener('click', showTitle);
 
 /* ============ Install mode (?install=1) + standalone flag ============ */
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
@@ -902,11 +1543,18 @@ document.getElementById('bSkip').addEventListener('click', function (e) { e.stop
 document.getElementById('battle').addEventListener('click', function () { skipScene(); });
 window.BKT = {
   get state() { return state; },
+  get campaign() { return campaign; },
   startMap: startMap, strike: strike, forecast: forecast, checkEnd: checkEnd, enemyPhase: enemyPhase,
   spriteSVG: spriteSVG, terrainSVG: terrainSVG, sceneBgSVG: sceneBgSVG,
-  setScenes: function (v) { sceneOn = !!v; }, scenesOn: scenesOn, skipScene: skipScene
+  setScenes: function (v) { sceneOn = !!v; }, scenesOn: scenesOn, skipScene: skipScene,
+  /* v3 */
+  MAPS: MAPS, ROSTER: ROSTER, STORY: STORY, reachable: reachable, terrainAt: terrainAt,
+  newCampaign: newCampaign, loadCampaign: loadCampaign, startCampaignChapter: startCampaignChapter,
+  skipDialogue: skipDialogue, playDialogue: playDialogue, doSeize: doSeize, doHeal: doHeal,
+  gainXP: gainXP, showWorld: showWorld, worldMapSVG: worldMapSVG, showTitle: showTitle,
+  selectUnit: selectUnit, endUnit: endUnit, retryChapter: retryChapter
 };
-startMap(1);
+if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
 </script>
 </body>
 </html>
