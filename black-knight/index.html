@@ -38,7 +38,47 @@
   #boardFrame { position: relative; margin-top: 10px; border-radius: 16px; padding: 6px;
     background: linear-gradient(155deg, #454e61 0%, #1a1e28 55%, #262c39 100%);
     box-shadow: 0 18px 42px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.09), 0 0 36px rgba(56,189,248,.13), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.6); }
-  #board { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 34px rgba(0,0,0,.4); }
+  #boardView { position: relative; overflow: auto; max-height: 66vh; border-radius: 10px; scrollbar-width: thin; }
+  #board { display: grid; gap: 0; border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 34px rgba(0,0,0,.4); width: calc(var(--cols, 8) * 46px); }
+  .tile.hill { background: linear-gradient(140deg, #679a44, #4a7834); }
+  .tile.peak { background: linear-gradient(140deg, #4c443e, #2e2a26); }
+  .tile.wall { background: linear-gradient(140deg, #7d766c, #524c45); }
+  .tile.gate { background: linear-gradient(140deg, #8a8177, #5d564d); }
+  .tile.village { background: linear-gradient(140deg, #5f9440, #477636); }
+  .tile.road { background: linear-gradient(140deg, #5f9440, #477636); }
+  .tile.vis .terr { filter: saturate(.45) brightness(.78); }
+  .unit.e1 { margin-top: -8px; }
+  .unit.e2 { margin-top: -11px; }
+  .spawnpop { position: absolute; z-index: 5; top: 2px; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 15px; color: #fde68a; text-shadow: 0 1px 2px #000, 0 2px 6px rgba(0,0,0,.8), 0 0 9px #b45309; animation: dmgUp 1.1s ease forwards; pointer-events: none; }
+  /* ===== v5: foreword + tale so far ===== */
+  #fwScr { display: none; position: fixed; inset: 0; z-index: 47; flex-direction: column; background: #020617; }
+  #fwScr.on { display: flex; }
+  #fwScr .fwBgWrap { position: relative; flex: 1; overflow: hidden; }
+  #fwScr .fwBgWrap .bBg { position: absolute; inset: 0; }
+  #fwScr .fwBgWrap .bBg svg { width: 100%; height: 100%; display: block; }
+  #fwScr .fwBgWrap .bBg .layer { position: absolute; inset: -5% -7%; }
+  #fwScr .fwBgWrap .bBg .layer svg { width: 100%; height: 100%; }
+  #fwFig { position: absolute; bottom: 2%; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; gap: 6px; z-index: 2; pointer-events: none; }
+  #fwFig .fwUnit { width: 21%; max-width: 110px; }
+  #fwFig .fwUnit.hero { width: 34%; max-width: 170px; }
+  #fwFig svg { width: 100%; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.7)); }
+  #fwScr .fwBox { padding: 14px 16px 18px; min-height: 158px; position: relative; z-index: 3;
+    background: linear-gradient(180deg, rgba(38,52,74,.88), rgba(3,8,18,.95)); border-top: 1px solid rgba(251,191,36,.55);
+    box-shadow: 0 -14px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  #fwScr .fwKick { color: #fbbf24; font-size: 11.5px; font-weight: 800; letter-spacing: .24em; text-align: center; }
+  #fwScr .fwTitle { text-align: center; font-size: 19px; font-weight: 900; margin-top: 3px; letter-spacing: .03em; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  #fwScr .fwText { margin: 9px auto 0; max-width: 560px; font-size: 15px; line-height: 1.62; color: #e8eef7; min-height: 74px; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  #fwScr .fwText.typing::after { content: ""; display: inline-block; width: 8px; height: 14px; margin-left: 4px; vertical-align: -2px; border-radius: 2px; background: #fbbf24; box-shadow: 0 0 8px rgba(251,191,36,.8); animation: caretBlink .7s steps(1) infinite; }
+  #fwScr .fwBtns { display: flex; gap: 8px; margin-top: 10px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  #fwScr .fwCount { text-align: center; color: #7488a3; font-size: 11.5px; margin-top: 8px; letter-spacing: .12em; }
+  #taleScr .talePanel { width: 100%; max-width: 400px; text-align: left; border-radius: 16px; padding: 16px; max-height: 52vh; overflow-y: auto;
+    background: linear-gradient(165deg, rgba(71,85,105,.68), rgba(13,20,36,.85)); border: 1px solid rgba(148,163,184,.34);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 12px 28px rgba(0,0,0,.42); }
+  #taleScr .taleItem { padding: 9px 0; border-bottom: 1px solid rgba(148,163,184,.22); }
+  #taleScr .taleItem:last-child { border-bottom: none; }
+  #taleScr .taleItem b { color: #fcd34d; font-size: 13.5px; letter-spacing: .03em; }
+  #taleScr .taleItem .ts { color: #c3d2e6; font-size: 13px; line-height: 1.55; margin-top: 2px; }
+  #taleScr .taleItem.locked .ts { color: #64748b; font-style: italic; }
   #moodTint { position: absolute; inset: 6px; border-radius: 10px; pointer-events: none; z-index: 4; mix-blend-mode: soft-light; }
   #moodTint.mood-morning { background: linear-gradient(155deg, rgba(255,240,180,.95), rgba(150,220,120,.35) 55%, rgba(20,70,35,.55)); }
   #moodTint.mood-dusk { background: linear-gradient(205deg, rgba(255,166,66,.98), rgba(214,80,40,.5) 58%, rgba(46,18,80,.75)); }
@@ -249,7 +289,7 @@
   <div class="phase player" id="phaseBar">PLAYER PHASE</div>
   <div id="objLine">Objective: Defeat all enemies</div>
   <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
-  <div id="boardFrame"><div id="board"></div><div id="moodTint" class="mood-morning"></div><div id="boardVig"></div></div>
+  <div id="boardFrame"><div id="boardView"><div id="board"></div></div><div id="moodTint" class="mood-morning"></div><div id="boardVig"></div></div>
   <div id="panel"></div>
   <div id="forecast"></div>
   <div class="controls">
@@ -257,7 +297,7 @@
     <button class="act dark" id="restartBtn">Restart Map</button>
   </div>
   <div id="feed"></div>
-  <div class="vtag">v4 Released 12/5/26</div>
+  <div class="vtag">v5 Released 12/5/26</div>
 </div>
 
 <div class="fscreen" id="titleScr">
@@ -267,6 +307,7 @@
   <div class="menuBtns">
     <button class="act" id="btnContinue" style="display:none">Continue Campaign</button>
     <button class="act gold" id="btnNewCamp">New Campaign</button>
+    <button class="act dark" id="btnForeword">Foreword — The Tale of the Stones</button>
     <button class="act dark" id="btnFree">Free Battle</button>
     <div id="freePick" style="display:none"></div>
   </div>
@@ -298,6 +339,7 @@
   <div class="mapWrap" id="worldMap"></div>
   <div class="menuBtns">
     <button class="act" id="btnBeginChap">Begin Chapter</button>
+    <button class="act dark" id="btnTale">Tale So Far</button>
     <button class="act dark" id="btnWorldTitle">Title Screen</button>
   </div>
 </div>
@@ -311,6 +353,30 @@
     <button class="act gold" id="btnCompNew">New Campaign</button>
     <button class="act dark" id="btnCompFree">Free Battle</button>
     <button class="act dark" id="btnCompTitle">Title Screen</button>
+  </div>
+</div>
+
+<div id="fwScr">
+  <div class="fwBgWrap"><div class="bBg" id="fwBg"></div><div id="fwFig"></div></div>
+  <div class="fwBox">
+    <div class="fwKick">FOREWORD</div>
+    <div class="fwTitle" id="fwTitle"></div>
+    <div class="fwText" id="fwText"></div>
+    <div class="fwBtns">
+      <button class="act" id="fwNext" style="flex:1">Next &raquo;</button>
+      <button class="act dark" id="fwSkip" style="flex:0 0 auto;min-width:90px">Skip</button>
+    </div>
+    <div class="fwCount" id="fwCount"></div>
+  </div>
+</div>
+
+<div class="fscreen" id="taleScr">
+  <h2>Tale So Far</h2>
+  <div class="tagline">The Hollow Crown — what has been written, and what remains.</div>
+  <div class="talePanel" id="taleList" style="margin-top:12px"></div>
+  <div class="menuBtns">
+    <button class="act gold" id="btnTaleFw">Watch the Foreword</button>
+    <button class="act dark" id="btnTaleBack">Back</button>
   </div>
 </div>
 
@@ -354,7 +420,7 @@
 
 <script>
 'use strict';
-/* ============ Black Knight Tactics v4 ============ */
+/* ============ Black Knight Tactics v5 ============ */
 var COLS = 8, ROWS = 6;
 var WPN = {
   sword: { name: 'Sword', glyph: '\u2694', beats: 'axe' },
@@ -676,6 +742,72 @@ function terrainSVG(x, y, t) {
          '<path d="M20 37 V13.5 Q24 8.5 28 13.5 V37 Z" fill="url(#dStone)" stroke="rgba(30,25,18,.6)" stroke-width="1.2"/>' +
          '<path d="M21.4 14.5 V35" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>' +
          '<g filter="url(#fGlow)"><path d="M24 16.5 l2 4 4.4.6 -3.2 3.1.8 4.4 -4 -2.1 -4 2.1.8 -4.4 -3.2 -3.1 4.4 -.6 Z" fill="#a5f3fc"><animate attributeName="opacity" values="1;.5;1" dur="2s" repeatCount="indefinite"/></path></g>';
+  } else if (t === 'road') {
+    s += '<rect width="48" height="48" fill="url(#dGrass)"/>' +
+         '<rect width="48" height="48" fill="#1d4d12" opacity="' + (0.05 + h * 0.04).toFixed(3) + '"/>' +
+         '<path d="M0 17 Q14 13 24 17.5 T48 16 L48 33 Q34 37 24 32.5 T0 34 Z" fill="#a9854e"/>' +
+         '<path d="M0 19.5 Q14 15.5 24 20 T48 18.5 M0 30.5 Q14 34 24 30 T48 31" fill="none" stroke="rgba(84,56,20,.55)" stroke-width="1.6"/>' +
+         '<path d="M0 17 Q14 13 24 17.5 T48 16 M0 34 Q14 37 24 32.5 T48 33" fill="none" stroke="rgba(230,205,150,.5)" stroke-width="1"/>' +
+         '<circle cx="' + (9 + h * 6) + '" cy="24" r="1.4" fill="rgba(90,80,70,.6)"/><circle cx="' + (30 + h * 3) + '" cy="27" r="1.1" fill="rgba(90,80,70,.55)"/>' +
+         '<path d="M6 8 l-2 -5 M6 8 l1.6 -5.4 M42 44 l-2 -5 M42 44 l1.6 -5.4" stroke="#2c5a1e" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  } else if (t === 'village') {
+    s += '<rect width="48" height="48" fill="url(#dGrass)"/>' +
+         '<rect width="48" height="48" fill="#1d4d12" opacity=".08"/>' +
+         '<path d="M4 48 Q10 38 24 37.5 T44 48 Z" fill="#a9854e" opacity=".8"/>' +
+         '<ellipse cx="16" cy="40" rx="11" ry="2.6" fill="rgba(10,40,8,.35)"/><ellipse cx="34" cy="41" rx="9" ry="2.2" fill="rgba(10,40,8,.32)"/>' +
+         '<rect x="6" y="26" width="19" height="14" fill="url(#dWhite)"/><rect x="6" y="26" width="19" height="14" fill="rgba(120,80,30,.14)"/>' +
+         '<path d="M3.5 27 L15.5 15 L27.5 27 Z" fill="url(#dRed)"/><path d="M15.5 15 L27.5 27 L15.5 27 Z" fill="rgba(60,0,0,.28)"/>' +
+         '<path d="M5 25.4 L26 25.4" stroke="rgba(255,255,255,.35)" stroke-width="1.1"/>' +
+         '<rect x="12.8" y="32" width="5" height="8" fill="#4a2f16"/><rect x="19" y="29.5" width="4.4" height="4.4" fill="#fde68a" filter="url(#fGlow)"/>' +
+         '<rect x="28" y="30" width="14" height="11" fill="url(#dLeather)"/>' +
+         '<path d="M26 31 L35 21.5 L44 31 Z" fill="#7c4a21"/><path d="M35 21.5 L44 31 L35 31 Z" fill="rgba(30,14,0,.3)"/>' +
+         '<rect x="33" y="34" width="4" height="7" fill="#2f1c0c"/><rect x="29.6" y="24" width="3" height="6" fill="#8a8177"/>' +
+         '<path d="M31.1 24 q-1.5 -3.4 1 -5" fill="none" stroke="rgba(240,240,240,.55)" stroke-width="1.3"/>';
+  } else if (t === 'hill') {
+    s += '<rect width="48" height="48" fill="url(#dGrass)"/>' +
+         '<rect width="48" height="48" fill="#1d4d12" opacity=".06"/>' +
+         '<ellipse cx="25" cy="43" rx="22" ry="5" fill="rgba(12,44,10,.45)"/>' +
+         '<path d="M1 45 Q2 12 24 7 Q46 12 47 45 Q24 39 1 45 Z" fill="url(#dGrass)"/>' +
+         '<path d="M24 7 Q46 12 47 45 Q34 41 24 39.5 Z" fill="rgba(24,66,18,.42)"/>' +
+         '<ellipse cx="19" cy="16" rx="12" ry="6.5" fill="rgba(255,250,190,.22)"/>' +
+         '<path d="M6 22 Q11 11 22 8.5" fill="none" stroke="rgba(235,255,195,.65)" stroke-width="2.2"/>' +
+         '<path d="M4 41 Q24 35.5 44 41" fill="none" stroke="rgba(10,36,8,.5)" stroke-width="2.4"/>' +
+         '<polygon points="33,29 38,23 42,30 38,33 34,32" fill="url(#dStone)"/><polygon points="11,33 14,29 17,33.5 14,35.5" fill="url(#dStone)"/>' +
+         '<path d="M13 19 l-1.8 -5 M13 19 l1.4 -5.6 M31 16 l-1.8 -5 M31 16 l1.4 -5.6" stroke="#2c5a1e" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  } else if (t === 'peak') {
+    s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
+         '<ellipse cx="24" cy="44" rx="20" ry="4" fill="rgba(0,0,0,.5)"/>' +
+         '<polygon points="24,1 43,45 5,45" fill="url(#dStone)"/>' +
+         '<polygon points="24,1 43,45 24,45" fill="rgba(16,12,20,.42)"/>' +
+         '<polygon points="24,1 31,15 26.5,12.5 24,17 20.5,12 17,15" fill="#f8fafc"/>' +
+         '<path d="M24 1 L19 20 L24 45" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>' +
+         '<path d="M31 22 L38 38 M14 26 L10 38" stroke="rgba(10,8,12,.35)" stroke-width="1.4"/>' +
+         '<polygon points="7,45 13,34 18,45" fill="url(#dStone)"/><polygon points="36,45 40,37 45,45" fill="url(#dStone)"/>';
+  } else if (t === 'wall') {
+    s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
+         '<rect x="0" y="34" width="48" height="14" fill="rgba(6,20,4,.45)"/>' +
+         '<rect x="0" y="11" width="48" height="25" fill="url(#dStone)"/>' +
+         '<path d="M0 19.5 H48 M0 28 H48" stroke="rgba(24,20,14,.55)" stroke-width="1.4"/>' +
+         '<path d="M0 18.2 H48 M0 26.7 H48" stroke="rgba(255,255,255,.2)" stroke-width=".8"/>' +
+         '<path d="M12 11 V19.5 M28 11 V19.5 M38 19.5 V28 M18 19.5 V28 M32 28 V36 M8 28 V36" stroke="rgba(24,20,14,.45)" stroke-width="1.1"/>';
+    for (i = 0; i < 4; i++) {
+      s += '<rect x="' + (2 + i * 12.2) + '" y="4.5" width="8" height="7" fill="url(#dStone)" stroke="rgba(24,20,14,.5)" stroke-width=".9"/>' +
+           '<path d="M' + (2 + i * 12.2) + ' 6 L' + (10 + i * 12.2) + ' 6" stroke="rgba(255,255,255,.4)" stroke-width="1"/>';
+    }
+    s += '<rect x="0" y="11" width="48" height="2" fill="rgba(255,255,255,.3)"/>' +
+         '<rect x="0" y="31" width="48" height="5" fill="rgba(10,8,4,.3)"/>';
+  } else if (t === 'gate') {
+    s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
+         '<rect x="3" y="12" width="42" height="35" fill="url(#dStone)"/>' +
+         '<path d="M3 23.5 H45 M3 34.5 H45" stroke="rgba(24,20,14,.5)" stroke-width="1.3"/>' +
+         '<path d="M17 12 V23.5 M31 12 V23.5 M10 23.5 V34.5 M24 23.5 V34.5 M38 23.5 V34.5" stroke="rgba(24,20,14,.42)" stroke-width="1.1"/>' +
+         '<path d="M3 14 L45 14" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>' +
+         '<path d="M17 47 V26 a7 8 0 0 1 14 0 V47 Z" fill="#171310"/>' +
+         '<path d="M19 28 a5.4 6 0 0 1 10 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.1"/>' +
+         '<rect x="8" y="40" width="32" height="3.4" fill="rgba(255,255,255,.16)"/><rect x="5" y="44" width="38" height="3.4" fill="rgba(0,0,0,.28)"/>' +
+         '<line x1="7" y1="2" x2="7" y2="13" stroke="#241a10" stroke-width="1.6"/><path d="M7 2.4 L14 4.8 L7 8 Q8.8 5.2 7 2.4 Z" fill="url(#dRed)"/>' +
+         '<line x1="41" y1="2" x2="41" y2="13" stroke="#241a10" stroke-width="1.6"/><path d="M41 2.4 L48 4.8 L41 8 Q42.8 5.2 41 2.4 Z" fill="url(#dGold)"/>' +
+         '<path d="M21 20 h6 l-1.2 5 h-3.6 Z" fill="url(#dGold)" opacity=".85"/>';
   } else if (t === 'forest') {
     s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
          '<ellipse cx="24" cy="44" rx="21" ry="4.6" fill="rgba(4,22,6,.5)"/>' +
@@ -716,6 +848,17 @@ function terrainSVG(x, y, t) {
            '<path d="M' + bx + ' ' + by + ' l-1.2 -5 M' + bx + ' ' + by + ' l1.4 -5.4" stroke="#a3d977" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
            '<path d="M' + (bx + 5.5) + ' ' + (by + 2.5) + ' l-1.7 -4.6 M' + (bx + 5.5) + ' ' + (by + 2.5) + ' l1.7 -4.6" stroke="#79b34a" stroke-width="1.2" fill="none" stroke-linecap="round"/>';
     }
+  }
+  var FH = { hill: 9, fort: 9, shrine: 9, gate: 10, wall: 11, peak: 6 }[t] || 0;
+  if (FH) {
+    /* v5 pseudo-3D: the top face ends at 48-FH; below it a darker SOUTH face
+       and a shaded EAST face make the tile stand proud of the ground. */
+    var dkF = (t === 'hill') ? 'rgba(43,70,24,.92)' : ((t === 'peak') ? 'rgba(34,30,36,.94)' : 'rgba(36,31,26,.92)');
+    s += '<rect x="0" y="' + (48 - FH) + '" width="48" height="' + FH + '" fill="' + dkF + '"/>' +
+         '<path d="M0 ' + (48 - FH) + ' H48" stroke="rgba(0,0,0,.5)" stroke-width="1.7"/>' +
+         '<path d="M6 ' + (48 - FH + 2) + ' V48 M19 ' + (48 - FH + 2) + ' V48 M31 ' + (48 - FH + 2) + ' V48" stroke="rgba(0,0,0,.3)" stroke-width="1.1"/>' +
+         '<polygon points="40.5,0 48,0 48,48 40.5,' + (48 - FH) + '" fill="rgba(8,6,12,.36)"/>' +
+         '<path d="M0 1.4 H48" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>';
   }
   s += '</svg>';
   return s;
@@ -807,56 +950,94 @@ var ROSTER = {
 function P(id, x, y) { var r = ROSTER[id]; return { id: id, name: r.name, cls: r.cls, wpn: r.wpn, hp: r.base.hp, atk: r.base.atk, def: r.base.def, move: r.move, range: r.range, x: x, y: y, bk: !!r.bk }; }
 var MAPS = [
   {
-    name: 'The Forest Road', chapter: 'Chapter 1', objective: { type: 'rout', text: 'Defeat all enemies' }, bg: 'forest', mood: 'morning',
-    forests: ['2,1', '5,1', '1,3', '6,3', '3,4'], forts: ['7,0'], rivers: [], bridges: [], shrines: [],
-    players: [P('bk', 0, 5), P('bors', 1, 4), P('wren', 0, 3)],
+    name: 'The Forest Road', chapter: 'Chapter 1', objective: { type: 'rout', text: 'Defeat all enemies' }, bg: 'forest', mood: 'morning', cols: 10, rows: 8,
+    forests: ['1,1', '2,2', '3,1', '4,2', '5,2', '6,1', '8,1', '2,4', '7,5', '8,5', '3,6', '5,6', '6,6', '9,6'],
+    forts: [], rivers: [], bridges: [], shrines: [], hills: ['3,0', '4,0', '7,0'], peaks: [], walls: [], gates: [],
+    roads: ['0,5', '1,5', '2,5', '3,5', '4,5', '5,4', '6,4', '7,3', '8,3', '9,3'],
+    villages: [{ k: '1,6', boon: 'heal', line: 'The village healer presses a warm poultice into the knight\u2019s hands. \u201cFor the road,\u201d she says. \u201cCome back alive.\u201d (Fully healed.)' }],
+    reinforcements: [],
+    players: [P('bk', 1, 5), P('bors', 0, 5), P('wren', 0, 4)],
     enemies: [
       { name: 'Soldier', wpn: 'lance', hp: 22, atk: 8, def: 4, move: 4, range: 1, x: 6, y: 1 },
-      { name: 'Brigand', wpn: 'axe', hp: 26, atk: 10, def: 3, move: 4, range: 1, x: 7, y: 2 },
-      { name: 'Hunter', wpn: 'bow', hp: 20, atk: 8, def: 2, move: 5, range: 2, x: 5, y: 0 },
-      { name: 'Mercenary', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 6, y: 4 },
-      { name: 'Captain Rook', wpn: 'lance', hp: 32, atk: 11, def: 6, move: 4, range: 1, x: 7, y: 0, boss: true }
+      { name: 'Hunter', wpn: 'bow', hp: 20, atk: 8, def: 2, move: 5, range: 2, x: 4, y: 0 },
+      { name: 'Mercenary', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 7, y: 2 },
+      { name: 'Soldier', wpn: 'lance', hp: 22, atk: 8, def: 4, move: 4, range: 1, x: 7, y: 4 },
+      { name: 'Brigand', wpn: 'axe', hp: 26, atk: 10, def: 3, move: 4, range: 1, x: 8, y: 3 },
+      { name: 'Hunter', wpn: 'bow', hp: 20, atk: 8, def: 2, move: 5, range: 2, x: 9, y: 5 },
+      { name: 'Mercenary', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 8, y: 6 },
+      { name: 'Soldier', wpn: 'lance', hp: 23, atk: 9, def: 5, move: 4, range: 1, x: 9, y: 2 },
+      { name: 'Captain Rook', wpn: 'lance', hp: 32, atk: 11, def: 6, move: 4, range: 1, x: 9, y: 0, boss: true }
     ]
   },
   {
-    name: 'The Fort at Dusk', chapter: 'Chapter 2', objective: { type: 'boss', text: 'Defeat General Vane' }, bg: 'fort', mood: 'dusk',
-    forests: ['1,1', '4,2', '6,4', '2,4'], forts: ['7,0', '0,0'], rivers: [], bridges: [], shrines: [],
-    players: [P('bk', 0, 5), P('bors', 1, 5), P('wren', 0, 4), P('mira', 1, 4)],
+    name: 'The Fort at Dusk', chapter: 'Chapter 2', objective: { type: 'boss', text: 'Defeat General Vane' }, bg: 'fort', mood: 'dusk', cols: 10, rows: 8,
+    forests: ['2,2', '3,4', '5,6', '4,1', '1,3'],
+    forts: ['8,2', '8,5'], rivers: [], bridges: [], shrines: [], hills: ['5,3', '5,2'], peaks: [],
+    walls: ['7,0', '7,1', '7,2', '7,4', '7,5', '7,6', '7,7', '8,0', '9,0', '8,7', '9,7'], gates: ['7,3', '9,3'],
+    roads: ['0,6', '1,6', '2,6', '3,6', '4,6'],
+    villages: [{ k: '3,7', boon: 'xp', line: 'The farm folk hide the party\u2019s horses and tell tales of the old wars by the fire \u2014 hard lessons, well learned. (+50 XP)' }],
+    reinforcements: [{ turn: 3, note: 'Reinforcements! Korvath riders sweep in from the south road!', units: [
+      { name: 'Rider', wpn: 'lance', hp: 24, atk: 9, def: 5, move: 4, range: 1, x: 1, y: 7 },
+      { name: 'Rider Captain', wpn: 'sword', hp: 25, atk: 10, def: 4, move: 5, range: 1, x: 2, y: 7 }
+    ] }],
+    players: [P('bk', 0, 6), P('bors', 1, 6), P('wren', 0, 5), P('mira', 8, 4)],
     enemies: [
-      { name: 'Soldier', wpn: 'lance', hp: 24, atk: 9, def: 5, move: 4, range: 1, x: 5, y: 1 },
-      { name: 'Brigand', wpn: 'axe', hp: 28, atk: 11, def: 3, move: 4, range: 1, x: 6, y: 3 },
-      { name: 'Hunter', wpn: 'bow', hp: 22, atk: 9, def: 3, move: 5, range: 2, x: 4, y: 0 },
-      { name: 'Mercenary', wpn: 'sword', hp: 26, atk: 10, def: 5, move: 5, range: 1, x: 7, y: 4 },
-      { name: 'Dark Mage', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 6, y: 0 },
-      { name: 'General Vane', wpn: 'axe', hp: 38, atk: 13, def: 8, move: 4, range: 1, x: 7, y: 1, boss: true }
+      { name: 'Soldier', wpn: 'lance', hp: 24, atk: 9, def: 5, move: 4, range: 1, x: 5, y: 2 },
+      { name: 'Brigand', wpn: 'axe', hp: 28, atk: 11, def: 3, move: 4, range: 1, x: 4, y: 3 },
+      { name: 'Hunter', wpn: 'bow', hp: 22, atk: 9, def: 3, move: 5, range: 2, x: 6, y: 5 },
+      { name: 'Soldier', wpn: 'lance', hp: 25, atk: 10, def: 5, move: 4, range: 1, x: 8, y: 1 },
+      { name: 'Dark Mage', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 9, y: 1 },
+      { name: 'Mercenary', wpn: 'sword', hp: 26, atk: 10, def: 5, move: 5, range: 1, x: 8, y: 5 },
+      { name: 'Hunter', wpn: 'bow', hp: 23, atk: 9, def: 3, move: 5, range: 2, x: 9, y: 6 },
+      { name: 'Soldier', wpn: 'lance', hp: 25, atk: 10, def: 6, move: 4, range: 1, x: 9, y: 4 },
+      { name: 'Mercenary', wpn: 'sword', hp: 27, atk: 11, def: 5, move: 5, range: 1, x: 8, y: 2 },
+      { name: 'General Vane', wpn: 'axe', hp: 38, atk: 13, def: 8, move: 4, range: 1, x: 9, y: 3, boss: true }
     ]
   },
   {
-    name: 'The Shrine of Stones', chapter: 'Chapter 3', objective: { type: 'seize', text: 'Seize the shrine' }, bg: 'shrine', mood: 'mist', seize: '7,1',
-    forests: ['1,1', '2,4', '6,4'], forts: [], rivers: ['4,0', '4,1', '4,3', '4,4', '4,5'], bridges: ['4,2'], shrines: ['7,1'],
-    players: [P('bk', 0, 5), P('bors', 1, 5), P('wren', 0, 4), P('mira', 1, 4), P('ash', 0, 3)],
+    name: 'The Shrine of Stones', chapter: 'Chapter 3', objective: { type: 'seize', text: 'Seize the shrine' }, bg: 'shrine', mood: 'mist', seize: '8,3', cols: 10, rows: 8,
+    forests: ['2,2', '1,4', '3,6', '8,6', '2,5', '7,6'],
+    forts: [], rivers: ['5,0', '5,1', '5,3', '5,4', '5,5', '5,7'], bridges: ['5,2', '5,6'], shrines: ['8,3'],
+    hills: ['3,1', '6,3', '7,2', '7,5', '8,2', '8,4'], peaks: ['6,0', '9,1', '9,5', '0,0'], walls: [], gates: [], roads: [],
+    villages: [{ k: '0,4', boon: 'heal', line: 'A riverside hamlet takes the wounded in without a word \u2014 hot broth, clean bandages, and a blessing for the road. (Fully healed.)' }],
+    reinforcements: [],
+    players: [P('bk', 0, 7), P('bors', 1, 7), P('wren', 0, 6), P('mira', 1, 5), P('ash', 7, 5)],
     enemies: [
-      { name: 'Soldier', wpn: 'lance', hp: 26, atk: 10, def: 5, move: 4, range: 1, x: 5, y: 2 },
-      { name: 'Brigand', wpn: 'axe', hp: 30, atk: 12, def: 4, move: 4, range: 1, x: 6, y: 3 },
-      { name: 'Hunter', wpn: 'bow', hp: 24, atk: 10, def: 3, move: 5, range: 2, x: 5, y: 5 },
-      { name: 'Mercenary', wpn: 'sword', hp: 28, atk: 11, def: 5, move: 5, range: 1, x: 6, y: 1 },
-      { name: 'Dark Mage', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 5, y: 0 },
-      { name: 'Acolyte', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 7, y: 4 },
-      { id: 'sable', name: 'Hierophant Sable', cls: 'Dark Hierophant', wpn: 'tome', hp: 34, atk: 14, def: 5, move: 4, range: 2, x: 7, y: 0, boss: true }
+      { name: 'Mercenary', wpn: 'sword', hp: 26, atk: 10, def: 5, move: 5, range: 1, x: 4, y: 2 },
+      { name: 'Soldier', wpn: 'lance', hp: 27, atk: 10, def: 5, move: 4, range: 1, x: 6, y: 2 },
+      { name: 'Soldier', wpn: 'lance', hp: 27, atk: 10, def: 5, move: 4, range: 1, x: 7, y: 2 },
+      { name: 'Brigand', wpn: 'axe', hp: 30, atk: 12, def: 4, move: 4, range: 1, x: 6, y: 6 },
+      { name: 'Hunter', wpn: 'bow', hp: 24, atk: 10, def: 3, move: 5, range: 2, x: 4, y: 6 },
+      { name: 'Dark Mage', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 8, y: 1 },
+      { name: 'Acolyte', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 9, y: 3 },
+      { name: 'Mercenary', wpn: 'sword', hp: 28, atk: 11, def: 5, move: 5, range: 1, x: 6, y: 4 },
+      { name: 'Hunter', wpn: 'bow', hp: 24, atk: 10, def: 3, move: 5, range: 2, x: 9, y: 6 },
+      { id: 'sable', name: 'Hierophant Sable', cls: 'Dark Hierophant', wpn: 'tome', hp: 36, atk: 14, def: 5, move: 4, range: 2, x: 8, y: 3, boss: true }
     ]
   },
   {
-    name: 'The Hollow Altar', chapter: 'Chapter 4', objective: { type: 'boss', text: 'Defeat Malachar, the Hollow King' }, bg: 'shrine', mood: 'hollow',
-    forests: ['1,1', '6,4', '2,4'], forts: ['0,0', '7,5'], rivers: [], bridges: [], shrines: ['4,2'],
-    players: [P('bk', 0, 5), P('bors', 1, 5), P('wren', 0, 4), P('mira', 1, 4), P('ash', 0, 3)],
+    name: 'The Hollow Altar', chapter: 'Chapter 4', objective: { type: 'boss', text: 'Defeat Malachar, the Hollow King' }, bg: 'shrine', mood: 'hollow', cols: 10, rows: 8,
+    forests: ['0,2', '9,2', '0,6', '9,6', '1,7', '8,7'],
+    forts: ['3,6', '6,6'], rivers: [], bridges: [], shrines: ['5,1'],
+    hills: ['4,2', '5,2', '6,2', '3,1', '6,1'], peaks: ['4,0', '5,0', '6,0', '0,0', '9,0'],
+    walls: ['2,3', '2,4', '7,3', '7,4'], gates: [], roads: [], villages: [],
+    reinforcements: [{ turn: 4, note: 'Reinforcements! The dark calls its servants \u2014 shades rise at the hall\u2019s edge!', units: [
+      { name: 'Shade Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 0, y: 7 },
+      { name: 'Shade Mage', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 9, y: 7 }
+    ] }],
+    players: [P('bk', 4, 7), P('bors', 3, 7), P('wren', 5, 7), P('mira', 4, 6), P('ash', 6, 7)],
     enemies: [
-      { name: 'Soldier', wpn: 'lance', hp: 28, atk: 11, def: 6, move: 4, range: 1, x: 5, y: 1 },
-      { name: 'Brigand', wpn: 'axe', hp: 32, atk: 13, def: 4, move: 4, range: 1, x: 6, y: 3 },
-      { name: 'Hunter', wpn: 'bow', hp: 26, atk: 11, def: 4, move: 5, range: 2, x: 4, y: 0 },
-      { name: 'Mercenary', wpn: 'sword', hp: 30, atk: 12, def: 6, move: 5, range: 1, x: 7, y: 4 },
-      { name: 'Dark Mage', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 6, y: 0 },
-      { name: 'Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 5, y: 5 },
-      { id: 'malachar', name: 'Malachar', cls: 'The Hollow King', wpn: 'tome', hp: 52, atk: 16, def: 9, move: 5, range: 2, x: 7, y: 2, boss: true, malachar: true }
+      { name: 'Dark Mage', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 4, y: 3 },
+      { name: 'Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 6, y: 2 },
+      { name: 'Soldier', wpn: 'lance', hp: 28, atk: 11, def: 6, move: 4, range: 1, x: 3, y: 4 },
+      { name: 'Brigand', wpn: 'axe', hp: 32, atk: 13, def: 4, move: 4, range: 1, x: 6, y: 4 },
+      { name: 'Mercenary', wpn: 'sword', hp: 30, atk: 12, def: 6, move: 5, range: 1, x: 1, y: 4 },
+      { name: 'Hunter', wpn: 'bow', hp: 26, atk: 11, def: 4, move: 5, range: 2, x: 8, y: 4 },
+      { name: 'Soldier', wpn: 'lance', hp: 28, atk: 11, def: 6, move: 4, range: 1, x: 5, y: 3 },
+      { name: 'Hunter', wpn: 'bow', hp: 26, atk: 11, def: 4, move: 5, range: 2, x: 8, y: 2 },
+      { name: 'Mercenary', wpn: 'sword', hp: 30, atk: 12, def: 6, move: 5, range: 1, x: 9, y: 5 },
+      { name: 'Brigand', wpn: 'axe', hp: 32, atk: 13, def: 4, move: 4, range: 1, x: 1, y: 2 },
+      { id: 'malachar', name: 'Malachar', cls: 'The Hollow King', wpn: 'tome', hp: 52, atk: 16, def: 9, move: 5, range: 2, x: 5, y: 1, boss: true, malachar: true }
     ]
   }
 ];
@@ -871,28 +1052,63 @@ function unitAt(x, y) {
 }
 function terrainAt(x, y) {
   var m = state.map, k = key(x, y);
+  if (m.villages && m.villages.some(function (v) { return v.k === k; })) return 'village';
+  if (m.gates && m.gates.indexOf(k) !== -1) return 'gate';
+  if (m.walls && m.walls.indexOf(k) !== -1) return 'wall';
+  if (m.peaks && m.peaks.indexOf(k) !== -1) return 'peak';
+  if (m.hills && m.hills.indexOf(k) !== -1) return 'hill';
   if (m.bridges && m.bridges.indexOf(k) !== -1) return 'bridge';
   if (m.rivers && m.rivers.indexOf(k) !== -1) return 'river';
   if (m.shrines && m.shrines.indexOf(k) !== -1) return 'shrine';
   if (m.forts.indexOf(k) !== -1) return 'fort';
   if (m.forests.indexOf(k) !== -1) return 'forest';
+  if (m.roads && m.roads.indexOf(k) !== -1) return 'road';
   return 'plain';
 }
-function terrDef(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : ((t === 'fort' || t === 'shrine') ? 2 : 0); }
-function terrAvo(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 20 : ((t === 'fort' || t === 'shrine') ? 20 : 0); }
+/* ============ v5: elevation + move costs ============ */
+var ELEV = { plain: 0, road: 0, forest: 0, river: 0, bridge: 0, village: 0, hill: 1, fort: 1, shrine: 1, gate: 1, wall: 1, peak: 2 };
+function elevAt(x, y) { return ELEV[terrainAt(x, y)] || 0; }
+function moveCostAt(x, y) {
+  var t = terrainAt(x, y);
+  if (t === 'river' || t === 'wall' || t === 'peak') return Infinity;
+  if (t === 'hill') return 2;
+  return 1;
+}
+function villageAt(x, y) {
+  var vs = state.map.villages || [];
+  for (var i = 0; i < vs.length; i++) if (vs[i].k === key(x, y)) return vs[i];
+  return null;
+}
+function sceneBgFor(t) {
+  if (t === 'gate' || t === 'wall') return 'fort';
+  if (t === 'hill' || t === 'peak' || t === 'village' || t === 'road') return 'plain';
+  return t;
+}
+function terrDef(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 2 : 0); }
+function terrAvo(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 20 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 20 : (t === 'hill' ? 15 : 0)); }
 function reachable(u) {
-  /* BFS over move points; other units block passing, own tile included. */
-  var seen = {}, q = [{ x: u.x, y: u.y, c: 0 }]; seen[key(u.x, u.y)] = 0;
-  while (q.length) {
-    var cur = q.shift();
+  /* v5: Dijkstra over per-tile move costs (hill = 2; river/wall/peak are
+     impassable). Other units block passing; the unit's own tile is free. */
+  var seen = {}, open = [{ x: u.x, y: u.y, c: 0 }];
+  seen[key(u.x, u.y)] = 0;
+  while (open.length) {
+    var bi = 0;
+    for (var j = 1; j < open.length; j++) if (open[j].c < open[bi].c) bi = j;
+    var cur = open.splice(bi, 1)[0];
+    if (cur.c > seen[key(cur.x, cur.y)]) continue;
     var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
     for (var i = 0; i < 4; i++) {
-      var nx = cur.x + dirs[i][0], ny = cur.y + dirs[i][1], nc = cur.c + 1;
-      if (!inB(nx, ny) || nc > u.move || seen[key(nx, ny)] !== undefined) continue;
-      if (terrainAt(nx, ny) === 'river') continue; /* the river cannot be entered or crossed */
+      var nx = cur.x + dirs[i][0], ny = cur.y + dirs[i][1];
+      if (!inB(nx, ny)) continue;
+      var cost = moveCostAt(nx, ny);
+      if (!isFinite(cost)) continue;
+      var nc = cur.c + cost;
+      if (nc > u.move) continue;
+      if (seen[key(nx, ny)] !== undefined && seen[key(nx, ny)] <= nc) continue;
       var occ = unitAt(nx, ny);
       if (occ && occ !== u) continue;
-      seen[key(nx, ny)] = nc; q.push({ x: nx, y: ny, c: nc });
+      seen[key(nx, ny)] = nc;
+      open.push({ x: nx, y: ny, c: nc });
     }
   }
   return seen;
@@ -906,6 +1122,8 @@ function forecast(att, def, eclipse) {
     dmg = Math.max(0, att.atk + t - def.def - terrDef(def));
     hit = 88 + t * 15 - terrAvo(def);
   }
+  var hg = elevAt(att.x, att.y) > elevAt(def.x, def.y);
+  if (hg) { dmg += 1; hit += 10; }
   hit = Math.max(40, Math.min(100, hit));
   var canCounter = def.wpn !== 'staff' && def.hp > dmg && dist(att, def) === def.range;
   var cdmg = 0, chit = 0;
@@ -914,7 +1132,7 @@ function forecast(att, def, eclipse) {
     cdmg = Math.max(0, def.atk + ct - att.def - terrDef(att));
     chit = Math.max(40, Math.min(100, 88 + ct * 15 - terrAvo(att)));
   }
-  return { dmg: dmg, hit: hit, tri: t, canCounter: canCounter, cdmg: cdmg, chit: chit };
+  return { dmg: dmg, hit: hit, tri: t, canCounter: canCounter, cdmg: cdmg, chit: chit, highGround: hg };
 }
 /* ============ v2: combat — roll first, then scene or instant ============ */
 var sceneOn = true;
@@ -1103,7 +1321,7 @@ async function playScene(att, def, plan, eclipse) {
   sceneSkip = false; skipWaiters = [];
   var B = document.getElementById('battle');
   var L = document.getElementById('bLeft'), R = document.getElementById('bRight');
-  document.getElementById('bBg').innerHTML = sceneBgSVG(terrainAt(def.x, def.y));
+  document.getElementById('bBg').innerHTML = sceneBgSVG(sceneBgFor(terrainAt(def.x, def.y)));
   var bmEl = document.getElementById('bMood'); if (bmEl) bmEl.className = 'bMood mood-' + (state.map.mood || 'morning');
   L.innerHTML = spriteSVG(att); R.innerHTML = spriteSVG(def);
   L.classList.toggle('big', !!att.malachar); R.classList.toggle('big', !!def.malachar);
@@ -1410,9 +1628,133 @@ function dlgFinish() {
 }
 function skipDialogue() { if (dlgResolve) dlgFinish(); }
 
+
+/* ============ v5: FOREWORD — the Tale of the Stones ============ */
+var FOREWORD = [
+  { bg: 'war', fig: null, title: 'Eight Hundred Years Ago', text: 'Eight hundred years ago, the continent of Vael burned. From a wound in the earth beneath its heart rose Malachar, the Hollow King — a demon who had worn a hundred stolen shapes and meant to wear the world itself. Kingdoms fell like cut wheat. The dead did not always stay down.' },
+  { bg: 'heroes', fig: 'heroes', title: 'The Five Who Stood', text: 'Five stood when standing was madness. Aldric, a sellsword who would not run. Sella, a sister who healed soldiers of both armies. Tam, a shepherd boy with a bow. Ivo, a hedge-mage with more courage than sense. And Runa, a smith\u2019s daughter, who looked at the end of the world and reached for her hammer.' },
+  { bg: 'stones', fig: null, title: 'The Forging of the Stones', text: 'Runa quarried the altar-stone at the heart of the world and cut it into five. Sella sang the binding over them for nine nights; Ivo wrote the wards; Tam carried the Stones through armies; and Aldric held the door against the King himself, and did not hold it alone for long. When the song ended, the Hollow King slept — and five Stones kept his chains.' },
+  { bg: 'map', fig: null, title: 'The Division of the Stones', text: 'The Five divided the Stones among the five kingdoms of Vael, so no single crown could wake what slept, and no single thief could steal the key. Aveline took the green Stone. Korvath, in those days a loyal shield-land, took the red. For six hundred years there was peace, and then two hundred more in which the Stones became a story grandmothers told.' },
+  { bg: 'knight', fig: 'bk', title: 'The Knight Who Was Corin Vale', text: 'In our own age the Empire of Korvath rose on the shield-land\u2019s bones, hungry and patient. It took soldiers where it found them. One was a nameless foundling raised in the barracks of Marshal Ostran, given black armor, a great sword, and a name he was ordered to forget: Ser Corin Vale. The empire called him the Black Knight, and pointed him at its enemies, and he did not miss.' },
+  { bg: 'war', fig: null, title: 'The First Breaking', text: 'When the Emperor Severin resolved to break the Stones — to loose the old terror and leash it — the first digging was in conquered Thessaly, and the Black Knight held the spade. Halfway down, the earth spoke. Not in words. In his name. The name no living man should have known. The thing under the world had been awake enough to learn it, and patient enough to wait for him.' },
+  { bg: 'knight', fig: 'bk', title: 'The Moment He Turned', text: 'He climbed out of that pit and told Marshal Ostran the digging would stop. Ostran laughed, and ordered the guard to shoot the next crew down if they hesitated. The Black Knight put himself between the spears and the diggers, and cut his way out of the empire he had built his life serving. They call him traitor in Korvath now. The Stones call him nothing. He prefers it that way.' },
+  { bg: 'stones', fig: null, title: 'What Breaking Means', text: 'A Stone is not destroyed when it breaks. It is un-sung. Each breaking loosens one link of the chain and lets a little more of the Hollow King seep into the world — into dreams, into commanders, into hierophants who hear a voice and call it god. One Stone broken is a haunting. Three broken is a door unlocked. Five is the end of everything with a name.' },
+  { bg: 'war', fig: null, title: 'The Present War', text: 'This spring the Empire of Korvath crossed into Aveline, hunting the last Stone-bearer and the road she fled by. Its captains do not all know what they serve. Its hierophant, Sable, knows exactly. And on a forest road in Aveline, a black-armored knight has taken off his former master\u2019s leash for the last time — and rides to meet the war.' },
+  { bg: 'map', fig: null, title: 'The Road Ahead', text: 'He will not ride alone for long. A guardsman who owes him a debt. An archer who owes him nothing and will say so. A sister with a healing staff, and a firebrand guarding the last whole Stone. The empire has an army, a hierophant, and a waking god. The road has five stubborn people and one very large sword. History suggests the road.' },
+  { bg: 'knight', fig: 'bk', title: 'The Hollow Crown', text: 'This is the tale of the Hollow Crown: of the hand that held the spade, and the same hand, later, holding the line. It begins, as these things do, on a forest road — with an ambush, an old enemy, and a knight who has decided, finally, which side of the digging he stands on.' }
+];
+var RECAP = {
+  1: 'On the Forest Road, the Black Knight turned on his old comrade Captain Rook and held the road with Bors and Wren, saving the Stone-bearer. Far north, another Stone cracked.',
+  2: 'At the Fort at Dusk, Sister Mira joined the party and General Vane was driven off \u2014 but he never needed the fort. A second Stone shattered in the east, and Ash summoned the party to the Shrine.',
+  3: 'Across the river at the Shrine of Stones, Ash joined the party and the shrine was seized under Hierophant Sable\u2019s assault. Sable fled below: three broken Stones are not an open door, only an unlocked one.',
+  4: 'At the Hollow Altar, Malachar rose in horned, near-human shape \u2014 and was sung back down by the shrine\u2019s ward and five stubborn voices. Sable, freed of the voice, chose to close the door. The seal holds.'
+};
+function fwBgSVG(kind) {
+  if (kind === 'heroes') return sceneBgSVG('shrine');
+  if (kind === 'knight') return sceneBgSVG('fort');
+  if (kind === 'map') {
+    return '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 40%, #14425f, #04101f 78%)"><div style="width:100%;max-width:430px">' + worldMapSVG() + '</div></div>';
+  }
+  if (kind === 'stones') {
+    var st = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + DEFS;
+    st += '<defs><linearGradient id="fwSkySt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset=".65" stop-color="#1d3350"/><stop offset="1" stop-color="#2c4a5e"/></linearGradient></defs>';
+    st += '<rect width="400" height="300" fill="url(#fwSkySt)"/>' +
+      '<circle cx="200" cy="96" r="105" fill="rgba(165,243,252,.07)"/>' +
+      '<ellipse cx="200" cy="238" rx="150" ry="26" fill="rgba(125,211,252,.12)"/>' +
+      '<rect y="226" width="400" height="74" fill="#171310"/>' +
+      '<ellipse cx="200" cy="232" rx="128" ry="17" fill="none" stroke="#7dd3fc" stroke-width="2.5" opacity=".55" filter="url(#fGlow)"/>';
+    var cols5 = ['#4ade80', '#f87171', '#60a5fa', '#facc15', '#e879f9'];
+    var pos5 = [[92, 196], [146, 172], [200, 162], [254, 172], [308, 196]];
+    for (var si = 0; si < 5; si++) {
+      st += '<g filter="url(#fGlow)"><path d="M' + (pos5[si][0] - 13) + ' ' + (pos5[si][1] + 34) + ' V' + (pos5[si][1] + 6) + ' Q' + pos5[si][0] + ' ' + (pos5[si][1] - 8) + ' ' + (pos5[si][0] + 13) + ' ' + (pos5[si][1] + 6) + ' V' + (pos5[si][1] + 34) + ' Z" fill="' + cols5[si] + '" opacity=".92"/></g>' +
+            '<path d="M' + (pos5[si][0] - 8) + ' ' + (pos5[si][1] + 8) + ' V' + (pos5[si][1] + 30) + '" stroke="rgba(255,255,255,.5)" stroke-width="2"/>';
+    }
+    st += '</svg>';
+    return '<div class="layer far">' + st + '</div>';
+  }
+  /* 'war': the demon war — broken banners, spears, smoke over an ash field */
+  var w = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + DEFS;
+  w += '<defs><linearGradient id="fwSkyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f16"/><stop offset=".55" stop-color="#571f1c"/><stop offset="1" stop-color="#8a4a28"/></linearGradient>' +
+    '<linearGradient id="fwGndW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c22"/><stop offset="1" stop-color="#0d0906"/></linearGradient></defs>';
+  w += '<rect width="400" height="300" fill="url(#fwSkyW)"/>' +
+    '<circle cx="322" cy="66" r="30" fill="#f2a541" opacity=".75"/><circle cx="322" cy="66" r="52" fill="rgba(242,165,65,.22)"/>' +
+    '<path d="M96 30 q10 42 -4 84 M210 8 q14 48 2 96 M300 44 q8 34 -2 66" fill="none" stroke="rgba(20,12,10,.55)" stroke-width="13" stroke-linecap="round"/>' +
+    '<path d="M0 208 Q110 188 220 202 T400 196 V300 H0 Z" fill="url(#fwGndW)"/>' +
+    '<path d="M0 226 Q140 212 400 224" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="3"/>';
+  for (var wi = 0; wi < 7; wi++) {
+    var bx = 26 + wi * 56, by = 196 - (wi % 3) * 9, lean = (wi % 2 ? -7 : 5);
+    w += '<g transform="rotate(' + lean + ' ' + bx + ' ' + by + ')"><line x1="' + bx + '" y1="' + by + '" x2="' + bx + '" y2="' + (by - 58) + '" stroke="#17100a" stroke-width="3"/>' +
+      '<path d="M' + bx + ' ' + (by - 56) + ' L' + (bx + 21) + ' ' + (by - 49) + ' L' + bx + ' ' + (by - 41) + ' Z" fill="' + (wi % 2 ? '#5b1f1f' : '#31405c') + '"/>' +
+      '<line x1="' + (bx + 9) + '" y1="' + by + '" x2="' + (bx + 15) + '" y2="' + (by - 44) + '" stroke="#0f0b08" stroke-width="2"/></g>';
+  }
+  w += '<path d="M150 300 L168 232 L178 300 Z M226 300 L240 244 L250 300 Z" fill="rgba(0,0,0,.55)"/>' +
+    '<ellipse cx="200" cy="282" rx="180" ry="14" fill="rgba(0,0,0,.4)"/>';
+  w += '</svg>';
+  return '<div class="layer far">' + w + '</div>';
+}
+var fwIdx = 0, fwCb = null, fwTimer = null, fwFull = '', fwTyping = false;
+function fwTypeClear() {
+  if (fwTimer) { clearTimeout(fwTimer); fwTimer = null; }
+  fwTyping = false;
+  var tx = document.getElementById('fwText');
+  if (tx) tx.classList.remove('typing');
+}
+function fwShow() {
+  var S = FOREWORD[fwIdx];
+  document.getElementById('fwBg').innerHTML = fwBgSVG(S.bg);
+  var fig = document.getElementById('fwFig');
+  if (S.fig === 'bk') fig.innerHTML = '<div class="fwUnit hero">' + spriteSVG(SPEAKERS.bk.unit) + '</div>';
+  else if (S.fig === 'heroes') fig.innerHTML = ['bk', 'bors', 'wren', 'mira', 'ash'].map(function (k) { return '<div class="fwUnit">' + spriteSVG(SPEAKERS[k].unit) + '</div>'; }).join('');
+  else fig.innerHTML = '';
+  document.getElementById('fwTitle').textContent = S.title;
+  document.getElementById('fwCount').textContent = (fwIdx + 1) + ' / ' + FOREWORD.length;
+  fwTypeClear();
+  var tx = document.getElementById('fwText');
+  fwFull = S.text; fwTyping = true;
+  tx.textContent = ''; tx.classList.add('typing');
+  var i = 0;
+  (function step() {
+    if (!fwTyping) return;
+    i = Math.min(fwFull.length, i + 2);
+    tx.textContent = fwFull.slice(0, i);
+    if (i >= fwFull.length) { fwTypeClear(); tx.textContent = fwFull; return; }
+    fwTimer = setTimeout(step, 13);
+  })();
+}
+function playForeword(cb) {
+  fwIdx = 0; fwCb = cb || null;
+  document.getElementById('fwScr').classList.add('on');
+  fwShow();
+}
+function fwFinish() {
+  fwTypeClear();
+  document.getElementById('fwScr').classList.remove('on');
+  var cb = fwCb; fwCb = null;
+  if (cb) cb();
+}
+function fwAdvance() {
+  if (fwTyping) { fwTypeClear(); var tx = document.getElementById('fwText'); if (tx) tx.textContent = fwFull; return; }
+  fwIdx++;
+  if (fwIdx >= FOREWORD.length) fwFinish();
+  else fwShow();
+}
+function skipForeword() { fwFinish(); }
+/* ============ v5: Tale So Far ============ */
+function showTale() {
+  var html = '';
+  for (var n = 1; n <= 4; n++) {
+    var doneT = campaign && (campaign.complete || n < campaign.ch);
+    var curT = campaign && !campaign.complete && n === campaign.ch;
+    html += '<div class="taleItem' + (doneT || curT ? '' : ' locked') + '"><b>Chapter ' + n + ' — ' + MAPS[n - 1].name + '</b>' +
+      '<div class="ts">' + (doneT ? RECAP[n] : (curT ? 'In progress — the road is being written now.' : 'Not yet written.')) + '</div></div>';
+  }
+  document.getElementById('taleList').innerHTML = html;
+  showScreen('taleScr');
+}
+
 /* ============ v3: chapter flow + screens ============ */
 function showScreen(id) {
-  ['titleScr', 'chapCard', 'worldScr', 'completeScr'].forEach(function (s) {
+  ['titleScr', 'chapCard', 'worldScr', 'completeScr', 'taleScr'].forEach(function (s) {
     var el = document.getElementById(s); if (el) el.classList.toggle('on', s === id);
   });
 }
@@ -1525,18 +1867,33 @@ function onChapterDefeat() {
 
 function startMap(n, mode2) {
   var m = MAPS[n - 1];
+  COLS = m.cols || 8; ROWS = m.rows || 6;
   state = {
     mapNum: n, map: m, turn: 1, phase: 'player', mode2: mode2 || 'free',
     players: buildPlayers(n, mode2 || 'free'),
     enemies: m.enemies.map(function (u) { var c = Object.assign({}, u); c.maxhp = c.hp; c.side = 'enemy'; c.lv = 0; return c; }),
     sel: null, moves: null, mode: 'idle', from: null, eclipseUsed: false, eclipseArmed: false, target: null,
-    feed: [], over: false, busy: false
+    feed: [], over: false, busy: false,
+    visited: {}, reinfDone: {}, justSpawned: []
   };
   document.getElementById('overlay').style.display = 'none';
   showScreen(null);
   log((m.chapter || ('Map ' + n)) + ': ' + m.name + '. Objective: ' + m.objective.text + '.');
-  if (n === 1) log('Forests give +1 Def and +20 avoid. \u2694 beats \u2692 beats \u2020 beats \u2694.');
+  if (n === 1) log('Forests give +1 Def and +20 avoid. Hills cost 2 move and grant high ground: +1 dmg / +10 hit striking downhill. \u2694 beats \u2692 beats \u2020 beats \u2694.');
   render();
+  var bkU = state.players.filter(function (p) { return p.bk; })[0];
+  if (bkU) focusTile(bkU.x, bkU.y);
+}
+/* ============ v5: keep the active unit in view on the scrolling board ============ */
+function focusTile(x, y) {
+  var view = document.getElementById('boardView');
+  if (!view || typeof view.scrollTo !== 'function' || typeof view.clientWidth !== 'number') return;
+  var el = document.querySelector('.tile[data-x="' + x + '"][data-y="' + y + '"]');
+  if (!el || typeof el.offsetLeft !== 'number') return;
+  var tx = el.offsetLeft - view.clientWidth / 2 + (el.offsetWidth || 46) / 2;
+  var ty = el.offsetTop - view.clientHeight / 2 + (el.offsetHeight || 46) / 2;
+  try { view.scrollTo({ left: Math.max(0, tx), top: Math.max(0, ty), behavior: 'smooth' }); }
+  catch (e) { view.scrollLeft = Math.max(0, tx); view.scrollTop = Math.max(0, ty); }
 }
 function render() {
   document.getElementById('hudMap').textContent = state.mapNum + ' — ' + state.map.name;
@@ -1550,6 +1907,8 @@ function render() {
   pb.textContent = state.phase === 'player' ? 'PLAYER PHASE' : 'ENEMY PHASE';
   pb.className = 'phase ' + state.phase;
   var board = document.getElementById('board');
+  board.style.gridTemplateColumns = 'repeat(' + COLS + ', 1fr)';
+  if (board.style.setProperty) board.style.setProperty('--cols', COLS);
   var html = '';
   for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
     var t = terrainAt(x, y), cls = 'tile' + (t !== 'plain' ? ' ' + t : '');
@@ -1564,12 +1923,14 @@ function render() {
     }
     if (state.sel && state.sel.x === x && state.sel.y === y) cls += ' sel';
     if (t === 'plain' && (x + y) % 2 === 0) cls += ' alt';
+    if (t === 'village' && state.visited && state.visited[key(x, y)]) cls += ' vis';
     html += '<div class="' + cls + '" data-x="' + x + '" data-y="' + y + '"><div class="terr">' + terrainSVG(x, y, t) + '</div>';
     var u = unitAt(x, y);
     if (u) {
       var pct = Math.round(100 * u.hp / u.maxhp);
       var hc = pct <= 30 ? 'low' : (pct <= 60 ? 'mid' : '');
-      html += '<div class="unit ' + u.side + (u.boss ? ' boss' : '') + (u.acted ? ' acted' : '') + '" style="--d:-' + (((x * 7 + y * 13) % 24) / 10) + 's">' + spriteSVG(u) + '</div>' +
+      var el5 = elevAt(x, y);
+      html += '<div class="unit ' + u.side + (u.boss ? ' boss' : '') + (u.acted ? ' acted' : '') + (el5 > 0 ? ' e' + el5 : '') + '" style="--d:-' + (((x * 7 + y * 13) % 24) / 10) + 's">' + spriteSVG(u) + '</div>' +
         '<div class="hpbar"><div class="' + hc + '" style="width:' + pct + '%"></div></div>';
     }
     html += '</div>';
@@ -1590,7 +1951,7 @@ function renderPanel() {
     p.innerHTML = '<div class="uname">' + u.name + ' vs ' + state.target.name + '</div>' +
       '<div class="ustats">' + hpText(state.target) + ' &middot; ' + wpnName(state.target) + ' &middot; Def ' + state.target.def + (state.eclipseArmed ? ' &middot; <span class="tri-up">ECLIPSE armed</span>' : '') + '</div>';
     var triHtml = f.tri > 0 ? ' <span class="tri-up">\u25B2 weapon advantage</span>' : (f.tri < 0 ? ' <span class="tri-dn">\u25BC weapon disadvantage</span>' : '');
-    fc.innerHTML = '<b>Combat forecast</b>' + triHtml + '<br>' +
+    fc.innerHTML = '<b>Combat forecast</b>' + triHtml + (f.highGround ? ' <span class="tri-up">\u2197 High ground +1 dmg / +10 hit</span>' : '') + '<br>' +
       u.name + ': ' + f.dmg + ' dmg &middot; ' + f.hit + '% hit &middot; 5% crit<br>' +
       (f.canCounter ? state.target.name + ' counters: ' + f.cdmg + ' dmg &middot; ' + f.chit + '% hit' : state.target.name + ' cannot counter.');
     fc.style.display = 'block';
@@ -1610,11 +1971,14 @@ function renderPanel() {
     var foes = u.wpn === 'staff' ? [] : state.enemies.filter(function (e) { return e.hp > 0 && dist(u, e) === u.range; });
     var allies = u.wpn === 'staff' ? state.players.filter(function (e) { return e.hp > 0 && e !== u && e.hp < e.maxhp && dist(u, e) === 1; }) : [];
     var canSeize = state.map.objective.type === 'seize' && key(u.x, u.y) === state.map.seize;
+    var vil = villageAt(u.x, u.y);
+    var canVisit = !!vil && !(state.visited && state.visited[vil.k]);
     head += '<div class="btnrow">';
     if (foes.length) head += '<button class="act red" id="btnAttack">Attack</button>';
     if (u.bk && !state.eclipseUsed && foes.length) head += '<button class="act gold" id="btnEclipse">Eclipse</button>';
     if (allies.length) head += '<button class="act" id="btnHeal" style="background:#22c55e;color:#052e16">Heal</button>';
     if (canSeize) head += '<button class="act gold" id="btnSeize">Seize</button>';
+    if (canVisit) head += '<button class="act gold" id="btnVisit">Visit Village</button>';
     head += '<button class="act" id="btnWait">Wait</button><button class="act dark" id="btnCancel">Cancel</button></div>';
     p.innerHTML = head;
     if (foes.length) document.getElementById('btnAttack').addEventListener('click', function () { state.eclipseArmed = false; state.mode = 'target'; render(); });
@@ -1624,6 +1988,8 @@ function renderPanel() {
     if (hb) hb.addEventListener('click', function () { state.mode = 'heal'; render(); });
     var sb = document.getElementById('btnSeize');
     if (sb) sb.addEventListener('click', doSeize);
+    var vb = document.getElementById('btnVisit');
+    if (vb) vb.addEventListener('click', doVisit);
     document.getElementById('btnWait').addEventListener('click', function () { endUnit(u); });
     document.getElementById('btnCancel').addEventListener('click', cancelMove);
     return;
@@ -1666,7 +2032,7 @@ function onTile(e) {
   }
   if ((state.mode === 'idle') && u && u.side === 'player' && !u.acted) selectUnit(u);
 }
-function selectUnit(u) { state.sel = u; state.moves = reachable(u); state.mode = 'move'; render(); }
+function selectUnit(u) { state.sel = u; state.moves = reachable(u); state.mode = 'move'; render(); focusTile(u.x, u.y); }
 function cancelMove() {
   if (state.from && state.sel) { state.sel.x = state.from.x; state.sel.y = state.from.y; }
   state.from = null; state.sel = null; state.moves = null; state.mode = 'idle'; state.eclipseArmed = false; render();
@@ -1680,6 +2046,26 @@ function doHeal(healer, ally) {
   showHealFx(ally, amt);
   gainXP(healer, 25);
   endUnit(healer);
+}
+function doVisit() {
+  var u = state.sel;
+  if (!u) return;
+  var vil = villageAt(u.x, u.y);
+  if (!vil || (state.visited && state.visited[vil.k])) return;
+  state.visited[vil.k] = true;
+  log('Village: ' + vil.line);
+  if (vil.boon === 'heal') {
+    var amt = u.maxhp - u.hp;
+    u.hp = u.maxhp;
+    state.mode = 'idle';
+    render();
+    if (amt > 0) showHealFx(u, amt);
+  } else {
+    state.mode = 'idle';
+    render();
+    gainXP(u, 50);
+  }
+  endUnit(u);
 }
 function doSeize() {
   var u = state.sel;
@@ -1741,9 +2127,45 @@ function showOverlay(title, text, hasNext, restartLabel) {
   document.getElementById('ovRestart').textContent = restartLabel || 'Play Again';
   document.getElementById('overlay').style.display = 'flex';
 }
+function showSpawnFx(u) {
+  var el = document.querySelector('.tile[data-x="' + u.x + '"][data-y="' + u.y + '"]');
+  if (!el) return;
+  var s = document.createElement('div'); s.className = 'spawnpop';
+  s.textContent = '\u2694 NEW';
+  el.appendChild(s);
+  setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1100);
+}
+function spawnReinf() {
+  var list = state.map.reinforcements || [];
+  var spawned = [];
+  list.forEach(function (r, ri) {
+    if (r.turn !== state.turn || state.reinfDone[ri]) return;
+    state.reinfDone[ri] = true;
+    r.units.forEach(function (def) {
+      var x = def.x, y = def.y;
+      if (unitAt(x, y) || !isFinite(moveCostAt(x, y))) {
+        var spots = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]];
+        for (var si = 0; si < spots.length; si++) {
+          var ax = def.x + spots[si][0], ay = def.y + spots[si][1];
+          if (inB(ax, ay) && !unitAt(ax, ay) && isFinite(moveCostAt(ax, ay))) { x = ax; y = ay; break; }
+        }
+        if (unitAt(x, y)) return;
+      }
+      var c = Object.assign({}, def); c.x = x; c.y = y; c.maxhp = c.hp; c.side = 'enemy'; c.lv = 0;
+      state.enemies.push(c);
+      state.justSpawned.push(c);
+      spawned.push(c);
+    });
+    if (r.note) log(r.note);
+  });
+  return spawned;
+}
 function enemyPhase() {
   if (state.over) return;
-  state.phase = 'enemy'; state.sel = null; state.mode = 'idle'; state.busy = true; render();
+  state.phase = 'enemy'; state.sel = null; state.mode = 'idle'; state.busy = true;
+  var spawnedNow = spawnReinf();
+  render();
+  spawnedNow.forEach(function (u) { showSpawnFx(u); });
   log('\u2014 Enemy phase \u2014');
   var foes = state.enemies.slice();
   var i = 0;
@@ -1754,6 +2176,7 @@ function enemyPhase() {
       state.players = state.players.filter(function (pl) { return pl.hp > 0; });
       if (checkEnd()) { state.busy = false; return; }
       state.phase = 'player'; state.turn++;
+      state.justSpawned = [];
       state.players.forEach(function (pl) { pl.acted = false; });
       state.busy = false;
       log('\u2014 Player phase, turn ' + state.turn + ' \u2014');
@@ -1761,6 +2184,7 @@ function enemyPhase() {
     }
     var en = foes[i++];
     if (en.hp <= 0 || !state.players.length) { return step(); }
+    if (state.justSpawned && state.justSpawned.indexOf(en) !== -1) { return step(); } /* reinforcements rest on their spawn turn */
     await enemyAct(en);
     state.players = state.players.filter(function (pl) { return pl.hp > 0; });
     render();
@@ -1771,6 +2195,7 @@ function enemyPhase() {
   setTimeout(function () { step(); }, 420);
 }
 async function enemyAct(en) {
+  focusTile(en.x, en.y);
   /* Move toward nearest living player, then attack if in range. */
   var targets = state.players.filter(function (p) { return p.hp > 0; });
   if (!targets.length) return;
@@ -1781,7 +2206,7 @@ async function enemyAct(en) {
   Object.keys(reach).forEach(function (k) {
     var parts = k.split(','), px = parseInt(parts[0], 10), py = parseInt(parts[1], 10);
     var d = Math.abs(px - goal.x) + Math.abs(py - goal.y);
-    var score = d * 10 - (terrainAt(px, py) !== 'plain' ? 1 : 0);
+    var score = d * 10 - (terrainAt(px, py) !== 'plain' ? 1 : 0) - elevAt(px, py) * 2;
     if (bestScore === null || score < bestScore) { bestScore = score; best = { x: px, y: py }; }
   });
   en.x = best.x; en.y = best.y;
@@ -1820,7 +2245,13 @@ function retryChapter() {
 /* ============ v3: screen button wiring ============ */
 document.getElementById('dlgNext').addEventListener('click', dlgAdvance);
 document.getElementById('dlgSkip').addEventListener('click', skipDialogue);
-document.getElementById('btnNewCamp').addEventListener('click', function () { newCampaign(); startCampaignChapter(1); });
+document.getElementById('btnNewCamp').addEventListener('click', function () { newCampaign(); showScreen(null); playForeword(function () { startCampaignChapter(1); }); });
+document.getElementById('btnForeword').addEventListener('click', function () { showScreen(null); playForeword(function () { showTitle(); }); });
+document.getElementById('fwNext').addEventListener('click', fwAdvance);
+document.getElementById('fwSkip').addEventListener('click', skipForeword);
+document.getElementById('btnTale').addEventListener('click', function () { if (!campaign) campaign = loadCampaign(); showTale(); });
+document.getElementById('btnTaleBack').addEventListener('click', function () { if (campaign && !campaign.complete) showWorld(); else showTitle(); });
+document.getElementById('btnTaleFw').addEventListener('click', function () { showScreen(null); playForeword(function () { showTale(); }); });
 document.getElementById('btnContinue').addEventListener('click', function () {
   campaign = loadCampaign();
   if (!campaign) { newCampaign(); startCampaignChapter(1); return; }
@@ -1843,7 +2274,7 @@ document.getElementById('btnBeginChap').addEventListener('click', function () {
   startCampaignChapter(campaign.complete ? 4 : campaign.ch);
 });
 document.getElementById('btnWorldTitle').addEventListener('click', showTitle);
-document.getElementById('btnCompNew').addEventListener('click', function () { newCampaign(); startCampaignChapter(1); });
+document.getElementById('btnCompNew').addEventListener('click', function () { newCampaign(); showScreen(null); playForeword(function () { startCampaignChapter(1); }); });
 document.getElementById('btnCompFree').addEventListener('click', function () { showTitle(); document.getElementById('btnFree').click(); });
 document.getElementById('btnCompTitle').addEventListener('click', showTitle);
 
@@ -1895,7 +2326,12 @@ window.BKT = {
   newCampaign: newCampaign, loadCampaign: loadCampaign, startCampaignChapter: startCampaignChapter,
   skipDialogue: skipDialogue, playDialogue: playDialogue, doSeize: doSeize, doHeal: doHeal,
   gainXP: gainXP, showWorld: showWorld, worldMapSVG: worldMapSVG, showTitle: showTitle,
-  selectUnit: selectUnit, endUnit: endUnit, retryChapter: retryChapter
+  selectUnit: selectUnit, endUnit: endUnit, retryChapter: retryChapter,
+  /* v5 */
+  FOREWORD: FOREWORD, RECAP: RECAP, playForeword: playForeword, skipForeword: skipForeword, fwAdvance: fwAdvance,
+  showTale: showTale, doVisit: doVisit, elevAt: elevAt, moveCostAt: moveCostAt, spawnReinf: spawnReinf,
+  villageAt: villageAt, sceneBgFor: sceneBgFor, fwBgSVG: fwBgSVG,
+  get COLS() { return COLS; }, get ROWS() { return ROWS; }
 };
 if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
 </script>
