@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Text</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1722">
+<link rel="icon" href="icon-192-v2.png" type="image/png">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body { background: #0f1722; color: #e6eef7; font-family: "Segoe UI", system-ui, sans-serif;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; overflow: hidden; }
+  h1 { font-size: clamp(22px, 4.5vmin, 34px); margin: 0; font-weight: 800; letter-spacing: .04em; }
+  h1 span { color: #57d7ff; }
+  .sub { color: #8fb0cc; font-size: clamp(13px, 2.4vmin, 16px); margin-top: -8px; }
+  a.open { background: #57d7ff; color: #06222e; text-decoration: none; font-weight: 800; font-size: 17px;
+           padding: 14px 28px; border-radius: 10px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .8s ease, visibility 0s linear .8s; }
+  a.open.show { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .8s ease; animation: btnPulse 2.4s ease-out infinite; }
+  .loadbar { width: clamp(150px, 36vmin, 260px); height: 5px; border-radius: 3px; background: #26374c; overflow: hidden; position: relative; }
+  .loadbar > div { position: absolute; top: 0; left: 0; height: 100%; width: 100%; border-radius: 3px; transform-origin: left; transform: scaleX(0);
+                   background: #57d7ff; animation: fillBar 1.8s cubic-bezier(.25,.7,.35,1) forwards; }
+  @keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes wake { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+  @keyframes btnPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(87,215,255,.45);} 55% { box-shadow: 0 0 0 13px rgba(87,215,255,0);} }
+  .cards { display: flex; gap: 12px; }
+  .card { background: #16222f; border: 1px solid #26374c; border-radius: 14px; padding: 14px 10px 10px; width: clamp(86px, 24vmin, 120px);
+          text-align: center; animation: wake 2.2s ease-in-out infinite; }
+  .card.d2 { animation-delay: .25s; } .card.d3 { animation-delay: .5s; }
+  .card .nm { font-size: 13px; font-weight: 700; margin-top: 6px; }
+  .card .st { font-size: 10px; font-weight: 800; letter-spacing: .05em; color: #4ade80; }
+</style>
+</head>
+<body>
+<img src="icon-512-v2.png" alt="" style="width:clamp(96px,28vmin,150px);height:auto;aspect-ratio:1;border-radius:24%;">
+<div class="cards">
+  <div class="card">
+    <svg width="52" height="52" viewBox="0 0 48 48"><circle cx="24" cy="26" r="17" fill="#f59e42"/><path d="M14 14 Q10 4 18 8" stroke="#e07b2a" stroke-width="3" fill="none"/><path d="M34 14 Q38 4 30 8" stroke="#e07b2a" stroke-width="3" fill="none"/><path d="M8 26 Q2 20 5 32 Q8 36 12 33" fill="#fbbf6b"/><path d="M40 26 Q46 20 43 32 Q40 36 36 33" fill="#fbbf6b"/><circle cx="18" cy="24" r="2.4" fill="#402a12"/><circle cx="30" cy="24" r="2.4" fill="#402a12"/><path d="M19 31 Q24 34 29 31" stroke="#402a12" stroke-width="2" fill="none"/></svg>
+    <div class="nm">Drago</div><div class="st">● WAKING</div>
+  </div>
+  <div class="card d2">
+    <svg width="52" height="52" viewBox="0 0 48 48"><circle cx="24" cy="25" r="17" fill="#9aa5b1"/><path d="M10 16 L14 6 L20 13 Z" fill="#6e7885"/><path d="M38 16 L34 6 L28 13 Z" fill="#6e7885"/><circle cx="18" cy="23" r="2.3" fill="#232a31"/><circle cx="30" cy="23" r="2.3" fill="#232a31"/><ellipse cx="24" cy="30" rx="7" ry="5.5" fill="#d7dde3"/><circle cx="24" cy="28" r="2" fill="#232a31"/></svg>
+    <div class="nm">Bubba</div><div class="st">● WAKING</div>
+  </div>
+  <div class="card d3">
+    <svg width="52" height="52" viewBox="0 0 48 48"><circle cx="24" cy="27" r="15" fill="#ffd93b"/><path d="M12 16 L8 3 L20 10 Z" fill="#ffd93b" stroke="#e3b800"/><path d="M36 16 L40 3 L28 10 Z" fill="#ffd93b" stroke="#e3b800"/><path d="M9.5 8 L8 3 L13 6 Z" fill="#333"/><path d="M38.5 8 L40 3 L35 6 Z" fill="#333"/><circle cx="13" cy="30" r="3.4" fill="#f26d6d"/><circle cx="35" cy="30" r="3.4" fill="#f26d6d"/><circle cx="19" cy="25" r="2.2" fill="#3a2f00"/><circle cx="29" cy="25" r="2.2" fill="#3a2f00"/></svg>
+    <div class="nm">Gemini</div><div class="st">● WAKING</div>
+  </div>
+</div>
+<h1>AGENT TEXT <span>/ OPS</span></h1>
+<div class="sub">Waking the agents…</div>
+<div class="loadbar"><div></div></div>
+<a class="open" href="https://script.google.com/macros/s/AKfycbys3T-bIsS29KESMmN4UT-eX8UOZy7P3cbCRYjehxAW5D_px86PUbVhfiwFqBb4pysmAw/exec">Open Agent Text</a>
+<script>
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+  var navType = 'navigate';
+  try { var navEntry = performance.getEntriesByType('navigation')[0]; if (navEntry && navEntry.type) navType = navEntry.type; } catch (e) {}
+  if (navType !== 'back_forward') {
+    setTimeout(function () { location.replace('https://script.google.com/macros/s/AKfycbys3T-bIsS29KESMmN4UT-eX8UOZy7P3cbCRYjehxAW5D_px86PUbVhfiwFqBb4pysmAw/exec'); }, 1800);
+    setTimeout(function () { location.href = 'https://script.google.com/macros/s/AKfycbys3T-bIsS29KESMmN4UT-eX8UOZy7P3cbCRYjehxAW5D_px86PUbVhfiwFqBb4pysmAw/exec'; }, 6000);
+  }
+  setTimeout(function () { var b = document.querySelector('a.open'); if (b) b.classList.add('show'); }, 10000);
+</script>
+</body>
+</html>
