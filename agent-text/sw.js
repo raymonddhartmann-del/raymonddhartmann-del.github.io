@@ -1,4 +1,4 @@
-const CACHE = 'agent-text-v2';
+const CACHE = 'agent-text-v3';
 const SHELL = ['./', './index.html', './notify.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -44,6 +44,11 @@ self.addEventListener('notificationclick', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  /* Never intercept cross-origin requests: the forward navigation to the
+     Apps Script /exec (and its googleusercontent redirect) must go straight
+     to the network, exactly like a direct link tap. Intercepting it broke
+     the launch on Ray's phone (fixed 2026-12-05, launcher SW v3). */
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request, e.request.mode === 'navigate' ? { cache: 'reload' } : undefined).then(res => {
       const copy = res.clone();
