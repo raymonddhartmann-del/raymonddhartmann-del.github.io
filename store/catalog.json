@@ -1,5 +1,5 @@
 {
- "generatedFrom": "apps-script/VERSIONS.md",
+ "generatedFrom": "apps-script/VERSIONS.md + external_apps.json",
  "categories": [
   {
    "name": "Lifestyle",
@@ -20,6 +20,10 @@
   {
    "name": "Agents",
    "blurb": "Talk to Drago, Bubba & Gemini Spark"
+  },
+  {
+   "name": "Utilities",
+   "blurb": "Open-source tools that earn their place on the phone"
   }
  ],
  "apps": [
@@ -40,6 +44,7 @@
    "audience": "Ray + Megan",
    "logNote": "The version log starts at v66 (Dec 3, 2026) — earlier releases predate the log.",
    "description": "One dashboard for the whole Hartmann house, in six tabs. Energy follows both Teslas — Tessy (2023 Model Y) and Tessica (2022 Model Y) — with live battery, charging state and climate scenes, home-versus-road charging history and cost, plus solar production, grid usage and EV charging panels fed automatically by the household's GitHub fetchers. Finance tracks net worth, assets and liabilities, cashback rewards and the savings goal from the statement-backed workbook — no bank logins, ever. Health shows each family member's calories and nutrients, fitness data from watch and scale, and — on Ray's view — the Kidney Stone Risk Index, a daily 0–100 score built from his urologist's own targets for oxalate, fluid, citrate, sodium and phosphate. Grocery shows what's still to buy and what the week cost, Jobs tracks Ray's applications, and Agents shows what Drago, Bubba and Gemini Spark ran that day, complete with a full version log of every household app.",
+   "origin": "house",
    "history": [
     {
      "version": 90,
@@ -190,6 +195,7 @@
    "audience": "Ray + Megan",
    "logNote": "The version log starts at v28 (Dec 3, 2026) — earlier releases predate the log.",
    "description": "The front door for household data. Point the camera at a meal, a grocery item, a bill or a bank statement and Gemini reads the photo, fills in the form, and files it where it belongs — meals into the nutrition log with calories, protein, sodium, oxalate, phosphate and citric acid worked out per dish; bills and statements into the finance workbook, with statement pages assembled into a single archival PDF in Drive. When Ray or the whole family is selected, every meal item gets a kidney-target badge that warns before a dish pushes sodium, oxalate or phosphate toward his daily ceilings. Usual-meals chips re-log the combinations the family actually eats in one tap, drink quick-adds cover water, coffee, juice and milk, and up to three drafts can wait on the phone until there's time to finish them. Everything the Scanner logs is what the Dashboard charts the next morning.",
+   "origin": "house",
    "history": [
     {
      "version": 34,
@@ -249,6 +255,7 @@
    "audience": "Ray + Megan + Sylus",
    "logNote": "The version log starts at v10 (Dec 3, 2026) — earlier releases predate the log.",
    "description": "The family's dinner scorecard. Every dinner from the grocery order log that hasn't been rated yet shows up as a card — with that night's Scanner photo when there is one — and Ray, Megan and Sylus each record whether they Loved, Liked, thought it was Okay, or Disliked it. Sylus rates with big face buttons (plus a Didn't eat option), and one-tap reason chips append notes like 'too spicy' without typing. The ratings matrix shows every meal and everyone's verdict side by side, split decisions — where Ray and Megan disagree by two steps or more — get flagged, and the Both Loved shortlist collects the dinners both adults loved, which is where next week's menu planning starts. A progress ring in the header tracks how many dinners both Ray and Megan have rated, all on a chalkboard menu theme with Soci and Philo starring in the loading scene.",
+   "origin": "house",
    "history": [
     {
      "version": 18,
@@ -318,7 +325,23 @@
    "audience": "Ray + Megan",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
    "description": "A text-message-style chat between Ray, Megan and the three household agents — Drago, Bubba and Gemini Spark. Pick who you are, enter your 4-digit PIN, and you're in: send a message, a question, a handoff between agents, or a piece of knowledge every agent needs to acknowledge, and watch the presence cards show who's online, typing or asleep. Open handoffs and pending knowledge acknowledgements sit in a strip at the top so nothing falls between the agents, an unseen-message badge keeps count, and real push notifications (paired once per phone with a 6-digit code) mean an agent's reply reaches you even with the app closed. It's the family's group chat with its AIs — the place to hand work off, ask for a status, or leave a note the whole trio will pick up.",
+   "origin": "house",
    "history": [
+    {
+     "version": 6,
+     "date": "2026-12-05",
+     "changes": "GEMINI PING (Gemini Spark's spec, relayed by Ray 2026-12-05; Ray chose the Apps Script route after Gmail sends from a scheduled job proved non-preapprovable). Code.gs gains a GEMINI PING section (654 lines total): pingGemini() runs on a 5-minute time-driven trigger (installed once by installGeminiPing(), which also surfaces the consent) and emails raymegan628@gmail.com ONE MailApp ping per row Gemini Spark needs to see — Messages with To listing Gemini Spark or exactly All / All Agents; Handoffs To Gemini Spark with Status Offered or Returned; Knowledge with Applies To Gemini Spark or All and a blank Gemini Ack — subject exactly '[Agent Text] <ID> from <From>', body carrying Tab / ID / From / To / Type / text. Never pings rows From Gemini Spark. Dedupe in ScriptProperties (GEMINI_PING_STATE): message/handoff watermarks seeded at the first run to the then-current max IDs so history never pings; Knowledge IDs ping once while un-acked. Index.html unchanged except the version tag. Consent at install (Dec 5, 4:56 PM EST, shared account): 'Send email as you' + 'Allow this application to run when you are not present' (scopes drive, script.scriptapp, script.send_mail, spreadsheets); Triggers page verified (pingGemini, every 5 minutes). Deployed as Version 4 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 5, 2026, 4:57 PM EST. First trigger run (4:58 PM) sent exactly the two open-item pings, '[Agent Text] KU-0002 from Drago' and '[Agent Text] KU-0003 from Ray' — verified in the Gmail inbox. The deploy task's cloud browser could not load /exec for the PIN test (its session hit the known multi-account 'unable to open the file' page; the app-side PIN flow is unchanged since v5's verified test)."
+    },
+    {
+     "version": 5,
+     "date": "2026-12-05",
+     "changes": "STORE LOOK RESTYLE (Ray, 2026-12-05: 'make the text chat look similar to the app store — like the neon border pulse and glass tiles'). Visual only, no behavior change: S3 Glass Tiles applied across the app (login who-cards, presence cards, thread rows, chat bubbles, typing bubble, pair/new-chat panels, toast — translucent cyan-tinted gradients, cyan rims, lit top edge, backdrop blur; human bubbles keep a blue→violet glass gradient), B3 Neon Pulse frame (fixed glowing border breathing sky #38bdf8 ↔ violet #818cf8 on a 2.8s cycle, reduced-motion safe), Pop A gradient (cyan→blue→violet) on the primary buttons (UNLOCK, New chat, Create, SEND, filter-on, pairing link), midnight layered-glow background matching the store. The pairing confirmation page (pairPage_ in Code.gs) got the same glass card + gradient button. CSS shipped as an override block at the end of the stylesheet plus the #frameFX element; Index 643 lines, tag balance 77/77 div and 15/15 button, tag once; Code.gs still 525 lines. Deployed as Version 3 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 5, 2026, 3:26 PM EST. Live-verified: login screen first with the new look (glass cards, gradient UNLOCK, glowing frame), wrong PIN 0000 rejected."
+    },
+    {
+     "version": 4,
+     "date": "2026-12-05",
+     "changes": "SIDE CHATS + PICTURES + PAIRING FIX (Ray approved 2026-12-05). Side chats: new Threads tab in the Agent Text sheet (ThreadID"
+    },
     {
      "version": 3,
      "date": "2026-12-05",
@@ -336,9 +359,175 @@
     }
    ],
    "latest": {
-    "version": 3,
+    "version": 6,
     "date": "2026-12-05",
-    "changes": "REAL PUSH NOTIFICATIONS (Ray approved 2026-12-05) + ACCOUNT MIGRATION. Push: new 🔔 Alerts button after PIN login issues a one-time 6-digit pairing code (createPairCode, PairCodes tab, 20-min life); the launcher-origin page notify.html subscribes the device via PushManager and POSTs the subscription to the new doPost intake (the pair code is the credential — no session token); subscriptions stored in the sheet's new PushSubs tab; getPushStatus powers the panel's paired confirmation. Backend: Code.gs 291 lines, Index 402 lines (editor counts 401 content lines + trailing line), tag balance 55/55 div, 10/10 button, tag once. Relay: agent_text_push.py + .github/workflows/agent-text-push.yml in hartmann-energy-automation (every 5 min + manual; VAPID secrets AGENT_TEXT_VAPID_PRIVATE/SUBJECT added; VAPID pair regenerated via JWK export after a PKCS#8-tail extraction bug was caught pre-launch). Sheet shared with the energy service account as Editor (Ray approved 2026-12-05); relay run #2 green 2026-12-05 13:57 EST (watermark MSG-0001, no new messages). MIGRATION (same day): v3 first deployed on the original personal-account project (Version 3, 13:55 EST, live tests passed), but Ray's phone hit the known Google Drive 'unable to open the file' error — the multi-account /exec failure, because the project was owned by raymond.d.hartmann@gmail.com while his phone's main account is the shared one. App REBUILT as a new project under raymegan628@gmail.com (project 1js-BLgzxrZ5WGGYVbLSPx-KouQB4Vajx3_rMZ1Wz5MFp0BheQih9kc0p), deployed 2026-12-05 14:00 EST (its Version 1), Execute as Me (shared) / Anyone with a Google account, NEW /exec https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec — live tests passed first attempt (login first, wrong PIN rejected). Launcher + notify.html repointed to the new URL (Pages commit 543a9d0); the old personal-account project is left dormant as a backup. First real-PIN unlock + phone pairing still Ray's/Megan's to do."
+    "changes": "GEMINI PING (Gemini Spark's spec, relayed by Ray 2026-12-05; Ray chose the Apps Script route after Gmail sends from a scheduled job proved non-preapprovable). Code.gs gains a GEMINI PING section (654 lines total): pingGemini() runs on a 5-minute time-driven trigger (installed once by installGeminiPing(), which also surfaces the consent) and emails raymegan628@gmail.com ONE MailApp ping per row Gemini Spark needs to see — Messages with To listing Gemini Spark or exactly All / All Agents; Handoffs To Gemini Spark with Status Offered or Returned; Knowledge with Applies To Gemini Spark or All and a blank Gemini Ack — subject exactly '[Agent Text] <ID> from <From>', body carrying Tab / ID / From / To / Type / text. Never pings rows From Gemini Spark. Dedupe in ScriptProperties (GEMINI_PING_STATE): message/handoff watermarks seeded at the first run to the then-current max IDs so history never pings; Knowledge IDs ping once while un-acked. Index.html unchanged except the version tag. Consent at install (Dec 5, 4:56 PM EST, shared account): 'Send email as you' + 'Allow this application to run when you are not present' (scopes drive, script.scriptapp, script.send_mail, spreadsheets); Triggers page verified (pingGemini, every 5 minutes). Deployed as Version 4 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 5, 2026, 4:57 PM EST. First trigger run (4:58 PM) sent exactly the two open-item pings, '[Agent Text] KU-0002 from Drago' and '[Agent Text] KU-0003 from Ray' — verified in the Gmail inbox. The deploy task's cloud browser could not load /exec for the PIN test (its session hit the known multi-account 'unable to open the file' page; the app-side PIN flow is unchanged since v5's verified test)."
+   }
+  },
+  {
+   "audience": "Android · also Windows, Mac, Linux & iOS",
+   "categories": [
+    "Utilities",
+    "Lifestyle"
+   ],
+   "color": "#0284c7",
+   "description": "The AirDrop-style answer for a house that doesn't live inside one company's ecosystem. LocalSend finds your other devices on the same Wi-Fi and moves photos, videos, ROMs, documents — anything — straight from this phone to that computer, peer to peer. Nothing is uploaded anywhere, there's no account to make and no size limit beyond your own network, which makes it a much friendlier way to shift files onto the PCs and the retro console than cables or Termux commands. It runs on Android, Windows, Mac, Linux and iOS, so the same app covers every screen in the house. Free, open source, no ads and no tracking.",
+   "developer": "Tien Do Nam",
+   "getUrl": "https://f-droid.org/packages/org.localsend.localsend_app/",
+   "icon": "icons-ext/localsend.png",
+   "id": "localsend",
+   "latestNote": "Version 1.19.0 is the current build in the main F-Droid catalog (added Dec 2, 2026).",
+   "latestVersion": "1.19.0",
+   "letter": "L",
+   "license": "Apache-2.0",
+   "name": "LocalSend",
+   "packageId": "org.localsend.localsend_app",
+   "primaryCategory": "Utilities",
+   "releasesUrl": "https://github.com/localsend/localsend/releases",
+   "shortName": "LocalSend",
+   "siteUrl": "https://localsend.org",
+   "sourceName": "F-Droid",
+   "sourceUrl": "https://github.com/localsend/localsend",
+   "tagline": "Share files over your own Wi-Fi — no cloud, no cables",
+   "versionDate": "2026-12-02",
+   "origin": "external",
+   "history": [],
+   "latest": {
+    "version": "1.19.0",
+    "date": "2026-12-02",
+    "changes": "Version 1.19.0 is the current build in the main F-Droid catalog (added Dec 2, 2026)."
+   }
+  },
+  {
+   "audience": "Android · pairs with Syncthing on PC & Pi",
+   "categories": [
+    "Utilities"
+   ],
+   "color": "#0891b2",
+   "description": "Syncthing keeps a folder identical on every device you own — change a file here and it quietly appears there, synced directly between your machines with no server and no cloud account in the middle. This listing is Syncthing-Fork, the actively maintained fork of the Syncthing Android app: the original official Android app was discontinued in late 2024, and the fork (started by Catfriend1, now maintained by researchxxl and contributors) is where Android development continues, with better battery and sync-condition controls than the original had. For this household it's the obvious engine for the Batocera plan — save files that follow you from the living-room console to the bedroom machine and back — and for keeping a phone folder mirrored to a PC without handing anything to a cloud drive.",
+   "developer": "researchxxl · Syncthing-Fork contributors",
+   "getUrl": "https://f-droid.org/packages/com.github.catfriend1.syncthingfork/",
+   "icon": "icons-ext/syncthing.png",
+   "id": "syncthing",
+   "latestNote": "Version 2.1.7.1 is the current build in the main F-Droid catalog (added Nov 28, 2026).",
+   "latestVersion": "2.1.7.1",
+   "letter": "S",
+   "license": "MPL-2.0",
+   "name": "Syncthing-Fork",
+   "packageId": "com.github.catfriend1.syncthingfork",
+   "primaryCategory": "Utilities",
+   "releasesUrl": "https://github.com/researchxxl/syncthing-android/releases",
+   "shortName": "Syncthing-Fork",
+   "siteUrl": "https://github.com/researchxxl/syncthing-android/wiki",
+   "sourceName": "F-Droid",
+   "sourceUrl": "https://github.com/researchxxl/syncthing-android",
+   "tagline": "Keep folders in sync between your devices — no cloud",
+   "versionDate": "2026-11-28",
+   "origin": "external",
+   "history": [],
+   "latest": {
+    "version": "2.1.7.1",
+    "date": "2026-11-28",
+    "changes": "Version 2.1.7.1 is the current build in the main F-Droid catalog (added Nov 28, 2026)."
+   }
+  },
+  {
+   "audience": "Android · free & open source",
+   "categories": [
+    "Lifestyle"
+   ],
+   "color": "#ea580c",
+   "description": "The orange traffic cone that has outlived every format war. VLC plays essentially any video or audio file you throw at it — odd codecs, half-remembered rips, camera footage, network streams — without codec packs or conversion, and it doubles as a perfectly good music player with playlists and an equalizer. It can also pull media straight off the home network, which makes it the natural companion to a house media library: point it at a share and watch. No ads, no in-app purchases, no account — VideoLAN is a nonprofit and VLC has stayed free and open source for over two decades.",
+   "developer": "VideoLAN",
+   "getUrl": "https://f-droid.org/packages/org.videolan.vlc/",
+   "icon": "icons-ext/vlc.png",
+   "id": "vlc",
+   "latestNote": "Version 3.7.2 is the current build in the main F-Droid catalog (added Oct 16, 2026).",
+   "latestVersion": "3.7.2",
+   "letter": "V",
+   "license": "GPL-3.0-only",
+   "name": "VLC",
+   "packageId": "org.videolan.vlc",
+   "primaryCategory": "Lifestyle",
+   "releasesUrl": "https://code.videolan.org/videolan/vlc-android/blob/HEAD/NEWS",
+   "shortName": "VLC",
+   "siteUrl": "https://www.videolan.org/vlc/download-android.html",
+   "sourceName": "F-Droid",
+   "sourceUrl": "https://code.videolan.org/videolan/vlc-android",
+   "tagline": "The media player that plays anything",
+   "versionDate": "2026-10-16",
+   "origin": "external",
+   "history": [],
+   "latest": {
+    "version": "3.7.2",
+    "date": "2026-10-16",
+    "changes": "Version 3.7.2 is the current build in the main F-Droid catalog (added Oct 16, 2026)."
+   }
+  },
+  {
+   "audience": "Android · also every other platform",
+   "categories": [
+    "Utilities"
+   ],
+   "color": "#175ddc",
+   "description": "A password manager for the whole household: one encrypted vault holds every login, the app fills them into sites and other apps, generates strong unique passwords so no two accounts ever share one, and syncs the encrypted vault between phones and computers — the company stores only ciphertext it cannot read. Passkeys, credit cards, secure notes and a built-in authenticator are all in there, and the free tier is genuinely usable for a family getting its password house in order. Bitwarden's clients are open source and independently audited, which is why it gets recommended here over closed alternatives.",
+   "developer": "Bitwarden Inc.",
+   "getUrl": "https://mobileapp.bitwarden.com/fdroid/",
+   "icon": "icons-ext/bitwarden.png",
+   "id": "bitwarden",
+   "latestNote": "Version 2026.11.1 (build 22056) is current in Bitwarden's own F-Droid repository (added Nov 20, 2026). One honest wrinkle: Bitwarden is NOT in the main F-Droid catalog — the GET button opens Bitwarden's official F-Droid page, which gives you their own repository link to add to the F-Droid app (their F-Droid build skips Firebase, so vault sync is manual there). Prefer one tap? The same app is also on Google Play.",
+   "latestVersion": "2026.11.1",
+   "letter": "B",
+   "license": "GPL-3.0",
+   "name": "Bitwarden",
+   "packageId": "com.x8bit.bitwarden",
+   "primaryCategory": "Utilities",
+   "releasesUrl": "https://github.com/bitwarden/android/releases",
+   "shortName": "Bitwarden",
+   "siteUrl": "https://bitwarden.com",
+   "sourceName": "Bitwarden F-Droid repo",
+   "sourceUrl": "https://github.com/bitwarden/android",
+   "tagline": "Every password in one encrypted vault",
+   "versionDate": "2026-11-20",
+   "origin": "external",
+   "history": [],
+   "latest": {
+    "version": "2026.11.1",
+    "date": "2026-11-20",
+    "changes": "Version 2026.11.1 (build 22056) is current in Bitwarden's own F-Droid repository (added Nov 20, 2026). One honest wrinkle: Bitwarden is NOT in the main F-Droid catalog — the GET button opens Bitwarden's official F-Droid page, which gives you their own repository link to add to the F-Droid app (their F-Droid build skips Firebase, so vault sync is manual there). Prefer one tap? The same app is also on Google Play."
+   }
+  },
+  {
+   "audience": "Android · works fully offline",
+   "categories": [
+    "Lifestyle"
+   ],
+   "color": "#16a34a",
+   "description": "Maps for places where the signal isn't. Download a state or a whole country while you're on Wi-Fi and Organic Maps then navigates entirely offline — turn-by-turn driving directions, walking and cycling routes, hiking trails and contour lines — which makes it the app you want on a road trip through a dead zone or a trail in the hills. It's built on OpenStreetMap data by a community project, with no ads, no trackers and no account: your location history stays on your phone because there's no server collecting it. Search, bookmarks and dark mode for night driving are all included.",
+   "developer": "Organic Maps contributors",
+   "getUrl": "https://f-droid.org/packages/app.organicmaps/",
+   "icon": "icons-ext/organicmaps.png",
+   "id": "organicmaps",
+   "latestNote": "Version 2026.11.11-39-FDroid is the current build in the main F-Droid catalog (added Nov 17, 2026) — the '-FDroid' suffix is just how F-Droid labels its own build of the Nov 11, 2026 release.",
+   "latestVersion": "2026.11.11-39-FDroid",
+   "letter": "O",
+   "license": "Apache-2.0",
+   "name": "Organic Maps",
+   "packageId": "app.organicmaps",
+   "primaryCategory": "Lifestyle",
+   "releasesUrl": "https://github.com/organicmaps/organicmaps/releases",
+   "shortName": "Organic Maps",
+   "siteUrl": "https://organicmaps.app/",
+   "sourceName": "F-Droid",
+   "sourceUrl": "https://github.com/organicmaps/organicmaps",
+   "tagline": "Offline maps that don't track you",
+   "versionDate": "2026-11-17",
+   "origin": "external",
+   "history": [],
+   "latest": {
+    "version": "2026.11.11-39-FDroid",
+    "date": "2026-11-17",
+    "changes": "Version 2026.11.11-39-FDroid is the current build in the main F-Droid catalog (added Nov 17, 2026) — the '-FDroid' suffix is just how F-Droid labels its own build of the Nov 11, 2026 release."
    }
   }
  ]

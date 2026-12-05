@@ -62,6 +62,15 @@
   @keyframes splashWord { to { opacity: 1; } }
   .markbtn { background: none; border: none; color: #7dd3fc; font-size: 12.5px; font-weight: 600; cursor: pointer;
              text-decoration: underline; padding: 4px; display: block; margin: 10px auto 0; }
+  /* External (open-source) apps: distinct badge + letter-tile icon fallback */
+  .osbadge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(20,83,45,.55);
+             border: 1px solid #22c55e; color: #bbf7d0; font-size: 10.5px; font-weight: 800;
+             margin: 4px 4px 0 0; letter-spacing: .03em; }
+  .icontile { display: inline-flex; align-items: center; justify-content: center; color: #fff;
+              font-weight: 850; flex: 0 0 auto; }
+  .btn.getext { background: #22c55e; color: #052e16; }
+  .srclink { color: #7dd3fc; font-weight: 700; text-decoration: none; }
+  .srclink:hover { text-decoration: underline; }
   /* S3 · Glass Tiles: clear cyan glass panes over the Midnight Hub background */
   .card, .row, .catrow { background: linear-gradient(160deg, rgba(165,243,252,.13), rgba(165,243,252,.06));
     border: 1px solid rgba(165,243,252,.38);
@@ -110,8 +119,9 @@
       To install this store: in Chrome tap <b style="color:#f1f5f9">&#8942; &rarr; Install app</b>.
       On iPhone: <b style="color:#f1f5f9">Share &rarr; Add to Home Screen</b>.
     </div>
-    <input id="search" type="search" placeholder="Search house apps" autocomplete="off">
+    <input id="search" type="search" placeholder="Search apps" autocomplete="off">
     <div class="chips" id="catChips"></div>
+    <div class="chips" id="originChips" style="margin-top:8px"></div>
     <div id="featured"></div>
     <h2>Your Apps</h2>
     <div id="appList"></div>
@@ -120,7 +130,7 @@
 
   <div id="view-cats" style="display:none">
     <h1 style="font-size:26px">Categories</h1>
-    <div class="muted small" style="margin-top:3px">Browse the house apps by what they're for. Apps can live in more than one category.</div>
+    <div class="muted small" style="margin-top:3px">Browse apps by what they're for — ours and open-source picks alike. Apps can live in more than one category.</div>
     <div id="catList"></div>
   </div>
 
@@ -140,7 +150,7 @@
     <button id="navHome">Today</button>
     <button id="navCats">Categories</button>
   </div>
-  <div class="muted small" style="text-align:center;margin-top:14px">Versions &amp; history come straight from the household Version Log.</div>
+  <div class="muted small" style="text-align:center;margin-top:14px">Our apps' versions &amp; history come straight from the household Version Log. Open-source picks link to their official sources.</div>
 </div>
 
 <script src="catalog.js"></script>
@@ -221,6 +231,7 @@
   /* --- Catalog rendering --- */
   var C = window.CATALOG;
   var activeCat = 'All';
+  var activeOrigin = 'all';
   var query = '';
 
   function fmtDate(iso) {
@@ -232,7 +243,29 @@
   function tagsHtml(app) {
     return app.categories.map(function (c) { return '<span class="tag">' + esc(c.toUpperCase()) + '</span>'; }).join('');
   }
+  function isExt(app) { return app.origin === 'external'; }
+  function iconHtml(app, px, radius) {
+    var tile = '<span class=&quot;icontile&quot; style=&quot;width:' + px + 'px;height:' + px + 'px;border-radius:' + radius + 'px;background:' +
+      (app.color || '#334155') + ';font-size:' + Math.round(px * 0.44) + 'px&quot;>' + esc(app.letter || app.name.charAt(0)) + '</span>';
+    return '<img src="' + app.icon + '" alt="" style="width:' + px + 'px;height:' + px + 'px;border-radius:' + radius + 'px" ' +
+      'onerror="this.outerHTML=\'' + tile.replace(/'/g, '&#39;') + '\'">';
+  }
+  function osBadgeHtml(app) {
+    return '<span class="osbadge">OPEN SOURCE &middot; ' + esc(app.developer.toUpperCase()) + '</span>';
+  }
+  function extBtnHtml(app, big) {
+    return '<a class="btn getext' + (big ? ' big' : '') + '" href="' + app.getUrl + '" target="_blank" rel="noopener" data-stop>GET</a>';
+  }
   function rowHtml(app) {
+    if (isExt(app)) {
+      return '<div class="row" data-app="' + app.id + '">' +
+        iconHtml(app, 52, 14) +
+        '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px">' + esc(app.name) + '</div>' +
+        '<div class="muted" style="font-size:12.5px">' + esc(app.tagline) + '</div>' +
+        '<div class="muted" style="font-size:11.5px">Latest ' + esc(app.latestVersion) + ' &middot; via ' + esc(app.sourceName) + '</div>' +
+        '<div>' + osBadgeHtml(app) + tagsHtml(app) + '</div></div>' +
+        extBtnHtml(app) + '</div>';
+    }
     return '<div class="row" data-app="' + app.id + '">' +
       '<img src="' + app.icon + '" alt="" style="width:52px;height:52px">' +
       '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px">' + esc(app.name) + '</div>' +
@@ -244,8 +277,10 @@
   function matches(app) {
     var inCat = activeCat === 'All' || app.categories.indexOf(activeCat) !== -1;
     if (!inCat) return false;
+    if (activeOrigin !== 'all' && (app.origin || 'house') !== activeOrigin) return false;
     if (!query) return true;
-    var hay = (app.name + ' ' + app.tagline + ' ' + app.categories.join(' ') + ' ' + app.description).toLowerCase();
+    var hay = (app.name + ' ' + app.tagline + ' ' + app.categories.join(' ') + ' ' + app.description +
+      (isExt(app) ? ' ' + app.developer + ' ' + app.license + ' ' + app.sourceName + ' open source' : '')).toLowerCase();
     return hay.indexOf(query) !== -1;
   }
   function renderHome() {
@@ -253,7 +288,11 @@
     document.getElementById('catChips').innerHTML = chips.map(function (c) {
       return '<span class="chip' + (c === activeCat ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</span>';
     }).join('');
-    var sorted = C.apps.slice().sort(function (a, b) {
+    var ochips = [['all', 'All apps'], ['house', 'Ours'], ['external', 'Open Source']];
+    document.getElementById('originChips').innerHTML = ochips.map(function (o) {
+      return '<span class="chip' + (o[0] === activeOrigin ? ' on' : '') + '" data-origin="' + o[0] + '">' + o[1] + '</span>';
+    }).join('');
+    var sorted = C.apps.filter(function (a) { return !isExt(a); }).slice().sort(function (a, b) {
       if (a.latest.date !== b.latest.date) return a.latest.date < b.latest.date ? 1 : -1;
       return b.latest.version - a.latest.version;
     });
@@ -274,7 +313,7 @@
   function renderCats() {
     document.getElementById('catList').innerHTML = C.categories.map(function (c) {
       var apps = C.apps.filter(function (a) { return a.categories.indexOf(c.name) !== -1; });
-      var icons = apps.map(function (a) { return '<img src="' + a.icon + '" alt="" style="width:30px;height:30px;border-radius:8px">'; }).join(' ');
+      var icons = apps.map(function (a) { return iconHtml(a, 30, 8); }).join(' ');
       return '<div class="catrow" data-cat="' + esc(c.name) + '"><div style="flex:1">' +
         '<div style="font-weight:800;font-size:15.5px">' + esc(c.name) + '</div>' +
         '<div class="muted" style="font-size:12.5px">' + esc(c.blurb) + '</div>' +
@@ -293,14 +332,42 @@
     document.getElementById('catApps').innerHTML = C.apps.filter(function (a) {
       return a.categories.indexOf(name) !== -1;
     }).map(function (a) {
+      if (isExt(a)) return rowHtml(a);
       var extra = a.primaryCategory === name ? 'Primary category: ' + name : 'Also in: ' + a.categories.filter(function (x) { return x !== name; }).join(', ');
       return rowHtml(a).replace('</div>' + primaryBtnHtml(a), '<div class="muted" style="font-size:11.5px">' + esc(extra) + '</div></div>' + primaryBtnHtml(a));
     }).join('');
     show('cat'); bindRows();
   }
+  function showDetailExt(app) {
+    var alsoIn = app.categories.filter(function (c) { return c !== app.primaryCategory; });
+    document.getElementById('detailBody').innerHTML =
+      '<div style="display:flex;gap:12px;margin-top:14px;align-items:center">' +
+      iconHtml(app, 74, 18) +
+      '<div style="flex:1"><div style="font-size:21px;font-weight:850;line-height:1.15">' + esc(app.name) + '</div>' +
+      '<div class="muted" style="font-size:13px">' + esc(app.tagline) + '</div>' +
+      '<div>' + osBadgeHtml(app) + '</div></div></div>' +
+      '<div class="card small" style="margin-top:12px;text-align:center">Not our app — we just recommend it. It installs from its official source, not from us.</div>' +
+      '<div style="display:flex;gap:8px;margin-top:14px">' +
+      '<a class="btn getext big" href="' + app.getUrl + '" target="_blank" rel="noopener" style="flex:1;text-align:center">Get it on ' + esc(app.sourceName) + '</a></div>' +
+      '<div class="inforow muted"><div><b style="color:#f1f5f9">' + esc(app.developer) + '</b>DEVELOPER</div>' +
+      '<div><b style="color:#f1f5f9">' + esc(app.license) + '</b>LICENSE</div>' +
+      '<div><b style="color:#f1f5f9">' + esc(app.sourceName) + '</b>SOURCE</div>' +
+      '<div><b style="color:#f1f5f9">' + esc(app.latestVersion) + '</b>LATEST</div></div>' +
+      (alsoIn.length ? '<div class="small muted" style="text-align:center;margin-top:6px">Also in: ' + esc(alsoIn.join(', ')) + '</div>' : '') +
+      '<div class="card" style="margin-top:14px"><div style="font-weight:850">About this app</div>' +
+      '<div class="desc" style="margin-top:4px">' + esc(app.description) + '</div></div>' +
+      '<div class="card" style="margin-top:12px"><div style="font-weight:850">Latest release</div>' +
+      '<div style="font-size:13.5px;margin-top:4px;line-height:1.5">' + esc(app.latestNote) + '</div>' +
+      '<div style="font-size:13px;margin-top:8px"><a class="srclink" href="' + app.releasesUrl + '" target="_blank" rel="noopener">Releases &amp; changelog &rsaquo;</a></div>' +
+      '<div style="font-size:13px;margin-top:4px"><a class="srclink" href="' + app.sourceUrl + '" target="_blank" rel="noopener">Source code &rsaquo;</a>' +
+      ' &nbsp;&middot;&nbsp; <a class="srclink" href="' + app.siteUrl + '" target="_blank" rel="noopener">Official site &rsaquo;</a></div></div>';
+    show('detail');
+    window.scrollTo(0, 0);
+  }
   function showDetail(id) {
     var app = C.apps.filter(function (a) { return a.id === id; })[0];
     if (!app) return;
+    if (isExt(app)) { showDetailExt(app); return; }
     var alsoIn = app.categories.filter(function (c) { return c !== app.primaryCategory; });
     var hist = app.history.map(function (h) {
       return '<div class="hist"><b>v' + h.version + '</b> <span class="muted">&middot; ' + fmtDate(h.date) + '</span>' +
@@ -366,6 +433,10 @@
   document.getElementById('catChips').addEventListener('click', function (e) {
     var c = e.target.getAttribute('data-cat'); if (!c) return;
     activeCat = c; renderHome();
+  });
+  document.getElementById('originChips').addEventListener('click', function (e) {
+    var o = e.target.getAttribute('data-origin'); if (!o) return;
+    activeOrigin = o; renderHome();
   });
   try {
     document.getElementById('dateline').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });

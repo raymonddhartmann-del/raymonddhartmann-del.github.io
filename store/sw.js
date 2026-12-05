@@ -1,5 +1,9 @@
-const CACHE = 'store-v2';
+const CACHE = 'store-v3';
 const SHELL = ['./', './index.html', './catalog.js', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
+/* External app icons (icons-ext/*.png) are deliberately NOT in SHELL:
+   addAll would fail the whole install if an icon upload is pending.
+   They are same-origin, so the fetch handler below runtime-caches them
+   on first successful load. */
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
