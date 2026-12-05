@@ -150,7 +150,9 @@ APPS = [
             "healer, and Ash the fire mage. Every fight plays out in a Fire Emblem-style side-view "
             "battle scene with humanoid sprites, weapon names and HP bars (scenes can be toggled "
             "off), the weapon triangle and a full forecast decide each combat before you commit, "
-            "and the Black Knight carries one Eclipse strike per chapter. Free Battle mode still "
+            "and the Black Knight carries one Eclipse strike per chapter. The v4 overhaul gives it "
+            "a modern HD look — cel-shaded, gradient-lit sprites and terrain, per-chapter mood "
+            "lighting, glassy menus, typewriter dialogue and letterboxed battle scenes. Free Battle mode still "
             "offers any map standalone with best-turns saved. A private household game, made for "
             "the phone."
         ),
