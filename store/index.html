@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hartmann Apps</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="icon-192-v2.png" type="image/png">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #0f172a; color: #f1f5f9; font-family: system-ui, sans-serif; min-height: 100vh; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+  .kicker { font-size: 11px; font-weight: 700; letter-spacing: .09em; color: #94a3b8; text-transform: uppercase; }
+  h1 { font-size: 30px; margin: 3px 0 0; font-weight: 800; }
+  h2 { font-size: 18px; margin: 22px 0 8px; font-weight: 800; }
+  .muted { color: #94a3b8; }
+  .small { font-size: 12.5px; }
+  #search { width: 100%; margin-top: 14px; padding: 11px 14px; border-radius: 999px; border: 1px solid #334155;
+            background: #1e293b; color: #f1f5f9; font-size: 14px; outline: none; }
+  #search:focus { border-color: #38bdf8; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; color: #e2e8f0;
+          font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .chip.on { background: #38bdf8; color: #082f49; border-color: transparent; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 14px; }
+  .featured { margin-top: 16px; background: linear-gradient(135deg, #1e293b, #0c4a6e); border: 1px solid #0369a1; border-radius: 18px; padding: 16px; cursor: pointer; }
+  .row { display: flex; gap: 12px; align-items: center; background: #1e293b; border: 1px solid #334155;
+         border-radius: 16px; padding: 11px; margin-top: 9px; cursor: pointer; }
+  .row img, .featured img { border-radius: 14px; display: block; }
+  .btn { border: none; border-radius: 999px; padding: 8px 15px; font-weight: 800; font-size: 12px;
+         letter-spacing: .04em; background: #334155; color: #e2e8f0; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn.open { background: #38bdf8; color: #082f49; }
+  .btn.big { padding: 12px 22px; font-size: 14px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #0f172a; border: 1px solid #475569;
+         color: #bae6fd; font-size: 10.5px; font-weight: 700; margin: 4px 4px 0 0; letter-spacing: .03em; }
+  .catrow { display: flex; gap: 12px; align-items: center; background: #1e293b; border: 1px solid #334155;
+            border-radius: 16px; padding: 13px; margin-top: 9px; cursor: pointer; }
+  .hist { border-top: 1px solid #334155; padding: 10px 0; }
+  .hist:first-of-type { border-top: none; }
+  .nav { display: flex; gap: 8px; margin-top: 26px; }
+  .nav button { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid #334155; background: #1e293b;
+                color: #e2e8f0; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .nav button.on { background: #38bdf8; color: #082f49; border-color: transparent; }
+  .back { color: #38bdf8; font-weight: 700; font-size: 13.5px; cursor: pointer; background: none; border: none; padding: 0; }
+  #storeInstall { display: none; margin-top: 14px; }
+  .desc { font-size: 14px; line-height: 1.55; }
+  .inforow { display: flex; justify-content: space-around; text-align: center; margin-top: 14px; }
+  .inforow b { font-size: 13.5px; display: block; }
+  .empty { text-align: center; padding: 28px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="view-home">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <div>
+        <div class="kicker" id="dateline">Hartmann Household</div>
+        <h1>Hartmann Apps</h1>
+      </div>
+      <img src="icon-512-v2.png" alt="" style="width:46px;height:46px;border-radius:12px">
+    </div>
+    <button class="btn open big" id="storeInstall">Install Hartmann Apps</button>
+    <div class="card small muted" id="storeInstallHelp" style="display:none;margin-top:14px">
+      To install this store: in Chrome tap <b style="color:#f1f5f9">&#8942; &rarr; Install app</b>.
+      On iPhone: <b style="color:#f1f5f9">Share &rarr; Add to Home Screen</b>.
+    </div>
+    <input id="search" type="search" placeholder="Search house apps" autocomplete="off">
+    <div class="chips" id="catChips"></div>
+    <div id="featured"></div>
+    <h2>Your Apps</h2>
+    <div id="appList"></div>
+    <div class="empty muted" id="noResults" style="display:none">No apps match that search.</div>
+  </div>
+
+  <div id="view-cats" style="display:none">
+    <h1 style="font-size:26px">Categories</h1>
+    <div class="muted small" style="margin-top:3px">Browse the house apps by what they're for. Apps can live in more than one category.</div>
+    <div id="catList"></div>
+  </div>
+
+  <div id="view-cat" style="display:none">
+    <button class="back" id="catBack">&lsaquo; Categories</button>
+    <h1 style="font-size:26px" id="catTitle"></h1>
+    <div class="muted small" id="catBlurb" style="margin-top:3px"></div>
+    <div id="catApps"></div>
+  </div>
+
+  <div id="view-detail" style="display:none">
+    <button class="back" id="detailBack">&lsaquo; Hartmann Apps</button>
+    <div id="detailBody"></div>
+  </div>
+
+  <div class="nav">
+    <button id="navHome">Today</button>
+    <button id="navCats">Categories</button>
+  </div>
+  <div class="muted small" style="text-align:center;margin-top:14px">Versions &amp; history come straight from the household Version Log.</div>
+</div>
+
+<script src="catalog.js"></script>
+<script>
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+
+  /* --- Store's own install prompt --- */
+  var storePrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); storePrompt = e;
+    document.getElementById('storeInstall').style.display = 'inline-block';
+  });
+  window.addEventListener('appinstalled', function () {
+    document.getElementById('storeInstall').style.display = 'none';
+    document.getElementById('storeInstallHelp').style.display = 'none';
+  });
+  document.getElementById('storeInstall').addEventListener('click', function () {
+    if (!storePrompt) return;
+    storePrompt.prompt();
+    storePrompt.userChoice.then(function () { storePrompt = null; document.getElementById('storeInstall').style.display = 'none'; });
+  });
+  setTimeout(function () {
+    if (!storePrompt && !window.matchMedia('(display-mode: standalone)').matches) {
+      document.getElementById('storeInstallHelp').style.display = 'block';
+    }
+  }, 2500);
+
+  /* --- Catalog rendering --- */
+  var C = window.CATALOG;
+  var activeCat = 'All';
+  var query = '';
+
+  function fmtDate(iso) {
+    var p = iso.split('-'); if (p.length !== 3) return iso;
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return months[parseInt(p[1], 10) - 1] + ' ' + parseInt(p[2], 10) + ', ' + p[0];
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function tagsHtml(app) {
+    return app.categories.map(function (c) { return '<span class="tag">' + esc(c.toUpperCase()) + '</span>'; }).join('');
+  }
+  function rowHtml(app) {
+    return '<div class="row" data-app="' + app.id + '">' +
+      '<img src="' + app.icon + '" alt="" style="width:52px;height:52px">' +
+      '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:15px">' + esc(app.name) + '</div>' +
+      '<div class="muted" style="font-size:12.5px">' + esc(app.tagline) + '</div>' +
+      '<div class="muted" style="font-size:11.5px">v' + app.latest.version + ' &middot; ' + fmtDate(app.latest.date) + '</div>' +
+      '<div>' + tagsHtml(app) + '</div></div>' +
+      '<span style="display:flex;flex-direction:column;gap:6px">' +
+      '<a class="btn open" href="' + app.folder + '" data-stop>OPEN</a>' +
+      '<a class="btn" href="' + app.installUrl + '" data-stop>GET</a></span></div>';
+  }
+  function matches(app) {
+    var inCat = activeCat === 'All' || app.categories.indexOf(activeCat) !== -1;
+    if (!inCat) return false;
+    if (!query) return true;
+    var hay = (app.name + ' ' + app.tagline + ' ' + app.categories.join(' ') + ' ' + app.description).toLowerCase();
+    return hay.indexOf(query) !== -1;
+  }
+  function renderHome() {
+    var chips = ['All'].concat(C.categories.map(function (c) { return c.name; }));
+    document.getElementById('catChips').innerHTML = chips.map(function (c) {
+      return '<span class="chip' + (c === activeCat ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</span>';
+    }).join('');
+    var sorted = C.apps.slice().sort(function (a, b) {
+      if (a.latest.date !== b.latest.date) return a.latest.date < b.latest.date ? 1 : -1;
+      return b.latest.version - a.latest.version;
+    });
+    var f = sorted[0];
+    document.getElementById('featured').innerHTML =
+      '<div class="featured" data-app="' + f.id + '">' +
+      '<div class="kicker" style="color:#7dd3fc">Featured &middot; Updated ' + fmtDate(f.latest.date) + '</div>' +
+      '<div style="display:flex;gap:12px;align-items:center;margin-top:8px">' +
+      '<img src="' + f.icon + '" alt="" style="width:58px;height:58px">' +
+      '<div><div style="font-size:20px;font-weight:850">' + esc(f.name) + '</div>' +
+      '<div style="font-size:13px;opacity:.92">' + esc(f.tagline) + '</div>' +
+      '<div style="font-size:12px;opacity:.85;margin-top:2px">What&rsquo;s new in v' + f.latest.version + ': ' + esc(f.latest.changes.split(':')[0].slice(0, 90)) + '</div></div></div></div>';
+    var list = C.apps.filter(matches);
+    document.getElementById('appList').innerHTML = list.map(rowHtml).join('');
+    document.getElementById('noResults').style.display = list.length ? 'none' : 'block';
+    bindRows();
+  }
+  function renderCats() {
+    document.getElementById('catList').innerHTML = C.categories.map(function (c) {
+      var apps = C.apps.filter(function (a) { return a.categories.indexOf(c.name) !== -1; });
+      var icons = apps.map(function (a) { return '<img src="' + a.icon + '" alt="" style="width:30px;height:30px;border-radius:8px">'; }).join(' ');
+      return '<div class="catrow" data-cat="' + esc(c.name) + '"><div style="flex:1">' +
+        '<div style="font-weight:800;font-size:15.5px">' + esc(c.name) + '</div>' +
+        '<div class="muted" style="font-size:12.5px">' + esc(c.blurb) + '</div>' +
+        '<div style="margin-top:7px;display:flex;gap:5px">' + icons + '</div></div>' +
+        '<div class="muted" style="font-weight:700;font-size:13px">' + apps.length + (apps.length === 1 ? ' app' : ' apps') + ' &rsaquo;</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#catList [data-cat]'), function (el) {
+      el.addEventListener('click', function () { showCat(el.getAttribute('data-cat')); });
+    });
+  }
+  function showCat(name) {
+    var c = C.categories.filter(function (x) { return x.name === name; })[0];
+    if (!c) return;
+    document.getElementById('catTitle').textContent = c.name;
+    document.getElementById('catBlurb').textContent = c.blurb;
+    document.getElementById('catApps').innerHTML = C.apps.filter(function (a) {
+      return a.categories.indexOf(name) !== -1;
+    }).map(function (a) {
+      var extra = a.primaryCategory === name ? 'Primary category: ' + name : 'Also in: ' + a.categories.filter(function (x) { return x !== name; }).join(', ');
+      return rowHtml(a).replace('</div><span style="display:flex', '<div class="muted" style="font-size:11.5px">' + esc(extra) + '</div></div><span style="display:flex');
+    }).join('');
+    show('cat'); bindRows();
+  }
+  function showDetail(id) {
+    var app = C.apps.filter(function (a) { return a.id === id; })[0];
+    if (!app) return;
+    var alsoIn = app.categories.filter(function (c) { return c !== app.primaryCategory; });
+    var hist = app.history.map(function (h) {
+      return '<div class="hist"><b>v' + h.version + '</b> <span class="muted">&middot; ' + fmtDate(h.date) + '</span>' +
+        '<div style="font-size:12.5px;margin-top:2px">' + esc(h.changes) + '</div></div>';
+    }).join('');
+    document.getElementById('detailBody').innerHTML =
+      '<div style="display:flex;gap:12px;margin-top:14px;align-items:center">' +
+      '<img src="' + app.icon + '" alt="" style="width:74px;height:74px;border-radius:18px">' +
+      '<div style="flex:1"><div style="font-size:21px;font-weight:850;line-height:1.15">' + esc(app.name) + '</div>' +
+      '<div class="muted" style="font-size:13px">' + esc(app.tagline) + '</div></div></div>' +
+      '<div style="display:flex;gap:8px;margin-top:14px">' +
+      '<a class="btn open big" href="' + app.folder + '" style="flex:1;text-align:center">OPEN</a>' +
+      '<a class="btn big" href="' + app.installUrl + '" style="flex:1;text-align:center">GET / INSTALL</a></div>' +
+      '<div class="inforow muted"><div><b style="color:#f1f5f9">v' + app.latest.version + '</b>VERSION</div>' +
+      '<div><b style="color:#f1f5f9">' + esc(app.primaryCategory) + '</b>CATEGORY</div>' +
+      '<div><b style="color:#f1f5f9">' + esc(app.audience) + '</b>FOR</div></div>' +
+      (alsoIn.length ? '<div class="small muted" style="text-align:center;margin-top:6px">Also in: ' + esc(alsoIn.join(', ')) + '</div>' : '') +
+      '<div class="card" style="margin-top:14px"><div style="font-weight:850">What&rsquo;s New in v' + app.latest.version + '</div>' +
+      '<div style="font-size:13.5px;margin-top:4px;line-height:1.5">' + esc(app.latest.changes) + '</div></div>' +
+      '<div class="card" style="margin-top:12px"><div style="font-weight:850">About this app</div>' +
+      '<div class="desc" style="margin-top:4px">' + esc(app.description) + '</div></div>' +
+      '<div class="card" style="margin-top:12px"><div style="font-weight:850">Version History</div>' + hist +
+      '<div class="muted" style="font-size:12px;margin-top:8px">' + esc(app.logNote) + '</div></div>';
+    show('detail');
+    window.scrollTo(0, 0);
+  }
+  function bindRows() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-app]'), function (el) {
+      el.addEventListener('click', function (e) {
+        if (e.target.closest('[data-stop]')) return;
+        showDetail(el.getAttribute('data-app'));
+      });
+    });
+  }
+  function show(view) {
+    ['home', 'cats', 'cat', 'detail'].forEach(function (v) {
+      document.getElementById('view-' + v).style.display = v === view ? 'block' : 'none';
+    });
+    document.getElementById('navHome').classList.toggle('on', view === 'home');
+    document.getElementById('navCats').classList.toggle('on', view === 'cats' || view === 'cat');
+  }
+  document.getElementById('navHome').addEventListener('click', function () { show('home'); });
+  document.getElementById('navCats').addEventListener('click', function () { show('cats'); });
+  document.getElementById('catBack').addEventListener('click', function () { show('cats'); });
+  document.getElementById('detailBack').addEventListener('click', function () { show('home'); });
+  document.getElementById('search').addEventListener('input', function (e) { query = e.target.value.trim().toLowerCase(); renderHome(); });
+  document.getElementById('catChips').addEventListener('click', function (e) {
+    var c = e.target.getAttribute('data-cat'); if (!c) return;
+    activeCat = c; renderHome();
+  });
+  try {
+    document.getElementById('dateline').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  } catch (e) {}
+  renderHome(); renderCats(); show('home');
+</script>
+</body>
+</html>

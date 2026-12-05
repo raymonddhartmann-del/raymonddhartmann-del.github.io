@@ -1,0 +1,345 @@
+{
+ "generatedFrom": "apps-script/VERSIONS.md",
+ "categories": [
+  {
+   "name": "Lifestyle",
+   "blurb": "Running the house, day to day"
+  },
+  {
+   "name": "Metrics",
+   "blurb": "Charts, trackers & the numbers that matter"
+  },
+  {
+   "name": "Food & Grocery",
+   "blurb": "Meals, shopping & nutrition"
+  },
+  {
+   "name": "Money",
+   "blurb": "Bills, statements & net worth"
+  },
+  {
+   "name": "Agents",
+   "blurb": "Talk to Drago, Bubba & Gemini Spark"
+  }
+ ],
+ "apps": [
+  {
+   "id": "dashboard",
+   "name": "Household Dashboard",
+   "shortName": "Dashboard",
+   "tagline": "The whole house at a glance",
+   "folder": "../dashboard/",
+   "installUrl": "../dashboard/?install=1",
+   "icon": "../dashboard/icon-512-v2.png",
+   "primaryCategory": "Metrics",
+   "categories": [
+    "Metrics",
+    "Lifestyle",
+    "Money"
+   ],
+   "audience": "Ray + Megan",
+   "logNote": "The version log starts at v66 (Dec 3, 2026) — earlier releases predate the log.",
+   "description": "One dashboard for the whole Hartmann house, in six tabs. Energy follows both Teslas — Tessy (2023 Model Y) and Tessica (2022 Model Y) — with live battery, charging state and climate scenes, home-versus-road charging history and cost, plus solar production, grid usage and EV charging panels fed automatically by the household's GitHub fetchers. Finance tracks net worth, assets and liabilities, cashback rewards and the savings goal from the statement-backed workbook — no bank logins, ever. Health shows each family member's calories and nutrients, fitness data from watch and scale, and — on Ray's view — the Kidney Stone Risk Index, a daily 0–100 score built from his urologist's own targets for oxalate, fluid, citrate, sodium and phosphate. Grocery shows what's still to buy and what the week cost, Jobs tracks Ray's applications, and Agents shows what Drago, Bubba and Gemini Spark ran that day, complete with a full version log of every household app.",
+   "history": [
+    {
+     "version": 90,
+     "date": "2026-12-05",
+     "changes": "Backend prep for the workbook cleanup (Ray via main chat): in Code.gs, all four dashSheet lookups (getEnergyData, getGroceryData, getExpensesData, getFitnessData) now try the new tab name first with fallback — ss.getSheetByName('App Data')"
+    },
+    {
+     "version": 89,
+     "date": "2026-12-05",
+     "changes": "Old EV Charging Model Y panel REMOVED (Ray, Dec 5: the combined scene replaces it — v88 had added it alongside by misunderstanding). The 30-line panel block (640x250 SVG, myg4) is deleted from the EV Charging section; the section now opens directly with the Cybertruck + Aptera combined scene, followed by the usual charging panels. The now-unused .ev-flow CSS remains in place (harmless). Transfer: regex Find & Replace deletion + tag bump in the editor; export audit 0-diff, node --check passed. Verified live: v89 tag; Model Y panel gone; combined scene leads the section; Home vs Road / Cost per Week / Energy per Day / Heat Map panels intact; Cars and Health normal."
+    },
+    {
+     "version": 88,
+     "date": "2026-12-05",
+     "changes": "EV Charging scenes (Ray, Dec 5): (1) the EV Charging panel's Model Y scene — car unchanged — loses its three traveling dots; the cable now carries the same dashed neon-green flow with a soft green under-glow as the car scenes (.ev-flow). (2) NEW combined scene panel directly below it: stainless Cybertruck (C1 Stainless, proportions measured from Ray's photo, tonneau bed, dashed neon cable charge) beside a Lunar Silver Aptera (A1) turned to face the truck, solar-charged — dark photovoltaic panels over canopy/hood/tail deck, sun with rotating rays and dashed amber beams, no plug. Both designs iterated through nine in-chat render rounds and approved by Ray before building. Transfer: five surgical Find & Replace edits in the editor (CSS, cable, dot deletion, 60-line scene insert, tag) — export audit 0-diff on first pass, node --check passed on the exported files. Verified live: v88 tag; Model Y cable flowing dashed with no dots; combined scene renders as designed; Cars section and Health tab normal."
+    },
+    {
+     "version": 87,
+     "date": "2026-12-04",
+     "changes": "Chart styling + car paint (all picked by Ray from in-chat renders, Dec 4): a Chart87 restyle engine wraps every chart — Render 1 Gradient Bars for plain bar charts (vertical gradient in the tab color, dashed light gridlines, no chart border); Render 4 Combo Done Right for bar+average/guide charts (single bar series quiets to grey-blue gradient, trend line bold with white-ringed points, dashed guide untouched; nutrition meal-type stacks keep their colors, gradient-ized, since the colors are the legend); Render 3 Smooth Area Line for pure line charts (smooth curve, gradient wash underneath, ringed points); Render 7 Donut Deluxe for donuts/pies (thicker ring, white segment gaps, hover pop) with centered headline numbers — Assets total ($370,837, 'ASSETS'), Rewards earned ($9,679), Jobs status total (106, 'ROLES'), Agents jobs total ('JOBS'). Car paint on the EXISTING scenes only (same friendly faces, treaded tires, Tesla T): Tessy = T1 Showroom Gloss (metallic blue body gradient + glass sheen), Tessica = W2 Glacier Silver (liquid-metal silver gradient, icy glass); charging scene's cable gains the G1 Neon Night treatment — a dashed neon-green line flowing over the grey cable with a soft green under-glow (Ray: dashed, not dotted). Code.gs unchanged. Transfer: chunk relay (125-line halves) with tail checks; the pre-deploy export audit caught 7 transcription mutations (16 watermark URLs in thumbnail form incl. one mistyped Drive ID with a doubled segment, a duplicated CSS line, a harmonized 'From grid' label, a missing closing brace on the spending-pie options, if (keys.length) for if (explorerChart), and the Jobs fit chart reading workTypeCounts) — all fixed via anchored Find & Replace, re-audit 0-diff, node --check passed on the exported script before deploy. Verified live: v87 tag, both cars in new paint (asleep, 72%/69%), gradient bars + dashed gridlines, smooth wash lines, all three center-number donuts, Energy Flow labels read 'From solar / From grid'. Not yet observed live: the dashed neon charging flow — both cars were asleep at verify; it shows the first time a car charges."
+    },
+    {
+     "version": 86,
+     "date": "2026-12-04",
+     "changes": "Nav redesign (Ray's pick: design D with E's shimmer): the tab toggle is now six raised cards — icon over label, square corners, colored top border in each tab's color — wrapping to two rows of three on phones, no side scrolling; the active card fills with an animated shimmer gradient in the tab's color. Square corners everywhere: app frame, panels, KPI cards, section titles/blocks, segmented bars, loading box and agent cards; the frame's solid border is now an animated shimmer ring in the active tab's color. Background prefetch: after the first tab loads, the other five load staggered in the background, so tab switches are near-instant (verified live — no loading screen on any first visit after the first tab). Loading progress bar snaps to 100% just before content renders. Phone fix: the Jobs status bar and Agents filter bar wrap on narrow screens (wrap-mid) instead of squeezing. Tesla climate from last-known data: when a car is asleep, climate state now comes from its last check-in that had climate data (Code.gs climSrc/climateStale) — the car panel gains a 'Climate · Cooling/Heating · last known' pill and the bullet reads 'Climate was cooling/heating at her last check-in'; no climate readings exist in the sheet yet, so this lights up after the first poll that catches a car awake with climate on and then asleep. Trends averages investigation: controlled post-deploy test — Ray's Calories/Sodium/Sugar/Fluid averages on first load vs after a Megan→Ray round-trip matched exactly (1,976 kcal, 1,972 mg, 94 g, 102 fl oz across 7 days), so there is no re-render bug; the difference Ray saw at the v77 check was Dec 4's numbers still changing while he was logging that day's meals. Transfer note: the first transfer attempt saved condensed reconstructions (discarded, never deployed; live v85 untouched) and the redo relay initially dropped Code.gs's final line (the file's last line has no trailing newline, so wc undercounted it) — caught by the export audit, fixed, audit 0-diff both files before deploy."
+    },
+    {
+     "version": 85,
+     "date": "2026-12-04",
+     "changes": "Two phone fixes from Ray's screenshots: (1) the Kidney Stone Monitoring selector clipped its long labels ('Phosphate', 'Citric Acid') in a single row on mobile — it now uses the wrapping slanted-segment bar (segwrap + slant, same as the Nutrient Explorer), rendering 3 + 2 rows with all labels legible; verified live including Phosphate/Sugar clicks refreshing the table and unit header. (2) The 'Fitness device data is Ray's…' caption between the Health person bar and the Today/Trends bar is removed — the two bars now sit directly on top of each other."
+    },
+    {
+     "version": 84,
+     "date": "2026-12-04",
+     "changes": "Loading progress bar (Ray's request, both places): a thin blue-gradient progress bar now sits under the 'Retrieving data…' caption in every loading box (initial static box + per-tab boxes via loaderHtml/LD_PROG), easing toward 90% over ~7s while data loads — all existing loading animations (per-tab scenes, bouncing dots, icon ticker) untouched. The PWA launcher splashes got the matching treatment the same evening (fill over the 1.8s forward window, launcher v11). Verified live: bar caught mid-fill (~45–50%) on first load and (~30%) on the Grocery tab load; data rendered normally on both."
+    },
+    {
+     "version": 83,
+     "date": "2026-12-04",
+     "changes": "Fix for v82: the Risk Index note's font-family no longer quotes the font name (Georgia,serif), so the page script parses and the app loads again. Verified live end-to-end after deploy: app loads; Jobs bars filter on click (Megan 37 active; Applied filters to 20 applied); Health bars, Trends view, Nutrient Explorer slanted segments and Kidney selector render; formula note shows under the Risk Index chart; Megan's view gates to Nutrition-only as designed; Agents bar renders; Version Log panel is solid white. Process change from this incident: extracting the script and running node --check is now a mandatory pre-deploy gate (AGENTS.md)."
+    },
+    {
+     "version": 82,
+     "date": "2026-12-04",
+     "changes": "Segmented filter bars (diagonal-cut segments, full page width) replace the pill filters: Jobs — person bar (Ray"
+    },
+    {
+     "version": 81,
+     "date": "2026-12-04",
+     "changes": "Driving scene gains the climate tint: the driving branch now includes the climGrad gradient in its defs and the climTint windshield overlay (blue cooling / orange heating), matching the charging scene's treatment from v80. The climate bullet already showed while driving; only the glass was missing. Ray asked whether the climate animation covered driving and approved adding it."
+    },
+    {
+     "version": 80,
+     "date": "2026-12-04",
+     "changes": "Climate-control car scenes (Ray's idea, previewed and approved): the Tesla fetcher now captures climate_state (commit a424803) into new Tesla tab columns (Climate On / Inside / Outside / Set temps), Code.gs derives climateOn + mode (setpoint vs cabin temp, season as tiebreaker) and passes cabin/set temps in °F; a parked car with climate running gets the new scene — blue cooling windshield (light sweep, frost sparkles, cold wisps) or orange heating windshield (defroster arcs, warm glow, roof heat shimmer) — plus a 'Climate · Cooling/Heating' pill and a climate bullet; a charging car with climate on gets the tinted windshield over the charging scene. NOTE: not yet seen live — Tesla polling is down (refresh-token rotation outage) until Ray re-grants; scenes verified via the approved preview + code audit."
+    },
+    {
+     "version": 79,
+     "date": "2026-12-04",
+     "changes": "Bug fix + Oxalate labels: on stacked bar charts the 7-day avg line was stacking on top of the Daily guide line (Sodium chart drew it at ~3,900 instead of ~1,900) — avgDs/avgDs2 now use stack 'avg7' and guideDs stack 'guide', so each line draws at face value. Oxalate chart: the v78 line swap is reverted (7-day avg and 'Unbound oxalate' lines both back) and each bar now carries a label above it with that day's theoretically unbound oxalate (e.g. '0 mg unbound'), drawn by a small chart plugin (shown when ≤31 days are displayed), with a one-line note under the chart defining it."
+    },
+    {
+     "version": 78,
+     "date": "2026-12-04",
+     "changes": "Risk Index polish (Ray's requests): formula Note added above the Risk Index insights strip (five components, point weights, unbound = max(0, oxalate − 0.6 × calcium) per sitting, partial-day and dashed-line rules); risk bands darkened to mid-tones (0.16/0.18/0.16 opacity); the line segment into today's point is dashed while the day is in progress (only when the last point is today). Oxalate chart: the 7-day average line is replaced by the 'Theoretically unbound' line (same per-sitting calcium/oxalate series)."
+    },
+    {
+     "version": 77,
+     "date": "2026-12-04",
+     "changes": "Kidney Stone Risk Index (Health, Ray view only): new backend computation in getNutrition_ — per-occasion calcium binding (unbound oxalate = max(0, oxalate − 0.6 × calcium) per meal sitting, summed daily) plus a 0–100 daily risk index from Nov 30, 2026 only (Nov 28–29 excluded, fluid under-logged) scoring unbound oxalate 35, fluid 25, citrate 15, sodium 15, phosphate 10 against Ray's guides. New full-width f15 line chart with green/amber/red risk bands, 7-day average line, hollow markers on partial-logging days (<1,200 kcal), and an insights strip naming the day's index, band, top driver in plain words, unbound oxalate and partial-logging warnings. Oxalate chart gains an 'Unbound oxalate' series. Verified live: Nov 30 = 10.9, Dec 1 = 13.6, Dec 2 = 12.3, Dec 3 = 11.5, Dec 4 = 26.1 (partial, hollow)."
+    },
+    {
+     "version": 76,
+     "date": "2026-12-04",
+     "changes": "Desktop layout for three tabs: Health Today — heart monitor card spans full width, Daily Calories beside Macronutrients, meal cards in a left column with Fluid and Today's Nutrients in a right column (≥1100px only); Agents Overview — agent cards stacked in a left rail, Jobs by Agent stacked above Active vs. Inactive on the right; Finance — Asset Composition beside Assets vs Liabilities, Savings Goal beside Retirement Accounts Over Time, Cashback by Quarter beside Lifetime Earned by Source."
+    },
+    {
+     "version": 75,
+     "date": "2026-12-04",
+     "changes": "Energy layout: battery level + battery health mini charts embedded in each car tile (standalone Battery Level and Battery Health panels removed); Charging — Home vs Road moved into the EV Charging section, sharing a row with EV Charging Cost per Week; EV Charging Energy per Day widened to full width; Production & Usage section moved below EV Charging; wheel rims removed from the car scenes — plain treaded tires in every state, driving scene keeps its animated front tread."
+    },
+    {
+     "version": 74,
+     "date": "2026-12-04",
+     "changes": "Cars layout (Ray's request from his desktop screenshot): the two Tesla panels in 'The Cars' section now sit side by side in the two-column panel grid on wide screens (stacking again under 820px) instead of full-width rows — carPanelHtml drops its panel-wide span and teslaSectionHtml wraps the panels in .panel-grid. Car artwork capped at 400px wide and centered (.sec-cars .panel-body svg) so the scenes no longer dwarf the rest of the Energy tab. Version tag bumped to v74."
+    },
+    {
+     "version": 73,
+     "date": "2026-12-04",
+     "changes": "Fix (Ray reported): the Grocery List panel rendered with a transparent container — the desktop section-block CSS strips panel backgrounds, and the .sec-g-list section (new in v71) never got the scoped override that v70 added for Scripts and Cars. Added .sec-g-list rules restoring the solid white panel background + shadow, with a light green header gradient matching the Grocery theme. Version tag bumped to v73."
+    },
+    {
+     "version": 72,
+     "date": "2026-12-04",
+     "changes": "Grocery List panel simplified at Ray's request: Meal Ingredients panel removed; already-ordered Household Additions no longer shown (only the 21 still-waiting items). Version tags added to all loading screens (initial + per-tab): 'v72 Released 12/4/26', bottom right. Agents tab: new App Version Log scrollable table (this log)."
+    },
+    {
+     "version": 71,
+     "date": "2026-12-04",
+     "changes": "Grocery tab gains a Grocery List section at the very top (above Spending), rendered live from the Grocery Order Config 'Grocery List' tab: 'Household Additions — Ray & Megan' panel (all items; ordered dimmed with green ✓ ordered <date> tags) and 'Meal Ingredients — Week of <newest week>' panel for the newest week group only. Backend: getGroceryData parses the sheet's two sections into groceryList {household, weeklyWeek, weekly}."
+    },
+    {
+     "version": 70,
+     "date": "2026-12-03",
+     "changes": "Expenses tab renamed Finance (nav label + 'Household Finance Dashboard' title; internal key unchanged). Solid panel backgrounds restored for the Agents Scripts table and Energy Cars panels (section-block CSS was stripping them). Agent avatar cards at the top of the Agents Overview (Drago = Dragonite, Bubba = Keeshond, Gemini Spark = Pikachu; animated at work when active that day, sleeping otherwise). ALL tables capped at ~5 rows (220px) with vertical scroll and sticky headers. Grocery: Weekly Bill merges multi-order weeks in the backend (week of 2026-11-29 = one $193.93 bar); 'Nutrition per Day' section removed; Cost per Day is Dinner-dataset only."
+    },
+    {
+     "version": 69,
+     "date": "2026-12-03",
+     "changes": "Sleeping/offline Teslas now show last known data instead of blanks: the dashboard falls back to each car's newest snapshot row that has a battery reading for battery %, charge limit, range and odometer, adds a 'Last known battery at NN% — charge limit NN%' bullet and a closing 'Readings from her last check-in, <date time>' bullet. (Tessica has never been caught online since monitoring began, so she still shows no reading.)"
+    },
+    {
+     "version": 68,
+     "date": "2026-12-03",
+     "changes": "Per-tab loading animations on all six tabs, each with a 'Retrieving data' caption and bouncing dots: Energy — silver Roadster barrel-rolling over the parked cars off a ramp; Grocery — cart rolling while an apple, milk carton and carrot drop in; Finance — piggy bank wiggling as gold $ coins drop in; Health — water glass filling with rising bubbles, draining, refilling; Jobs — envelope swooping into a mailbox, red flag pops up; Agents — three mini robot heads bobbing in sequence with blinking antenna lights."
+    },
+    {
+     "version": 67,
+     "date": "2026-12-03",
+     "changes": "Agents tab: GitHub Actions usage chart ('GitHub Actions Usage — Est. Minutes per Day', stacked bars, last 30 days, Energy fetch vs Tesla poll) placed above the Scripts table, fed by a new 'GitHub Usage' tab in the Agent Jobs workbook that the daily watchdog fills (per-day runs + estimated minutes per workflow). Scripts section: Tesla row gains the cost label 'Cost per poll: 3–5 data requests ≈ $0.006–$0.010 at Tesla's $0.002/request data rate — covered by the $10 monthly credit.'"
+    },
+    {
+     "version": 66,
+     "date": "2026-12-03",
+     "changes": "Energy tab: new 'The Cars' section at the very top. Per-car panels for Tessy (2023) and Tessica (2022) with front-on Model Y scenes by state (asleep = blindfold + Zs; charging = energy flowing into the charge port; parked = glancing eyes; driving = surging toward viewer), battery rings green for both cars, insight bullets instead of stat cards. New charts: 'Battery Level — Daily Snapshots (%)' (last reading per day, 14 days) and 'Charging — Home vs Road by Month (kWh)'. Backend reads the Energy workbook's Tesla + Tesla Charging tabs."
+    }
+   ],
+   "latest": {
+    "version": 90,
+    "date": "2026-12-05",
+    "changes": "Backend prep for the workbook cleanup (Ray via main chat): in Code.gs, all four dashSheet lookups (getEnergyData, getGroceryData, getExpensesData, getFitnessData) now try the new tab name first with fallback — ss.getSheetByName('App Data')"
+   }
+  },
+  {
+   "id": "scanner",
+   "name": "Scanner",
+   "shortName": "Scanner",
+   "tagline": "Photograph it — Gemini logs it",
+   "folder": "../scanner/",
+   "installUrl": "../scanner/?install=1",
+   "icon": "../scanner/icon-512-v2.png",
+   "primaryCategory": "Metrics",
+   "categories": [
+    "Metrics",
+    "Food & Grocery",
+    "Money"
+   ],
+   "audience": "Ray + Megan",
+   "logNote": "The version log starts at v28 (Dec 3, 2026) — earlier releases predate the log.",
+   "description": "The front door for household data. Point the camera at a meal, a grocery item, a bill or a bank statement and Gemini reads the photo, fills in the form, and files it where it belongs — meals into the nutrition log with calories, protein, sodium, oxalate, phosphate and citric acid worked out per dish; bills and statements into the finance workbook, with statement pages assembled into a single archival PDF in Drive. When Ray or the whole family is selected, every meal item gets a kidney-target badge that warns before a dish pushes sodium, oxalate or phosphate toward his daily ceilings. Usual-meals chips re-log the combinations the family actually eats in one tap, drink quick-adds cover water, coffee, juice and milk, and up to three drafts can wait on the phone until there's time to finish them. Everything the Scanner logs is what the Dashboard charts the next morning.",
+   "history": [
+    {
+     "version": 34,
+     "date": "2026-12-05",
+     "changes": "Statement-mode PDF generation (Code.gs): statement pages are assembled into ONE PDF via a temporary Google Doc (one image per page, scaled to fit, exported as PDF, temp Doc trashed) and filed in Account Statements as the archival record — named from the extracted data (\"Statement - <institution> <account> (<statement date> - <period end>).pdf\", timestamp fallback). Loose page images are no longer filed for statements; Bill mode unchanged; figures still log to Bills & Statements. New helpers makeStatementPdf_ / statementPdfName_. DocumentApp scope consented by the owner at transfer. Export audit 0-diff; node --check passed. Verified live end-to-end with a fake test statement: PDF created with the exact expected name, opened and confirmed to hold the page image, no loose .jpg added; test PDF and test sheet row cleaned up after."
+    },
+    {
+     "version": 33,
+     "date": "2026-12-05",
+     "changes": "Liquid Chrome theme (Ray picked it from 5 in-chat renders): (1) animated metallic border — a fixed #chromeFrame ring around the screen edges with a slowly rotating chrome conic gradient (chromeSpin 6s), masked to the ring like the Dashboard frame. (2) Full chrome restyle via appended override CSS: silvery gradient page background, light chrome header band with dark text (replaces the dark blue hero), white-to-silver gradient cards with inset highlight, chrome icon buttons, translucent white mode/person/chip surfaces, steel progress bar. Kept intact: the per-mode shimmer colors (Meal blue / Bill amber / Statement violet verified live by switching modes), green Save shimmer, kidney badge colors, all v32 layout. CSS-only + one frame div; Code.gs untouched. Transfer: 3 surgical editor edits; export audit 0-diff, node --check passed. Verified live: v33 tag; rotating chrome ring observed moving; chrome look throughout; text-only read renders correctly with badges; nothing saved."
+    },
+    {
+     "version": 32,
+     "date": "2026-12-05",
+     "changes": "Condensed confirm form + slimmer buttons (Ray, Dec 5, from in-chat mocks): (1) Meal item forms rebuilt — Dish and Main ingredients stay full width; the 10 key nutrients (calories, protein, carbs, sugar, fat, sodium, oxalate, phosphate, citric acid, fluid) render in a 3-column grid of slim boxes with short labels; the other 13 nutrients tuck behind a per-item 'Show all nutrients (13 more)' expander (toggleMicros) in the same grid; Notes full width last. All inputs slimmed (padding 7px 9px, min-height 36px; grid inputs 31px). Serving box and kidney badges unchanged; save/serving-rescale logic untouched (fields still keyed by data-f). (2) The results form (#formCard) moved inside Card 1 directly ABOVE the Usual meals / Frequent items / Drinks chips, so a finished read lands above the chips (existing scrollIntoView brings it into view). (3) Top buttons slimmed: base button padding 18px 20px -> 12px 16px, font 19px -> 17px, min-width 180px -> 150px; mode buttons padding 14px -> 10px; photo/barcode icon buttons 58px -> 48px; person buttons padding 12px 16px -> 9px 13px. Shimmer colors unchanged. Transfer: 11 surgical editor edits; export audit 0-diff, node --check passed. Verified live: v32 tag; slimmer top; form above chips; 3-col grid with correct values; expander opens/hides per item; badges correct (amber sodium/phosphate on grilled cheese, green on orange juice); nothing saved."
+    },
+    {
+     "version": 31,
+     "date": "2026-12-05",
+     "changes": "Five approved improvements + per-selection button shimmer (Ray, Dec 4): (1) Usual meals — Code.gs getUsualMeals groups the Meals log into sittings; combos of 2+ dishes recurring 2+ times appear as one-tap chips that re-log the whole meal; frequent-item chips now also show kcal. (2) Kidney-Target Badges — per-item badges on the confirm form vs Ray's daily ceilings (oxalate/sodium/phosphate amber/red thresholds; green 'Within your kidney targets' only when a value is known and none reach amber), shown when Ray or Whole Family is selected. (3) Drink Quick-Add — preset drink chips (Water 12/20 oz, Coffee, Orange juice, Milk) that ride the picks shortcut straight to the confirm form. (4) Multi-page affordance — photo thumbs get page-number badges, a dashed 'Add photo/page' tile, and a hint line in bill/statement modes that every page gets filed. (5) Drafts — localStorage drafts (up to 3) with Save draft buttons on both cards, resume/delete list; hides itself if storage is unavailable. Buttons pop: mode buttons and the Send button shimmer in the selected mode's color (Meal blue, Bill amber, Statement violet), Save shimmers green, selected person/frequent chips shimmer blue, all buttons get a soft shadow and press-down scale. Verified live: v31 tag, mode shimmer colors switch, drinks + frequent chips with kcal, two Usual-meals combos listed, kidney badges correct on a text-only test read (amber sodium/phosphate on a grilled cheese; green on orange juice), Drafts card hidden when empty; nothing saved during verification."
+    },
+    {
+     "version": 30,
+     "date": "2026-12-04",
+     "changes": "Loading progress bar (Ray's request): a slim 4px blue-gradient bar fixed across the top of the screen now runs while Gemini reads (hooked into setSending) and while an entry saves (setProg in save()'s start + both handlers), easing toward 90% over ~8s and disappearing when the read/save completes; the flashing Send button and all other behavior untouched. Verified live with a text-only read test (bar caught at ~26% mid-read; confirm form rendered; nothing saved)."
+    },
+    {
+     "version": 29,
+     "date": "2026-12-04",
+     "changes": "Version tag added: 'v29 Released 12/4/26', small grey text fixed at the bottom right of the main screen (Scanner has no loading screen, so the tag lives on the screen itself)."
+    },
+    {
+     "version": 28,
+     "date": "2026-12-03",
+     "changes": "While a Gemini read is in flight, the Send button flashes (gemflash animation) and its label switches to '✨ Sending to Gemini…', driven by setSending(on)."
+    }
+   ],
+   "latest": {
+    "version": 34,
+    "date": "2026-12-05",
+    "changes": "Statement-mode PDF generation (Code.gs): statement pages are assembled into ONE PDF via a temporary Google Doc (one image per page, scaled to fit, exported as PDF, temp Doc trashed) and filed in Account Statements as the archival record — named from the extracted data (\"Statement - <institution> <account> (<statement date> - <period end>).pdf\", timestamp fallback). Loose page images are no longer filed for statements; Bill mode unchanged; figures still log to Bills & Statements. New helpers makeStatementPdf_ / statementPdfName_. DocumentApp scope consented by the owner at transfer. Export audit 0-diff; node --check passed. Verified live end-to-end with a fake test statement: PDF created with the exact expected name, opened and confirmed to hold the page image, no loose .jpg added; test PDF and test sheet row cleaned up after."
+   }
+  },
+  {
+   "id": "ratings",
+   "name": "Meal Ratings",
+   "shortName": "Ratings",
+   "tagline": "Rate dinners, find the both-loved ones",
+   "folder": "../ratings/",
+   "installUrl": "../ratings/?install=1",
+   "icon": "../ratings/icon-512-v2.png",
+   "primaryCategory": "Lifestyle",
+   "categories": [
+    "Lifestyle",
+    "Food & Grocery"
+   ],
+   "audience": "Ray + Megan + Sylus",
+   "logNote": "The version log starts at v10 (Dec 3, 2026) — earlier releases predate the log.",
+   "description": "The family's dinner scorecard. Every dinner from the grocery order log that hasn't been rated yet shows up as a card — with that night's Scanner photo when there is one — and Ray, Megan and Sylus each record whether they Loved, Liked, thought it was Okay, or Disliked it. Sylus rates with big face buttons (plus a Didn't eat option), and one-tap reason chips append notes like 'too spicy' without typing. The ratings matrix shows every meal and everyone's verdict side by side, split decisions — where Ray and Megan disagree by two steps or more — get flagged, and the Both Loved shortlist collects the dinners both adults loved, which is where next week's menu planning starts. A progress ring in the header tracks how many dinners both Ray and Megan have rated, all on a chalkboard menu theme with Soci and Philo starring in the loading scene.",
+   "history": [
+    {
+     "version": 18,
+     "date": "2026-12-05",
+     "changes": "Final chalk contrast fix: .mtx-meal color to chalk white so matrix meal names read clearly on the dark table. One-line CSS addition + tag bump; tag balance 64/64. Verified live: matrix names bright, all 7 meals, To rate view unchanged and readable. Chalkboard theme complete."
+    },
+    {
+     "version": 17,
+     "date": "2026-12-05",
+     "changes": "Chalk contrast fix for v16: appended CSS — meal titles chalk white (.meal-title), meta pills/tags lightened, rating table dark translucent (was white) with subtle zebra rows, person names chalk white (.person-id), card-top divider softened. Transfer: 2 surgical editor edits; tag balance 64/64. Verified live: titles bright and readable, rating panel dark with clearly readable dashed rate buttons and light person names, bars horizontal, matrix renders all 7 meals. One spot remained: matrix meal-name cells still dark navy — fixed in v18."
+    },
+    {
+     "version": 16,
+     "date": "2026-12-05",
+     "changes": "Chalkboard Menu theme (Ray picked it from 10 in-chat renders across two rounds): (1) animated border — a fixed #chalkFrame ring with a slowly rotating chalk-toned conic gradient (chalkSpin 10s), masked to the ring like the Dashboard frame. (2) Chalkboard restyle via appended override CSS: dark slate-green board background (honeycomb removed), dark header with a dashed chalk underline, translucent dark meal cards and matrix wrap, segmented bars become dashed chalk outlines with a translucent active segment, rate buttons become chalk-dashed outlines (selected sentiments keep their shimmer colors), Sylus face buttons on translucent discs, dark search box. Keeshond loader unchanged (white card on the dark board). CSS-only + one frame div; Code.gs untouched. Transfer: 3 surgical editor edits; tag balance verified 64/64 and the three bar closers spot-read (v14 check). Verified live: v16 tag; ring drift observed; bars horizontal; matrix readable with colored sentiment pills; Both loved renders. Two low-contrast spots noted at verify (meal titles dark navy on the dark cards; rate-button labels pale on the still-white rating table) — fixed in v17."
+    },
+    {
+     "version": 15,
+     "date": "2026-12-04",
+     "changes": "FIX for v14 (deployed broken, confirmed by Ray's phone screenshot): the v14 transfer had blanked three closing </div> lines (view-tabs bar, filter bar, search box) in the editor copy — the lines became blank rather than deleted, so line counts and tail checks passed while the filter bar, search, meal list, and matrix ended up nested inside the tabs bar's flex container (tall vertical strips, squeezed column, matrix/shortlist never displayed). v15 restores the three tags; editor tag-balance counts verified before deploy (</div> 60 → 63, matching canonical; <div 63, <button 17). Deployed as Version 15 and live-verified in all three views: view tabs and filter row render as horizontal segmented bars, meal cards full width, matrix table on its solid white card (7 rows), Both loved shortlist shows the 3 meals. Canonical Index.html 1,096 lines (tags bumped to v15); Code.gs unchanged."
+    },
+    {
+     "version": 14,
+     "date": "2026-12-04",
+     "changes": "Hub-style segmented bars + matrix card (Ray, Dec 4): the view tabs (To rate / Ratings matrix / Both loved) and the filter row (All Unrated / Needs Megan / Needs Ray / Split decisions) are converted from pill chips to the household hub's segmented bars — rose-tinted track, trapezoid segments with square corners, blue popShim shimmer on the active segment, and the filter bar wraps to two rows on phone widths. The ratings matrix, which was a bare table showing the page background through, now sits on a solid white card with the same border and soft shadow as the meal cards, plus a pale header row. Deployed as Version 14 and confirmed in Manage deployments; the app loads with the v14 tag, meal cards render, and filter switching works. Note: the cloud test browser renders this page's layout anomalously (bars as vertical strips in the rate view, matrix content not displayed) despite the source being verified line-by-line and v13 rendering fine in the same browser — phone confirmation asked of Ray."
+    },
+    {
+     "version": 13,
+     "date": "2026-12-04",
+     "changes": "Five approved improvements + button/tab pop (Ray, Dec 4): (1) Split-Decision Flag — '⚡ Split decisions' filter chip and a Split badge on cards where Megan and Ray disagree by 2+ steps; (2) '♥♥ Both loved' Shortlist — a third view listing dinners both Megan and Ray Loved, deduped, newest first; (3) That Night's Photo — rating cards show the Scanner photo from that dinner's date (Code.gs mealPhotoMap_ reads the Meals log, Drive thumbnails; best-effort); (4) One-Tap Reasons — after rating, tappable reason chips append to the meal's Notes via appendMealNote; (5) Sylus's Big-Face Buttons — four big SVG face buttons (heart-eyes/smile/flat/X-eyes) replace his rating pills, with Didn't eat + Note beside them. Buttons/tabs: selected rate buttons shimmer in their sentiment color (Loved rose, Liked green, Okay amber, Disliked red), active filter chips shimmer blue, matrix Loved chip recolored rose. Verified live: list, matrix, and shortlist (3 both-loved meals) all render; face buttons on both unrated cards; no photo banner yet (neither unrated dinner has a matching Scanner photo — the feature lights up when one does)."
+    },
+    {
+     "version": 12,
+     "date": "2026-12-04",
+     "changes": "Loading progress bar (Ray's request): a thin rose-gradient progress bar now sits under the 'Retrieving data…' caption in both loading screens (meals list + matrix view), easing toward 90% over ~7s while data loads; the Keeshond scene and bouncing-dot caption are untouched. Verified live: bar caught mid-fill (~40% list, ~25–30% matrix), meals list and matrix rendered normally."
+    },
+    {
+     "version": 11,
+     "date": "2026-12-04",
+     "changes": "Version tags added to both loading screens (meals list + matrix view): 'v11 Released 12/4/26', small rose text at the bottom right of the Keeshond loading box."
+    },
+    {
+     "version": 10,
+     "date": "2026-12-03",
+     "changes": "Keeshond loading scene shipped (Soci + Philo are given dog food, show disgust, walk to a table with meat, hearts in their eyes; 7-second loop in both loading states). v10 also fixes v9, whose editor paste duplicated a line and broke the loader."
+    }
+   ],
+   "latest": {
+    "version": 18,
+    "date": "2026-12-05",
+    "changes": "Final chalk contrast fix: .mtx-meal color to chalk white so matrix meal names read clearly on the dark table. One-line CSS addition + tag bump; tag balance 64/64. Verified live: matrix names bright, all 7 meals, To rate view unchanged and readable. Chalkboard theme complete."
+   }
+  },
+  {
+   "id": "agent-text",
+   "name": "Agent Text",
+   "shortName": "Agent Text",
+   "tagline": "Text Drago, Bubba & Gemini Spark",
+   "folder": "../agent-text/",
+   "installUrl": "../agent-text/?install=1",
+   "icon": "../agent-text/icon-512-v2.png",
+   "primaryCategory": "Agents",
+   "categories": [
+    "Agents",
+    "Lifestyle"
+   ],
+   "audience": "Ray + Megan",
+   "logNote": "The version log covers this app from v1 — its complete history is here.",
+   "description": "A text-message-style chat between Ray, Megan and the three household agents — Drago, Bubba and Gemini Spark. Pick who you are, enter your 4-digit PIN, and you're in: send a message, a question, a handoff between agents, or a piece of knowledge every agent needs to acknowledge, and watch the presence cards show who's online, typing or asleep. Open handoffs and pending knowledge acknowledgements sit in a strip at the top so nothing falls between the agents, an unseen-message badge keeps count, and real push notifications (paired once per phone with a 6-digit code) mean an agent's reply reaches you even with the app closed. It's the family's group chat with its AIs — the place to hand work off, ask for a status, or leave a note the whole trio will pick up.",
+   "history": [
+    {
+     "version": 3,
+     "date": "2026-12-05",
+     "changes": "REAL PUSH NOTIFICATIONS (Ray approved 2026-12-05) + ACCOUNT MIGRATION. Push: new 🔔 Alerts button after PIN login issues a one-time 6-digit pairing code (createPairCode, PairCodes tab, 20-min life); the launcher-origin page notify.html subscribes the device via PushManager and POSTs the subscription to the new doPost intake (the pair code is the credential — no session token); subscriptions stored in the sheet's new PushSubs tab; getPushStatus powers the panel's paired confirmation. Backend: Code.gs 291 lines, Index 402 lines (editor counts 401 content lines + trailing line), tag balance 55/55 div, 10/10 button, tag once. Relay: agent_text_push.py + .github/workflows/agent-text-push.yml in hartmann-energy-automation (every 5 min + manual; VAPID secrets AGENT_TEXT_VAPID_PRIVATE/SUBJECT added; VAPID pair regenerated via JWK export after a PKCS#8-tail extraction bug was caught pre-launch). Sheet shared with the energy service account as Editor (Ray approved 2026-12-05); relay run #2 green 2026-12-05 13:57 EST (watermark MSG-0001, no new messages). MIGRATION (same day): v3 first deployed on the original personal-account project (Version 3, 13:55 EST, live tests passed), but Ray's phone hit the known Google Drive 'unable to open the file' error — the multi-account /exec failure, because the project was owned by raymond.d.hartmann@gmail.com while his phone's main account is the shared one. App REBUILT as a new project under raymegan628@gmail.com (project 1js-BLgzxrZ5WGGYVbLSPx-KouQB4Vajx3_rMZ1Wz5MFp0BheQih9kc0p), deployed 2026-12-05 14:00 EST (its Version 1), Execute as Me (shared) / Anyone with a Google account, NEW /exec https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec — live tests passed first attempt (login first, wrong PIN rejected). Launcher + notify.html repointed to the new URL (Pages commit 543a9d0); the old personal-account project is left dormant as a backup. First real-PIN unlock + phone pairing still Ray's/Megan's to do."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-05",
+     "changes": "Render 2 'Dark Command Center' UI (Ray's pick from 5 renders): dark theme, live agent Presence cards (Online/Typing/Asleep, driven by the new Presence tab in the sheet), typing bubbles, escalation strip for open handoffs + pending knowledge acks, bell badge counting unseen agent messages, in-app toast + browser Notification attempt. PIN GATE on the loading screen (Ray's design): pick Ray or Megan, enter 4-digit PIN before the chat loads; PINs stored only as salted SHA-256 hashes in Code.gs; verifyPin returns a session token, getState/sendMessage require it and the server forces From = the PIN-verified person (fixes v1's self-declared toggle); phone remembers the token until Logout/Switch (person chip). SVG avatars (Drago = Dragonite, Bubba = Keeshond, Gemini Spark = Pikachu). Timestamp fix shipped: formatDate hardcodes America/New_York in both places (v1's 5h-off bug closed). Deployment access changed Only myself → Anyone with a Google account (Execute as Me unchanged) so Megan's phone and Ray's work computer open it on any signed-in Google account, with the PIN+token gating all data. Transfer verified in editor: Code.gs 191 lines, Index 355 lines, tag balance 51/51 div and 9/9 button, version tag once, all auth markers present. Deployed as Version 2 on the SAME deployment (/exec URL unchanged) Dec 5, 2026, 1:38 PM EST. Live-verified: login screen renders first with chat hidden and no auto-login; wrong PIN 0000 rejected with 'Wrong PIN for Ray. Try again.' and PIN dots cleared (first attempt right after redeploy hung >2 min on CHECKING — transient post-deploy warm-up, retry answered promptly; no verifyPin execution logged for the hung attempt). Successful-PIN unlock still to be done first by Ray/Megan with their real PINs. Companion (same day): GitHub Pages launcher added at raymonddhartmann-del.github.io/agent-text/ with Set 5 'Agent Trio' icon + wake-up splash (Ray's pick), built to launcher v11 learnings (top-level forward, no iframe, network-first SW). Ray approved real push notifications as the v3 headline feature."
+    },
+    {
+     "version": 1,
+     "date": "2026-12-05",
+     "changes": "NEW APP (Ray, 2026-12-05): text-message style chat for Ray & Megan with the three agents (Drago, Bubba, Gemini Spark), backed by the new 'Agent Text' sheet (ID 13a1dKG8Z1YgF10-E4t_bOulE9LnT8sWhsPxGM5DQ9kU; tabs Messages / Handoffs / Knowledge / About) in Muse Agent Work. Chat UI: Ray/Megan sender toggle, To picker (All Agents / Drago / Bubba / Gemini Spark), Type picker (Message / Question / Handoff / Knowledge / FYI / Blocked), color-coded bubbles per sender, filter bar (All / Drago / Bubba / Gemini / Handoffs), 15-second auto-refresh so new sheet rows appear as bubbles, header strip counting open handoffs and pending knowledge acks. Backend sendMessage appends a locked MSG-#### row; getMessages returns the last 200. Transfer verified in editor: Code.gs 131 lines, Index 188 lines, tag balance 24/24 div and 8/8 button, version tag once. Deployed as Version 1 (project 1_AyF3nbkLLkQL2vjoLAeyURhKHjsJe1kJLeD56Vvyvbntmh5Yg5Zo_Ry), Execute as Me / Only myself, Sheets scope consented at deploy. Live-verified: header, agent chips and Drago welcome bubble render; a Ray test message sent from the app appeared as a bubble (test row cleaned from the sheet afterwards). Known issue carried to v2: app-sent message timestamps display 5h off in the app (script session timezone) — fix (hardcode America/New_York in both formatDate calls) already made in canonical source, ships with the v2 design Ray picks from the 2026-12-05 renders. Companion work (not app code): Agent Jobs Keys 38/39/40 register the Agent Text monitor/reply/strict-ack job for Drago/Bubba/Gemini."
+    }
+   ],
+   "latest": {
+    "version": 3,
+    "date": "2026-12-05",
+    "changes": "REAL PUSH NOTIFICATIONS (Ray approved 2026-12-05) + ACCOUNT MIGRATION. Push: new 🔔 Alerts button after PIN login issues a one-time 6-digit pairing code (createPairCode, PairCodes tab, 20-min life); the launcher-origin page notify.html subscribes the device via PushManager and POSTs the subscription to the new doPost intake (the pair code is the credential — no session token); subscriptions stored in the sheet's new PushSubs tab; getPushStatus powers the panel's paired confirmation. Backend: Code.gs 291 lines, Index 402 lines (editor counts 401 content lines + trailing line), tag balance 55/55 div, 10/10 button, tag once. Relay: agent_text_push.py + .github/workflows/agent-text-push.yml in hartmann-energy-automation (every 5 min + manual; VAPID secrets AGENT_TEXT_VAPID_PRIVATE/SUBJECT added; VAPID pair regenerated via JWK export after a PKCS#8-tail extraction bug was caught pre-launch). Sheet shared with the energy service account as Editor (Ray approved 2026-12-05); relay run #2 green 2026-12-05 13:57 EST (watermark MSG-0001, no new messages). MIGRATION (same day): v3 first deployed on the original personal-account project (Version 3, 13:55 EST, live tests passed), but Ray's phone hit the known Google Drive 'unable to open the file' error — the multi-account /exec failure, because the project was owned by raymond.d.hartmann@gmail.com while his phone's main account is the shared one. App REBUILT as a new project under raymegan628@gmail.com (project 1js-BLgzxrZ5WGGYVbLSPx-KouQB4Vajx3_rMZ1Wz5MFp0BheQih9kc0p), deployed 2026-12-05 14:00 EST (its Version 1), Execute as Me (shared) / Anyone with a Google account, NEW /exec https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec — live tests passed first attempt (login first, wrong PIN rejected). Launcher + notify.html repointed to the new URL (Pages commit 543a9d0); the old personal-account project is left dormant as a backup. First real-PIN unlock + phone pairing still Ray's/Megan's to do."
+   }
+  }
+ ]
+}

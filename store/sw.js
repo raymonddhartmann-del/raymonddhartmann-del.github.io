@@ -1,0 +1,26 @@
+const CACHE = 'store-v1';
+const SHELL = ['./', './index.html', './catalog.js', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  /* Network-first, same-origin only — never intercept cross-origin requests
+     (the sibling launchers and Apps Script /exec pages must go straight to
+     the network). Same lesson as the Agent Text launcher SW. */
+  if (new URL(e.request.url).origin !== self.location.origin) return;
+  e.respondWith(
+    fetch(e.request, e.request.mode === 'navigate' ? { cache: 'reload' } : undefined).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      return res;
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+  );
+});
