@@ -94,5 +94,15 @@
   }
   setTimeout(function () { var b = document.querySelector('a.open'); if (b) b.classList.add('show'); }, 10000);
 </script>
+
+<script>
+/* hartmann-standalone-flag: record that this app ran installed (standalone)
+   so the Hartmann Apps store, same origin, can show OPEN instead of GET. */
+try {
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+    localStorage.setItem('hartmann_standalone_agent-text', new Date().toISOString());
+  }
+} catch (e) {}
+</script>
 </body>
 </html>

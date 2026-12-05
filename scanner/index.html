@@ -144,5 +144,15 @@
   window.addEventListener('load', fitScene);
   fitScene();
 </script>
+
+<script>
+/* hartmann-standalone-flag: record that this app ran installed (standalone)
+   so the Hartmann Apps store, same origin, can show OPEN instead of GET. */
+try {
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+    localStorage.setItem('hartmann_standalone_scanner', new Date().toISOString());
+  }
+} catch (e) {}
+</script>
 </body>
 </html>

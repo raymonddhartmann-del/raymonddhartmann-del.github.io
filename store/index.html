@@ -49,9 +49,53 @@
   .inforow { display: flex; justify-content: space-around; text-align: center; margin-top: 14px; }
   .inforow b { font-size: 13.5px; display: block; }
   .empty { text-align: center; padding: 28px 0; }
+
+  #splash { position: fixed; inset: 0; z-index: 60; background: #020617; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 14px; transition: opacity .45s ease; cursor: pointer; }
+  #splash.gone { opacity: 0; pointer-events: none; }
+  #splash .word { color: #f1f5f9; font-size: 22px; font-weight: 800; letter-spacing: .02em; opacity: 0; animation: splashWord .6s ease 1.15s forwards; }
+  #splash .housePath { stroke-dasharray: 340; stroke-dashoffset: 340; animation: splashDraw 1.2s ease forwards; }
+  #splash .win { opacity: 0; animation: splashWin .5s ease forwards, splashPulse 1.6s ease-in-out .9s infinite; }
+  @keyframes splashDraw { to { stroke-dashoffset: 0; } }
+  @keyframes splashWin { to { opacity: 1; } }
+  @keyframes splashPulse { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+  @keyframes splashWord { to { opacity: 1; } }
+  .markbtn { background: none; border: none; color: #7dd3fc; font-size: 12.5px; font-weight: 600; cursor: pointer;
+             text-decoration: underline; padding: 4px; display: block; margin: 10px auto 0; }
+  /* S3 · Glass Tiles: clear cyan glass panes over the Midnight Hub background */
+  .card, .row, .catrow { background: linear-gradient(160deg, rgba(165,243,252,.13), rgba(165,243,252,.06));
+    border: 1px solid rgba(165,243,252,.38);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -14px 20px -14px rgba(56,189,248,.45), 0 4px 14px rgba(2,6,23,.35);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .featured { background: linear-gradient(135deg, rgba(14,116,144,.42), rgba(165,243,252,.08));
+    border: 1px solid rgba(165,243,252,.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -16px 22px -14px rgba(56,189,248,.5), 0 4px 16px rgba(2,6,23,.4);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  /* B3 · Neon Pulse: breathing sky->violet glow frame around the whole store */
+  #neonFrame { position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    border: 2px solid rgba(56,189,248,.55); animation: neonPulse 2.8s ease-in-out infinite; }
+  @keyframes neonPulse {
+    0%, 100% { border-color: rgba(56,189,248,.55); box-shadow: inset 0 0 10px rgba(56,189,248,.35), 0 0 10px rgba(56,189,248,.35); }
+    50% { border-color: rgba(129,140,248,.9); box-shadow: inset 0 0 22px rgba(129,140,248,.55), 0 0 22px rgba(129,140,248,.55); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #neonFrame { animation: none; border-color: rgba(56,189,248,.5); box-shadow: inset 0 0 12px rgba(56,189,248,.3); }
+  }
 </style>
 </head>
 <body>
+
+<div id="splash" aria-hidden="true">
+  <svg width="150" height="150" viewBox="0 0 100 100">
+    <path class="housePath" d="M27 79 L27 52 L17 52 L50 20 L83 52 L73 52 L73 79 Z" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect class="win" style="animation-delay:.55s" x="36" y="55" width="11" height="11" rx="2.5" fill="#f0abfc"/>
+    <rect class="win" style="animation-delay:.7s" x="53" y="55" width="11" height="11" rx="2.5" fill="#4ade80"/>
+    <rect class="win" style="animation-delay:.85s" x="36" y="68" width="11" height="11" rx="2.5" fill="#fde047"/>
+    <rect class="win" style="animation-delay:1s" x="53" y="68" width="11" height="11" rx="2.5" fill="#fda4af"/>
+  </svg>
+  <div class="word">Hartmann Apps</div>
+</div>
+<div id="neonFrame" aria-hidden="true"></div>
 <div class="wrap">
   <div id="view-home">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
@@ -103,6 +147,52 @@
 <script>
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 
+  /* --- Installed-flag system ---
+     Flags are per-device/browser best-effort: a launcher page that finds
+     itself running standalone records a same-origin localStorage flag, and
+     this store reads those flags. Nothing here can truly list installed
+     apps; the detail-page manual override is the backstop. */
+  function isStandalone() {
+    try { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
+    catch (e) { return false; }
+  }
+  var STORE_STANDALONE = isStandalone();
+  try { if (STORE_STANDALONE) localStorage.setItem('hartmann_standalone_store', new Date().toISOString()); } catch (e) {}
+  function appState(app) {
+    var manual = null, flag = null;
+    try {
+      manual = localStorage.getItem('hartmann_manual_' + app.id);
+      flag = localStorage.getItem('hartmann_standalone_' + app.id);
+    } catch (e) {}
+    if (manual === 'installed') return 'installed';
+    if (manual === 'not') return 'not';
+    return flag ? 'installed' : 'not';
+  }
+  function primaryBtnHtml(app, big) {
+    if (appState(app) === 'installed') {
+      return '<a class="btn open' + (big ? ' big' : '') + '" href="' + app.folder + '" data-stop>OPEN</a>';
+    }
+    return '<a class="btn' + (big ? ' big' : '') + '" href="' + app.installUrl + '" data-stop>GET</a>';
+  }
+
+  /* --- Splash (Neon Trace): fresh loads only, tap to skip, fail-safe hide --- */
+  (function () {
+    var sp = document.getElementById('splash');
+    if (!sp) return;
+    var navType = 'navigate';
+    try { var ne = performance.getEntriesByType('navigation')[0]; if (ne && ne.type) navType = ne.type; } catch (e) {}
+    if (navType === 'back_forward') { sp.style.display = 'none'; return; }
+    var hidden = false;
+    function hideSplash() {
+      if (hidden) return; hidden = true;
+      sp.classList.add('gone');
+      setTimeout(function () { if (sp.parentNode) sp.style.display = 'none'; }, 500);
+    }
+    sp.addEventListener('click', hideSplash);
+    setTimeout(hideSplash, 2000);
+    setTimeout(hideSplash, 3200); /* fail-safe: never trap the store behind the splash */
+  })();
+
   /* --- Store's own install prompt --- */
   var storePrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -118,8 +208,12 @@
     storePrompt.prompt();
     storePrompt.userChoice.then(function () { storePrompt = null; document.getElementById('storeInstall').style.display = 'none'; });
   });
+  if (STORE_STANDALONE) {
+    document.getElementById('storeInstall').style.display = 'none';
+    document.getElementById('storeInstallHelp').style.display = 'none';
+  }
   setTimeout(function () {
-    if (!storePrompt && !window.matchMedia('(display-mode: standalone)').matches) {
+    if (!storePrompt && !STORE_STANDALONE) {
       document.getElementById('storeInstallHelp').style.display = 'block';
     }
   }, 2500);
@@ -145,9 +239,7 @@
       '<div class="muted" style="font-size:12.5px">' + esc(app.tagline) + '</div>' +
       '<div class="muted" style="font-size:11.5px">v' + app.latest.version + ' &middot; ' + fmtDate(app.latest.date) + '</div>' +
       '<div>' + tagsHtml(app) + '</div></div>' +
-      '<span style="display:flex;flex-direction:column;gap:6px">' +
-      '<a class="btn open" href="' + app.folder + '" data-stop>OPEN</a>' +
-      '<a class="btn" href="' + app.installUrl + '" data-stop>GET</a></span></div>';
+      primaryBtnHtml(app) + '</div>';
   }
   function matches(app) {
     var inCat = activeCat === 'All' || app.categories.indexOf(activeCat) !== -1;
@@ -202,7 +294,7 @@
       return a.categories.indexOf(name) !== -1;
     }).map(function (a) {
       var extra = a.primaryCategory === name ? 'Primary category: ' + name : 'Also in: ' + a.categories.filter(function (x) { return x !== name; }).join(', ');
-      return rowHtml(a).replace('</div><span style="display:flex', '<div class="muted" style="font-size:11.5px">' + esc(extra) + '</div></div><span style="display:flex');
+      return rowHtml(a).replace('</div>' + primaryBtnHtml(a), '<div class="muted" style="font-size:11.5px">' + esc(extra) + '</div></div>' + primaryBtnHtml(a));
     }).join('');
     show('cat'); bindRows();
   }
@@ -220,8 +312,8 @@
       '<div style="flex:1"><div style="font-size:21px;font-weight:850;line-height:1.15">' + esc(app.name) + '</div>' +
       '<div class="muted" style="font-size:13px">' + esc(app.tagline) + '</div></div></div>' +
       '<div style="display:flex;gap:8px;margin-top:14px">' +
-      '<a class="btn open big" href="' + app.folder + '" style="flex:1;text-align:center">OPEN</a>' +
-      '<a class="btn big" href="' + app.installUrl + '" style="flex:1;text-align:center">GET / INSTALL</a></div>' +
+      primaryBtnHtml(app, true).replace('data-stop', 'style="flex:1;text-align:center" data-stop') + '</div>' +
+      '<button class="markbtn" id="markBtn">' + (appState(app) === 'installed' ? 'Mark as not installed' : 'Mark as installed') + '</button>' +
       '<div class="inforow muted"><div><b style="color:#f1f5f9">v' + app.latest.version + '</b>VERSION</div>' +
       '<div><b style="color:#f1f5f9">' + esc(app.primaryCategory) + '</b>CATEGORY</div>' +
       '<div><b style="color:#f1f5f9">' + esc(app.audience) + '</b>FOR</div></div>' +
@@ -234,6 +326,22 @@
       '<div class="muted" style="font-size:12px;margin-top:8px">' + esc(app.logNote) + '</div></div>';
     show('detail');
     window.scrollTo(0, 0);
+    var mb = document.getElementById('markBtn');
+    if (mb) mb.addEventListener('click', function () {
+      try {
+        var manual = localStorage.getItem('hartmann_manual_' + app.id);
+        var flag = localStorage.getItem('hartmann_standalone_' + app.id);
+        if (appState(app) === 'installed') {
+          if (manual === 'installed' && !flag) localStorage.removeItem('hartmann_manual_' + app.id);
+          else localStorage.setItem('hartmann_manual_' + app.id, 'not');
+        } else {
+          if (manual === 'not') localStorage.removeItem('hartmann_manual_' + app.id);
+          else localStorage.setItem('hartmann_manual_' + app.id, 'installed');
+        }
+      } catch (e) {}
+      renderHome();
+      showDetail(app.id);
+    });
   }
   function bindRows() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-app]'), function (el) {
