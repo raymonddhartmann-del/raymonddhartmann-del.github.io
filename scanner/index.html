@@ -11,11 +11,11 @@
   html, body { margin: 0; padding: 0; height: 100%; }
   body { background: linear-gradient(160deg, #1d6fe0, #0f3aa8); color: #fff; font-family: system-ui, sans-serif;
          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; overflow: hidden; }
-  h1 { font-size: 22px; margin: 0; font-weight: 700; }
+  h1 { font-size: clamp(22px, 4.5vmin, 36px); margin: 0; font-weight: 700; }
   a.open { background: #fff; color: #0f3aa8; text-decoration: none; font-weight: 700; font-size: 17px;
-           padding: 14px 28px; border-radius: 999px; animation: btnPulse 2.4s ease-out infinite; }
-  p.hint { color: rgba(255,255,255,.75); font-size: 13px; margin: 0 24px; text-align: center; }
-  .loadbar { width: 130px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); overflow: hidden; position: relative; }
+           padding: 14px 28px; border-radius: 999px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .8s ease, visibility 0s linear .8s; }
+  a.open.show { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .8s ease; animation: btnPulse 2.4s ease-out infinite; }
+  .loadbar { width: clamp(130px, 32vmin, 230px); height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); overflow: hidden; position: relative; }
   .loadbar > div { position: absolute; top: 0; left: 0; height: 100%; width: 42%; border-radius: 2px;
                    background: linear-gradient(90deg, rgba(255,255,255,0), #fff, rgba(255,255,255,0)); animation: shimmer 1.5s ease-in-out infinite; }
   @keyframes bobA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
@@ -35,8 +35,8 @@
 </style>
 </head>
 <body>
-<img src="icon-512-v2.png" alt="" style="width:84px;height:84px;border-radius:22px;animation:bobA 3.2s ease-in-out infinite;">
-<div style="position:relative;width:300px;height:176px;">
+<img src="icon-512-v2.png" alt="" style="width:clamp(84px,20vmin,150px);height:auto;aspect-ratio:1;border-radius:26%;animation:bobA 3.2s ease-in-out infinite;">
+<div class="scaler" style="position:relative;width:min(92vw,100vh,860px);aspect-ratio:300/176;"><div class="toscale" data-base="300" style="position:absolute;left:0;top:0;width:300px;height:176px;transform-origin:top left;">
   <div style="position:absolute;left:0;right:0;bottom:0;height:30px;background:rgba(255,255,255,.07);border-radius:12px;"></div>
   <div style="position:absolute;left:6px;bottom:33px;width:42px;height:56px;background:#fff;border-radius:5px;transform:rotate(-4deg);box-shadow:0 3px 8px rgba(0,0,0,.25);">
     <div style="height:4px;background:#cbd5e1;border-radius:2px;margin:10px 7px 0;"></div>
@@ -91,11 +91,10 @@
       <circle cx="46" cy="19.75" r="1.9" fill="#22d3ee"/>
     </svg>
   </div>
-</div>
+</div></div>
 <h1>Scanner App</h1>
 <div class="loadbar"><div></div></div>
 <a class="open" href="https://script.google.com/macros/s/AKfycbzMUE_wI9JOFS_6GnljA2uBct-w-gRxSpqnnC1v5ZIBJXSm-kQHnDNvZiiPe3AKFak/exec">Open Scanner App</a>
-<p class="hint">To install: Chrome menu (&#8942;) &rarr; Install app</p>
 <script>
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   var navType = 'navigate';
@@ -104,6 +103,12 @@
     setTimeout(function () { location.replace('https://script.google.com/macros/s/AKfycbzMUE_wI9JOFS_6GnljA2uBct-w-gRxSpqnnC1v5ZIBJXSm-kQHnDNvZiiPe3AKFak/exec'); }, 1800);
     setTimeout(function () { location.href = 'https://script.google.com/macros/s/AKfycbzMUE_wI9JOFS_6GnljA2uBct-w-gRxSpqnnC1v5ZIBJXSm-kQHnDNvZiiPe3AKFak/exec'; }, 6000);
   }
+
+  setTimeout(function () { var b = document.querySelector('a.open'); if (b) b.classList.add('show'); }, 10000);
+  function fitScene() { var sc = document.querySelector('.scaler'); var sn = document.querySelector('.toscale'); if (!sc || !sn) return; var base = parseFloat(sn.getAttribute('data-base')) || 190; sn.style.transform = 'scale(' + (sc.clientWidth / base) + ')'; }
+  window.addEventListener('resize', fitScene);
+  window.addEventListener('load', fitScene);
+  fitScene();
 </script>
 </body>
 </html>
