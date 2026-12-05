@@ -50,14 +50,14 @@
 <h1>AGENT TEXT <span>/ OPS</span></h1>
 <div class="sub">Waking the agents…</div>
 <div class="loadbar"><div></div></div>
-<a class="open" href="https://script.google.com/macros/s/AKfycbys3T-bIsS29KESMmN4UT-eX8UOZy7P3cbCRYjehxAW5D_px86PUbVhfiwFqBb4pysmAw/exec">Open Agent Text</a>
+<a class="open" href="https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec">Open Agent Text</a>
 <script>
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
   var navType = 'navigate';
   try { var navEntry = performance.getEntriesByType('navigation')[0]; if (navEntry && navEntry.type) navType = navEntry.type; } catch (e) {}
   if (navType !== 'back_forward') {
-    setTimeout(function () { location.replace('https://script.google.com/macros/s/AKfycbys3T-bIsS29KESMmN4UT-eX8UOZy7P3cbCRYjehxAW5D_px86PUbVhfiwFqBb4pysmAw/exec'); }, 1800);
-    setTimeout(function () { location.href = 'https://script.google.com/macros/s/AKfycbys3T-bIsS29KESMmN4UT-eX8UOZy7P3cbCRYjehxAW5D_px86PUbVhfiwFqBb4pysmAw/exec'; }, 6000);
+    setTimeout(function () { location.replace('https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec'); }, 1800);
+    setTimeout(function () { location.href = 'https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec'; }, 6000);
   }
   setTimeout(function () { var b = document.querySelector('a.open'); if (b) b.classList.add('show'); }, 10000);
 </script>
