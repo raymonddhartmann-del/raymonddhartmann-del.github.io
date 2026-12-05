@@ -146,7 +146,12 @@ APPS = [
             "damage, hit and counter forecast decide every fight before you commit, forests and "
             "forts give cover, and the Black Knight carries one Eclipse strike per map for the "
             "moment that matters. Clear a map in as few turns as you can — your best result is "
-            "saved on the device — and if the Black Knight falls, the battle is lost. A private "
+            "saved on the device — and if the Black Knight falls, the battle is lost. Since v2 the "
+            "fighters are full humanoid sprites with their weapons in hand — the Black Knight in "
+            "black armor and red cape, shield-and-lance knights, a hooded archer, a robed Dark Mage "
+            "with his tome — the terrain is drawn grass, pine forest and a stone fort, and every "
+            "fight plays out in a Fire Emblem-style side-view battle scene with name plates, HP "
+            "bars and weapon names (scenes can be toggled off in the game). A private "
             "household game, made to be finished in a few minutes on the phone."
         ),
     },
