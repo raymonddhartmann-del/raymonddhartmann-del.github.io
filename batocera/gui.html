@@ -200,6 +200,7 @@
 
 <footer class="bar">
   <button class="btn footbtn" id="btnRefresh" data-f data-fkey="foot:refresh">Refresh</button>
+  <button class="btn footbtn" id="btnUpdate" data-f data-fkey="foot:update">Update Hartmann Apps</button>
   <button class="btn footbtn" id="btnStore" data-f data-fkey="foot:store">Open web store</button>
   <button class="btn footbtn" id="btnBackdrop" data-f data-fkey="foot:backdrop">Backdrop: Meadow</button>
   <button class="btn footbtn danger" id="btnQuit" data-f data-fkey="foot:quit">Quit</button>
@@ -503,9 +504,12 @@
       else done(s);
     }).catch(function () { setTimeout(function () { pollStatus(done); }, 1000); });
   }
+  var overlayMode = 'close'; /* 'close' | 'relaunch' */
   function runOp(act, id, name) {
     if (state.busy) return;
     state.busy = true;
+    overlayMode = 'close';
+    overlayClose.textContent = 'Close';
     var isChromium = (id === 'chromium');
     overlayTitle.textContent = isChromium ? 'Installing Chromium\u2026'
       : (act === 'install' ? 'Installing ' : 'Removing ') + name + '\u2026';
@@ -538,7 +542,55 @@
       showToast('Could not start: ' + e.message, false);
     });
   }
-  overlayClose.addEventListener('click', function () { overlay.classList.remove('show'); });
+  overlayClose.addEventListener('click', function () {
+    if (overlayMode === 'relaunch') {
+      overlayMode = 'close';
+      overlayTitle.textContent = 'Relaunching the store\u2026';
+      overlayClose.classList.remove('show');
+      overlaySpinner.classList.remove('hide');
+      api('/api/relaunch', 'POST').catch(function () {});
+      setTimeout(function () { overlay.classList.remove('show'); }, 6000);
+    } else {
+      overlay.classList.remove('show');
+    }
+  });
+  function runSelfUpdate() {
+    if (state.busy) return;
+    state.busy = true;
+    overlayMode = 'close';
+    overlayClose.textContent = 'Close';
+    overlayTitle.textContent = 'Updating Hartmann Apps\u2026';
+    overlayLog.textContent = '';
+    overlaySpinner.classList.remove('hide');
+    overlayClose.classList.remove('show');
+    overlay.classList.add('show');
+    api('/api/self-update', 'POST').then(function () {
+      pollStatus(function (s) {
+        state.busy = false;
+        var r = s.lastResult || {};
+        overlaySpinner.classList.add('hide');
+        if (r.ok === false) {
+          overlayTitle.textContent = 'Update failed \u2014 see the log above';
+          overlayClose.classList.add('show');
+          overlayClose.focus();
+        } else {
+          /* The files on disk are new, but this window still runs the
+             old page — offer a relaunch into the fresh GUI. */
+          overlayTitle.textContent = 'Hartmann Apps is up to date';
+          overlayMode = 'relaunch';
+          overlayClose.textContent = 'Relaunch store';
+          overlayClose.classList.add('show');
+          overlayClose.focus();
+          loadGames(true);
+        }
+      });
+    }).catch(function (e) {
+      overlay.classList.remove('show');
+      state.busy = false;
+      showToast('Could not start the update: ' + e.message, false);
+    });
+  }
+  document.getElementById('btnUpdate').addEventListener('click', runSelfUpdate);
   function playGame(id, name) {
     overlayTitle.textContent = 'Launching ' + name + '\u2026';
     overlayLog.textContent = '';

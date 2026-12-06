@@ -17,6 +17,7 @@
 #                                     install Chromium from Flathub (GUI system app)
 #   hartmann-apps.sh --repair-launchers
 #                                     regenerate Ports launchers for installed games
+#   hartmann-apps.sh --self-update    download + run the latest install.sh
 #
 # Everything lives under $HARTMANN_USERDATA (testing) or /userdata.
 
@@ -544,6 +545,36 @@ cmd_repair_launchers() {
   echo "Refreshed $repaired installed game launcher(s)."
 }
 
+cmd_self_update() {
+  # Downloads the latest install.sh from the live site and runs it.
+  # The installer is idempotent: it refreshes this script, the GUI,
+  # the Ports launchers, and (via --repair-launchers) the launchers
+  # of installed games. HARTMANN_NONINTERACTIVE=1 keeps the installer
+  # from prompting, so this is safe to run from the GUI server.
+  # NOTE: the installer replaces THIS script file while it runs —
+  # keep the code after the installer call to a minimum (bash reads
+  # the script incrementally; a long tail could be misread).
+  local tmp rc
+  tmp="$(mktemp)" || return 1
+  echo "Downloading the latest Hartmann Apps installer ..."
+  if ! curl -fsSL --max-time 60 "$SITE/batocera/install.sh" -o "$tmp" || [ ! -s "$tmp" ]; then
+    echo "ERROR: could not download $SITE/batocera/install.sh" >&2
+    echo "Check the console's internet connection and try again." >&2
+    rm -f "$tmp"
+    return 1
+  fi
+  echo "Running the installer ..."
+  HARTMANN_NONINTERACTIVE=1 bash "$tmp"
+  rc=$?
+  rm -f "$tmp"
+  if [ "$rc" -eq 0 ]; then
+    echo "Hartmann Apps is up to date."
+  else
+    echo "ERROR: the installer exited with status $rc — Hartmann Apps may be only partly updated. Re-running the update (or the curl one-liner) is safe." >&2
+  fi
+  return "$rc"
+}
+
 cmd_store() {
   if chromium_ready; then
     [ -z "${DISPLAY:-}" ] && export DISPLAY=:0
@@ -590,11 +621,17 @@ menu() {
     echo " C) Chromium check / install"
     echo " S) Open the web store"
     echo " R) Refresh catalog"
+    echo " U) Update Hartmann Apps (downloads the latest installer)"
     echo " Q) Quit"
     printf 'Choose a game number or an option: '
     read -r choice || break
     case "$choice" in
       q|Q) echo "Bye."; break ;;
+      u|U)
+        cmd_self_update || true
+        echo "Restarting the menu with the refreshed version ..."
+        exec bash "$BIN_DIR/hartmann-apps.sh"
+        ;;
       r|R) fetch_catalog || true ;;
       s|S) cmd_store ;;
       c|C) chromium_ensure || true ;;
@@ -646,6 +683,8 @@ Hartmann Apps for Batocera
   hartmann-apps.sh --repair-launchers
                                     regenerate Ports launchers for installed games
                                     (run by install.sh on every re-run)
+  hartmann-apps.sh --self-update    download the latest install.sh from the
+                                    live site and run it (non-interactive)
 EOF
 }
 
@@ -661,6 +700,7 @@ case "${1:-}" in
   --json)      cmd_json ;;
   --install-chromium) cmd_install_chromium ;;
   --repair-launchers) cmd_repair_launchers ;;
+  --self-update) cmd_self_update ;;
   -h|--help)   usage ;;
   *)           usage >&2; exit 2 ;;
 esac

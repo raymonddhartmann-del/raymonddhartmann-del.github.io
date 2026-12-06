@@ -12,10 +12,13 @@ Hartmann Apps front-end on the console:
     thread, streaming its output into a status log the page polls.
     A system-app install maps to `hartmann-apps.sh --install-chromium`;
     Play/Uninstall are rejected for system apps.
-  * Play/Quit are hand-offs to the launcher loop (hartmann-gui.sh):
-    Play writes $ROOT/hartmann-apps/play-request, Quit writes
-    $ROOT/hartmann-apps/quit-flag; the server then closes the GUI's
-    Chromium (flatpak kill) so the launcher can act on the flag.
+  * Play/Quit/Relaunch are hand-offs to the launcher loop
+    (hartmann-gui.sh): Play writes $ROOT/hartmann-apps/play-request,
+    Quit writes quit-flag, Relaunch (after a self-update) writes
+    relaunch-flag; the server then closes the GUI's Chromium
+    (flatpak kill) so the launcher can act on the flag.
+  * Self-update runs `hartmann-apps.sh --self-update` through the
+    same background worker + status log as installs.
 
 Nothing here serves files off disk except the GUI page itself, the
 store icon, and the two optional backdrop images — every other path
@@ -57,6 +60,7 @@ BACKDROPS = {
 }
 PLAY_REQUEST = os.path.join(APPS_DIR, "play-request")
 QUIT_FLAG = os.path.join(APPS_DIR, "quit-flag")
+RELAUNCH_FLAG = os.path.join(APPS_DIR, "relaunch-flag")
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUI_HTML = os.path.join(HERE, "gui.html")
 
@@ -156,9 +160,12 @@ def worker(action, entry_id, argv):
         with state_lock:
             state["log"].append(line.rstrip("\n"))
     code = proc.wait()
-    label = "Chromium install" if entry_id == "chromium" else (
-        "Install" if action == "install" else "Uninstall"
-    )
+    if action == "self-update":
+        label = "Self-update"
+    elif entry_id == "chromium":
+        label = "Chromium install"
+    else:
+        label = "Install" if action == "install" else "Uninstall"
     with state_lock:
         state["busy"] = False
         state["lastResult"] = {
@@ -234,6 +241,28 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, {"ok": True})
             threading.Timer(0.4, close_gui_chromium).start()
             return
+        if path == "/api/relaunch":
+            # Used after a successful self-update: the launcher loop
+            # sees the flag and loops back into a fresh GUI.
+            with open(RELAUNCH_FLAG, "w") as fh:
+                fh.write("relaunch\n")
+            self.send_json(200, {"ok": True})
+            threading.Timer(0.4, close_gui_chromium).start()
+            return
+        if path == "/api/self-update":
+            with state_lock:
+                if state["busy"]:
+                    return self.send_json(409, {"error": "another operation is running"})
+                state["busy"] = True
+                state["action"] = "self-update"
+                state["id"] = "self"
+                state["lastResult"] = None
+            threading.Thread(
+                target=worker,
+                args=("self-update", "self", [MENU, "--self-update"]),
+                daemon=True,
+            ).start()
+            return self.send_json(202, {"ok": True, "action": "self-update", "id": "self"})
         match = re.match(r"^/api/(install|uninstall|play)/([^/]+)$", path)
         if not match:
             return self.send_json(404, {"error": "not found"})

@@ -326,12 +326,17 @@ server bridges the page and the engine:
   | `POST /api/uninstall/<id>` | Same, with `--uninstall <id>`. |
   | `POST /api/play/<id>` | Installed games only (else 409): writes `play-request`, then closes the GUI Chromium. |
   | `POST /api/quit` | Writes `quit-flag`, then closes the GUI Chromium. |
+  | `POST /api/self-update` | Runs `--self-update` in the background worker (202); progress via `/api/status`. |
+  | `POST /api/relaunch` | Writes `relaunch-flag`, then closes the GUI Chromium so the launcher loop restarts the GUI. |
 
-- **Play/Quit hand-off.** When Chromium exits, `hartmann-gui.sh`
-  checks the flags: `quit-flag` → clean up and return to
-  EmulationStation; `play-request` → run that game's Ports launcher,
-  then loop back into the GUI when the game exits (max 50 loops).
-  Chromium closed with neither flag (crash) → the launcher exits.
+- **Play/Quit/Relaunch hand-off.** When Chromium exits,
+  `hartmann-gui.sh` checks the flags: `quit-flag` → clean up and
+  return to EmulationStation; `relaunch-flag` → loop straight back
+  into the GUI (used after a self-update; `gui.py` keeps running
+  and serves the freshly installed `gui.html`); `play-request` →
+  run that game's Ports launcher, then loop back into the GUI when
+  the game exits (max 50 loops). Chromium closed with no flag set
+  (crash) → the launcher exits.
 
 **Chromium as a system app.** Chromium is a first-class store
 entry, not a catalog game: `--json` reports it under `systemApps`,
@@ -365,6 +370,39 @@ their absence indefinitely.
 **Theme.** Same identity as the phone store: Neon Trace splash
 (SVG house outline draws itself, tap/any key skips, fail-safe
 hide), S3 glass tiles, B3 neon-pulse frame, Pop A store icon.
+
+## Updating Hartmann Apps (self-update)
+
+The standard way to pull store updates on the console is from
+inside Hartmann Apps itself — no XTerm, no re-typing the one-liner:
+
+- **GUI:** the footer's **Update Hartmann Apps** button.
+- **Text menu:** option **U** (afterwards the menu re-execs the
+  refreshed copy of itself).
+- **Script:** `hartmann-apps.sh --self-update`.
+
+All three run the same flow: download the latest `install.sh` from
+the live site to a temp file and execute it with
+`HARTMANN_NONINTERACTIVE=1`. Because the installer is idempotent,
+an update refreshes the engine, the GUI files, the Ports
+launchers, and — via `--repair-launchers` — the launchers of
+already-installed games. `HARTMANN_NONINTERACTIVE=1` makes
+`install.sh` take defaults instead of prompting (the Chromium
+prompt defaults to No — the GUI installs Chromium itself — and the
+final "open now" offer is skipped), so a GUI-triggered update can
+never hang waiting for input. Success/failure is reported plainly;
+on failure the GUI overlay keeps the installer log on screen.
+
+After a successful GUI update, the overlay offers **Relaunch
+store**: the running window still holds the old page, so the GUI
+writes `relaunch-flag` and closes Chromium, and the launcher loop
+starts a fresh GUI from the updated files. (Individual *games*
+update separately, from their cards — self-update updates the
+store itself.)
+
+The `curl … | bash` one-liner remains the bootstrap and recovery
+path: first install, or if the menu/GUI is too broken to update
+itself.
 
 ## After installing or uninstalling a game
 
