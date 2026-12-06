@@ -157,6 +157,8 @@ fi
   printf '%s\n' '# Opens the graphical front-end (gui.py + Chromium kiosk). Falls back'
   printf '%s\n' '# to the text menu when Chromium or the GUI files are missing.'
   printf '%s\n' '# Play/Quit hand off via flag files written by gui.py — see README.'
+  printf '%s\n' '# Chromium is launched with --no-sandbox: Batocera runs everything as'
+  printf '%s\n' '# root, and Chromium refuses to start as root with its sandbox on.'
   printf 'APPS_DIR="%s"\n' "$APPS_DIR"
   printf 'MENU="%s"\n' "$MENU"
   printf 'GUI_PY="%s"\n' "$GUI_PY"
@@ -198,7 +200,7 @@ fi
   printf '%s\n' 'i=0'
   printf '%s\n' 'while [ "$i" -lt 50 ]; do'
   printf '%s\n' '  i=$((i+1))'
-  printf '%s\n' '  flatpak run "$CHROMIUM_ID" --disable-gpu --disable-dev-shm-usage --user-data-dir="$GUI_PROFILE" --kiosk http://127.0.0.1:8770/'
+  printf '%s\n' '  flatpak run "$CHROMIUM_ID" --no-sandbox --disable-gpu --disable-dev-shm-usage --user-data-dir="$GUI_PROFILE" --kiosk http://127.0.0.1:8770/'
   printf '%s\n' '  if [ -f "$QUIT_FLAG" ]; then'
   printf '%s\n' '    break'
   printf '%s\n' '  fi'
