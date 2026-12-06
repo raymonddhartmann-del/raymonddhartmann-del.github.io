@@ -14,12 +14,15 @@ Install it on the console from **F1 → Applications → XTerm**:
 curl -L https://raymonddhartmann-del.github.io/batocera/install.sh | bash
 ```
 
-There are two scripts:
+The pieces:
 
-| Script | Role |
+| File | Role |
 |---|---|
-| `install.sh` | One-shot bootstrapper. Installs/refreshes the menu program and its Ports launcher, and checks for Chromium. |
-| `hartmann-apps.sh` | The menu program. Lists, installs, updates, and uninstalls games; also installed as a Ports entry so it can be reopened any time. |
+| `install.sh` | One-shot bootstrapper. Installs/refreshes everything below and the Ports launcher, and checks for Chromium. |
+| `hartmann-apps.sh` | The engine. Lists, installs, updates, and uninstalls games; also offers a text menu (the GUI's fallback) and a `--json` state feed. |
+| `gui.py` | The GUI server: a python3 stdlib-only HTTP server on `127.0.0.1:8770` that serves the GUI page and runs installs in a background thread. |
+| `gui.html` | The GUI page itself — Concept D "Batocera categories" layout in the store's Midnight Hub theme (see "The GUI" below). |
+| `backdrop-meadow.jpg` / `backdrop-kingdom.jpg` | Optional painterly backdrop images for the GUI (original art, generated Dec 6, 2026). Binary — uploaded to GitHub through the web UI, not the connector. |
 
 ```
 VERSIONS.md ─► store/build_catalog.py ─► store/catalog.json ─┐
@@ -65,7 +68,13 @@ the latest version of a game is the first entry in its catalog
 
 | Path | What it is | Written by |
 |---|---|---|
-| `/userdata/hartmann-apps/bin/hartmann-apps.sh` | The menu program | `install.sh` |
+| `/userdata/hartmann-apps/bin/hartmann-apps.sh` | The engine / text menu program | `install.sh` |
+| `/userdata/hartmann-apps/bin/gui.py` + `gui.html` | The GUI server and page | `install.sh` |
+| `/userdata/hartmann-apps/bin/hartmann-gui.sh` | Generated GUI launcher loop (Ports entry target; text-menu fallback) | `install.sh` |
+| `/userdata/hartmann-apps/assets/store-icon.png` | Store icon (GUI header + Ports artwork) | `install.sh` |
+| `/userdata/hartmann-apps/assets/backdrop-meadow.jpg` / `backdrop-kingdom.jpg` | Optional GUI backdrops | `install.sh` (optional download — GUI works without them) |
+| `/userdata/hartmann-apps/gui-profile/` | Dedicated Chromium profile for the GUI window (separate from the games' profile) | Created at GUI launch |
+| `/userdata/hartmann-apps/play-request` / `quit-flag` | Hand-off flags: `gui.py` writes them, `hartmann-gui.sh` acts on them | `gui.py` (transient) |
 | `/userdata/hartmann-apps/games/<id>/` | One game's downloaded files (`index.html`, `manifest.webmanifest`, `sw.js`, icons) | `hartmann-apps.sh --install` |
 | `/userdata/hartmann-apps/stamps/<id>.version` | Installed version stamp (plain text, e.g. `6`) | `hartmann-apps.sh --install` |
 | `/userdata/hartmann-apps/stamps/<id>.name` | Installed display-name stamp (used to find the Ports launcher again, e.g. at uninstall time, even offline) | `hartmann-apps.sh --install` |
@@ -98,12 +107,24 @@ touched.
 
 **What it writes**
 
-- `hartmann-apps/bin/`, `hartmann-apps/games/`, `hartmann-apps/stamps/`
-  directories (created if missing)
-- `/userdata/hartmann-apps/bin/hartmann-apps.sh` (chmod +x)
-- `/userdata/roms/ports/Hartmann Apps.sh` (chmod +x) — a generated
-  launcher that sets `DISPLAY` (default `:0`) and opens the menu via
-  `xterm -e` when xterm exists, otherwise executes the menu directly.
+- `hartmann-apps/bin/`, `hartmann-apps/games/`, `hartmann-apps/stamps/`,
+  `hartmann-apps/assets/` directories (created if missing)
+- `/userdata/hartmann-apps/bin/hartmann-apps.sh` (chmod +x), plus
+  `gui.py` and `gui.html` (both required downloads)
+- `/userdata/hartmann-apps/assets/store-icon.png` (optional), and the
+  two GUI backdrops (optional — see "The GUI")
+- `/userdata/hartmann-apps/bin/hartmann-gui.sh` — the generated GUI
+  launcher loop the Ports entry points at
+- `/userdata/roms/ports/Hartmann Apps.sh` (chmod +x) — a thin
+  launcher that execs `hartmann-gui.sh`
+- A gamelist entry for `./Hartmann Apps.sh` with the store icon as
+  its artwork
+- **Launcher repair:** after refreshing the menu program, it runs
+  `hartmann-apps.sh --repair-launchers`, regenerating the Ports
+  launchers of any already-installed games (see `--repair-launchers`
+  under `hartmann-apps.sh`). This is how launcher fixes reach
+  installed games — re-running the one-liner is always the update
+  path.
 
 **Chromium check.** The games run in Chromium (Flatpak
 `org.chromium.Chromium`), so the installer checks for it:
@@ -149,6 +170,8 @@ hartmann-apps.sh --install <id>   # install a game, or update it if a newer cata
 hartmann-apps.sh --update <id>    # alias of --install
 hartmann-apps.sh --uninstall <id> # remove a game completely
 hartmann-apps.sh --store          # open the web store in Chromium (kiosk)
+hartmann-apps.sh --json           # machine-readable state for the GUI (see below)
+hartmann-apps.sh --install-chromium  # install Chromium from Flathub (the GUI's system-app action)
 hartmann-apps.sh --help           # usage
 ```
 
@@ -188,7 +211,12 @@ normally ships both; the catalog cannot be parsed without python3).
 - `/userdata/roms/ports/<Game Name>.sh` — the generated launcher. It
   hides/shows the mouse cursor via `unclutter-remote` when available,
   then runs:
-  `flatpak run org.chromium.Chromium --user-data-dir=/userdata/hartmann-apps/chromium-profile --kiosk --app=file:///userdata/hartmann-apps/games/<id>/index.html`
+  `flatpak run org.chromium.Chromium --disable-gpu --disable-dev-shm-usage --user-data-dir=/userdata/hartmann-apps/chromium-profile --kiosk --app=file:///userdata/hartmann-apps/games/<id>/index.html`
+  The two `--disable-*` flags are deliberate (console crash, Dec 6,
+  2026 — see Testing notes): GPU-accelerated flatpak Chromium died
+  during game load on the RTX 5060 console; these 2D/canvas apps
+  render fine in software. **Every** Chromium launch in this project
+  (game launchers, the GUI, `--store`) carries the same two flags.
   If Chromium is missing at launch time, the launcher instead prints
   how to install it and pauses 10 s so the message can be read.
 - `/userdata/roms/ports/gamelist.xml` — maintained by an embedded
@@ -215,6 +243,29 @@ version downloads nothing — but it still regenerates the Ports
 launcher and gamelist entry, in case they were deleted by hand.
 Uninstalling a game that isn't installed is a clean no-op.
 
+**`--repair-launchers`.** Regenerates the Ports launcher (and, when
+the catalog is reachable, the gamelist entry) for every installed
+game, driven by the stamp files. `install.sh` runs it on every
+re-run, so launcher-template fixes reach already-installed games
+without an uninstall/reinstall cycle.
+
+**`--json`.** Prints one JSON object for the GUI:
+`{"chromiumReady": bool, "games": [...], "systemApps": [...]}`.
+Each game carries `id`, `name`, `tagline`, absolute `icon` URL,
+`categories` (the catalog's tag list, mirroring the web store),
+`primaryCategory` (the first tag), `catalogVersion`,
+`installedVersion` (or null), and `status`
+(`not-installed` | `up-to-date` | `update-available`). Chromium is
+**not** a catalog game: it appears under `systemApps` as a built-in
+entry (`id: "chromium"`, `categories: ["Utilities"]`, `installed`
+bool, `version` parsed from `flatpak info` or null).
+
+**`--install-chromium`.** Adds the Flathub remote if needed and runs
+`flatpak install -y flathub org.chromium.Chromium`, streaming
+progress to stdout. Exits non-zero with the flatpak error text (and
+a pointer to Batocera's Flatpak Config) on failure. This backs the
+GUI's Chromium card.
+
 **Failure behavior**
 
 - Unknown game id → error, the known ids are listed, exit 1.
@@ -231,6 +282,89 @@ Uninstalling a game that isn't installed is a clean no-op.
 `$HARTMANN_USERDATA` when set, else `/userdata`. This exists purely
 for off-console testing (e.g. `HARTMANN_USERDATA=/tmp/batocera-test`);
 on the console it is never set.
+
+## The GUI (`gui.py` + `gui.html`)
+
+The Ports "Hartmann Apps" entry opens a graphical store front-end —
+the text menu is only a fallback. Ray picked the layout on Dec 6,
+2026: **Concept D, "Batocera categories"** (renders in `designs/`).
+
+**Navigation.** The root screen is a search bar plus big category
+tiles generated from the catalog's category tags — **Games** first,
+then the other tags (e.g. Lifestyle, Utilities) — plus **All Apps**
+and **Updates** tiles. Each tile shows a mini icon strip of its
+contents and a count line ("3 titles · 1 installed"). Selecting a
+tile drills into a grid of app cards (icon, name, tagline, version,
+status badge, and Install / Update / Play / Uninstall buttons) with
+an on-screen **Back** button; gamepad **B** / Esc also go back (at
+the root, B quits). Typing in the search bar live-filters **all**
+apps across categories into a results grid; clearing it returns to
+the root. Focus navigation works with arrow keys and the Gamepad
+API (D-pad/stick move, A activates, X focuses search), with a
+high-visibility focus ring.
+
+**Architecture.** HTML can't run shell commands, so a tiny local
+server bridges the page and the engine:
+
+- `hartmann-gui.sh` (generated by `install.sh`) is what the Ports
+  entry runs. If Chromium or `gui.py` is missing it falls back to
+  the text menu in xterm. Otherwise it starts `gui.py`, opens
+  Chromium kiosk (with the `--disable-gpu --disable-dev-shm-usage`
+  flags) at `http://127.0.0.1:8770/` using the GUI's own profile
+  (`hartmann-apps/gui-profile/` — separate from the games' profile),
+  and waits.
+- `gui.py` binds **127.0.0.1 only** and serves exactly: `/` (the
+  page), `/asset/store-icon.png`, `/asset/backdrop-meadow.jpg`,
+  `/asset/backdrop-kingdom.jpg`, and the API below. Everything else
+  is 404 — no file browsing, no traversal.
+
+  | Endpoint | Behavior |
+  |---|---|
+  | `GET /api/games` | Relays `hartmann-apps.sh --json` verbatim (502 if the engine fails). |
+  | `GET /api/status` | `{busy, action, id, log (last lines), lastResult}` for the progress overlay. |
+  | `POST /api/install/<id>` | Runs `--install <id>` in a background thread (202); unknown id → 404, bad id → 400, busy → 409. |
+  | `POST /api/uninstall/<id>` | Same, with `--uninstall <id>`. |
+  | `POST /api/play/<id>` | Installed games only (else 409): writes `play-request`, then closes the GUI Chromium. |
+  | `POST /api/quit` | Writes `quit-flag`, then closes the GUI Chromium. |
+
+- **Play/Quit hand-off.** When Chromium exits, `hartmann-gui.sh`
+  checks the flags: `quit-flag` → clean up and return to
+  EmulationStation; `play-request` → run that game's Ports launcher,
+  then loop back into the GUI when the game exits (max 50 loops).
+  Chromium closed with neither flag (crash) → the launcher exits.
+
+**Chromium as a system app.** Chromium is a first-class store
+entry, not a catalog game: `--json` reports it under `systemApps`,
+so it appears as a card in the **Utilities** category (and All
+Apps) with a store-styled browser tile (inline SVG — no external
+asset). The card shows live status from `flatpak info`
+(Installed + version / Not installed). **Install Chromium** runs
+`--install-chromium` through the same background-thread + status
+machinery as game installs; on failure the progress overlay stays
+up with the flatpak error text and the Flatpak Config fallback
+(F1 → Applications → Flatpak Config). An installed Chromium card
+shows "System app — required by all games" and has **no** Play or
+Uninstall buttons (the API rejects both with 409 for system apps).
+While Chromium is missing, a banner on the root screen explains
+the situation and game Play buttons are disabled.
+
+**Backdrops.** Two original painterly landscapes ship alongside the
+GUI: `backdrop-meadow.jpg` (golden-hour meadow) and
+`backdrop-kingdom.jpg` (kingdom valley with castle and sky
+islands) — generated art, no third-party game assets. They sit
+behind a dark midnight gradient shade so cards and text stay
+readable. The footer's **Backdrop** button cycles
+Meadow → Kingdom → Rotate (crossfade every 30 s) → None, persisted
+in the GUI profile's localStorage (`ha-backdrop-mode`). The
+installer downloads both as **optional** files; if they're absent
+(or fail to load) the GUI simply uses the solid midnight
+background. Note: the JPGs are binary, so they reach GitHub via a
+web-UI upload, not the connector push — the text files tolerate
+their absence indefinitely.
+
+**Theme.** Same identity as the phone store: Neon Trace splash
+(SVG house outline draws itself, tap/any key skips, fail-safe
+hide), S3 glass tiles, B3 neon-pulse frame, Pop A store icon.
 
 ## After installing or uninstalling a game
 
@@ -257,13 +391,46 @@ at a scratch folder, against the live site and live catalog):
 - The true end-to-end path: the live one-liner (`curl` the served
   `install.sh` | `bash`) in a fresh sandbox, then installing the game
   from it.
+- GUI endpoint suite (Dec 6, 2026, stub menu + stub flatpak, 24
+  checks): `/` serves the Concept D page; `/api/games` relays both
+  stub and real `--json` (categories, `primaryCategory`,
+  `systemApps`); game install/uninstall flows with status polling;
+  Chromium install success **and** failure (error text lands in the
+  status log, `lastResult.ok=false`); Play/Quit flag files written;
+  system-app Play/Uninstall rejected (409); unknown id 404, bad id
+  400, play-not-installed 409; path traversal (`/../`, encoded)
+  refused; backdrops served when present, 404 when absent;
+  `--install-chromium` with no flatpak exits 1 with the Flatpak
+  Config pointer.
+- Launcher repair (Dec 6, 2026): a game installed with a flagless
+  old launcher, then an `install.sh` re-run — the launcher was
+  regenerated with the new Chromium flags in place, stamp and game
+  files untouched.
+
+Console-reported (Dec 6, 2026, Ray's RTX 5060 console):
+
+- The installer one-liner, the Ports entry, the gamelist refresh,
+  and the Chromium install via Batocera's Flatpak Config all work
+  on the real console.
+- **Crash:** launching Black Knight Tactics from Ports showed the
+  game's loading screen fullscreen (launcher + Chromium + file load
+  all good), then Chromium exited back to EmulationStation during
+  game load — the classic flatpak-Chromium GPU / small-`/dev/shm`
+  crash shape on NVIDIA. **Fix:** `--disable-gpu
+  --disable-dev-shm-usage` added to every Chromium launch (game
+  launchers, GUI, `--store`), delivered to installed games via
+  `--repair-launchers` on installer re-run. **Pending Ray's
+  re-test** — gameplay after the flag fix is not yet confirmed.
 
 Not yet verified — needs a real console run:
 
 - XTerm interaction and `/dev/tty` prompting on the console itself.
-- The Flathub/Chromium Flatpak install on Batocera.
-- EmulationStation's gamelist refresh picking up the launchers, and
-  the kiosk launch under EmulationStation.
+- Gameplay in Black Knight after the Chromium flag fix (above).
+- The GUI itself on the console (navigation, gamepad focus,
+  backdrop toggle) — sandbox-verified only.
+- CLI `flatpak install` of Chromium on Batocera (the console's
+  working install came through Flatpak Config; the GUI's Install
+  Chromium button exercises the CLI path).
 - Gamepad input in the installed games (via Chromium's Gamepad API).
 
 ## Uninstall a single game

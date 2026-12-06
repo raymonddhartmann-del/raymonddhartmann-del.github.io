@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Hartmann Apps — Batocera GUI server.
+
+A tiny python3 (stdlib-only) local web server that powers the graphical
+Hartmann Apps front-end on the console:
+
+  * Serves the GUI page (gui.html, kept next to this file) on
+    http://127.0.0.1:8770/ — bound to localhost only.
+  * Relays game state from hartmann-apps.sh --json (catalog games in
+    "games", built-in system apps like Chromium in "systemApps").
+  * Runs installs/uninstalls by calling hartmann-apps.sh in a worker
+    thread, streaming its output into a status log the page polls.
+    A system-app install maps to `hartmann-apps.sh --install-chromium`;
+    Play/Uninstall are rejected for system apps.
+  * Play/Quit are hand-offs to the launcher loop (hartmann-gui.sh):
+    Play writes $ROOT/hartmann-apps/play-request, Quit writes
+    $ROOT/hartmann-apps/quit-flag; the server then closes the GUI's
+    Chromium (flatpak kill) so the launcher can act on the flag.
+
+Nothing here serves files off disk except the GUI page itself, the
+store icon, and the two optional backdrop images — every other path
+is 404. Backdrops are looked up in $ROOT/hartmann-apps/assets/ first
+(where install.sh puts them), then next to this script (local testing).
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+from collections import deque
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import unquote, urlparse
+
+PORT = 8770
+CHROMIUM_ID = "org.chromium.Chromium"
+ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+# --- Resolve the userdata root (same convention as the shell scripts) ---
+if os.environ.get("HARTMANN_USERDATA"):
+    ROOT = os.environ["HARTMANN_USERDATA"]
+elif os.path.isdir("/userdata"):
+    ROOT = "/userdata"
+else:
+    sys.stderr.write(
+        "ERROR: no userdata folder found (set HARTMANN_USERDATA for testing).\n"
+    )
+    sys.exit(1)
+
+APPS_DIR = os.path.join(ROOT, "hartmann-apps")
+MENU = os.path.join(APPS_DIR, "bin", "hartmann-apps.sh")
+STORE_ICON = os.path.join(APPS_DIR, "assets", "store-icon.png")
+BACKDROPS = {
+    "/asset/backdrop-meadow.jpg": "backdrop-meadow.jpg",
+    "/asset/backdrop-kingdom.jpg": "backdrop-kingdom.jpg",
+}
+PLAY_REQUEST = os.path.join(APPS_DIR, "play-request")
+QUIT_FLAG = os.path.join(APPS_DIR, "quit-flag")
+HERE = os.path.dirname(os.path.abspath(__file__))
+GUI_HTML = os.path.join(HERE, "gui.html")
+
+
+def run_menu(args, **kwargs):
+    """Run hartmann-apps.sh, tolerating a missing +x bit."""
+    try:
+        return subprocess.run([MENU] + args, **kwargs)
+    except PermissionError:
+        return subprocess.run(["bash", MENU] + args, **kwargs)
+
+
+def fetch_games():
+    """Return the parsed --json object from hartmann-apps.sh."""
+    proc = run_menu(
+        ["--json"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        timeout=120,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            "hartmann-apps.sh --json failed: " + (proc.stderr or "").strip()[:300]
+        )
+    return json.loads(proc.stdout)
+
+
+def known_entry(entry_id):
+    """Return (entry dict, is_system) from the current state, or (None, False).
+
+    Catalog games live in "games"; built-in system apps (Chromium) live
+    in "systemApps" — they are installable through the same machinery
+    but are not games (no Play/Uninstall).
+    """
+    data = fetch_games()
+    for game in data.get("games", []):
+        if game.get("id") == entry_id:
+            return game, False
+    for app in data.get("systemApps", []):
+        if app.get("id") == entry_id:
+            return app, True
+    return None, False
+
+
+def close_gui_chromium():
+    """Close the GUI's Chromium so the launcher loop can proceed.
+
+    The game (if any) is not running yet at this point, so killing the
+    Chromium flatpak only ends the GUI window. Failures are ignored —
+    worst case the launcher loop's own wait handles it.
+    """
+    try:
+        subprocess.run(
+            ["flatpak", "kill", CHROMIUM_ID],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=10,
+        )
+    except Exception:
+        pass
+
+
+# --- Operation state (install / uninstall run in a worker thread) --------
+state_lock = threading.Lock()
+state = {
+    "busy": False,
+    "action": None,
+    "id": None,
+    "log": deque(maxlen=80),
+    "lastResult": None,
+}
+
+
+def worker(action, entry_id, argv):
+    env = dict(os.environ)
+    with state_lock:
+        state["log"].clear()
+    try:
+        proc = subprocess.Popen(
+            argv,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            env=env,
+        )
+    except PermissionError:
+        proc = subprocess.Popen(
+            ["bash"] + argv,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            env=env,
+        )
+    assert proc.stdout is not None
+    for line in proc.stdout:
+        with state_lock:
+            state["log"].append(line.rstrip("\n"))
+    code = proc.wait()
+    label = "Chromium install" if entry_id == "chromium" else (
+        "Install" if action == "install" else "Uninstall"
+    )
+    with state_lock:
+        state["busy"] = False
+        state["lastResult"] = {
+            "ok": code == 0,
+            "action": action,
+            "id": entry_id,
+            "message": label + (" finished." if code == 0 else " failed — see the log above."),
+        }
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "HartmannAppsGUI/1.0"
+
+    def log_message(self, fmt, *args):  # keep the console quiet
+        sys.stderr.write("gui: " + (fmt % args) + "\n")
+
+    # -- helpers ---------------------------------------------------------
+    def send_json(self, code, obj):
+        body = json.dumps(obj).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def send_file(self, path, content_type):
+        try:
+            with open(path, "rb") as fh:
+                body = fh.read()
+        except OSError:
+            return self.send_json(404, {"error": "not found"})
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    # -- GET -------------------------------------------------------------
+    def do_GET(self):
+        path = urlparse(self.path).path
+        if path == "/":
+            return self.send_file(GUI_HTML, "text/html; charset=utf-8")
+        if path == "/asset/store-icon.png":
+            return self.send_file(STORE_ICON, "image/png")
+        if path in BACKDROPS:
+            name = BACKDROPS[path]
+            asset = os.path.join(APPS_DIR, "assets", name)
+            if not os.path.isfile(asset):
+                asset = os.path.join(HERE, name)
+            return self.send_file(asset, "image/jpeg")
+        if path == "/api/games":
+            try:
+                return self.send_json(200, fetch_games())
+            except Exception as exc:  # catalog offline etc.
+                return self.send_json(502, {"error": str(exc)})
+        if path == "/api/status":
+            with state_lock:
+                return self.send_json(200, {
+                    "busy": state["busy"],
+                    "action": state["action"],
+                    "id": state["id"],
+                    "log": list(state["log"])[-14:],
+                    "lastResult": state["lastResult"],
+                })
+        return self.send_json(404, {"error": "not found"})
+
+    # -- POST ------------------------------------------------------------
+    def do_POST(self):
+        path = urlparse(self.path).path
+        if path == "/api/quit":
+            with open(QUIT_FLAG, "w") as fh:
+                fh.write("quit\n")
+            self.send_json(200, {"ok": True})
+            threading.Timer(0.4, close_gui_chromium).start()
+            return
+        match = re.match(r"^/api/(install|uninstall|play)/([^/]+)$", path)
+        if not match:
+            return self.send_json(404, {"error": "not found"})
+        action, game_id = match.group(1), unquote(match.group(2))
+        if not ID_RE.match(game_id):
+            return self.send_json(400, {"error": "bad game id"})
+        try:
+            entry, is_system = known_entry(game_id)
+        except Exception as exc:
+            return self.send_json(502, {"error": str(exc)})
+        if entry is None:
+            return self.send_json(404, {"error": "unknown game id: " + game_id})
+        if is_system and action in ("play", "uninstall"):
+            return self.send_json(
+                409, {"error": "system apps cannot be played or uninstalled here"}
+            )
+
+        if action == "play":
+            if not entry.get("installedVersion"):
+                return self.send_json(409, {"error": "game is not installed"})
+            with open(PLAY_REQUEST, "w") as fh:
+                fh.write(game_id + "\n")
+            self.send_json(200, {"ok": True})
+            threading.Timer(0.4, close_gui_chromium).start()
+            return
+
+        if is_system:  # install action on a system app (Chromium)
+            argv = [MENU, "--install-chromium"]
+        else:
+            argv = [MENU, "--" + action, game_id]
+        with state_lock:
+            if state["busy"]:
+                return self.send_json(409, {"error": "another operation is running"})
+            state["busy"] = True
+            state["action"] = action
+            state["id"] = game_id
+            state["lastResult"] = None
+        threading.Thread(target=worker, args=(action, game_id, argv), daemon=True).start()
+        return self.send_json(202, {"ok": True, "action": action, "id": game_id})
+
+
+def main():
+    os.makedirs(APPS_DIR, exist_ok=True)
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    sys.stderr.write("Hartmann Apps GUI server on http://127.0.0.1:%d/\n" % PORT)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()
