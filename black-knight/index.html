@@ -435,6 +435,87 @@
   #battle .bUnit .spr9 { width: 100%; height: 100%; object-fit: contain; object-position: 0% 100%; display: block; filter: drop-shadow(0 10px 12px rgba(0,0,0,.6)); }
   #battle .bUnit.running .spr9 { animation: walkBob .16s ease-in-out infinite; }
   #battle .bUnit.walking .spr9 { animation: walkBob .3s ease-in-out infinite; }
+
+  /* ===== v10: board-first layout, pop-ups, painted screens, fx sprites ===== */
+  #boardView { max-height: 78vh; }
+  #statusStrip { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 700; color: #c3d2e6; white-space: nowrap; overflow: hidden;
+    background: linear-gradient(165deg, rgba(71,85,105,.6), rgba(13,20,36,.78)); border: 1px solid rgba(148,163,184,.3); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
+  #statusStrip b { color: #f8fafc; }
+  #statusStrip .ssDot { color: #64748b; }
+  #statusStrip .ssObj { flex: 1; text-align: right; color: #fde68a; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+  #statusStrip .phase { margin: 0; padding: 3px 8px; font-size: 10px; border-radius: 7px; letter-spacing: .1em; box-shadow: none; }
+  .floatBtn { position: absolute; z-index: 8; border: 1px solid rgba(148,163,184,.5); cursor: pointer; font-weight: 800; color: #f1f5f9; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 6px 14px rgba(0,0,0,.45); }
+  #endTurnBtn { right: 12px; bottom: 12px; border-radius: 999px; padding: 10px 18px; font-size: 13.5px; background: linear-gradient(180deg, #fda4af, #ef4444 48%, #991b1b); }
+  #endTurnBtn:disabled { opacity: .45; cursor: default; }
+  #menuBtn { right: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; font-size: 17px; line-height: 1; background: linear-gradient(180deg, #5b6b82, #334155 60%, #1e293b); }
+  #sysMenu { display: none; position: absolute; top: 56px; right: 12px; z-index: 9; width: 222px; border-radius: 14px; padding: 10px;
+    background: linear-gradient(165deg, rgba(38,52,74,.96), rgba(3,8,18,.97)); border: 1px solid rgba(148,163,184,.4); box-shadow: 0 18px 40px rgba(0,0,0,.6); }
+  #sysMenu.on { display: block; }
+  #sysMenu .sysTitle, #feedPop .sysTitle { font-size: 10.5px; font-weight: 800; letter-spacing: .2em; color: #9db2cc; margin-bottom: 2px; }
+  #sysMenu .sysItem { display: block; width: 100%; text-align: left; margin-top: 6px; border: 1px solid rgba(148,163,184,.35); border-radius: 10px; padding: 9px 11px; font-weight: 700; font-size: 13px; cursor: pointer; color: #e2e8f0;
+    background: linear-gradient(180deg, rgba(91,107,130,.5), rgba(30,41,59,.6)); }
+  #sysMenu .scenetoggle { margin-top: 9px; }
+  #sysMenu .zoomRow { margin-top: 9px; justify-content: flex-start; }
+  #feedPop { display: none; position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 9; border-radius: 14px; padding: 10px 12px;
+    background: linear-gradient(180deg, rgba(8,13,26,.96), rgba(13,22,40,.97)); border: 1px solid rgba(100,116,139,.45); box-shadow: 0 18px 40px rgba(0,0,0,.6); }
+  #feedPop.on { display: block; }
+  #feedPop #feed { margin-top: 0; height: 110px; border: none; background: none; box-shadow: none; padding: 0; }
+  #actPop { display: none; position: absolute; z-index: 7; width: 138px; border-radius: 13px; padding: 7px;
+    background: linear-gradient(165deg, rgba(38,52,74,.95), rgba(3,8,18,.96)); border: 1px solid rgba(251,191,36,.5); box-shadow: 0 14px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14); }
+  #actPop.on { display: block; }
+  #actPop button.act { display: block; width: 100%; min-width: 0; flex: none; margin-top: 6px; padding: 9px 8px; font-size: 13.5px; }
+  #actPop button.act:first-of-type { margin-top: 0; }
+  #actPop .popHint { font-size: 11.5px; line-height: 1.45; color: #c3d2e6; padding: 2px 3px 5px; }
+  #unitCard { display: none; position: absolute; z-index: 7; width: 252px; max-width: 78%; border-radius: 14px; padding: 9px 11px;
+    background: linear-gradient(165deg, rgba(71,85,105,.88), rgba(13,20,36,.92)); border: 1px solid rgba(148,163,184,.4); box-shadow: 0 14px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  #unitCard.on { display: block; }
+  #unitCard .uhead { display: flex; gap: 10px; align-items: flex-start; }
+  #unitCard .uport { flex: 0 0 46px; width: 46px; height: 56px; border-radius: 9px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(148,197,255,.28), rgba(15,23,42,.55)); border: 1px solid rgba(191,219,254,.45); }
+  #unitCard .uport .spr9 { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
+  #unitCard .uname { font-weight: 900; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+  #unitCard .ustats { color: #a8bdd6; font-size: 12px; margin-top: 2px; line-height: 1.5; }
+  #unitCard .cardX { position: absolute; top: 5px; right: 7px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(148,163,184,.4); background: rgba(15,23,42,.6); color: #e2e8f0; font-size: 13px; font-weight: 900; cursor: pointer; line-height: 1; padding: 0; }
+  #unitCard .ucHint { margin-top: 6px; font-size: 11.5px; color: #9db2cc; line-height: 1.45; }
+  #forecast { position: absolute; z-index: 7; width: 300px; max-width: 86%; margin-top: 0; }
+  #terrBox { position: absolute; left: 10px; bottom: 10px; z-index: 6; margin-top: 0; max-width: 250px; padding: 7px 10px; font-size: 11.5px; border-radius: 11px; }
+  /* painted world map */
+  .wmArt { position: relative; border-radius: 14px; overflow: hidden; }
+  .wmArt .wmImg { width: 100%; display: block; }
+  .wmNode { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+  .wmNode .wmNum { width: 27px; height: 27px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13.5px; color: #082f49;
+    background: linear-gradient(180deg, #bae6fd, #38bdf8 55%, #1d4ed8); border: 2px solid #e0f2fe; box-shadow: 0 4px 10px rgba(0,0,0,.5); }
+  .wmNode.done .wmNum { background: linear-gradient(180deg, #fff3b0, #f6b73c 55%, #b45309); color: #fff7ed; border-color: #fff7ed; }
+  .wmNode.lock .wmNum { background: rgba(10,18,32,.85); color: #b6c2d2; border-color: rgba(203,213,225,.55); }
+  .wmNode.cur .wmNum { animation: wmPulse 1.6s ease-in-out infinite; }
+  @keyframes wmPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  .wmNode .wmLbl { font-size: 10.5px; font-weight: 700; color: #eef4fb; text-shadow: 0 1px 3px rgba(4,20,10,.9), 0 0 6px rgba(4,20,10,.7); white-space: nowrap; }
+  #worldScr .mapWrap { max-width: 430px; }
+  /* title screen pop: painted key visual, Ken Burns, embers, sway */
+  #titleScr { overflow: hidden; }
+  #titleScr .scrArt { position: absolute; inset: 0; z-index: 0; }
+  #titleScr .scrArt .kenburns { width: 100%; height: 100%; object-fit: cover; animation: kenBurns 34s ease-in-out infinite alternate; }
+  @keyframes kenBurns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-1.6%, -2.2%); } }
+  #titleScr .scrShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,6,23,.34) 0%, rgba(2,6,23,.08) 34%, rgba(2,6,23,.55) 72%, rgba(2,6,23,.88) 100%); }
+  #titleScr > *:not(.scrArt) { position: relative; z-index: 1; }
+  #titleEmbers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  #titleEmbers .ember { position: absolute; bottom: -8px; border-radius: 50%; background: radial-gradient(circle, #fff7ae 0%, #f59e0b 55%, rgba(245,158,11,0) 100%); opacity: 0; animation: emberRise linear infinite; }
+  @keyframes emberRise { 0% { transform: translateY(0) translateX(0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translateY(-92vh) translateX(26px); opacity: 0; } }
+  #titleScr .heroSprite .spr9 { animation: plumeSway 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes plumeSway { 0%,100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.3deg) translateY(-2px); } }
+  #titleScr h1.gameTitle { font-size: 42px; }
+  /* battle fx: painted sprites, casting glow, run stride */
+  .bProjImg { position: absolute; z-index: 4; pointer-events: none; }
+  .bSlashImg { position: absolute; z-index: 4; pointer-events: none; filter: drop-shadow(0 0 10px rgba(255,255,255,.5)); }
+  .bImpactImg { position: absolute; z-index: 5; pointer-events: none; }
+  .castGlow { position: absolute; z-index: 3; border-radius: 50%; pointer-events: none; }
+  #battle .bUnit.running .spr9 { animation: runStride .17s ease-in-out infinite; }
+  @keyframes runStride { 0%,100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-8px) rotate(2.6deg); } 65% { transform: translateY(-2px) rotate(-1.6deg); } }
+  @media (orientation: landscape) and (min-width: 640px), (min-width: 1100px) {
+    #boardView { max-height: none; }
+    #worldScr .mapWrap { max-width: 520px; }
+  }
 </style>
 </head>
 <body>
@@ -453,35 +534,31 @@
   </header>
   <div id="battleLayout">
     <div id="boardPane">
-      <div id="boardFrame"><div id="boardView"><div id="board"></div></div><div id="moodTint" class="mood-morning"></div><div id="boardVig"></div><div id="boardMist" class="mist-morning"></div></div>
-      <div class="zoomRow"><span class="zLbl">ZOOM</span><button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button><button type="button" id="zoomIn" aria-label="Zoom in">+</button><span class="zVal" id="zoomVal">46px tiles</span></div>
-      <div id="padHint">D-pad / stick: move cursor &middot; A: confirm &middot; B: cancel &middot; LB/RB: switch unit &middot; Start: end turn &middot; Y: zoom</div>
-    </div>
-    <div id="sidePane">
-      <div class="hud">
-        <div class="pill">MAP<b id="hudMap">1</b></div>
-        <div class="pill">TURN<b id="hudTurn">1</b></div>
-        <div class="pill">ENEMIES<b id="hudFoes">5</b></div>
-        <div class="pill">BEST<b id="hudBest">—</b></div>
+      <div id="boardFrame"><div id="boardView"><div id="board"></div><div id="actPop"></div><div id="unitCard"></div><div id="forecast"></div></div><div id="moodTint" class="mood-morning"></div><div id="boardVig"></div><div id="boardMist" class="mist-morning"></div><div id="terrBox"></div>
+        <button type="button" class="floatBtn" id="endTurnBtn">End Turn</button>
+        <button type="button" class="floatBtn" id="menuBtn" aria-label="Menu">☰</button>
+        <div id="sysMenu">
+          <div class="sysTitle">MENU</div>
+          <button type="button" class="sysItem" id="btnToTitle">Title Screen</button>
+          <button type="button" class="sysItem" id="restartBtn">Restart Map</button>
+          <button type="button" class="sysItem" id="narrBtn">Narration: On 🎙</button>
+          <button type="button" class="sysItem" id="logBtn">Battle Log</button>
+          <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
+          <div class="zoomRow"><span class="zLbl">ZOOM</span><button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button><button type="button" id="zoomIn" aria-label="Zoom in">+</button><span class="zVal" id="zoomVal">46px tiles</span></div>
+        </div>
+        <div id="feedPop"><div class="sysTitle">BATTLE LOG</div><div id="feed"></div></div>
       </div>
-      <div class="phase player" id="phaseBar">PLAYER PHASE</div>
-      <div id="objLine">Objective: Defeat all enemies</div>
-      <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
-      <div id="panel"></div>
-      <div id="forecast"></div>
-      <div id="terrBox"></div>
-      <div class="controls">
-        <button class="act red" id="endTurnBtn">End Turn</button>
-        <button class="act dark" id="restartBtn">Restart Map</button>
-      </div>
-      <div id="feed"></div>
+      <div id="statusStrip"><span class="phase player" id="phaseBar">PLAYER PHASE</span><span id="hudMap">1</span><span class="ssDot">·</span><span>Turn <b id="hudTurn">1</b></span><span class="ssDot">·</span><span>Foes <b id="hudFoes">5</b></span><span class="ssDot">·</span><span>Best <b id="hudBest">—</b></span><span class="ssObj" id="objLine">Objective: Defeat all enemies</span></div>
+      <div id="padHint">D-pad / stick: move cursor &middot; A: confirm &middot; B: cancel &middot; LB/RB: switch unit &middot; Start: end turn &middot; Y: zoom &middot; Select: menu</div>
+      <div id="panel" style="display:none"></div>
     </div>
   </div>
-  <div class="vtag">v9 Released 12/6/26</div>
+  <div class="vtag">v10 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
 <div class="fscreen" id="titleScr">
+  <div class="scrArt"><img class="kenburns" src="assets/screens/fw-knight.webp" alt="" draggable="false"><div class="scrShade"></div><div id="titleEmbers"></div></div>
   <div class="heroSprite" id="titleHero"></div>
   <h1 class="gameTitle">Black Knight Tactics</h1>
   <div class="tagline">The Hollow Crown — a four-chapter campaign. The empire he once served is waking what the Stones were made to seal. He rides to stop it.</div>
@@ -602,7 +679,7 @@
 
 <script>
 'use strict';
-/* ============ Black Knight Tactics v7 ============ */
+/* ============ Black Knight Tactics v10 ============ */
 var COLS = 8, ROWS = 6;
 var WPN = {
   sword: { name: 'Sword', glyph: '\u2694', beats: 'axe' },
@@ -1661,6 +1738,8 @@ function preloadArt9(n) {
   try {
     ['plain', 'forest', 'fort', 'shrine', 'river'].forEach(function (b) { var i = new Image(); i.src = 'assets/battle/' + b + '.webp'; });
     var m = new Image(); m.src = 'assets/maps/ch' + n + '.webp';
+    ['worldmap', 'fw-war', 'fw-heroes', 'fw-stones', 'fw-knight'].forEach(function (s) { var j = new Image(); j.src = 'assets/screens/' + s + '.webp'; });
+    ['slash', 'fireball', 'lightbolt', 'darkbolt', 'impact', 'arrow'].forEach(function (s) { var k2 = new Image(); k2.src = 'assets/fx/' + s + '.webp'; });
   } catch (e) {}
 }
 function terrDef(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 2 : 0); }
@@ -1823,40 +1902,86 @@ function spawnSparks(defEl, magic) {
     })(sp, dx, dy);
   }
 }
-function weaponFx(attEl, defEl, att) {
+/* ============ v10: painted FX sprites — slash arc, projectiles, impacts ====
+   sceneLog tags (asserted by the playtest): '<tag>:slash' for melee and
+   '<tag>:projectile:<kind>' for ranged/magic, kind = arrow (bow), fire
+   (Ash's tome), light (staff), dark (enemy tomes). Magic gets a casting
+   glow at the caster before the projectile flies; hits burst the painted
+   impact sprite over the defender. */
+function fxKind(att) {
+  if (att.wpn === 'bow') return 'arrow';
+  if (att.wpn === 'staff') return 'light';
+  if (att.wpn === 'tome') return att.side === 'player' ? 'fire' : 'dark';
+  return null;
+}
+var FX_FILE = { arrow: 'arrow', fire: 'fireball', light: 'lightbolt', dark: 'darkbolt' };
+function fxImg(cls, name, w) {
+  var im = document.createElement('img');
+  im.className = cls; im.alt = ''; im.setAttribute('draggable', 'false');
+  im.src = 'assets/fx/' + name + '.webp';
+  im.style.width = w + 'px';
+  return im;
+}
+function fxImpactAt(defEl, big) {
+  var fx = document.getElementById('bFx'); if (!fx) return;
+  var right = defEl.classList.contains('right');
+  var im = fxImg('bImpactImg', 'impact', big ? 190 : 130);
+  im.style.left = right ? '56%' : '13%';
+  im.style.top = '24%';
+  fx.appendChild(im);
+  animOf(im, [
+    { opacity: 0, transform: 'scale(.4) rotate(-14deg)' },
+    { opacity: 1, transform: 'scale(1.15) rotate(4deg)', offset: .35 },
+    { opacity: 0, transform: 'scale(1.3) rotate(10deg)' }
+  ], 420).then(function () { if (im.parentNode) im.parentNode.removeChild(im); });
+}
+async function weaponFx(attEl, defEl, att, tag, eclipse) {
   var fx = document.getElementById('bFx');
   var scene = document.getElementById('bScene');
   var W = (scene && scene.clientWidth) || 340;
   var attRight = attEl.classList.contains('right');
-  if (att.wpn === 'bow' || att.wpn === 'tome') {
-    var p = document.createElement('div');
-    p.className = 'bProj';
-    if (att.wpn === 'bow') p.innerHTML = '<svg viewBox="0 0 44 12" width="44" height="12"><line x1="2" y1="6" x2="36" y2="6" stroke="#e7e5e4" stroke-width="2.4"/><polygon points="36,1 44,6 36,11" fill="#f1f5f9"/><path d="M4 6 L10 1 M4 6 L10 11" stroke="#38bdf8" stroke-width="1.8"/></svg>';
-    else p.innerHTML = '<svg viewBox="0 0 44 12" width="44" height="12"><circle cx="20" cy="6" r="5.6" fill="#d8b4fe"/><circle cx="20" cy="6" r="6" fill="none" stroke="#a855f7" stroke-width="2" opacity=".8"/><circle cx="20" cy="6" r="11" fill="rgba(168,85,247,.32)"/></svg>';
-    p.style.top = '46%';
-    p.style.left = attRight ? 'auto' : '16%';
-    p.style.right = attRight ? '16%' : 'auto';
+  var kind = fxKind(att);
+  if (att.range > 1 && kind) {
+    sceneLog.push(tag + ':projectile:' + kind);
+    if (att.wpn === 'tome' || att.wpn === 'staff') {
+      var glow = document.createElement('div');
+      glow.className = 'castGlow';
+      var gc = kind === 'fire' ? 'rgba(251,146,60,.85)' : (kind === 'light' ? 'rgba(253,224,71,.85)' : 'rgba(168,85,247,.85)');
+      glow.style.background = 'radial-gradient(circle, ' + gc + ' 0%, rgba(0,0,0,0) 70%)';
+      glow.style.width = '120px'; glow.style.height = '120px';
+      glow.style.top = '28%';
+      if (attRight) glow.style.right = '10%'; else glow.style.left = '10%';
+      fx.appendChild(glow);
+      await animOf(glow, [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1.15)', offset: .55 }, { opacity: 0, transform: 'scale(1.3)' }], 330);
+      if (glow.parentNode) glow.parentNode.removeChild(glow);
+    }
+    var p = fxImg('bProjImg', FX_FILE[kind], kind === 'arrow' ? 88 : 62);
+    p.style.top = '40%';
+    if (attRight) p.style.right = '15%'; else p.style.left = '15%';
     fx.appendChild(p);
-    var dx = W * 0.52 * (attRight ? -1 : 1);
-    return animOf(p, [{ transform: 'translateX(0)' }, { transform: 'translateX(' + dx + 'px)' }], 380).then(function () {
-      if (p.parentNode) p.parentNode.removeChild(p);
-    });
+    var dx = W * 0.52, flip = attRight ? 'scaleX(-1) ' : '';
+    await animOf(p, [
+      { transform: flip + 'translateX(0px)' },
+      { transform: flip + 'translateX(' + dx + 'px)' }
+    ], 360);
+    if (p.parentNode) p.parentNode.removeChild(p);
+    fxImpactAt(defEl, false);
+    return;
   }
-  /* melee: layered gradient slash streaks over the defender */
-  var sl = document.createElement('div');
-  sl.className = 'bSlash';
-  var col = att.bk ? '#fbbf24' : '#e0f2fe';
-  var col2 = att.bk ? '#dc2626' : '#38bdf8';
-  sl.innerHTML = '<svg viewBox="0 0 120 120" width="120" height="120"><defs><linearGradient id="slG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="' + col2 + '" stop-opacity="0"/><stop offset=".55" stop-color="' + col + '"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>' +
-    '<path d="M12 100 Q58 26 110 14" fill="none" stroke="url(#slG)" stroke-width="11" stroke-linecap="round" opacity=".55"/>' +
-    '<path d="M14 96 Q60 30 108 18" fill="none" stroke="url(#slG)" stroke-width="6" stroke-linecap="round" opacity=".95"/>' +
-    '<path d="M28 103 Q66 48 102 34" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/></svg>';
-  sl.style.top = '29%';
-  sl.style.left = defEl.classList.contains('right') ? '57%' : '7%';
+  /* melee: the painted slash arc sweeps over the defender + impact burst */
+  sceneLog.push(tag + ':slash');
+  var sl = fxImg('bSlashImg', 'slash', eclipse ? 215 : 150);
+  sl.style.top = eclipse ? '18%' : '25%';
+  sl.style.left = defEl.classList.contains('right') ? '54%' : '8%';
   fx.appendChild(sl);
-  return animOf(sl, [{ opacity: 0, transform: 'rotate(-26deg) scale(.65)' }, { opacity: 1, transform: 'rotate(8deg) scale(1.12)', offset: .45 }, { opacity: 0, transform: 'rotate(24deg) scale(1.18)' }], 370).then(function () {
-    if (sl.parentNode) sl.parentNode.removeChild(sl);
-  });
+  var fl2 = attRight ? 'scaleX(-1) ' : '';
+  var anim = animOf(sl, [
+    { opacity: 0, transform: fl2 + 'rotate(-24deg) scale(.65)' },
+    { opacity: 1, transform: fl2 + 'rotate(8deg) scale(1.12)', offset: .45 },
+    { opacity: 0, transform: fl2 + 'rotate(22deg) scale(1.2)' }
+  ], eclipse ? 430 : 370);
+  fxImpactAt(defEl, !!eclipse);
+  return anim.then(function () { if (sl.parentNode) sl.parentNode.removeChild(sl); });
 }
 async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
   var banner = document.getElementById('bBanner');
@@ -1887,6 +2012,7 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
     attEl.classList.add('running');
     setUnitPos(attEl, 30, 640);
     spawnDust(attEl, 4);
+    setTimeout(function () { spawnDust(attEl, 3); }, 300);
     await sceneWait(640);
     attEl.classList.remove('running');
     sceneLog.push(tag + ':strike');
@@ -1901,10 +2027,19 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
     ], 300);
     await sceneWait(120);
   }
-  await weaponFx(attEl, defEl, att);
+  await weaponFx(attEl, defEl, att, tag, eclipse);
   if (o.hit) {
     def.hp = Math.max(0, def.hp - o.dmg);
     defEl.classList.add('hitflash'); spawnSparks(defEl, att.wpn === 'tome');
+    /* v10: defender flinch — a translate/rotate jolt in local space
+       (local -x is away from the attacker on both sides, since the right
+       fighter is mirrored) layered over the facing transform. */
+    var fbT = baseT(defEl);
+    animOf(defEl, [
+      { transform: fbT },
+      { transform: (fbT === 'none' ? '' : fbT + ' ') + 'translateX(-15px) rotate(-2.6deg)', offset: .35 },
+      { transform: fbT }
+    ], 380);
     var sc = document.getElementById('bScene');
     if (o.crit) {
       banner.textContent = 'CRITICAL!';
@@ -1938,7 +2073,9 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
   if (plate) plate.classList.remove('strike-on');
 }
 async function playScene(att, def, plan, eclipse) {
-  if (typeof musSetTrack === 'function') musSetTrack('battle');
+  /* v10 context music: boss track for named bosses and the whole Ch.4 finale */
+  var bossFight = !!(att.boss || def.boss) || (state && state.mapNum === 4);
+  if (typeof musSetTrack === 'function') musSetTrack(bossFight ? 'boss' : 'battle');
   sceneSkip = false; skipWaiters = [];
   sceneLog.length = 0;
   sceneStats.L = plan.a && plan.a.f ? { hit: plan.a.f.hit, dmg: plan.a.f.dmg, crt: 5 } : null;
@@ -2191,7 +2328,7 @@ var STORY = {
 };
 
 /* ============ v3: dialogue engine ============ */
-var dlgResolve = null, dlgLines = null, dlgIdx = 0, dlgBgT = 'plain';
+var dlgResolve = null, dlgLines = null, dlgIdx = 0, dlgBgT = 'plain', dlgNarr = null;
 /* ============ v4: dialogue with a typewriter line ============ */
 var dlgTypeTimer = null, dlgFullText = '', dlgTyping = false;
 function dlgTypeClear() {
@@ -2216,6 +2353,7 @@ function dlgShowLine() {
   /* typewriter: characters land progressively; dlgAdvance completes the
      line first, then advances — Skip still ends the scene instantly. */
   dlgFullText = L.text;
+  if (dlgNarr && typeof narrPlay === 'function') narrPlay(dlgNarr + '-' + (dlgIdx + 1));
   dlgTyping = true;
   tx.textContent = '';
   tx.classList.add('typing');
@@ -2228,10 +2366,11 @@ function dlgShowLine() {
     dlgTypeTimer = setTimeout(step, 14);
   })();
 }
-function playDialogue(lines, bgT) {
+var DLG_ART10 = { forest: 'forest', fort: 'fort', shrine: 'shrine', plain: 'plain', river: 'river' };
+function playDialogue(lines, bgT, narrPrefix) {
   return new Promise(function (res) {
-    dlgResolve = res; dlgLines = lines; dlgIdx = 0; dlgBgT = bgT || 'plain';
-    document.getElementById('dlgBg').innerHTML = sceneBgSVG(dlgBgT);
+    dlgResolve = res; dlgLines = lines; dlgIdx = 0; dlgBgT = bgT || 'plain'; dlgNarr = narrPrefix || null;
+    document.getElementById('dlgBg').innerHTML = '<img class="bBgImg" src="assets/battle/' + (DLG_ART10[dlgBgT] || 'plain') + '.webp" alt="" draggable="false">';
     document.getElementById('dlg').classList.add('on');
     dlgShowLine();
   });
@@ -2250,6 +2389,8 @@ function dlgAdvance() {
 }
 function dlgFinish() {
   dlgTypeClear();
+  if (dlgNarr && typeof narrStop === 'function') narrStop();
+  dlgNarr = null;
   document.getElementById('dlg').classList.remove('on');
   var r = dlgResolve; dlgResolve = null; dlgLines = null;
   if (r) r();
@@ -2277,48 +2418,10 @@ var RECAP = {
   3: 'Across the river at the Shrine of Stones, Ash joined the party and the shrine was seized under Hierophant Sable\u2019s assault. Sable fled below: three broken Stones are not an open door, only an unlocked one.',
   4: 'At the Hollow Altar, Malachar rose in horned, near-human shape \u2014 and was sung back down by the shrine\u2019s ward and five stubborn voices. Sable, freed of the voice, chose to close the door. The seal holds.'
 };
+var FW_ART10 = { war: 'fw-war', heroes: 'fw-heroes', stones: 'fw-stones', knight: 'fw-knight', map: 'worldmap' };
 function fwBgSVG(kind) {
-  if (kind === 'heroes') return sceneBgSVG('shrine');
-  if (kind === 'knight') return sceneBgSVG('fort');
-  if (kind === 'map') {
-    return '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 40%, #14425f, #04101f 78%)"><div style="width:100%;max-width:430px">' + worldMapSVG() + '</div></div>';
-  }
-  if (kind === 'stones') {
-    var st = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + DEFS;
-    st += '<defs><linearGradient id="fwSkySt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset=".65" stop-color="#1d3350"/><stop offset="1" stop-color="#2c4a5e"/></linearGradient></defs>';
-    st += '<rect width="400" height="300" fill="url(#fwSkySt)"/>' +
-      '<circle cx="200" cy="96" r="105" fill="rgba(165,243,252,.07)"/>' +
-      '<ellipse cx="200" cy="238" rx="150" ry="26" fill="rgba(125,211,252,.12)"/>' +
-      '<rect y="226" width="400" height="74" fill="#171310"/>' +
-      '<ellipse cx="200" cy="232" rx="128" ry="17" fill="none" stroke="#7dd3fc" stroke-width="2.5" opacity=".55" filter="url(#fGlow)"/>';
-    var cols5 = ['#4ade80', '#f87171', '#60a5fa', '#facc15', '#e879f9'];
-    var pos5 = [[92, 196], [146, 172], [200, 162], [254, 172], [308, 196]];
-    for (var si = 0; si < 5; si++) {
-      st += '<g filter="url(#fGlow)"><path d="M' + (pos5[si][0] - 13) + ' ' + (pos5[si][1] + 34) + ' V' + (pos5[si][1] + 6) + ' Q' + pos5[si][0] + ' ' + (pos5[si][1] - 8) + ' ' + (pos5[si][0] + 13) + ' ' + (pos5[si][1] + 6) + ' V' + (pos5[si][1] + 34) + ' Z" fill="' + cols5[si] + '" opacity=".92"/></g>' +
-            '<path d="M' + (pos5[si][0] - 8) + ' ' + (pos5[si][1] + 8) + ' V' + (pos5[si][1] + 30) + '" stroke="rgba(255,255,255,.5)" stroke-width="2"/>';
-    }
-    st += '</svg>';
-    return '<div class="layer far">' + st + '</div>';
-  }
-  /* 'war': the demon war — broken banners, spears, smoke over an ash field */
-  var w = '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + DEFS;
-  w += '<defs><linearGradient id="fwSkyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0f16"/><stop offset=".55" stop-color="#571f1c"/><stop offset="1" stop-color="#8a4a28"/></linearGradient>' +
-    '<linearGradient id="fwGndW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c22"/><stop offset="1" stop-color="#0d0906"/></linearGradient></defs>';
-  w += '<rect width="400" height="300" fill="url(#fwSkyW)"/>' +
-    '<circle cx="322" cy="66" r="30" fill="#f2a541" opacity=".75"/><circle cx="322" cy="66" r="52" fill="rgba(242,165,65,.22)"/>' +
-    '<path d="M96 30 q10 42 -4 84 M210 8 q14 48 2 96 M300 44 q8 34 -2 66" fill="none" stroke="rgba(20,12,10,.55)" stroke-width="13" stroke-linecap="round"/>' +
-    '<path d="M0 208 Q110 188 220 202 T400 196 V300 H0 Z" fill="url(#fwGndW)"/>' +
-    '<path d="M0 226 Q140 212 400 224" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="3"/>';
-  for (var wi = 0; wi < 7; wi++) {
-    var bx = 26 + wi * 56, by = 196 - (wi % 3) * 9, lean = (wi % 2 ? -7 : 5);
-    w += '<g transform="rotate(' + lean + ' ' + bx + ' ' + by + ')"><line x1="' + bx + '" y1="' + by + '" x2="' + bx + '" y2="' + (by - 58) + '" stroke="#17100a" stroke-width="3"/>' +
-      '<path d="M' + bx + ' ' + (by - 56) + ' L' + (bx + 21) + ' ' + (by - 49) + ' L' + bx + ' ' + (by - 41) + ' Z" fill="' + (wi % 2 ? '#5b1f1f' : '#31405c') + '"/>' +
-      '<line x1="' + (bx + 9) + '" y1="' + by + '" x2="' + (bx + 15) + '" y2="' + (by - 44) + '" stroke="#0f0b08" stroke-width="2"/></g>';
-  }
-  w += '<path d="M150 300 L168 232 L178 300 Z M226 300 L240 244 L250 300 Z" fill="rgba(0,0,0,.55)"/>' +
-    '<ellipse cx="200" cy="282" rx="180" ry="14" fill="rgba(0,0,0,.4)"/>';
-  w += '</svg>';
-  return '<div class="layer far">' + w + '</div>';
+  /* v10: painted backplates — no flat vector scenery on any screen */
+  return '<img class="bBgImg" src="assets/screens/' + (FW_ART10[kind] || 'fw-war') + '.webp" alt="" draggable="false">';
 }
 var fwIdx = 0, fwCb = null, fwTimer = null, fwFull = '', fwTyping = false;
 function fwTypeClear() {
@@ -2330,6 +2433,7 @@ function fwTypeClear() {
 function fwShow() {
   var S = FOREWORD[fwIdx];
   document.getElementById('fwBg').innerHTML = fwBgSVG(S.bg);
+  if (typeof narrPlay === 'function') narrPlay('fw-' + ('0' + (fwIdx + 1)).slice(-2));
   var fig = document.getElementById('fwFig');
   if (S.fig === 'bk') fig.innerHTML = '<div class="fwUnit hero">' + spriteSVG(SPEAKERS.bk.unit) + '</div>';
   else if (S.fig === 'heroes') fig.innerHTML = ['bk', 'bors', 'wren', 'mira', 'ash'].map(function (k) { return '<div class="fwUnit">' + spriteSVG(SPEAKERS[k].unit) + '</div>'; }).join('');
@@ -2356,6 +2460,7 @@ function playForeword(cb) {
 }
 function fwFinish() {
   fwTypeClear();
+  if (typeof narrStop === 'function') narrStop();
   document.getElementById('fwScr').classList.remove('on');
   var cb = fwCb; fwCb = null;
   if (cb) cb();
@@ -2370,14 +2475,19 @@ function skipForeword() { fwFinish(); }
 /* ============ v5: Tale So Far ============ */
 function showTale() {
   var html = '';
+  var taleClips = [];
   for (var n = 1; n <= 4; n++) {
     var doneT = campaign && (campaign.complete || n < campaign.ch);
     var curT = campaign && !campaign.complete && n === campaign.ch;
+    if (doneT) taleClips.push('tale-' + n);
     html += '<div class="taleItem' + (doneT || curT ? '' : ' locked') + '"><b>Chapter ' + n + ' — ' + MAPS[n - 1].name + '</b>' +
       '<div class="ts">' + (doneT ? RECAP[n] : (curT ? 'In progress — the road is being written now.' : 'Not yet written.')) + '</div></div>';
   }
   document.getElementById('taleList').innerHTML = html;
+  var tsEl = document.getElementById('taleScr');
+  tsEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.62), rgba(2,6,23,.9)), url(assets/screens/worldmap.webp) center/cover no-repeat, #020617';
   showScreen('taleScr');
+  if (taleClips.length && typeof narrQueue === 'function') narrQueue(taleClips);
 }
 
 /* ============ v3: chapter flow + screens ============ */
@@ -2392,6 +2502,8 @@ function chapterCard(n) {
     document.getElementById('chapKicker').textContent = 'CHAPTER ' + n;
     document.getElementById('chapName').textContent = m.name;
     document.getElementById('chapObj').textContent = 'Objective: ' + m.objective.text;
+    var ccEl = document.getElementById('chapCard');
+    ccEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.22), rgba(2,6,23,.8)), url(assets/maps/ch' + n + '.webp) center/cover no-repeat, #020617';
     showScreen('chapCard');
     var card = document.getElementById('chapCard');
     function done() { card.removeEventListener('click', done); showScreen(null); res(); }
@@ -2404,46 +2516,25 @@ async function startCampaignChapter(n) {
   campSnapshot = JSON.parse(JSON.stringify(campaign));
   showScreen(null);
   await chapterCard(n);
-  await playDialogue(STORY[n].intro, STORY[n].bg);
+  await playDialogue(STORY[n].intro, STORY[n].bg, 'ch' + n + '-intro');
   startMap(n, 'campaign');
 }
 function worldMapSVG() {
-  var nodes = [{ x: 62, y: 196 }, { x: 148, y: 148 }, { x: 238, y: 108 }, { x: 322, y: 62 }];
-  var s = '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
-  s += DEFS;
-  s += '<defs>' +
-    '<radialGradient id="wmOcean" cx=".38" cy=".3" r=".95"><stop offset="0" stop-color="#1b6ea6"/><stop offset=".6" stop-color="#0d4266"/><stop offset="1" stop-color="#062540"/></radialGradient>' +
-    '<linearGradient id="wmLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ab45e"/><stop offset=".55" stop-color="#527f36"/><stop offset="1" stop-color="#2c5222"/></linearGradient>' +
-    '<linearGradient id="wmGoldL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#f6b73c"/><stop offset="1" stop-color="#b45309"/></linearGradient>' +
-    '<linearGradient id="wmBlueL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>' +
-    '</defs>';
-  s += '<rect width="400" height="250" rx="14" fill="url(#wmOcean)"/>';
-  s += '<path d="M18 60 q16 -9 32 0 M330 196 q16 -9 32 0 M196 224 q14 -8 28 0 M28 150 q12 -7 24 0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-linecap="round"/>';
-  var land = 'M52 210 Q38 150 66 118 Q58 74 104 58 Q140 30 196 44 Q238 20 292 40 Q348 34 366 82 Q392 128 366 168 Q372 214 322 226 Q240 244 160 232 Q96 240 52 210 Z';
-  s += '<path d="' + land + '" fill="rgba(3,20,8,.45)" transform="translate(0,4)"/>';
-  s += '<path d="' + land + '" fill="url(#wmLand)" stroke="#c9e39a" stroke-width="2"/>';
-  s += '<path d="M104 58 Q140 30 196 44 Q170 66 150 62 Q120 70 104 58 Z" fill="rgba(255,255,230,.2)"/>' +
-       '<ellipse cx="248" cy="150" rx="52" ry="26" fill="rgba(255,255,220,.1)"/>';
-  s += '<path d="M110 86 l13 -21 13 21 Z M136 94 l11 -17 11 17 Z M282 180 l12 -19 12 19 Z" fill="url(#dStone)"/>' +
-       '<path d="M119 72 l4 -7 4 7 Z M293 168 l3.4 -6 3.4 6 Z" fill="#f8fafc"/>';
-  s += '<ellipse cx="112" cy="168" rx="27" ry="13" fill="#1d4d2a"/><ellipse cx="300" cy="104" rx="31" ry="14" fill="#1d4d2a"/>' +
-       '<ellipse cx="104" cy="162" rx="12" ry="6" fill="rgba(190,255,170,.3)"/><ellipse cx="292" cy="98" rx="13" ry="6" fill="rgba(190,255,170,.3)"/>';
-  s += '<path d="M62 196 Q110 168 148 148 T238 108 T322 62" fill="none" stroke="rgba(246,183,60,.35)" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 9"/>';
-  s += '<path d="M62 196 Q110 168 148 148 T238 108 T322 62" fill="none" stroke="url(#wmGoldL)" stroke-width="2.2" stroke-dasharray="5 5"/>';
+  /* v10: the painted continent of Vael; numbered nodes + labels ride over
+     it as HTML. Node fractions match the painting's landmarks: the forest
+     road (SW), the fort (centre), the shrine bridge (E), the altar (NE). */
+  var nodes = [{ fx: 13, fy: 74 }, { fx: 29, fy: 50 }, { fx: 56, fy: 55 }, { fx: 76, fy: 15 }];
   var cur = campaign ? campaign.ch : 1, done = campaign && campaign.complete;
+  var s = '<div class="wmArt"><img class="wmImg" src="assets/screens/worldmap.webp" alt="" draggable="false">';
   for (var i = 0; i < 4; i++) {
-    var nd = nodes[i], st = done || (i + 1) < cur ? 'done' : ((i + 1) === cur ? 'cur' : 'lock');
-    s += '<ellipse cx="' + nd.x + '" cy="' + (nd.y + 11) + '" rx="11" ry="3" fill="rgba(0,0,0,.35)"/>';
-    if (st === 'done') s += '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="11.5" fill="url(#wmGoldL)" stroke="#fff7ed" stroke-width="1.6"/><path d="M' + (nd.x - 5) + ' ' + nd.y + ' l3.4 3.8 6.4 -7.4" fill="none" stroke="#fff7ed" stroke-width="2.4" stroke-linecap="round"/>';
-    else if (st === 'cur') s += '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="12.5" fill="url(#wmBlueL)" stroke="#e0f2fe" stroke-width="2"><animate attributeName="r" values="12.5;15;12.5" dur="1.6s" repeatCount="indefinite"/></circle><text x="' + nd.x + '" y="' + (nd.y + 4.5) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="#082f49">' + (i + 1) + '</text>';
-    else s += '<circle cx="' + nd.x + '" cy="' + nd.y + '" r="10.5" fill="rgba(10,18,32,.82)" stroke="rgba(203,213,225,.55)" stroke-width="1.6"/><text x="' + nd.x + '" y="' + (nd.y + 4) + '" text-anchor="middle" font-size="11" fill="#b6c2d2">' + (i + 1) + '</text>';
-    s += '<text x="' + nd.x + '" y="' + (nd.y + 27) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#eef4fb" style="paint-order:stroke" stroke="rgba(4,20,10,.65)" stroke-width="2.6">' + MAPS[i].name + '</text>';
+    var st = done || (i + 1) < cur ? 'done' : ((i + 1) === cur ? 'cur' : 'lock');
+    s += '<div class="wmNode ' + st + '" style="left:' + nodes[i].fx + '%;top:' + nodes[i].fy + '%"><span class="wmNum">' + (st === 'done' ? '\u2713' : (i + 1)) + '</span><span class="wmLbl">' + MAPS[i].name + '</span></div>';
   }
-  s += '</svg>';
-  return s;
+  return s + '</div>';
 }
 function showWorld() {
-  if (typeof musSetTrack === 'function') musSetTrack('title');
+  if (typeof musSetTrack === 'function') musSetTrack('world');
+  if (typeof narrStop === 'function') narrStop();
   document.getElementById('worldMap').innerHTML = worldMapSVG();
   var cur = campaign ? campaign.ch : 1;
   document.getElementById('btnBeginChap').textContent = campaign && campaign.complete ? 'Replay Final Chapter' : 'Begin Chapter ' + cur + ' — ' + MAPS[cur - 1].name;
@@ -2462,10 +2553,22 @@ function showComplete() {
     if (cu) rows += ROSTER[id].name + ': <b>Lv ' + cu.lv + '</b><br>';
   });
   document.getElementById('completeStats').innerHTML = rows;
+  var csEl = document.getElementById('completeScr');
+  csEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.5), rgba(2,6,23,.88)), url(assets/battle/shrine.webp) center/cover no-repeat, #020617';
   showScreen('completeScr');
 }
 function showTitle() {
   if (typeof musSetTrack === 'function') musSetTrack('title');
+  if (typeof narrStop === 'function') narrStop();
+  var emb = document.getElementById('titleEmbers');
+  if (emb && !emb.innerHTML) {
+    var eh = '';
+    for (var ei = 0; ei < 14; ei++) {
+      var esz = 3 + (ei % 4);
+      eh += '<span class="ember" style="left:' + ((ei * 37 + 11) % 96) + '%;width:' + esz + 'px;height:' + esz + 'px;animation-duration:' + (7 + (ei % 5) * 2.3) + 's;animation-delay:' + (ei * 1.37) + 's"></span>';
+    }
+    emb.innerHTML = eh;
+  }
   document.getElementById('titleHero').innerHTML = spriteSVG({ id: 'bk', name: 'Black Knight', wpn: 'sword', bk: true, side: 'player' });
   var sv = loadCampaign();
   var bc = document.getElementById('btnContinue');
@@ -2498,6 +2601,8 @@ function onChapterDefeat() {
 
 function startMap(n, mode2) {
   preloadArt9(n);
+  if (typeof narrStop === 'function') narrStop();
+  var smEl = document.getElementById('sysMenu'); if (smEl) smEl.classList.remove('on');
   var m = MAPS[n - 1];
   COLS = m.cols || 8; ROWS = m.rows || 6;
   state = {
@@ -2580,45 +2685,75 @@ function render() {
   updatePathPreview(); renderTerrBox();
 }
 function hpText(u) { return 'HP ' + u.hp + '/' + u.maxhp; }
+/* ============ v10: pop-up UI — unit card, action pop-up, forecast card ====
+   The old side panel is gone: the selected unit's details live in #unitCard
+   (floating, dismissible), the post-move actions in #actPop (anchored to
+   the unit on the board), and the combat forecast in #forecast restyled as
+   a floating card. All button ids + handlers are unchanged. */
+function popPos(el, left, top) { el.style.left = left + 'px'; el.style.top = top + 'px'; }
 function renderPanel() {
-  var p = document.getElementById('panel'), fc = document.getElementById('forecast');
+  var fc = document.getElementById('forecast');
+  var pop = document.getElementById('actPop');
+  var card = document.getElementById('unitCard');
+  var view = document.getElementById('boardView');
   fc.style.display = 'none';
+  pop.className = ''; pop.innerHTML = '';
+  card.className = ''; card.innerHTML = '';
   var u = state.sel;
+  var viewW = (view && view.clientWidth) || 340;
+  var sl = (view && view.scrollLeft) || 0, st = (view && view.scrollTop) || 0;
+  function showCard(hint) {
+    if (!u || state.cardHidden) return;
+    card.innerHTML = '<div class="uhead"><div class="uport">' + spriteSVG(u) + '</div><div class="uinfo"><div class="uname">' + u.name + (u.cls ? ' — ' + u.cls : '') + '</div>' +
+      '<div class="ustats">' + (u.lv ? 'Lv ' + u.lv + ' &middot; ' : '') + hpText(u) + ' &middot; ' + wpnName(u) + '<br>Atk ' + u.atk + ' &middot; Def ' + u.def + ' &middot; Move ' + u.move + ' &middot; Range ' + u.range + (u.side === 'player' && u.xp !== undefined ? ' &middot; XP ' + u.xp + '/100' : '') + '</div></div></div>' +
+      '<button type="button" class="cardX" id="cardClose" aria-label="Close">×</button>' +
+      (hint ? '<div class="ucHint">' + hint + '</div>' : '');
+    card.className = 'on';
+    popPos(card, sl + 8, st + 8);
+    var cx = document.getElementById('cardClose');
+    if (cx) cx.addEventListener('click', function () { state.cardHidden = true; renderPanel(); });
+  }
+  function anchorPop() {
+    if (!u) return;
+    var g = tileGeom(u.x, u.y), bw = COLS * tilePx(), bh = ROWS * tilePx() + tilePx();
+    var left = g.left + g.w + 6;
+    if (left + 146 > bw) left = g.left - 146;
+    if (left < 2) left = 2;
+    var top = Math.max(2, Math.min(g.top - 6, bh - 190));
+    popPos(pop, left, top);
+  }
   if (state.mode === 'forecast' && state.target && u) {
     var f = forecast(u, state.target, state.eclipseArmed);
-    p.innerHTML = '<div class="uname">' + u.name + ' vs ' + state.target.name + '</div>' +
-      '<div class="ustats">' + hpText(state.target) + ' &middot; ' + wpnName(state.target) + ' &middot; Def ' + state.target.def + (state.eclipseArmed ? ' &middot; <span class="tri-up">ECLIPSE armed</span>' : '') + '</div>';
     var triHtml = f.tri > 0 ? ' <span class="tri-up">\u25B2 weapon advantage</span>' : (f.tri < 0 ? ' <span class="tri-dn">\u25BC weapon disadvantage</span>' : '');
-    fc.innerHTML = '<b>Combat forecast</b>' + triHtml + (f.highGround ? ' <span class="tri-up">\u2197 High ground +1 dmg / +10 hit</span>' : '') + '<br>' +
+    fc.innerHTML = '<b>' + u.name + ' vs ' + state.target.name + '</b>' + triHtml + (f.highGround ? ' <span class="tri-up">\u2197 High ground +1 dmg / +10 hit</span>' : '') + '<br>' +
+      '<span style="color:#9db2cc">' + hpText(state.target) + ' &middot; ' + wpnName(state.target) + ' &middot; Def ' + state.target.def + (state.eclipseArmed ? ' &middot; <span class="tri-up">ECLIPSE armed</span>' : '') + '</span><br>' +
       u.name + ': ' + f.dmg + ' dmg &middot; ' + f.hit + '% hit &middot; 5% crit<br>' +
-      (f.canCounter ? state.target.name + ' counters: ' + f.cdmg + ' dmg &middot; ' + f.chit + '% hit' : state.target.name + ' cannot counter.');
+      (f.canCounter ? state.target.name + ' counters: ' + f.cdmg + ' dmg &middot; ' + f.chit + '% hit' : state.target.name + ' cannot counter.') +
+      '<div class="btnrow"><button class="act red" id="btnFight">Fight!</button><button class="act dark" id="btnBackT">Back</button></div>';
     fc.style.display = 'block';
-    p.innerHTML += '<div class="btnrow"><button class="act red" id="btnFight">Fight!</button><button class="act dark" id="btnBackT">Back</button></div>';
+    popPos(fc, sl + Math.max(8, viewW - 316), st + 8);
     document.getElementById('btnFight').addEventListener('click', doFight);
     document.getElementById('btnBackT').addEventListener('click', function () { state.mode = 'target'; state.target = null; render(); });
     return;
   }
-  if (!u) {
-    p.innerHTML = '<div class="uname">' + (state.phase === 'player' ? 'Your move' : 'Enemy phase…') + '</div>' +
-      '<div class="ustats">Tap one of your units (blue / black) to move it. After moving, attack an enemy in range or Wait. The Black Knight has one Eclipse strike per map.</div>';
-    return;
-  }
-  var head = '<div class="uhead"><div class="uport">' + spriteSVG(u) + '</div><div class="uinfo"><div class="uname">' + u.name + (u.cls ? ' — ' + u.cls : '') + '</div>' +
-    '<div class="ustats">' + (u.lv ? 'Lv ' + u.lv + ' &middot; ' : '') + hpText(u) + ' &middot; ' + wpnName(u) + '<br>Atk ' + u.atk + ' &middot; Def ' + u.def + ' &middot; Move ' + u.move + ' &middot; Range ' + u.range + (u.side === 'player' && u.xp !== undefined ? ' &middot; XP ' + u.xp + '/100' : '') + '</div></div></div>';
+  if (!u) return;
   if (state.mode === 'menu') {
     var foes = u.wpn === 'staff' ? [] : state.enemies.filter(function (e) { return e.hp > 0 && dist(u, e) === u.range; });
     var allies = u.wpn === 'staff' ? state.players.filter(function (e) { return e.hp > 0 && e !== u && e.hp < e.maxhp && dist(u, e) === 1; }) : [];
     var canSeize = state.map.objective.type === 'seize' && key(u.x, u.y) === state.map.seize;
     var vil = villageAt(u.x, u.y);
     var canVisit = !!vil && !(state.visited && state.visited[vil.k]);
-    head += '<div class="btnrow">';
-    if (foes.length) head += '<button class="act red" id="btnAttack">Attack</button>';
-    if (u.bk && !state.eclipseUsed && foes.length) head += '<button class="act gold" id="btnEclipse">Eclipse</button>';
-    if (allies.length) head += '<button class="act" id="btnHeal" style="background:#22c55e;color:#052e16">Heal</button>';
-    if (canSeize) head += '<button class="act gold" id="btnSeize">Seize</button>';
-    if (canVisit) head += '<button class="act gold" id="btnVisit">Visit Village</button>';
-    head += '<button class="act" id="btnWait">Wait</button><button class="act dark" id="btnCancel">Cancel</button></div>';
-    p.innerHTML = head;
+    var h = '';
+    if (foes.length) h += '<button class="act red" id="btnAttack">Attack</button>';
+    if (u.bk && !state.eclipseUsed && foes.length) h += '<button class="act gold" id="btnEclipse">Eclipse</button>';
+    if (allies.length) h += '<button class="act" id="btnHeal" style="background:#22c55e;color:#052e16">Heal</button>';
+    if (canSeize) h += '<button class="act gold" id="btnSeize">Seize</button>';
+    if (canVisit) h += '<button class="act gold" id="btnVisit">Visit Village</button>';
+    h += '<button class="act" id="btnWait">Wait</button><button class="act dark" id="btnCancel">Cancel</button>';
+    pop.innerHTML = h;
+    pop.className = 'on';
+    anchorPop();
+    showCard('');
     if (foes.length) document.getElementById('btnAttack').addEventListener('click', function () { state.eclipseArmed = false; state.mode = 'target'; render(); });
     var eb = document.getElementById('btnEclipse');
     if (eb) eb.addEventListener('click', function () { state.eclipseArmed = true; state.mode = 'target'; render(); });
@@ -2633,20 +2768,18 @@ function renderPanel() {
     return;
   }
   if (state.mode === 'heal') {
-    head += '<div class="ustats" style="margin-top:6px">Tap a wounded ally beside Mira to heal ' + (10 + u.atk) + ' HP.</div>' +
-      '<div class="btnrow"><button class="act dark" id="btnBackM">Back</button></div>';
-    p.innerHTML = head;
+    pop.innerHTML = '<div class="popHint">Tap a wounded ally beside Mira to heal ' + (10 + u.atk) + ' HP.</div><button class="act dark" id="btnBackM">Back</button>';
+    pop.className = 'on'; anchorPop(); showCard('');
     document.getElementById('btnBackM').addEventListener('click', function () { state.mode = 'menu'; render(); });
     return;
   }
   if (state.mode === 'target') {
-    head += '<div class="ustats" style="margin-top:6px">Tap a highlighted enemy to see the forecast' + (state.eclipseArmed ? ' — Eclipse ignores most defenses.' : '') + '</div>' +
-      '<div class="btnrow"><button class="act dark" id="btnBackM">Back</button></div>';
-    p.innerHTML = head;
+    pop.innerHTML = '<div class="popHint">Tap a highlighted enemy to see the forecast' + (state.eclipseArmed ? ' — Eclipse ignores most defenses.' : '') + '</div><button class="act dark" id="btnBackM">Back</button>';
+    pop.className = 'on'; anchorPop(); showCard('');
     document.getElementById('btnBackM').addEventListener('click', function () { state.eclipseArmed = false; state.mode = 'menu'; render(); });
     return;
   }
-  p.innerHTML = head + '<div class="ustats" style="margin-top:6px">Tap a blue tile to move.</div>';
+  showCard(state.mode === 'move' ? 'Tap a blue tile to move.' : '');
 }
 function onTile(e) {
   if (state.phase !== 'player' || state.busy || state.over) return;
@@ -2672,13 +2805,14 @@ function onTile(e) {
   if (state.mode === 'heal' && state.sel && u && u.side === 'player' && u !== state.sel && u.hp < u.maxhp && dist(state.sel, u) === 1) {
     doHeal(state.sel, u); return;
   }
+  if (state.mode === 'menu') { cancelMove(); return; } /* v10: tap elsewhere closes the action pop-up, undoing the move */
   if (state.mode === 'target' && state.sel && u && u.side === 'enemy' && dist(state.sel, u) === state.sel.range) {
     state.target = u; state.mode = 'forecast'; render(); return;
   }
   if ((state.mode === 'idle') && u && u.side === 'player' && !u.acted) { selectUnit(u); return; }
   if (state.mode === 'idle' || state.mode === 'move') { state.terrTile = { x: x, y: y }; renderTerrBox(); }
 }
-function selectUnit(u) { state.sel = u; state.moves = reachable(u); state.mode = 'move'; if (typeof padCursor !== 'undefined') padCursor = { x: u.x, y: u.y }; render(); focusTile(u.x, u.y); }
+function selectUnit(u) { state.sel = u; state.cardHidden = false; state.moves = reachable(u); state.mode = 'move'; if (typeof padCursor !== 'undefined') padCursor = { x: u.x, y: u.y }; render(); focusTile(u.x, u.y); }
 function cancelMove() {
   if (state.from && state.sel) { state.sel.x = state.from.x; state.sel.y = state.from.y; }
   state.from = null; state.sel = null; state.moves = null; state.mode = 'idle'; state.eclipseArmed = false; render();
@@ -2878,6 +3012,30 @@ document.getElementById('endTurnBtn').addEventListener('click', function () {
   enemyPhase();
 });
 document.getElementById('restartBtn').addEventListener('click', function () { retryChapter(); });
+/* ============ v10: system menu (floating ☰ pop-up) ============ */
+function sysMenuToggle(force) {
+  var sm = document.getElementById('sysMenu'); if (!sm) return;
+  var on = force !== undefined ? !!force : !sm.classList.contains('on');
+  sm.classList.toggle('on', on);
+  if (on) { var fp = document.getElementById('feedPop'); if (fp) fp.classList.remove('on'); if (typeof padClearFocus === 'function') padClearFocus(); }
+}
+var menuBtnEl = document.getElementById('menuBtn');
+if (menuBtnEl) menuBtnEl.addEventListener('click', function (e) { if (e && e.stopPropagation) e.stopPropagation(); sysMenuToggle(); });
+var logBtnEl = document.getElementById('logBtn');
+if (logBtnEl) logBtnEl.addEventListener('click', function () {
+  var fp = document.getElementById('feedPop'); if (!fp) return;
+  var on = !fp.classList.contains('on');
+  fp.classList.toggle('on', on);
+  sysMenuToggle(false);
+});
+var toTitleEl = document.getElementById('btnToTitle');
+if (toTitleEl) toTitleEl.addEventListener('click', function () { sysMenuToggle(false); showTitle(); });
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('click', function (e) {
+    var sm = document.getElementById('sysMenu');
+    if (sm && sm.classList.contains('on') && e.target && e.target !== sm && !(sm.contains && sm.contains(e.target))) sm.classList.remove('on');
+  });
+}
 document.getElementById('ovRestart').addEventListener('click', function () {
   document.getElementById('overlay').style.display = 'none';
   if (state && state.mode2 === 'campaign') retryChapter();
@@ -2982,9 +3140,18 @@ function padEv(seq) {
   return ev;
 }
 var CH_DM = [50, 57, 62, 65], CH_BB = [46, 53, 58, 62], CH_F = [53, 57, 60, 65], CH_A = [45, 52, 57, 61];
+var CH_EB = [51, 55, 58, 63], CH_GM = [43, 50, 55, 58];
 function battleBass() {
   var roots = [38, 34, 41, 33], seq = [];
   roots.forEach(function (r) { for (var i = 0; i < 8; i++) seq.push([r, 1]); });
+  return seqEv(seq);
+}
+function bossBass() {
+  /* driving octave-popping bass: Dm — Eb rub — F — low turn */
+  var roots = [38, 39, 41, 36], seq = [];
+  roots.forEach(function (r) {
+    seq.push([r, 1], [r, 1], [r + 12, 0.5], [r, 0.5], [r, 1], [r, 1], [r, 1], [r, 1], [r, 1]);
+  });
   return seqEv(seq);
 }
 var MUS_TRACKS = {
@@ -3005,11 +3172,29 @@ var MUS_TRACKS = {
     leadEv: seqEv([[74, 0.5], [74, 0.5], [77, 1], [76, 0.5], [74, 0.5], [72, 1], [74, 1], [69, 1], [70, 1], [72, 1], [74, 0.5], [74, 0.5], [77, 1], [81, 1], [77, 1], [76, 1], [74, 1], [76, 2], [77, 1], [76, 1], [74, 1], [72, 1], [74, 1], [76, 1], [77, 1], [81, 1], [82, 1], [81, 1], [77, 1], [76, 1], [74, 2], [69, 2]]),
     bassEv: battleBass(),
     padEv: padEv([[CH_DM, 4], [CH_BB, 4], [CH_F, 4], [CH_A, 4], [CH_DM, 4], [CH_BB, 4], [CH_F, 4], [CH_A, 4]])
+  },
+  /* v10: world map — a wandering, hopeful variant of the title motif */
+  world: {
+    bpm: 76, loop: 32, perc: false, filter: 1500, leadGain: 0.16, bassGain: 0.17, padGain: 0.05,
+    leadEv: seqEv([[74, 2], [77, 2], [81, 2], [79, 1], [77, 1], [74, 2], [72, 2], [69, 4], [70, 2], [72, 2], [74, 2], [76, 1], [74, 1], [72, 2], [69, 2], [65, 4]]),
+    bassEv: seqEv([[50, 4], [50, 4], [46, 4], [46, 4], [53, 4], [53, 4], [45, 4], [45, 4]]),
+    padEv: padEv([[CH_DM, 8], [CH_F, 8], [CH_BB, 8], [CH_A, 8]])
+  },
+  /* v10: boss — darker, faster, tenser: semitone rubs, Eb/Gm harmony,
+     octave-popping bass, full percussion */
+  boss: {
+    bpm: 134, loop: 32, perc: true, filter: 1900, leadGain: 0.21, bassGain: 0.26, padGain: 0.05,
+    leadEv: seqEv([[74, 0.5], [75, 0.5], [74, 0.5], [70, 0.5], [74, 1], [69, 1], [74, 0.5], [75, 0.5], [77, 0.5], [75, 0.5], [74, 1], [72, 1], [70, 1], [69, 1], [74, 0.5], [75, 0.5], [74, 0.5], [70, 0.5], [74, 1], [69, 1], [81, 0.5], [80, 0.5], [81, 0.5], [77, 0.5], [76, 1], [74, 1], [75, 1], [74, 1], [70, 1], [72, 1], [74, 3], [69, 3], [65, 2], [69, 2]]),
+    bassEv: bossBass(),
+    padEv: padEv([[CH_DM, 4], [CH_DM, 4], [CH_EB, 4], [CH_BB, 4], [CH_DM, 4], [CH_DM, 4], [CH_GM, 4], [CH_A, 4]])
   }
 };
 var MUS_MOOD_BPM = { morning: 1, dusk: 0.93, mist: 0.96, hollow: 0.88 };
 var MUS_MOOD_LP = { morning: 1, dusk: 0.9, mist: 0.85, hollow: 0.75 };
-var MUS = { ctx: null, master: null, loopGain: null, jingleGain: null, noiseBuf: null, on: true, vol: 0.8, started: false, trackName: null, track: null, beat: 0, nextT: 0, timer: null, hidden: false, mood: 'morning' };
+var MUS = { ctx: null, master: null, loopGain: null, jingleGain: null, noiseBuf: null, on: true, vol: 0.8, started: false, trackName: null, track: null, beat: 0, nextT: 0, timer: null, hidden: false, mood: 'morning',
+  deckA: { name: null, track: null, beat: 0, nextT: 0, gain: null, active: false, fading: false, fadeEnd: 0 },
+  deckB: { name: null, track: null, beat: 0, nextT: 0, gain: null, active: false, fading: false, fadeEnd: 0 },
+  mem: {}, duck: false };
 try {
   MUS.on = localStorage.getItem('bk_music') !== 'off';
   var vv0 = localStorage.getItem('bk_vol');
@@ -3035,6 +3220,12 @@ function musEnsure() {
       MUS.master = MUS.ctx.createGain(); MUS.master.connect(MUS.ctx.destination);
       MUS.loopGain = MUS.ctx.createGain(); MUS.loopGain.gain.value = 0.9; MUS.loopGain.connect(MUS.master);
       MUS.jingleGain = MUS.ctx.createGain(); MUS.jingleGain.gain.value = 0.9; MUS.jingleGain.connect(MUS.master);
+      /* v10: per-deck gains for crossfades (decks feed the loop bus, so the
+         jingle duck on loopGain still covers both) */
+      [MUS.deckA, MUS.deckB].forEach(function (dk) {
+        dk.gain = MUS.ctx.createGain(); dk.gain.gain.value = 0; dk.gain.connect(MUS.loopGain);
+      });
+      if (MUS.deckA.name) { MUS.deckA.active = true; MUS.deckA.gain.gain.value = musDeckBase(); MUS.deckA.nextT = MUS.ctx.currentTime + 0.08; }
       var sr = MUS.ctx.sampleRate || 44100;
       MUS.noiseBuf = MUS.ctx.createBuffer(1, sr, sr);
       var d = MUS.noiseBuf.getChannelData(0);
@@ -3048,11 +3239,42 @@ function musEnsure() {
   if (MUS.ctx.state === 'suspended' && !MUS.hidden && MUS.ctx.resume) { try { MUS.ctx.resume(); } catch (e) {} }
   return true;
 }
+function musDeckBase() { return MUS.duck ? 0.22 : 0.9; }
+function musRampGain(g, v, t) {
+  if (!g) return;
+  try {
+    if (g.gain.setTargetAtTime) { if (g.gain.cancelScheduledValues) g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v, t, 0.3); }
+    else g.gain.value = v;
+  } catch (e) { try { g.gain.value = v; } catch (e2) {} }
+}
+/* v10: dual-deck crossfade. The outgoing deck keeps playing while its gain
+   ramps down (~1s) as the incoming deck ramps up; each track's beat
+   position is remembered (MUS.mem), so re-entering a context — above all
+   the map after a battle — RESUMES the track instead of restarting it. */
 function musSetTrack(name) {
   if (!MUS_TRACKS[name]) return;
   if (MUS.trackName === name && MUS.track) return;
-  MUS.trackName = name; MUS.track = MUS_TRACKS[name]; MUS.beat = 0;
-  if (MUS.ctx) MUS.nextT = MUS.ctx.currentTime + 0.08;
+  var old = MUS.deckA, nd = MUS.deckB;
+  if (old && old.name) MUS.mem[old.name] = old.beat;
+  MUS.trackName = name; MUS.track = MUS_TRACKS[name];
+  nd.name = name; nd.track = MUS_TRACKS[name];
+  nd.beat = MUS.mem[name] || 0;
+  nd.active = true; nd.fading = false;
+  MUS.deckA = nd; MUS.deckB = old;
+  MUS.beat = nd.beat;
+  if (MUS.ctx) {
+    var t = MUS.ctx.currentTime;
+    nd.nextT = t + 0.05;
+    musRampGain(nd.gain, musDeckBase(), t);
+    if (old && old.name) { old.fading = true; old.fadeEnd = t + 1.1; musRampGain(old.gain, 0, t); }
+    else if (old) old.active = false;
+    MUS.nextT = nd.nextT;
+  } else if (old) { old.active = false; old.fading = false; }
+}
+/* Narration ducking: the active deck drops to a bed while a clip plays. */
+function musDuck(on) {
+  MUS.duck = !!on;
+  if (MUS.ctx && MUS.deckA && MUS.deckA.gain) musRampGain(MUS.deckA.gain, musDeckBase(), MUS.ctx.currentTime);
 }
 function musSetMood(m) { if (m) MUS.mood = m; }
 function tone(o) {
@@ -3078,24 +3300,25 @@ function tone(o) {
   }
   osc.start(o.t); osc.stop(o.t + o.d + 0.15);
 }
-function noteOn(voice, ev, t, spb) {
-  var tr = MUS.track; if (!tr) return;
+function noteOn(voice, ev, t, spb, deck) {
+  var tr = (deck && deck.track) || MUS.track; if (!tr) return;
+  var dest = (deck && deck.gain) || MUS.loopGain;
   var dur = Math.max(0.09, ev.l * spb);
   if (voice === 'pad') {
     ev.notes.forEach(function (n, ix) {
-      tone({ type: 'triangle', f: mtof(n), t: t, a: Math.min(0.5, dur * 0.35), d: dur, g: tr.padGain, det: (ix - 1) * 5 });
+      tone({ type: 'triangle', f: mtof(n), t: t, a: Math.min(0.5, dur * 0.35), d: dur, g: tr.padGain, det: (ix - 1) * 5, dest: dest });
     });
     return;
   }
   if (voice === 'bass') {
-    tone({ type: 'sine', f: mtof(ev.n), t: t, a: 0.015, d: Math.min(dur, spb * 1.9), g: tr.bassGain });
-    tone({ type: 'triangle', f: mtof(ev.n), t: t, a: 0.015, d: Math.min(dur, spb * 1.9), g: tr.bassGain * 0.4 });
+    tone({ type: 'sine', f: mtof(ev.n), t: t, a: 0.015, d: Math.min(dur, spb * 1.9), g: tr.bassGain, dest: dest });
+    tone({ type: 'triangle', f: mtof(ev.n), t: t, a: 0.015, d: Math.min(dur, spb * 1.9), g: tr.bassGain * 0.4, dest: dest });
     return;
   }
-  var lp = tr.filter * (MUS.trackName === 'map' ? (MUS_MOOD_LP[MUS.mood] || 1) : 1);
-  tone({ type: 'triangle', f: mtof(ev.n), t: t, a: 0.03, d: dur, g: tr.leadGain, lp: lp, vib: 3.5 });
+  var lp = tr.filter * (deck && deck.name === 'map' ? (MUS_MOOD_LP[MUS.mood] || 1) : 1);
+  tone({ type: 'triangle', f: mtof(ev.n), t: t, a: 0.03, d: dur, g: tr.leadGain, lp: lp, vib: 3.5, dest: dest });
 }
-function percKick(t) {
+function percKick(t, dest) {
   try {
     var ct = MUS.ctx, o = ct.createOscillator(), g = ct.createGain();
     o.type = 'sine';
@@ -3103,11 +3326,11 @@ function percKick(t) {
     o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
     g.gain.setValueAtTime(0.5, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
-    o.connect(g); g.connect(MUS.loopGain);
+    o.connect(g); g.connect(dest || MUS.loopGain);
     o.start(t); o.stop(t + 0.16);
   } catch (e) {}
 }
-function percNoise(t, dur, g0, hp) {
+function percNoise(t, dur, g0, hp, dest) {
   if (!MUS.noiseBuf) return;
   try {
     var ct = MUS.ctx, src = ct.createBufferSource(), g = ct.createGain();
@@ -3116,34 +3339,43 @@ function percNoise(t, dur, g0, hp) {
     g.gain.exponentialRampToValueAtTime(0.001, t + dur);
     var node = src;
     if (ct.createBiquadFilter) { var f = ct.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; src.connect(f); node = f; }
-    node.connect(g); g.connect(MUS.loopGain);
+    node.connect(g); g.connect(dest || MUS.loopGain);
     src.start(t); src.stop(t + dur + 0.02);
   } catch (e) {}
 }
-function fireEv(list, b, t, spb, voice) {
-  for (var i = 0; i < list.length; i++) if (Math.abs(list[i].b - b) < 0.001) noteOn(voice, list[i], t, spb);
+function fireEv(list, b, t, spb, voice, deck) {
+  for (var i = 0; i < list.length; i++) if (Math.abs(list[i].b - b) < 0.001) noteOn(voice, list[i], t, spb, deck);
 }
-function musTick() {
-  if (!MUS.ctx || !MUS.track || MUS.hidden || !MUS.on) return;
-  if (MUS.ctx.state && MUS.ctx.state !== 'running') return;
-  var ct = MUS.ctx, ahead = ct.currentTime + 0.35;
-  if (!MUS.nextT || MUS.nextT < ct.currentTime - 0.5) MUS.nextT = ct.currentTime + 0.05;
-  var bpmScale = MUS.trackName === 'map' ? (MUS_MOOD_BPM[MUS.mood] || 1) : 1;
-  var spb = 60 / (MUS.track.bpm * bpmScale);
-  while (MUS.nextT < ahead) {
-    var b = MUS.beat % MUS.track.loop, tr = MUS.track;
-    fireEv(tr.leadEv, b, MUS.nextT, spb, 'lead');
-    fireEv(tr.bassEv, b, MUS.nextT, spb, 'bass');
-    fireEv(tr.padEv, b, MUS.nextT, spb, 'pad');
+function musTickDeck(deck) {
+  var ct = MUS.ctx, tr = deck.track; if (!tr) return;
+  var ahead = ct.currentTime + 0.35;
+  if (!deck.nextT || deck.nextT < ct.currentTime - 0.5) deck.nextT = ct.currentTime + 0.05;
+  var bpmScale = deck.name === 'map' ? (MUS_MOOD_BPM[MUS.mood] || 1) : 1;
+  var spb = 60 / (tr.bpm * bpmScale);
+  while (deck.nextT < ahead) {
+    var b = deck.beat % tr.loop;
+    fireEv(tr.leadEv, b, deck.nextT, spb, 'lead', deck);
+    fireEv(tr.bassEv, b, deck.nextT, spb, 'bass', deck);
+    fireEv(tr.padEv, b, deck.nextT, spb, 'pad', deck);
     if (tr.perc) {
       var bar = Math.round(b * 2) / 2;
-      if (Math.abs(bar % 4) < 0.001) percKick(MUS.nextT);
-      else if (Math.abs(bar % 4 - 2) < 0.001 && Math.abs(bar % 1) < 0.001) percNoise(MUS.nextT, 0.12, 0.15, 1800);
-      if (Math.abs(bar % 1) < 0.001) percNoise(MUS.nextT, 0.045, Math.abs(bar % 2) < 0.001 ? 0.05 : 0.03, 6500);
+      if (Math.abs(bar % 4) < 0.001) percKick(deck.nextT, deck.gain);
+      else if (Math.abs(bar % 4 - 2) < 0.001 && Math.abs(bar % 1) < 0.001) percNoise(deck.nextT, 0.12, 0.15, 1800, deck.gain);
+      if (Math.abs(bar % 1) < 0.001) percNoise(deck.nextT, 0.045, Math.abs(bar % 2) < 0.001 ? 0.05 : 0.03, 6500, deck.gain);
     }
-    MUS.beat += 0.5; MUS.nextT += 0.5 * spb;
-    if (MUS.beat >= 100000) MUS.beat = MUS.beat % MUS.track.loop;
+    deck.beat += 0.5; deck.nextT += 0.5 * spb;
+    if (deck.beat >= 100000) deck.beat = deck.beat % tr.loop;
   }
+}
+function musTick() {
+  if (!MUS.ctx || MUS.hidden || !MUS.on) return;
+  if (MUS.ctx.state && MUS.ctx.state !== 'running') return;
+  [MUS.deckA, MUS.deckB].forEach(function (deck) {
+    if (!deck || !deck.active || !deck.track) return;
+    if (deck.fading && MUS.ctx.currentTime > deck.fadeEnd) { deck.active = false; deck.fading = false; deck.name = null; deck.track = null; return; }
+    musTickDeck(deck);
+  });
+  if (MUS.deckA) { MUS.beat = MUS.deckA.beat; MUS.nextT = MUS.deckA.nextT; }
 }
 var JINGLES = {
   victory: { notes: [[74, 0.22], [78, 0.22], [81, 0.22], [86, 0.7], [85, 0.22], [86, 1.4]], type: 'triangle', g: 0.22 },
@@ -3165,6 +3397,7 @@ function musJingle(name) {
 }
 function musToggle() {
   MUS.on = !MUS.on;
+  if (!MUS.on && typeof narrStop === 'function') narrStop(); /* master mute silences narration too */
   try { localStorage.setItem('bk_music', MUS.on ? 'on' : 'off'); } catch (e) {}
   if (MUS.on) musEnsure();
   musApplyGain();
@@ -3186,8 +3419,8 @@ function musVis() {
 }
 if (typeof document !== 'undefined' && document.addEventListener) {
   document.addEventListener('visibilitychange', musVis);
-  document.addEventListener('pointerdown', function () { musEnsure(); });
-  document.addEventListener('click', function () { musEnsure(); });
+  document.addEventListener('pointerdown', function () { musEnsure(); if (typeof narrUnlock === 'function') narrUnlock(); });
+  document.addEventListener('click', function () { musEnsure(); if (typeof narrUnlock === 'function') narrUnlock(); });
 }
 var musicBtnEl = document.getElementById('musicBtn');
 if (musicBtnEl) musicBtnEl.addEventListener('click', function () { musEnsure(); musToggle(); });
@@ -3200,6 +3433,75 @@ if (musicVolEl) musicVolEl.addEventListener('input', function () {
 var musicTitleEl = document.getElementById('btnMusicTitle');
 if (musicTitleEl) musicTitleEl.addEventListener('click', function () { musEnsure(); musToggle(); });
 musSyncBtns();
+
+/* ============ v10: NARRATION — pre-rendered voice clips ============
+   Story text is read by pre-rendered natural-voice clips (clip list and
+   exact texts: assets/narration/manifest.json; files at
+   assets/narration/<clipid>.mp3). No device-TTS anywhere. Playback
+   unlocks with the same first gesture as the music, ducks the music while
+   a clip plays, stops on advance/skip/leave, respects the bk_narrator
+   toggle and the master music mute, and fails silent when a clip file is
+   missing (no error UI, music unducks). */
+var NARR = { on: true, unlocked: false, audio: null, cur: null, want: null, queue: [] };
+try { NARR.on = localStorage.getItem('bk_narrator') !== 'off'; } catch (e) {}
+function narrState() { return { on: NARR.on, unlocked: NARR.unlocked, cur: NARR.cur, want: NARR.want, queued: NARR.queue.slice() }; }
+function narrUnlock() {
+  if (NARR.unlocked) return;
+  NARR.unlocked = true;
+  if (NARR.want && NARR.on && MUS.on) narrStart(NARR.want);
+}
+function narrPlay(id) {
+  NARR.want = id; NARR.queue = [];
+  if (!NARR.on || !MUS.on || !NARR.unlocked) return;
+  narrStart(id);
+}
+function narrQueue(ids) {
+  if (!ids || !ids.length) return;
+  NARR.want = ids[0]; NARR.queue = ids.slice(1);
+  if (!NARR.on || !MUS.on || !NARR.unlocked) return;
+  narrStart(ids[0]);
+}
+function narrStart(id) {
+  narrStopAudio();
+  NARR.cur = id;
+  var a = null;
+  try { a = new Audio(); } catch (e) { a = null; }
+  if (!a) { NARR.cur = null; return; }
+  NARR.audio = a;
+  a.src = 'assets/narration/' + id + '.mp3';
+  a.addEventListener('ended', function () { if (NARR.audio === a) narrEnded(); });
+  a.addEventListener('error', function () { if (NARR.audio === a) narrEnded(); });
+  if (typeof musDuck === 'function') musDuck(true);
+  try { var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (NARR.audio === a) narrEnded(); }); } catch (e) { narrEnded(); }
+}
+function narrEnded() {
+  NARR.audio = null; NARR.cur = null;
+  if (NARR.queue.length && NARR.on && MUS.on && NARR.unlocked) { narrStart(NARR.queue.shift()); return; }
+  NARR.want = null;
+  if (typeof musDuck === 'function') musDuck(false);
+}
+function narrStopAudio() {
+  var a = NARR.audio; NARR.audio = null; NARR.cur = null;
+  if (a) { try { a.pause(); } catch (e) {} try { a.currentTime = 0; } catch (e) {} }
+}
+function narrStop() {
+  NARR.want = null; NARR.queue = [];
+  narrStopAudio();
+  if (typeof musDuck === 'function') musDuck(false);
+}
+function narrToggle() {
+  NARR.on = !NARR.on;
+  try { localStorage.setItem('bk_narrator', NARR.on ? 'on' : 'off'); } catch (e) {}
+  if (!NARR.on) narrStop();
+  narrSyncBtn();
+}
+function narrSyncBtn() {
+  var b = document.getElementById('narrBtn');
+  if (b) b.textContent = 'Narration: ' + (NARR.on ? 'On 🎙' : 'Off');
+}
+var narrBtnEl = document.getElementById('narrBtn');
+if (narrBtnEl) narrBtnEl.addEventListener('click', narrToggle);
+narrSyncBtn();
 
 /* ============ v6: GAMEPAD — Bluetooth controller support ============
    Standard mapping: D-pad 12-15 / left stick move, A(0) confirm, B(1)
@@ -3257,7 +3559,8 @@ function padContext() {
   var ip = document.getElementById('installPanel'); if (ip && ip.style.display === 'block') return 'install';
   if (padScreenEl()) return 'screen';
   var ov = document.getElementById('overlay'); if (ov && ov.style.display === 'flex') return 'overlay';
-  if (state && (state.mode === 'menu' || state.mode === 'forecast')) return 'menu';
+  var sm = document.getElementById('sysMenu'); if (sm && sm.classList.contains('on')) return 'sysmenu';
+  if (state && (state.mode === 'menu' || state.mode === 'forecast' || state.mode === 'target' || state.mode === 'heal')) return 'menu';
   return 'map';
 }
 function padVisible(el) {
@@ -3278,7 +3581,23 @@ function padFocusables(ctx) {
   else if (ctx === 'install') add(document.getElementById('installBtn'));
   else if (ctx === 'overlay') addAll(document.getElementById('overlay'));
   else if (ctx === 'screen') addAll(padScreenEl());
-  else if (ctx === 'menu') { addAll(document.getElementById('panel')); add(document.getElementById('musicBtn')); }
+  else if (ctx === 'sysmenu') {
+    ['btnToTitle', 'restartBtn', 'narrBtn', 'logBtn', 'zoomOut', 'zoomIn', 'musicBtn'].forEach(function (id) { add(document.getElementById(id)); });
+  }
+  else if (ctx === 'menu') {
+    addAll(document.getElementById('actPop'));
+    addAll(document.getElementById('forecast'));
+    /* id-based adds keep the DOM-stub playtest able to see the pop-up
+       buttons (they are created via innerHTML, like the old panel's) */
+    var popEl = document.getElementById('actPop'), fcEl2 = document.getElementById('forecast');
+    ['btnAttack', 'btnEclipse', 'btnHeal', 'btnSeize', 'btnVisit', 'btnWait', 'btnCancel', 'btnBackM'].forEach(function (id) {
+      if (popEl && popEl.innerHTML && popEl.innerHTML.indexOf('id="' + id + '"') !== -1) add(document.getElementById(id));
+    });
+    ['btnFight', 'btnBackT'].forEach(function (id) {
+      if (fcEl2 && fcEl2.innerHTML && fcEl2.innerHTML.indexOf('id="' + id + '"') !== -1) add(document.getElementById(id));
+    });
+    add(document.getElementById('musicBtn'));
+  }
   return list;
 }
 function padClearFocus() {
@@ -3353,6 +3672,7 @@ function padConfirm() {
 function padCancel() {
   var ctx = padContext();
   if (ctx === 'battle') { skipScene(); return; }
+  if (ctx === 'sysmenu') { sysMenuToggle(false); return; }
   if (!state) return;
   if (state.mode === 'forecast') { state.mode = 'target'; state.target = null; render(); return; }
   if (state.mode === 'target' || state.mode === 'heal') { state.eclipseArmed = false; state.mode = 'menu'; render(); return; }
@@ -3401,6 +3721,7 @@ function padPoll() {
   if (pressed(5)) { musEnsure(); padCycle(1); }
   if (pressed(9)) { musEnsure(); padStart(); }
   if (pressed(3)) { musEnsure(); cycleZoom(); }
+  if (pressed(8)) { musEnsure(); sysMenuToggle(); }
   padPrev = [];
   for (var j = 0; j < 16; j++) padPrev[j] = btn(j);
 }
@@ -3421,6 +3742,8 @@ if (typeof document !== 'undefined' && document.addEventListener) {
       padConfirm();
     } else if (k === 'Escape') {
       padCancel();
+    } else if (k === 'm' || k === 'M') {
+      sysMenuToggle();
     }
   });
 }
@@ -3613,7 +3936,10 @@ window.BKT = {
   mus: {
     ensure: musEnsure, setTrack: musSetTrack, setMood: musSetMood, jingle: musJingle, toggle: musToggle,
     tick: musTick, vis: musVis, state: musState, tracks: MUS_TRACKS
-  }
+  },
+  /* v10 */
+  narr: { play: narrPlay, stop: narrStop, toggle: narrToggle, unlock: narrUnlock, queue: narrQueue, state: narrState },
+  sysMenu: sysMenuToggle
 };
 if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
 </script>

@@ -1,4 +1,4 @@
-const CACHE = 'black-knight-v9';
+const CACHE = 'black-knight-v10';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png',
   './assets/maps/ch1.webp',
   './assets/maps/ch2.webp',
@@ -9,6 +9,17 @@ const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.pn
   './assets/battle/fort.webp',
   './assets/battle/shrine.webp',
   './assets/battle/river.webp',
+  './assets/screens/worldmap.webp',
+  './assets/screens/fw-war.webp',
+  './assets/screens/fw-heroes.webp',
+  './assets/screens/fw-stones.webp',
+  './assets/screens/fw-knight.webp',
+  './assets/fx/slash.webp',
+  './assets/fx/fireball.webp',
+  './assets/fx/lightbolt.webp',
+  './assets/fx/darkbolt.webp',
+  './assets/fx/impact.webp',
+  './assets/fx/arrow.webp',
   './assets/units/bk.webp',
   './assets/units/bors.webp',
   './assets/units/wren.webp',
