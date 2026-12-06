@@ -51,6 +51,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 93,
+     "date": "2026-12-06",
+     "changes": "Chart.js resilience + brand-kit Agents tab (Ray via Workforce HQ chat): (1) Hang fix — the main script no longer dies when Chart.js fails to load: Chart87 extends a no-op stand-in when window.Chart is missing, plugin registration is conditional, mkChart() returns null without Chart — charts degrade, data still loads (root cause of the v91/v92 'Retrieving data…' hang when the CDN is blocked, e.g. on restricted networks; proven in a headless harness with the CDN blocked). (2) Agents tab reads faces from the brand Kit tab in the Agent Text sheet (kitPicks_) with canonical name merging (canonAgent_ — 'Gemini Spark'/'Spark' etc. become one card), purged-name activity rows filtered under both name forms, and the full avatar library restored (real faces for Soci/Flame/Aqua plus the AVA_ANIM block). (3) Brand-kit editor: a pencil button on each Agents-overview card opens a picker of that person's kit faces + the shared pool; saveKitAvatar writes the choice back to the Kit tab. v91/v92 were built but never released; v93 succeeds v90 as the live deployment (deployment Version 93, 2026-12-06 17:15 EST, same /exec URL, one active deployment). Transfer: surgical editor edits; Drago's export audit — Code.gs zero-diff, Index content-verified (library regions semantically identical), node --check passed on both, harness boot test passed on the exact deployed bytes."
+    },
+    {
      "version": 90,
      "date": "2026-12-05",
      "changes": "Backend prep for the workbook cleanup (Ray via main chat): in Code.gs, all four dashSheet lookups (getEnergyData, getGroceryData, getExpensesData, getFitnessData) now try the new tab name first with fallback — ss.getSheetByName('App Data')"
@@ -177,9 +182,9 @@
     }
    ],
    "latest": {
-    "version": 90,
-    "date": "2026-12-05",
-    "changes": "Backend prep for the workbook cleanup (Ray via main chat): in Code.gs, all four dashSheet lookups (getEnergyData, getGroceryData, getExpensesData, getFitnessData) now try the new tab name first with fallback — ss.getSheetByName('App Data')"
+    "version": 93,
+    "date": "2026-12-06",
+    "changes": "Chart.js resilience + brand-kit Agents tab (Ray via Workforce HQ chat): (1) Hang fix — the main script no longer dies when Chart.js fails to load: Chart87 extends a no-op stand-in when window.Chart is missing, plugin registration is conditional, mkChart() returns null without Chart — charts degrade, data still loads (root cause of the v91/v92 'Retrieving data…' hang when the CDN is blocked, e.g. on restricted networks; proven in a headless harness with the CDN blocked). (2) Agents tab reads faces from the brand Kit tab in the Agent Text sheet (kitPicks_) with canonical name merging (canonAgent_ — 'Gemini Spark'/'Spark' etc. become one card), purged-name activity rows filtered under both name forms, and the full avatar library restored (real faces for Soci/Flame/Aqua plus the AVA_ANIM block). (3) Brand-kit editor: a pencil button on each Agents-overview card opens a picker of that person's kit faces + the shared pool; saveKitAvatar writes the choice back to the Kit tab. v91/v92 were built but never released; v93 succeeds v90 as the live deployment (deployment Version 93, 2026-12-06 17:15 EST, same /exec URL, one active deployment). Transfer: surgical editor edits; Drago's export audit — Code.gs zero-diff, Index content-verified (library regions semantically identical), node --check passed on both, harness boot test passed on the exact deployed bytes."
    }
   },
   {
