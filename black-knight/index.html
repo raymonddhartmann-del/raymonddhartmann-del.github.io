@@ -332,6 +332,92 @@
     .bUnit.big { width: 29%; max-width: 280px; }
     .bBars { padding: 8px 14px 10px; }
   }
+  /* ===== v7: zoom, walking sprites, path ribbon, terrain box, scene staging ===== */
+  #board { position: relative; width: calc(var(--cols, 10) * var(--tile, 46px)); }
+  .zoomRow { display: flex; align-items: center; gap: 8px; margin-top: 8px; justify-content: flex-end; }
+  .zoomRow .zLbl { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; color: #9db2cc; }
+  .zoomRow button { width: 34px; height: 30px; border-radius: 9px; border: 1px solid rgba(148,163,184,.45); cursor: pointer;
+    background: linear-gradient(180deg, #5b6b82, #334155 60%, #1e293b); color: #f1f5f9; font-size: 16px; font-weight: 900; line-height: 1;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 4px 10px rgba(0,0,0,.35); }
+  .zoomRow .zVal { font-size: 11.5px; color: #9db2cc; font-weight: 700; min-width: 52px; }
+  /* walk / run cycles: legs swing from the hip, robes sway, capes stream */
+  .legL, .legR { transform-box: fill-box; transform-origin: 50% 6%; }
+  .walking .legL { animation: legSwA .3s ease-in-out infinite alternate; }
+  .walking .legR { animation: legSwB .3s ease-in-out infinite alternate; }
+  .running .legL { animation: legRunA .17s ease-in-out infinite alternate; }
+  .running .legR { animation: legRunB .17s ease-in-out infinite alternate; }
+  @keyframes legSwA { from { transform: rotate(18deg); } to { transform: rotate(-18deg); } }
+  @keyframes legSwB { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+  @keyframes legRunA { from { transform: rotate(34deg); } to { transform: rotate(-30deg); } }
+  @keyframes legRunB { from { transform: rotate(-30deg); } to { transform: rotate(34deg); } }
+  .posewalk .legL { transform: rotate(24deg); }
+  .posewalk .legR { transform: rotate(-24deg); }
+  .poserun .legL { transform: rotate(38deg); }
+  .poserun .legR { transform: rotate(-34deg); }
+  .robeG { transform-box: fill-box; transform-origin: 50% 0%; }
+  .walking .robeG { animation: robeSw .3s ease-in-out infinite alternate; }
+  .running .robeG { animation: robeSw .18s ease-in-out infinite alternate; }
+  @keyframes robeSw { from { transform: rotate(1.8deg); } to { transform: rotate(-1.8deg); } }
+  .capeG { transform-box: fill-box; transform-origin: 50% 0%; }
+  .running .capeG { animation: capeFl .24s ease-in-out infinite alternate; }
+  .walking .capeG { animation: capeFl .44s ease-in-out infinite alternate; }
+  @keyframes capeFl { from { transform: rotate(-1.5deg) skewX(-1deg); } to { transform: rotate(2.5deg) skewX(-6deg); } }
+  .plumeG { transform-box: fill-box; transform-origin: 0% 100%; }
+  .walking .plumeG, .running .plumeG { animation: plumeFl .3s ease-in-out infinite alternate; }
+  @keyframes plumeFl { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+  @keyframes walkBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  /* the map walker: a floating sprite that travels tile to tile */
+  .walker { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; will-change: transform; }
+  .walker .wInner { width: 100%; height: 100%; }
+  .walker .wInner.dirL { transform: scaleX(-1); }
+  .walker svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 3px rgba(0,0,0,.55)); }
+  .walker.walking svg { animation: walkBob .26s ease-in-out infinite; }
+  /* path preview ribbon */
+  #pathLayer { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  #pathLayer svg { width: 100%; height: 100%; display: block; }
+  /* drifting mist / light over the board, per chapter mood */
+  #boardMist { position: absolute; inset: 6px; border-radius: 10px; pointer-events: none; z-index: 5; overflow: hidden; }
+  #boardMist::before, #boardMist::after { content: ""; position: absolute; inset: -20% -60%;
+    background: radial-gradient(ellipse 42% 30% at 30% 60%, rgba(255,255,255,.13), rgba(255,255,255,0) 70%), radial-gradient(ellipse 38% 26% at 72% 34%, rgba(255,255,255,.1), rgba(255,255,255,0) 70%);
+    animation: mistDrift 26s ease-in-out infinite alternate; }
+  #boardMist::after { animation-duration: 39s; animation-direction: alternate-reverse; opacity: .7; }
+  #boardMist.mist-mist::before, #boardMist.mist-mist::after { background: radial-gradient(ellipse 46% 32% at 30% 60%, rgba(240,253,250,.34), rgba(240,253,250,0) 70%), radial-gradient(ellipse 40% 28% at 72% 34%, rgba(240,253,250,.26), rgba(240,253,250,0) 70%); }
+  #boardMist.mist-hollow::before, #boardMist.mist-hollow::after { background: radial-gradient(ellipse 46% 32% at 30% 60%, rgba(196,141,255,.22), rgba(196,141,255,0) 70%), radial-gradient(ellipse 40% 28% at 72% 34%, rgba(120,60,220,.18), rgba(120,60,220,0) 70%); }
+  #boardMist.mist-dusk::before, #boardMist.mist-dusk::after { background: radial-gradient(ellipse 46% 32% at 30% 60%, rgba(255,170,80,.14), rgba(255,170,80,0) 70%), radial-gradient(ellipse 40% 28% at 72% 34%, rgba(255,120,60,.1), rgba(255,120,60,0) 70%); }
+  @keyframes mistDrift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+  /* unit panel portrait + terrain info box */
+  #panel .uhead { display: flex; gap: 10px; align-items: flex-start; }
+  #panel .uport { flex: 0 0 52px; width: 52px; height: 62px; border-radius: 10px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(148,197,255,.28), rgba(15,23,42,.55)); border: 1px solid rgba(191,219,254,.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 4px 10px rgba(0,0,0,.35); }
+  #panel .uport svg { width: 100%; height: 100%; display: block; }
+  #panel .uinfo { flex: 1; min-width: 0; }
+  #terrBox { display: none; margin-top: 10px; border-radius: 14px; padding: 9px 12px; font-size: 12.5px; line-height: 1.55; color: #c3d2e6;
+    background: linear-gradient(165deg, rgba(52,64,44,.72), rgba(10,18,12,.86)); border: 1px solid rgba(163,217,119,.35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 20px rgba(0,0,0,.35); }
+  #terrBox.on { display: block; }
+  #terrBox b { color: #f8fafc; font-size: 13.5px; }
+  /* battle scene: fighters start at opposite edges, run up, strike, return */
+  #battle .bUnit { width: 30%; max-width: 215px; transition: left .55s ease, right .55s ease, opacity .7s ease, transform .45s ease; }
+  #battle .bUnit.left { left: 3%; }
+  #battle .bUnit.right { right: 3%; }
+  #battle .bUnit.big { width: 37%; max-width: 300px; }
+  #battle .bUnit.left.faceback { transform: scaleX(-1); }
+  #battle .bUnit.right.faceback { transform: none; }
+  #battle .bUnit.running svg { animation: walkBob .16s ease-in-out infinite; }
+  #battle .bUnit.walking svg { animation: walkBob .3s ease-in-out infinite; }
+  .dust { position: absolute; width: 26px; height: 14px; border-radius: 50%; z-index: 2; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(228,208,165,.8), rgba(228,208,165,0) 70%); }
+  .bPlate .bStats { display: flex; gap: 12px; margin-top: 5px; font-size: 11.5px; font-weight: 800; color: #9db2cc; letter-spacing: .04em; }
+  .bPlate .bStats b { color: #fff; font-size: 12.5px; }
+  .bPlate.strike-on { border-color: rgba(251,191,36,.85); box-shadow: 0 0 0 1.5px rgba(251,191,36,.55), 0 0 18px rgba(251,191,36,.28), inset 0 1px 0 rgba(255,255,255,.14); }
+  .bCrt.critflash { display: inline-block; color: #fde047 !important; animation: crtFlash .5s ease 2; }
+  @keyframes crtFlash { 0%,100% { transform: scale(1); } 50% { transform: scale(1.8) rotate(-6deg); } }
+  @media (orientation: landscape) and (min-width: 640px), (min-width: 1100px) {
+    #board { width: calc(var(--cols, 10) * var(--tile, 46px)); }
+    #battle .bUnit { width: 24%; max-width: 235px; }
+    #battle .bUnit.big { width: 30%; max-width: 290px; }
+  }
 </style>
 </head>
 <body>
@@ -350,8 +436,9 @@
   </header>
   <div id="battleLayout">
     <div id="boardPane">
-      <div id="boardFrame"><div id="boardView"><div id="board"></div></div><div id="moodTint" class="mood-morning"></div><div id="boardVig"></div></div>
-      <div id="padHint">D-pad / stick: move cursor &middot; A: confirm &middot; B: cancel &middot; LB/RB: switch unit &middot; Start: end turn</div>
+      <div id="boardFrame"><div id="boardView"><div id="board"></div></div><div id="moodTint" class="mood-morning"></div><div id="boardVig"></div><div id="boardMist" class="mist-morning"></div></div>
+      <div class="zoomRow"><span class="zLbl">ZOOM</span><button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button><button type="button" id="zoomIn" aria-label="Zoom in">+</button><span class="zVal" id="zoomVal">46px tiles</span></div>
+      <div id="padHint">D-pad / stick: move cursor &middot; A: confirm &middot; B: cancel &middot; LB/RB: switch unit &middot; Start: end turn &middot; Y: zoom</div>
     </div>
     <div id="sidePane">
       <div class="hud">
@@ -365,6 +452,7 @@
       <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
       <div id="panel"></div>
       <div id="forecast"></div>
+      <div id="terrBox"></div>
       <div class="controls">
         <button class="act red" id="endTurnBtn">End Turn</button>
         <button class="act dark" id="restartBtn">Restart Map</button>
@@ -372,7 +460,7 @@
       <div id="feed"></div>
     </div>
   </div>
-  <div class="vtag">v6 Released 12/6/26</div>
+  <div class="vtag">v7 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
@@ -497,7 +585,7 @@
 
 <script>
 'use strict';
-/* ============ Black Knight Tactics v6 ============ */
+/* ============ Black Knight Tactics v7 ============ */
 var COLS = 8, ROWS = 6;
 var WPN = {
   sword: { name: 'Sword', glyph: '\u2694', beats: 'axe' },
@@ -566,204 +654,290 @@ var DEFS = '<defs>' +
   '<filter id="fGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="2.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
   '</defs>';
 /* ============ v3 sprites, v4 shaded repaint ============ */
+/* ============ v7: HD-2D painterly sprites (approved concept renders) ====
+   Tall natural proportions on the 48x60 grid: head ~y4-16, torso y16-38,
+   legs y38-57. Every figure has TWO DISTINCT LEGS in .legL/.legR groups so
+   the walk/run CSS cycles can swing them; robed figures get a .robeG group
+   plus boot tips that alternate. Multi-tone cel shading, soft gradients,
+   rim light, gold filigree on the Black Knight, per render 3. */
+var DEFS7 = '<defs>' +
+  '<linearGradient id="dBlueSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd7f7"/><stop offset=".45" stop-color="#5b87c4"/><stop offset="1" stop-color="#274a7d"/></linearGradient>' +
+  '<linearGradient id="dCape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f52"/><stop offset=".55" stop-color="#14151f"/><stop offset="1" stop-color="#05060a"/></linearGradient>' +
+  '<linearGradient id="dCapeIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b91c1c"/><stop offset="1" stop-color="#450a0a"/></linearGradient>' +
+  '<linearGradient id="dCrystal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>' +
+  '<linearGradient id="dHairBr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".6" stop-color="#5d3a1a"/><stop offset="1" stop-color="#3a2410"/></linearGradient>' +
+  '<linearGradient id="dHairDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4632"/><stop offset=".6" stop-color="#33241a"/><stop offset="1" stop-color="#1c130c"/></linearGradient>' +
+  '<linearGradient id="dShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c4458"/><stop offset=".55" stop-color="#221d2e"/><stop offset="1" stop-color="#0b0912"/></linearGradient>' +
+  '</defs>';
+function legPair(armorG, bootFill, wide) {
+  /* two distinct legs, hip pivots at y~37; classes drive the walk cycle */
+  var w = wide ? 5.6 : 5.0;
+  return '<g class="legL"><path d="M' + (24 - w - 1.6) + ' 37 h' + w + ' l-.4 12.6 h-4.2 Z" fill="' + armorG + '"/>' +
+    '<path d="M' + (24 - w - 1.2) + ' 43.5 h4" stroke="rgba(255,255,255,.28)" stroke-width=".9"/>' +
+    '<path d="M' + (24 - w - 2.1) + ' 49.6 h4.9 l1.3 3.8 q-3.4 1 -6.6 0 Z" fill="' + bootFill + '"/></g>' +
+    '<g class="legR"><path d="M25.6 37 h' + w + ' l.4 12.6 h-4.2 Z" fill="' + armorG + '"/>' +
+    '<path d="M26 43.5 h4" stroke="rgba(0,0,0,.3)" stroke-width=".9"/>' +
+    '<path d="M25.9 49.6 h4.9 l1.3 3.8 q-3.4 1 -6.6 0 Z" fill="' + bootFill + '"/></g>';
+}
+function robeBoots(bootFill) {
+  return '<g class="legL"><path d="M18.6 51.5 h5 l.9 3.6 q-3 .9 -5.9 0 Z" fill="' + bootFill + '"/></g>' +
+         '<g class="legR"><path d="M24.6 51.5 h5 l.9 3.6 q-3 .9 -5.9 0 Z" fill="' + bootFill + '"/></g>';
+}
+function svgOpen() { return '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + DEFS + DEFS7; }
+function groundShadow(rx) { return '<ellipse cx="24" cy="56.4" rx="' + (rx || 12.5) + '" ry="3" fill="url(#dShadow)"/>'; }
+
+function bkSprite(u) {
+  var s = svgOpen() + groundShadow(13.5);
+  /* cape: black with crimson lining, gold-trimmed hem — streams when running */
+  s += '<g class="capeG"><path d="M13 14 Q3.5 30 5.5 54 L14 54 Q10.5 32 14.5 18 Z" fill="url(#dCape)"/>' +
+       '<path d="M35 14 Q44.5 30 42.5 54 L34 54 Q37.5 32 33.5 18 Z" fill="url(#dCape)"/>' +
+       '<path d="M7.5 30 Q6.6 42 7.8 51 L10.4 51 Q9.2 40 10 31 Z" fill="url(#dCapeIn)" opacity=".85"/>' +
+       '<path d="M40.5 30 Q41.4 42 40.2 51 L37.6 51 Q38.8 40 38 31 Z" fill="url(#dCapeIn)" opacity=".85"/>' +
+       '<path d="M5.8 52.5 L14 52.5 M34 52.5 L42.2 52.5" stroke="url(#dGold)" stroke-width="1" opacity=".7"/></g>';
+  s += legPair('url(#dBlk)', '#0a0a10', true);
+  /* torso: ornate black plate, gold filigree, layered pauldrons */
+  s += '<path d="M14.5 17.5 h19 l1.8 20 q-11.3 2.6 -22.6 0 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1.3"/>' +
+       '<path d="M16 19 L16.8 34" stroke="rgba(255,255,255,.34)" stroke-width="1.5"/>' +
+       '<path d="M24 18.5 L24 36" stroke="rgba(246,183,60,.35)" stroke-width=".9"/>' +
+       '<path d="M18.5 24 q2.8 -2.4 5.5 0 q-2.7 2 -5.5 0 M29.5 24 q-2.8 -2.4 -5.5 0 q2.7 2 5.5 0" fill="none" stroke="url(#dGold)" stroke-width=".85" opacity=".85"/>' +
+       '<polygon points="24,26.5 27.2,31.5 24,36 20.8,31.5" fill="url(#dGold)"/><polygon points="24,28 25.9,31.5 24,34.6 22.1,31.5" fill="#fff3b0" opacity=".7"/>' +
+       '<path d="M13 16.5 q-3.4 1 -3.8 5 l1 4.5 4.6 -.6 .8 -6.4 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1"/>' +
+       '<path d="M35 16.5 q3.4 1 3.8 5 l-1 4.5 -4.6 -.6 -.8 -6.4 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1"/>' +
+       '<rect x="14.6" y="35.4" width="18.8" height="2.8" fill="rgba(0,0,0,.4)"/><rect x="22.4" y="35.2" width="3.2" height="3.2" fill="url(#dGold)"/>';
+  /* Alondite: oversized black greatsword, gold guard, bright edge */
+  s += '<g class="armW"><polygon points="35.5,29 44.5,2.5 48,1.2 41.5,29.8" fill="url(#dBladeDk)" stroke="url(#dGold)" stroke-width=".9"/>' +
+       '<path d="M37.2 26.5 L45.3 5" stroke="rgba(219,234,254,.9)" stroke-width="1"/>' +
+       '<rect x="32.4" y="28.4" width="9.6" height="3.2" rx="1" fill="url(#dGold)"/><circle cx="32" cy="30" r="1.6" fill="url(#dGold)"/></g>';
+  /* helm: black with gold trim, tall flowing red plume, amber visor glow */
+  s += '<g class="plumeG"><path d="M25 3.5 Q35 -2.5 39.5 4.5 Q32.5 5.5 27.5 9 Q29.5 5.8 25 3.5 Z" fill="url(#dRed)"/>' +
+       '<path d="M26.5 4.5 Q32 1.8 36 3.8" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".9"/></g>' +
+       '<rect x="16.5" y="3.5" width="15" height="15.5" rx="4.5" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1.3"/>' +
+       '<path d="M18.6 5.8 L29.4 5.8" stroke="rgba(255,255,255,.5)" stroke-width="1.3" stroke-linecap="round"/>' +
+       '<path d="M18.2 8 L18.2 15.5" stroke="rgba(255,255,255,.25)" stroke-width="1.1" stroke-linecap="round"/>' +
+       '<g filter="url(#fGlow)"><rect x="19.8" y="10.8" width="8.4" height="2.7" rx="1.3" fill="#ffb020"/></g>' +
+       '<path d="M20.5 16.8 h7" stroke="rgba(246,183,60,.55)" stroke-width=".9"/>';
+  return s + '</svg>';
+}
+function borsSprite(u) {
+  var s = svgOpen() + groundShadow(13);
+  s += '<path d="M14 15 Q7 30 8.5 50 L14.5 50 Q12 32 15.5 19 Z" fill="url(#dBlue)" opacity=".9"/>'; /* blue cloak */
+  s += legPair('url(#dBlueSteel)', '#1c2735', true);
+  /* blue steel cuirass, silver trim, winged shield, long lance */
+  s += '<path d="M14.5 17.5 h19 l1.8 20 q-11.3 2.6 -22.6 0 Z" fill="url(#dBlueSteel)" stroke="#dbeafe" stroke-width="1.1"/>' +
+       '<path d="M16.2 19.5 L17 34" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>' +
+       '<path d="M24 18.5 L24 35" stroke="rgba(219,234,254,.4)" stroke-width=".9"/>' +
+       '<path d="M13.4 16.8 q-3.2 1 -3.6 4.8 l.9 4.2 4.4 -.5 .8 -6 Z" fill="url(#dBlueSteel)" stroke="#bfdbfe" stroke-width=".9"/>' +
+       '<rect x="14.6" y="35.4" width="18.8" height="2.8" fill="url(#dLeather)"/><rect x="22.4" y="35.2" width="3.2" height="3.2" fill="url(#dSteel)"/>';
+  s += '<g class="armW"><line x1="33.5" y1="34" x2="46.5" y2="2.5" stroke="url(#dWood)" stroke-width="2.5"/>' +
+       '<polygon points="47.4,-.5 44,8.6 49.9,7" fill="url(#dBlade)" stroke="#8fa1b8" stroke-width=".7"/>' +
+       '<path d="M46.9 1.2 L45.2 7" stroke="rgba(255,255,255,.85)" stroke-width=".8"/></g>';
+  s += '<path d="M3.4 20.5 h10.6 l.7 9 q-.4 6.4 -5.6 9.4 q-5.2 -3 -5.6 -9.4 Z" fill="url(#dBlue)" stroke="#dbeafe" stroke-width="1.3"/>' +
+       '<path d="M5 22.4 L12.8 22.4 L13.2 30 L5.2 30 Z" fill="rgba(255,255,255,.18)"/>' +
+       '<path d="M8.9 24.2 l-2.6 4.6 2.6 -1.2 2.6 1.2 Z M8.9 28.6 l0 5.4" fill="none" stroke="#e0f2fe" stroke-width="1.2"/>' +
+       '<circle cx="8.9" cy="31.5" r="1.5" fill="url(#dSteel)"/>';
+  /* bare head: dark-brown hair, short beard, steady face (render 3) */
+  s += '<circle cx="24" cy="10.5" r="5.6" fill="url(#dSkin)"/>' +
+       '<path d="M18.6 12.5 Q18 4.8 24 4.4 Q30 4.8 29.4 12.5 Q29.6 7.8 27 7 Q24.5 9.5 21 7.2 Q19 8 18.6 12.5 Z" fill="url(#dHairDk)"/>' +
+       '<path d="M19.6 13.8 Q20.4 18.4 24 18.6 Q27.6 18.4 28.4 13.8 Q26.4 16.2 24 16.1 Q21.6 16.2 19.6 13.8 Z" fill="url(#dHairDk)"/>' +
+       '<circle cx="21.9" cy="11" r=".9" fill="#292524"/><circle cx="26.1" cy="11" r=".9" fill="#292524"/>' +
+       '<path d="M21.4 8.6 h2 M24.6 8.6 h2" stroke="#33241a" stroke-width=".9" stroke-linecap="round"/>';
+  return s + '</svg>';
+}
+function wrenSprite(u) {
+  var s = svgOpen() + groundShadow(11.5);
+  s += legPair('url(#dLeather)', '#2e1c0c');
+  /* green hood + cloak, brown leathers, quiver, longbow */
+  s += '<path d="M13.5 16 Q8 30 9.5 48 L14 48 Q12 32 15 20 Z" fill="url(#dGreen)"/>' +
+       '<path d="M15 18 h18 l1.6 19 q-10.6 2.4 -21.2 0 Z" fill="url(#dLeather)"/>' +
+       '<path d="M24 18 L24 35.5" stroke="rgba(30,16,0,.35)" stroke-width=".9"/>' +
+       '<path d="M16.6 20 L17.2 32" stroke="rgba(255,255,255,.28)" stroke-width="1.3"/>' +
+       '<path d="M15.4 27.5 h17.2" stroke="rgba(30,16,0,.4)" stroke-width="2"/>' +
+       '<rect x="22.6" y="26.4" width="2.8" height="2.6" fill="url(#dGold)"/>' +
+       '<path d="M13.5 20 l-3.4 -6 M11.8 13.4 l-1 -3.4 M14.5 20.6 l-4.6 -4.6" stroke="#e7e5e4" stroke-width="1.3"/>' +
+       '<path d="M12.5 12.5 l-1.8 -2.6 M10.2 14.8 l-2.8 -1.4" stroke="#a8a29e" stroke-width="1.6"/>';
+  s += '<g class="armW"><path d="M39.5 4 Q51 27 39.5 50" fill="none" stroke="url(#dWood)" stroke-width="2.5"/>' +
+       '<path d="M40.3 6.5 Q49 27 40.3 47.5" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>' +
+       '<line x1="39.5" y1="4" x2="39.5" y2="50" stroke="#f5f0e6" stroke-width=".95"/>' +
+       '<line x1="30" y1="27" x2="39.8" y2="27" stroke="#e7e5e4" stroke-width="1.4"/>' +
+       '<polygon points="39.8,25.5 43.6,27 39.8,28.5" fill="url(#dSteel)"/></g>';
+  /* hooded female face + braid over the shoulder */
+  s += '<circle cx="24" cy="11" r="7.6" fill="url(#dGreen)"/>' +
+       '<path d="M17.6 8.8 A7.6 7.6 0 0 1 27.5 4.2" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.3"/>' +
+       '<circle cx="24" cy="12.6" r="4.9" fill="url(#dSkin)"/>' +
+       '<path d="M19.6 11 A4.9 4.9 0 0 1 28.4 11 L28.4 12.6 A4.9 3.2 0 0 0 19.6 12.6 Z" fill="rgba(20,60,30,.3)"/>' +
+       '<circle cx="22.1" cy="12.8" r=".85" fill="#292524"/><circle cx="25.9" cy="12.8" r=".85" fill="#292524"/>' +
+       '<path d="M22.3 15.6 Q24 16.5 25.7 15.6" fill="none" stroke="#9a6a2f" stroke-width=".85"/>' +
+       '<path d="M28.6 13.5 q1.8 3 .8 5.4 q2 2.6 .8 5.2" fill="none" stroke="url(#dHairBr)" stroke-width="2.2" stroke-linecap="round"/>';
+  return s + '</svg>';
+}
 function staffSprite(u) {
-  var s = '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + DEFS;
-  s += '<ellipse cx="24" cy="56" rx="12.5" ry="3.2" fill="url(#dShadow)"/>';
-  /* white robe: lit left, shaded right, cloth folds */
-  s += '<path d="M15 24 L33 24 L38 55 L10 55 Z" fill="url(#dWhite)"/>' +
-       '<path d="M24 24 L33 24 L38 55 L24 55 Z" fill="rgba(146,110,30,.18)"/>' +
-       '<path d="M18 30 Q19.5 42 18 54 M29 30 Q28 42 29.5 54" fill="none" stroke="rgba(160,125,45,.45)" stroke-width="1.1"/>' +
-       '<path d="M15 24 L33 24 L34.5 31 L13.5 31 Z" fill="url(#dGold)" opacity=".92"/>' +
-       '<rect x="22.6" y="31" width="2.8" height="24" fill="url(#dGold)" opacity=".55"/>';
-  /* glowing heal staff */
-  s += '<line x1="38" y1="53" x2="38" y2="15" stroke="url(#dWood)" stroke-width="2.6"/>' +
-       '<line x1="36.9" y1="50" x2="36.9" y2="18" stroke="rgba(255,255,255,.35)" stroke-width=".8"/>' +
-       '<g filter="url(#fGlow)"><circle cx="38" cy="10.5" r="4.8" fill="url(#dGold)"><animate attributeName="r" values="4.8;5.8;4.8" dur="1.8s" repeatCount="indefinite"/></circle>' +
-       '<circle cx="38" cy="10.5" r="2.1" fill="#fffbeb"/></g>' +
-       '<path d="M34.2 10.5 h7.6 M38 6.7 v7.6" stroke="#fff7ed" stroke-width="1.3"/>';
-  /* face + golden hair framing it */
-  s += '<circle cx="24" cy="12.5" r="5.9" fill="url(#dSkin)"/>' +
-       '<path d="M17.6 13.5 Q16.8 4.5 24 4 Q31.2 4.5 30.4 13.5 Q29.8 8.6 26.8 7.6 Q28.4 10.4 27.6 12 Q25.4 7.8 21.4 8.6 Q19 9.2 18.9 13.2 Q18.2 14.6 17.6 13.5 Z" fill="url(#dHairG)"/>' +
-       '<path d="M18.6 13 Q18.2 20 19.4 24 L21.4 24 Q20 18 20.2 13.4 Z M29.4 13 Q29.8 20 28.6 24 L26.6 24 Q28 18 27.8 13.4 Z" fill="url(#dHairG)"/>' +
-       '<circle cx="21.8" cy="12.6" r=".95" fill="#292524"/><circle cx="26.2" cy="12.6" r=".95" fill="#292524"/>' +
-       '<path d="M21.8 16 Q24 17.6 26.2 16" fill="none" stroke="#9a6a2f" stroke-width="1"/>';
-  s += '</svg>';
-  return s;
+  /* Sister Mira: white-and-gold robes, long brown hair, crystal staff */
+  var s = svgOpen() + groundShadow(12);
+  s += robeBoots('#8a6d2f');
+  s += '<g class="robeG"><path d="M14.5 17 L33.5 17 L38 54 L10 54 Z" fill="url(#dWhite)"/>' +
+       '<path d="M24 17 L33.5 17 L38 54 L24 54 Z" fill="rgba(146,110,30,.16)"/>' +
+       '<path d="M17.5 24 Q18.8 38 17.6 52 M30.5 24 Q29.2 38 30.4 52" fill="none" stroke="rgba(160,125,45,.4)" stroke-width="1"/>' +
+       '<path d="M14.5 17 L33.5 17 L34.6 23.5 L13.4 23.5 Z" fill="url(#dGold)" opacity=".92"/>' +
+       '<path d="M22.8 23.5 h2.4 L24.8 52 h-1.6 Z" fill="url(#dGold)" opacity=".5"/>' +
+       '<path d="M11 51.5 h26" stroke="url(#dGold)" stroke-width="1.1" opacity=".75"/></g>';
+  s += '<g class="armW"><line x1="38.5" y1="52" x2="38.5" y2="14" stroke="url(#dWood)" stroke-width="2.4"/>' +
+       '<line x1="37.5" y1="49" x2="37.5" y2="17" stroke="rgba(255,255,255,.35)" stroke-width=".75"/>' +
+       '<g filter="url(#fGlow)"><polygon points="38.5,2.5 42,8.5 38.5,14.5 35,8.5" fill="url(#dCrystal)"/>' +
+       '<polygon points="38.5,4.5 40.4,8.5 38.5,12.5 36.6,8.5" fill="#e0f2fe" opacity=".8"/></g></g>';
+  /* woman's face, long wavy brown hair framing it */
+  s += '<circle cx="24" cy="11" r="5.6" fill="url(#dSkin)"/>' +
+       '<path d="M17.8 12.5 Q16.6 3.8 24 3.4 Q31.4 3.8 30.2 12.5 Q29.6 7.4 27.2 6.4 Q28.6 9.2 27.8 11.2 Q25.8 6.8 21.6 7.6 Q19.2 8.2 19 12.2 Q18.4 13.8 17.8 12.5 Z" fill="url(#dHairBr)"/>' +
+       '<path d="M18.4 12.5 Q17.8 20 19 25 L21 25 Q19.8 18.5 20 13 Z M29.6 12.5 Q30.2 20 29 25 L27 25 Q28.2 18.5 28 13 Z" fill="url(#dHairBr)"/>' +
+       '<circle cx="21.9" cy="11.2" r=".9" fill="#292524"/><circle cx="26.1" cy="11.2" r=".9" fill="#292524"/>' +
+       '<path d="M22 14.6 Q24 15.8 26 14.6" fill="none" stroke="#9a6a2f" stroke-width=".95"/>' +
+       '<circle cx="24" cy="16.4" r="1.15" fill="url(#dCrystal)"/>';
+  return s + '</svg>';
 }
 function ashSprite(u) {
-  var s = '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + DEFS;
-  s += '<ellipse cx="24" cy="56" rx="12.5" ry="3.2" fill="url(#dShadow)"/>';
-  /* tunic + robe with warm shading and an ember-red chest panel */
-  s += '<path d="M15 24 L33 24 L38 55 L10 55 Z" fill="url(#dLeather)"/>' +
-       '<path d="M24 24 L33 24 L38 55 L24 55 Z" fill="rgba(60,20,0,.25)"/>' +
-       '<path d="M18.5 25 L29.5 25 L31 42 L17 42 Z" fill="url(#dRed)" opacity=".92"/>' +
-       '<path d="M18.5 25 L29.5 25 L30 30 L18 30 Z" fill="rgba(255,255,255,.22)"/>' +
-       '<path d="M20 44 Q21 49 20.4 54 M28 44 Q27.2 49 27.8 54" fill="none" stroke="rgba(40,18,0,.4)" stroke-width="1.1"/>';
-  /* Fire tome in the left hand, flame in the right */
-  s += '<rect x="33.5" y="25" width="12" height="10" rx="1.5" fill="#450a0a" stroke="url(#dGold)" stroke-width="1.3"/>' +
-       '<line x1="39.5" y1="25.6" x2="39.5" y2="34.4" stroke="url(#dGold)" stroke-width="1.1"/>' +
-       '<path d="M36 28.4 h7 M36 31.4 h7" stroke="rgba(254,240,138,.55)" stroke-width=".9"/>' +
-       '<g filter="url(#fGlow)"><path d="M8.5 21 Q3.8 28.5 8.5 34 Q14.5 28.5 8.5 21 Z" fill="url(#dFire)"><animate attributeName="opacity" values="1;.6;1" dur="1.1s" repeatCount="indefinite"/></path>' +
-       '<path d="M9.2 26.5 Q6.9 30 9.2 33 Q11.9 30 9.2 26.5 Z" fill="#fff7ae"/></g>';
-  /* face + spiky red hair */
-  s += '<circle cx="24" cy="12.5" r="5.9" fill="url(#dSkin)"/>' +
-       '<path d="M17.4 12.8 Q16.6 5 20 4.6 L19.2 8.2 L22.4 5.2 L23 8.4 L26.4 5 L26.8 8.6 L29.8 6.4 Q31.4 9 30.6 12.8 Q28.8 8.8 24.6 8.6 Q20 8.4 17.4 12.8 Z" fill="url(#dHairR)"/>' +
-       '<circle cx="21.8" cy="12.6" r=".95" fill="#292524"/><circle cx="26.2" cy="12.6" r=".95" fill="#292524"/>' +
-       '<path d="M21.4 16.4 L26.6 15.6" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/>';
-  s += '</svg>';
-  return s;
+  /* Ash: deep-red robe, gold flame trim, open spellbook, living flame */
+  var s = svgOpen() + groundShadow(12);
+  s += robeBoots('#3a1410');
+  s += '<g class="robeG"><path d="M14.5 17 L33.5 17 L38 54 L10 54 Z" fill="url(#dRed)"/>' +
+       '<path d="M24 17 L33.5 17 L38 54 L24 54 Z" fill="rgba(40,0,0,.28)"/>' +
+       '<path d="M17.5 24 Q18.8 38 17.6 52 M30.5 24 Q29.2 38 30.4 52" fill="none" stroke="rgba(60,0,0,.4)" stroke-width="1"/>' +
+       '<path d="M14.5 17 L33.5 17 L34.4 22.5 L13.6 22.5 Z" fill="rgba(255,255,255,.16)"/>' +
+       '<path d="M14 47 q1.8 -3.4 3 0 q1.4 -4 3.2 -.4 M28 47 q1.8 -3.4 3 0 q1.4 -4 3.2 -.4" fill="none" stroke="url(#dGold)" stroke-width="1.1" opacity=".85"/></g>';
+  s += '<rect x="2.5" y="24" width="12.5" height="10.5" rx="1.4" fill="#450a0a" stroke="url(#dGold)" stroke-width="1.2"/>' +
+       '<path d="M4.2 26.6 h9.2 M4.2 29.6 h9.2 M4.2 32.4 h6.5" stroke="rgba(254,240,138,.55)" stroke-width=".85"/>' +
+       '<line x1="8.8" y1="24.6" x2="8.8" y2="33.9" stroke="url(#dGold)" stroke-width=".9"/>';
+  s += '<g class="armW"><g filter="url(#fGlow)"><path d="M41 19.5 Q36.8 27 41 32.5 Q46.8 27 41 19.5 Z" fill="url(#dFire)"><animate attributeName="opacity" values="1;.62;1" dur="1.1s" repeatCount="indefinite"/></path>' +
+       '<path d="M41.6 25 Q39.7 28.3 41.6 31.2 Q44 28.3 41.6 25 Z" fill="#fff7ae"/></g></g>';
+  /* tousled auburn hair, young determined face */
+  s += '<circle cx="24" cy="11" r="5.6" fill="url(#dSkin)"/>' +
+       '<path d="M17.8 12.3 Q16.8 4.6 20.2 4.2 L19.4 7.6 L22.4 4.8 L23.2 8 L26.4 4.6 L27 8.2 L29.9 6 Q31.4 8.6 30.2 12.3 Q28.6 8.2 24.4 8 Q20.2 7.8 17.8 12.3 Z" fill="url(#dHairR)"/>' +
+       '<circle cx="21.9" cy="11.2" r=".9" fill="#292524"/><circle cx="26.1" cy="11.2" r=".9" fill="#292524"/>' +
+       '<path d="M21.6 14.8 L26.4 14" stroke="#7c2d12" stroke-width="1.2" stroke-linecap="round"/>';
+  return s + '</svg>';
 }
 function malacharSprite(u) {
-  var s = '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + DEFS;
-  s += '<ellipse cx="24" cy="56" rx="14.5" ry="3.6" fill="url(#dShadow)"/>';
-  /* tattered violet wings/cape behind the body */
-  s += '<path d="M12 13 Q1 30 3.5 55 L13.5 55 Q10.5 33 15 19 Z" fill="url(#dPurp)" opacity=".92"/>' +
-       '<path d="M36 13 Q47 30 44.5 55 L34.5 55 Q37.5 33 33 19 Z" fill="url(#dPurp)" opacity=".92"/>' +
-       '<path d="M7 30 Q6 42 8 52 M41 30 Q42 42 40 52" fill="none" stroke="rgba(20,4,44,.55)" stroke-width="1.3"/>';
-  /* legs */
-  s += '<rect x="17" y="40" width="5.5" height="11" fill="url(#dBlk)"/><rect x="25.5" y="40" width="5.5" height="11" fill="url(#dBlk)"/>' +
-       '<rect x="16" y="50" width="7" height="4" rx="1" fill="#0a0812"/><rect x="25" y="50" width="7" height="4" rx="1" fill="#0a0812"/>';
-  /* torso: black armor, purple trim, glowing chest gem */
-  s += '<rect x="12" y="20" width="24" height="22" rx="4" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1.8"/>' +
-       '<path d="M12 24 L12 42 L24 42 L24 20 L15 20 Q12 21.6 12 24 Z" fill="rgba(255,255,255,.09)"/>' +
-       '<g filter="url(#fGlow)"><polygon points="24,25.5 28.6,33 24,40.5 19.4,33" fill="url(#dMagic)"/>' +
-       '<circle cx="24" cy="33" r="2.3" fill="#f5d0fe"><animate attributeName="r" values="2.3;3.1;2.3" dur="1.5s" repeatCount="indefinite"/></circle></g>';
-  /* raised claw arm + dark orb in the other hand */
-  s += '<path d="M35 25 Q44.5 19 45.2 8.5" fill="none" stroke="url(#dBlk)" stroke-width="4.8" stroke-linecap="round"/>' +
-       '<path d="M45.2 8.5 l-4.8 -3.6 M45.2 8.5 l-.9 -5.8 M45.2 8.5 l4 -4" stroke="#d8b4fe" stroke-width="1.8" stroke-linecap="round"/>' +
-       '<g filter="url(#fGlow)"><circle cx="7.6" cy="28" r="4.1" fill="url(#dMagic)"><animate attributeName="r" values="4.1;5;4.1" dur="1.5s" repeatCount="indefinite"/></circle></g>';
-  /* horned head, glowing eyes */
-  s += '<path d="M14.5 6.5 L5.5 -1.5 L12.5 10.5 Z" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1.1"/>' +
-       '<path d="M33.5 6.5 L42.5 -1.5 L35.5 10.5 Z" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1.1"/>' +
-       '<rect x="14.5" y="3" width="19" height="18" rx="4" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1.7"/>' +
-       '<path d="M16 5.5 L31.5 5.5" stroke="rgba(233,213,255,.55)" stroke-width="1.4" stroke-linecap="round"/>' +
-       '<g filter="url(#fGlow)"><rect x="17.8" y="10.8" width="4.4" height="2.8" rx="1.4" fill="#d8b4fe"/><rect x="25.8" y="10.8" width="4.4" height="2.8" rx="1.4" fill="#d8b4fe"/></g>' +
-       '<path d="M19 17.6 Q24 15.9 29 17.6" fill="none" stroke="#a855f7" stroke-width="1.2"/>';
-  s += '</svg>';
-  return s;
+  var s = svgOpen() + groundShadow(14.5);
+  s += '<path d="M12.5 12 Q1.5 28 4 53 L13.5 53 Q10.5 32 15.5 18 Z" fill="url(#dPurp)" opacity=".92"/>' +
+       '<path d="M35.5 12 Q46.5 28 44 53 L34.5 53 Q37.5 32 32.5 18 Z" fill="url(#dPurp)" opacity=".92"/>' +
+       '<path d="M7.5 28 Q6.6 40 8.2 50 M40.5 28 Q41.4 40 39.8 50" fill="none" stroke="rgba(20,4,44,.55)" stroke-width="1.2"/>';
+  s += legPair('url(#dBlk)', '#0a0812', true);
+  s += '<path d="M12.5 17.5 h23 l1.6 21 q-13.1 2.8 -26.2 0 Z" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1.7"/>' +
+       '<path d="M14.5 20 L15.2 34" stroke="rgba(255,255,255,.14)" stroke-width="1.4"/>' +
+       '<g filter="url(#fGlow)"><polygon points="24,22.5 28.4,30.5 24,38 19.6,30.5" fill="url(#dMagic)"/>' +
+       '<circle cx="24" cy="30.5" r="2.2" fill="#f5d0fe"><animate attributeName="r" values="2.2;3;2.2" dur="1.5s" repeatCount="indefinite"/></circle></g>';
+  s += '<g class="armW"><path d="M35.5 22 Q44.5 16.5 45.2 7" fill="none" stroke="url(#dBlk)" stroke-width="4.4" stroke-linecap="round"/>' +
+       '<path d="M45.2 7 l-4.6 -3.4 M45.2 7 l-.8 -5.4 M45.2 7 l3.8 -3.8" stroke="#d8b4fe" stroke-width="1.7" stroke-linecap="round"/>' +
+       '<g filter="url(#fGlow)"><circle cx="7.4" cy="25" r="3.9" fill="url(#dMagic)"><animate attributeName="r" values="3.9;4.8;3.9" dur="1.5s" repeatCount="indefinite"/></circle></g></g>';
+  s += '<path d="M15 5.5 L6 -2 L13 9.5 Z" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1"/>' +
+       '<path d="M33 5.5 L42 -2 L35 9.5 Z" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1"/>' +
+       '<rect x="15" y="2.5" width="18" height="17" rx="4" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1.6"/>' +
+       '<path d="M16.8 5 L31.2 5" stroke="rgba(233,213,255,.5)" stroke-width="1.3" stroke-linecap="round"/>' +
+       '<g filter="url(#fGlow)"><rect x="18" y="9.8" width="4.2" height="2.7" rx="1.3" fill="#d8b4fe"/><rect x="25.8" y="9.8" width="4.2" height="2.7" rx="1.3" fill="#d8b4fe"/></g>' +
+       '<path d="M19.2 16.4 Q24 14.8 28.8 16.4" fill="none" stroke="#a855f7" stroke-width="1.1"/>';
+  return s + '</svg>';
 }
-/* Humanoid sprite: viewBox 0 0 48 60. v4: every shape is gradient-shaded
-   (base / shadow / highlight), rim-lit, with a soft ground shadow.
-   Weapon sits in the figure's right hand; scenes flip defenders via CSS. */
+/* Generic figure for soldiers/mercenaries/brigands/hunters/mages and the
+   named bosses Rook (lance), Vane (axe), Sable (tome) — same painterly
+   language as the party, imperial steel + red for Korvath. */
 function spriteSVG(u) {
+  if (u.bk) return bkSprite(u);
+  if (u.id === 'bors') return borsSprite(u);
+  if (u.id === 'wren') return wrenSprite(u);
   if (u.wpn === 'staff') return staffSprite(u);
   if (u.id === 'ash') return ashSprite(u);
   if (u.id === 'malachar') return malacharSprite(u);
   var player = u.side === 'player';
-  var trim, armorG, shieldG;
-  if (u.bk) { armorG = 'url(#dBlk)'; trim = 'url(#dGold)'; }
-  else if (u.wpn === 'tome') { armorG = 'url(#dPurp)'; trim = '#d8b4fe'; }
-  else if (u.wpn === 'bow') { armorG = 'url(#dGreen)'; trim = '#bbf7d0'; }
-  else if (u.wpn === 'axe') { armorG = 'url(#dLeather)'; trim = '#fca5a5'; }
-  else if (u.wpn === 'lance') { armorG = player ? 'url(#dBlue)' : 'url(#dSteelDk)'; trim = player ? '#bfdbfe' : '#fca5a5'; }
-  else { armorG = 'url(#dLeather)'; trim = 'url(#dSteel)'; }
-  if (u.boss) trim = 'url(#dGold)';
-  shieldG = player ? 'url(#dBlue)' : 'url(#dRedC)';
-  var s = '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + DEFS;
-  s += '<ellipse cx="24" cy="56" rx="12.5" ry="3.2" fill="url(#dShadow)"/>';
-  if (u.bk) {
-    /* layered red cape with folds, behind everything */
-    s += '<path d="M13.5 15 Q4.5 34 6.8 54.5 L15 54.5 Q11 34 15.5 19.5 Z" fill="url(#dRed)"/>' +
-         '<path d="M34.5 15 Q43.5 34 41.2 54.5 L33 54.5 Q37 34 32.5 19.5 Z" fill="url(#dRed)"/>' +
-         '<path d="M10.5 24 Q9 38 10.5 50 M37.5 24 Q39 38 37.5 50" fill="none" stroke="rgba(60,0,0,.45)" stroke-width="1.2"/>';
-  }
-  /* legs / robe */
+  var shade = (u.name || '').indexOf('Shade') === 0;
+  var boss = !!u.boss;
+  var trim = boss ? 'url(#dGold)' : (player ? '#bfdbfe' : '#fca5a5');
+  var s = svgOpen() + groundShadow(boss ? 13.5 : 12);
   if (u.wpn === 'tome') {
-    s += '<path d="M15 24 L33 24 L38 55 L10 55 Z" fill="' + armorG + '"/>' +
-         '<path d="M24 24 L33 24 L38 55 L24 55 Z" fill="rgba(24,4,50,.3)"/>' +
-         '<path d="M19 32 Q20.2 43 19.2 54 M29 32 Q27.8 43 28.8 54" fill="none" stroke="rgba(30,6,60,.5)" stroke-width="1.1"/>' +
-         '<path d="M15 24 L33 24 L33.8 28.5 L14.2 28.5 Z" fill="rgba(255,255,255,.2)"/>';
-  } else {
-    var pantsG = u.bk ? 'url(#dBlk)' : 'url(#dSteelDk)';
-    s += '<rect x="17" y="40" width="5.5" height="11" fill="' + pantsG + '"/><rect x="25.5" y="40" width="5.5" height="11" fill="' + pantsG + '"/>' +
-         '<rect x="16" y="50" width="7" height="4" rx="1" fill="#191411"/><rect x="25" y="50" width="7" height="4" rx="1" fill="#191411"/>' +
-         '<rect x="16" y="50" width="7" height="1.4" fill="rgba(255,255,255,.25)"/><rect x="25" y="50" width="7" height="1.4" fill="rgba(255,255,255,.25)"/>';
+    /* robe: dark mage violet / acolyte grey-violet / shade near-black */
+    var robeG = shade ? 'url(#dShade)' : 'url(#dPurp)';
+    s += robeBoots(shade ? '#0a0812' : '#241040');
+    s += '<g class="robeG"><path d="M14.5 17 L33.5 17 L38 54 L10 54 Z" fill="' + robeG + '"/>' +
+         '<path d="M24 17 L33.5 17 L38 54 L24 54 Z" fill="rgba(10,2,26,.32)"/>' +
+         '<path d="M17.5 24 Q18.8 38 17.6 52 M30.5 24 Q29.2 38 30.4 52" fill="none" stroke="rgba(16,4,40,.5)" stroke-width="1"/>' +
+         '<path d="M14.5 17 L33.5 17 L34.4 22.5 L13.6 22.5 Z" fill="' + (boss ? 'url(#dGold)' : 'rgba(255,255,255,.16)') + '" opacity=".9"/></g>';
+    s += '<rect x="2.5" y="24" width="12" height="10" rx="1.4" fill="#2b0606" stroke="' + (boss ? 'url(#dGold)' : '#a78bfa') + '" stroke-width="1.1"/>' +
+         '<path d="M4.2 27.8 h8.6 M4.2 30.8 h8.6" stroke="rgba(216,180,254,.5)" stroke-width=".85"/>' +
+         '<g class="armW"><g filter="url(#fGlow)"><circle cx="41.5" cy="27" r="3.6" fill="url(#dMagic)"><animate attributeName="r" values="3.6;4.4;3.6" dur="1.6s" repeatCount="indefinite"/></circle></g></g>';
+    if (shade) {
+      s += '<circle cx="24" cy="11" r="5.6" fill="#17141f"/>' +
+           '<path d="M17.5 13 A6.8 7.4 0 0 1 30.5 13 L29 17.5 L19 17.5 Z" fill="url(#dShade)"/>' +
+           '<g filter="url(#fGlow)"><circle cx="21.9" cy="11.4" r="1.05" fill="#c4b5fd"/><circle cx="26.1" cy="11.4" r="1.05" fill="#c4b5fd"/></g>';
+    } else {
+      s += '<circle cx="24" cy="11" r="5.6" fill="url(#dSkin)"/>' +
+           '<path d="M16.8 13.5 A7.4 8 0 0 1 31.2 13.5 L29.6 18 L18.4 18 Z" fill="' + robeG + '" stroke="' + (boss ? 'url(#dGold)' : '#d8b4fe') + '" stroke-width="1"/>' +
+           '<path d="M18.6 9.6 A7.4 7.6 0 0 1 25.5 4.6" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/>' +
+           '<circle cx="21.9" cy="11.2" r=".9" fill="#1e1b4b"/><circle cx="26.1" cy="11.2" r=".9" fill="#1e1b4b"/>' +
+           (boss ? '<path d="M18.5 4.2 L24 1.2 L29.5 4.2 L28.4 6.4 L24 4 L19.6 6.4 Z" fill="url(#dGold)"/>' : '');
+    }
+    return s + '</svg>';
   }
-  /* torso: gradient armor + top light, right-side shade, belt, cloth folds */
-  s += '<rect x="14" y="21" width="20" height="20" rx="3" fill="' + armorG + '" stroke="' + trim + '" stroke-width="1.6"/>' +
-       '<path d="M26 21.8 L33.2 21.8 Q34 21.8 34 22.8 L34 40 L26 40 Z" fill="rgba(0,0,0,.2)"/>' +
-       '<rect x="15" y="22" width="18" height="2.6" rx="1.2" fill="rgba(255,255,255,.3)"/>' +
-       '<rect x="14" y="36.6" width="20" height="3" fill="rgba(0,0,0,.32)"/>' +
-       '<path d="M18 25 Q17.4 31 18 36 M30 25 Q30.6 31 30 36" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1"/>';
-  if (u.bk) s += '<polygon points="24,24.5 27,29.5 24,34.5 21,29.5" fill="url(#dGold)"/><polygon points="24,26 25.8,29.5 24,33 22.2,29.5" fill="#fff3b0" opacity=".65"/>';
-  /* weapon arm + weapon, by class */
-  if (u.wpn === 'sword' && u.bk) {
-    s += '<polygon points="34,30.5 43.5,1.5 47.5,.5 41,31" fill="url(#dBladeDk)" stroke="url(#dGold)" stroke-width="1"/>' +
-         '<path d="M35.8 28 L44.5 4.5" stroke="rgba(219,234,254,.85)" stroke-width="1.1"/>' +
-         '<rect x="30.8" y="29" width="9.5" height="3.4" rx="1" fill="url(#dGold)"/>' +
-         '<circle cx="30.4" cy="30.7" r="1.7" fill="url(#dGold)"/>';
-  } else if (u.wpn === 'sword') {
-    s += '<polygon points="35,28.5 42.5,7 45.8,4.8 40.8,29.5" fill="url(#dBlade)" stroke="#8fa1b8" stroke-width=".8"/>' +
-         '<path d="M36.8 26.5 L43.4 9" stroke="rgba(255,255,255,.8)" stroke-width=".9"/>' +
-         '<rect x="31.8" y="27" width="8.4" height="3" rx="1" fill="url(#dGold)"/>';
+  /* armored / leather figures */
+  var armorG, pantsG;
+  if (u.wpn === 'lance') { armorG = player ? 'url(#dBlue)' : 'url(#dSteelDk)'; pantsG = 'url(#dSteelDk)'; }
+  else if (u.wpn === 'bow') { armorG = 'url(#dGreen)'; pantsG = 'url(#dLeather)'; }
+  else if (u.wpn === 'axe') { armorG = 'url(#dLeather)'; pantsG = 'url(#dLeather)'; }
+  else { armorG = player ? 'url(#dSteel)' : 'url(#dSteelDk)'; pantsG = 'url(#dSteelDk)'; }
+  if (shade) { armorG = 'url(#dShade)'; pantsG = 'url(#dShade)'; }
+  s += legPair(pantsG, shade ? '#0a0812' : '#191411');
+  s += '<path d="M14.5 17.5 h19 l1.8 20 q-11.3 2.6 -22.6 0 Z" fill="' + armorG + '" stroke="' + trim + '" stroke-width="1.4"/>' +
+       '<path d="M16.2 19.5 L17 34" stroke="rgba(255,255,255,.34)" stroke-width="1.4"/>' +
+       '<path d="M26.5 18.5 L33 18.5 L33.8 36 L26.5 36 Z" fill="rgba(0,0,0,.2)"/>' +
+       '<rect x="14.6" y="35.4" width="18.8" height="2.8" fill="rgba(0,0,0,.34)"/><rect x="22.4" y="35.2" width="3.2" height="3.2" fill="url(#dGold)"/>';
+  if (u.wpn === 'sword') {
+    s += '<g class="armW"><polygon points="35.5,28 43,7.5 46,5.4 41.3,29" fill="url(#dBlade)" stroke="#8fa1b8" stroke-width=".8"/>' +
+         '<path d="M37.2 26 L44 9.5" stroke="rgba(255,255,255,.8)" stroke-width=".85"/>' +
+         '<rect x="32.2" y="26.6" width="8.4" height="2.9" rx="1" fill="url(#dGold)"/></g>';
   } else if (u.wpn === 'lance') {
-    s += '<line x1="32" y1="33" x2="46.5" y2="3.5" stroke="url(#dWood)" stroke-width="2.7"/>' +
-         '<polygon points="47.2,.8 43.6,9.5 49.8,8.2" fill="url(#dBlade)" stroke="#8fa1b8" stroke-width=".7"/>' +
-         '<path d="M46.8 2.4 L44.8 8" stroke="rgba(255,255,255,.85)" stroke-width=".9"/>' +
-         '<rect x="2.6" y="21.5" width="10.5" height="16.5" rx="3" fill="' + shieldG + '" stroke="' + trim + '" stroke-width="1.6"/>' +
-         '<path d="M8 22.2 L12.4 22.2 L12.4 37.2 L8 37.2 Z" fill="rgba(0,0,0,.2)"/>' +
-         '<path d="M3.4 23.4 L12.4 23.4" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/>' +
-         '<circle cx="7.9" cy="29.8" r="2.5" fill="url(#dGold)"/>';
+    s += '<g class="armW"><line x1="33" y1="33.5" x2="46.5" y2="3" stroke="url(#dWood)" stroke-width="2.6"/>' +
+         '<polygon points="47.2,-.2 43.8,8.8 49.8,7.4" fill="url(#dBlade)" stroke="#8fa1b8" stroke-width=".7"/></g>' +
+         '<path d="M3.2 20.5 h10.8 l.7 9.2 q-.4 6.2 -5.7 9.2 q-5.3 -3 -5.7 -9.2 Z" fill="' + (player ? 'url(#dBlue)' : 'url(#dRedC)') + '" stroke="' + trim + '" stroke-width="1.4"/>' +
+         '<path d="M4.8 22.4 L13 22.4 L13.3 29.5 L5 29.5 Z" fill="rgba(255,255,255,.16)"/>' +
+         '<path d="M9 24 l-2.2 3.8 2.2 -1 2.2 1 Z" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1"/>' +
+         '<circle cx="9" cy="30.6" r="1.7" fill="url(#dGold)"/>';
   } else if (u.wpn === 'axe') {
-    s += '<line x1="34" y1="31" x2="42.5" y2="7.5" stroke="url(#dWood)" stroke-width="2.9"/>' +
-         '<path d="M36.5 3.5 Q51.5 5.5 47.5 17.5 Q42.5 11.5 36.8 11.8 Z" fill="url(#dSteel)"/>' +
-         '<path d="M38.5 6.2 Q48 7.6 46.4 14.6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.1"/>' +
-         '<path d="M36.8 11.8 Q42 12.4 47.5 17.5 Q41 15 36.5 15.4 Z" fill="rgba(30,41,59,.35)"/>';
+    s += '<g class="armW"><line x1="34.5" y1="30.5" x2="43" y2="7" stroke="url(#dWood)" stroke-width="2.8"/>' +
+         '<path d="M37 3 Q52 5 48 17 Q43 11 37.2 11.4 Z" fill="url(#dSteel)"/>' +
+         '<path d="M39 5.8 Q48.4 7.2 46.8 14.2" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.05"/>' +
+         '<path d="M37.2 11.4 Q42.5 12 48 17 Q41.5 14.6 37 15 Z" fill="rgba(30,41,59,.35)"/></g>';
   } else if (u.wpn === 'bow') {
-    s += '<path d="M39 5.5 Q50.5 29 39 52.5" fill="none" stroke="url(#dWood)" stroke-width="2.7"/>' +
-         '<path d="M39.8 8 Q48.5 29 39.8 50" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".9"/>' +
-         '<line x1="39" y1="5.5" x2="39" y2="52.5" stroke="#f5f0e6" stroke-width="1"/>' +
-         '<line x1="29.5" y1="29" x2="39.5" y2="29" stroke="#e7e5e4" stroke-width="1.5"/>' +
-         '<polygon points="39.5,27.4 43.5,29 39.5,30.6" fill="url(#dSteel)"/>';
-  } else if (u.wpn === 'tome') {
-    s += '<rect x="33" y="25" width="12" height="10" rx="1.5" fill="#3f0d0d" stroke="url(#dGold)" stroke-width="1.2"/>' +
-         '<line x1="39" y1="25.6" x2="39" y2="34.4" stroke="url(#dGold)" stroke-width="1"/>' +
-         '<path d="M35.4 28.4 h7.2 M35.4 31.4 h7.2" stroke="rgba(254,240,138,.5)" stroke-width=".9"/>' +
-         '<g filter="url(#fGlow)"><circle cx="8.8" cy="29" r="3.5" fill="url(#dMagic)"><animate attributeName="r" values="3.5;4.3;3.5" dur="1.6s" repeatCount="indefinite"/></circle></g>';
+    s += '<g class="armW"><path d="M39.5 4.5 Q50.5 27 39.5 49.5" fill="none" stroke="url(#dWood)" stroke-width="2.6"/>' +
+         '<line x1="39.5" y1="4.5" x2="39.5" y2="49.5" stroke="#f5f0e6" stroke-width=".95"/>' +
+         '<line x1="30" y1="26.5" x2="39.8" y2="26.5" stroke="#e7e5e4" stroke-width="1.4"/>' +
+         '<polygon points="39.8,25 43.6,26.5 39.8,28" fill="url(#dSteel)"/></g>' +
+         '<path d="M13.8 20 l-3.2 -5.6 M12.2 13.8 l-.9 -3.2" stroke="#e7e5e4" stroke-width="1.2"/>';
   }
-  /* head */
-  if (u.bk) {
-    s += '<path d="M25.5 4.5 Q36 -1.5 38 6.5 Q31.5 6.8 27.5 9.5 Q29 6.5 25.5 4.5 Z" fill="url(#dRed)"/>' +
-         '<path d="M26 5.5 Q32 2.5 35.5 5" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1"/>' +
-         '<path d="M15 8.5 L7.5 3 L13 13.5 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1"/>' +
-         '<path d="M33 8.5 L40.5 3 L35 13.5 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1"/>' +
-         '<rect x="15" y="4" width="18" height="17" rx="4" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1.5"/>' +
-         '<path d="M17 6.2 L31 6.2" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round"/>' +
-         '<path d="M16.8 8 L16.8 17" stroke="rgba(255,255,255,.28)" stroke-width="1.3" stroke-linecap="round"/>' +
-         '<g filter="url(#fGlow)"><rect x="18.5" y="11.5" width="11" height="3" rx="1.5" fill="#ffb020"/></g>' +
-         '<path d="M19.5 18.6 h9" stroke="rgba(246,183,60,.6)" stroke-width="1"/>';
-  } else if (u.wpn === 'tome') {
-    s += '<circle cx="24" cy="12.8" r="5.5" fill="url(#dSkin)"/>' +
-         '<path d="M17 13.5 A5.5 5.5 0 0 0 31 13.5 L31 15.5 L17 15.5 Z" fill="rgba(46,16,101,.38)"/>' +
-         '<path d="M14.5 16 A9.5 10.5 0 0 1 33.5 16 L31.4 20 L16.6 20 Z" fill="url(#dPurp)" stroke="#d8b4fe" stroke-width="1"/>' +
-         '<path d="M17 10.5 A9.5 10 0 0 1 26 3.4" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.4"/>' +
-         '<circle cx="21.8" cy="12.8" r="1" fill="#1e1b4b"/><circle cx="26.2" cy="12.8" r="1" fill="#1e1b4b"/>';
+  /* heads */
+  if (shade) {
+    s += '<circle cx="24" cy="10.8" r="5.7" fill="#17141f"/>' +
+         '<path d="M16.9 12.6 A7.2 7.6 0 0 1 31.1 12.6 L31.1 15 L16.9 15 Z" fill="url(#dShade)"/>' +
+         '<g filter="url(#fGlow)"><circle cx="21.9" cy="11.2" r="1" fill="#c4b5fd"/><circle cx="26.1" cy="11.2" r="1" fill="#c4b5fd"/></g>';
   } else if (u.wpn === 'bow') {
-    s += '<circle cx="24" cy="10.8" r="7.8" fill="' + armorG + '"/>' +
-         '<path d="M17.5 8.6 A7.8 7.8 0 0 1 27 3.6" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>' +
-         '<circle cx="24" cy="13.2" r="5.1" fill="url(#dSkin)"/>' +
-         '<path d="M19.3 11.8 A5.1 5.1 0 0 1 28.7 11.8 L28.7 13.4 A5.1 3.4 0 0 0 19.3 13.4 Z" fill="rgba(20,60,30,.35)"/>' +
-         '<circle cx="22" cy="13.4" r=".9" fill="#292524"/><circle cx="26" cy="13.4" r=".9" fill="#292524"/>' +
-         '<path d="M22.2 16.2 Q24 17.2 25.8 16.2" fill="none" stroke="#9a6a2f" stroke-width=".9"/>';
+    s += '<circle cx="24" cy="10.6" r="7.4" fill="' + armorG + '"/>' +
+         '<path d="M17.8 8.4 A7.4 7.4 0 0 1 26.8 3.8" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.3"/>' +
+         '<circle cx="24" cy="12.8" r="4.9" fill="url(#dSkin)"/>' +
+         '<path d="M19.6 11.4 A4.9 4.9 0 0 1 28.4 11.4 L28.4 13 A4.9 3.2 0 0 0 19.6 13 Z" fill="rgba(20,50,26,.32)"/>' +
+         '<circle cx="22.1" cy="13" r=".85" fill="#292524"/><circle cx="25.9" cy="13" r=".85" fill="#292524"/>';
   } else if (u.wpn === 'axe') {
-    s += '<circle cx="24" cy="12.2" r="5.7" fill="url(#dSkin)"/>' +
-         '<path d="M18.6 13.8 Q19.4 18.6 24 18.8 Q28.6 18.6 29.4 13.8 Q26.8 16.4 24 16.3 Q21.2 16.4 18.6 13.8 Z" fill="url(#dLeather)"/>' +
-         '<rect x="17.8" y="6.2" width="12.4" height="3.8" rx="1.6" fill="url(#dRed)"/>' +
-         '<path d="M30.2 8 L34 5.8 L33.4 10.6 L30.2 10.2 Z" fill="url(#dRed)"/>' +
-         '<circle cx="21.9" cy="12" r=".95" fill="#292524"/><circle cx="26.1" cy="12" r=".95" fill="#292524"/>';
+    s += '<circle cx="24" cy="11" r="5.7" fill="url(#dSkin)"/>' +
+         '<path d="M18.8 13.2 Q19.6 17.8 24 18 Q28.4 17.8 29.2 13.2 Q26.6 15.8 24 15.7 Q21.4 15.8 18.8 13.2 Z" fill="url(#dHairDk)"/>' +
+         '<rect x="18" y="5.4" width="12" height="3.7" rx="1.6" fill="' + (boss ? 'url(#dGold)' : 'url(#dRed)') + '"/>' +
+         (boss ? '<path d="M17.5 7 L12 3.5 L15.5 10 Z M30.5 7 L36 3.5 L32.5 10 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width=".8"/>' : '<path d="M30 7.2 L33.8 5.2 L33.2 9.8 L30 9.4 Z" fill="url(#dRed)"/>') +
+         '<circle cx="21.9" cy="10.8" r=".9" fill="#292524"/><circle cx="26.1" cy="10.8" r=".9" fill="#292524"/>';
   } else {
-    /* steel helm for lance + sword classes: shaded dome, rim light, crest */
-    var crestG = u.boss ? 'url(#dGold)' : (player ? 'url(#dBlue)' : 'url(#dRedC)');
-    s += '<circle cx="24" cy="12.4" r="5.8" fill="url(#dSkin)"/>' +
-         '<path d="M19.4 13.8 A5.8 4 0 0 0 28.6 13.8 L28.6 15 L19.4 15 Z" fill="rgba(90,60,20,.3)"/>' +
-         '<path d="M16.7 12.8 A7.3 7.3 0 0 1 31.3 12.8 L31.3 15.4 L16.7 15.4 Z" fill="' + (player || u.wpn === 'sword' ? 'url(#dSteel)' : 'url(#dSteelDk)') + '" stroke="#5b6a82" stroke-width=".9"/>' +
-         '<path d="M18.4 9.8 A7.3 7.3 0 0 1 25 5.6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.4"/>' +
-         '<rect x="22.9" y="3.2" width="2.3" height="5.4" rx="1" fill="' + crestG + '"/>' +
-         '<rect x="23.1" y="10.4" width="1.8" height="4.6" fill="' + (player || u.wpn === 'sword' ? 'url(#dSteelDk)' : 'url(#dSteel)') + '"/>' +
-         '<circle cx="21.9" cy="12.6" r=".9" fill="#292524"/><circle cx="26.1" cy="12.6" r=".9" fill="#292524"/>';
+    var crestG = boss ? 'url(#dGold)' : (player ? 'url(#dBlue)' : 'url(#dRedC)');
+    var helmG = player || u.wpn === 'sword' ? 'url(#dSteel)' : 'url(#dSteelDk)';
+    s += '<circle cx="24" cy="11.2" r="5.6" fill="url(#dSkin)"/>' +
+         '<path d="M19.6 12.8 A5.6 3.8 0 0 0 28.4 12.8 L28.4 14.2 L19.6 14.2 Z" fill="rgba(90,60,20,.28)"/>' +
+         '<path d="M17 11.8 A7.1 7.1 0 0 1 31 11.8 L31 14.6 L17 14.6 Z" fill="' + helmG + '" stroke="#5b6a82" stroke-width=".85"/>' +
+         '<path d="M18.6 9 A7.1 7.1 0 0 1 25 5" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.3"/>' +
+         '<path d="M23 2.6 q4.5 -1.6 6.5 1.6 q-3.4 1.2 -6.5 .4 Z" fill="' + crestG + '"/>' +
+         '<rect x="23.1" y="9.8" width="1.8" height="4.4" fill="url(#dSteelDk)"/>' +
+         '<circle cx="21.9" cy="11.6" r=".88" fill="#292524"/><circle cx="26.1" cy="11.6" r=".88" fill="#292524"/>';
   }
-  s += '</svg>';
-  return s;
+  return s + '</svg>';
 }
 function hash2(x, y) { return ((x * 31 + y * 17) % 5 + 5) % 5; }
 function hash3(x, y, n) { return ((x * 47 + y * 29 + n * 13) % 7 + 7) % 7; }
@@ -846,6 +1020,8 @@ function terrainSVG(x, y, t) {
          '<ellipse cx="25" cy="43" rx="22" ry="5" fill="rgba(12,44,10,.45)"/>' +
          '<path d="M1 45 Q2 12 24 7 Q46 12 47 45 Q24 39 1 45 Z" fill="url(#dGrass)"/>' +
          '<path d="M24 7 Q46 12 47 45 Q34 41 24 39.5 Z" fill="rgba(24,66,18,.42)"/>' +
+         '<path d="M1 45 Q2 12 24 7 Q46 12 47 45 Q24 39 1 45 Z" fill="#939b80" opacity=".34"/>' +
+         '<polygon points="20,20 26,13 31,21 26,24 21,23" fill="url(#dStone)" opacity=".8"/><polygon points="27,35 31,30 35,36 31,38" fill="url(#dStone)" opacity=".7"/>' +
          '<ellipse cx="19" cy="16" rx="12" ry="6.5" fill="rgba(255,250,190,.22)"/>' +
          '<path d="M6 22 Q11 11 22 8.5" fill="none" stroke="rgba(235,255,195,.65)" stroke-width="2.2"/>' +
          '<path d="M4 41 Q24 35.5 44 41" fill="none" stroke="rgba(10,36,8,.5)" stroke-width="2.4"/>' +
@@ -912,11 +1088,15 @@ function terrainSVG(x, y, t) {
          '<rect x="2" y="41" width="44" height="6" fill="rgba(10,8,4,.34)"/>';
   } else {
     s += '<rect width="48" height="48" fill="url(#dGrass)"/>' +
-         '<rect width="48" height="48" fill="#1d4d12" opacity="' + (0.05 + h * 0.045).toFixed(3) + '"/>' +
+         '<rect width="48" height="48" fill="#1d4d12" opacity="' + (0.04 + h * 0.018).toFixed(3) + '"/>' +
          '<ellipse cx="' + (8 + h * 7) + '" cy="' + (10 + h * 5) + '" rx="17" ry="9" fill="rgba(255,250,190,.09)"/>';
     for (i = 0; i < 6; i++) {
       var sx = 4 + hash3(x, y, i) * 6.4, sy = 6 + hash3(y, x, i + 3) * 6.2;
       s += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="1.05" fill="' + (i % 2 ? 'rgba(16,52,14,.35)' : 'rgba(220,255,170,.28)') + '"/>';
+    }
+    for (i = 0; i < 3; i++) {
+      var flx = 6 + hash3(x, y, i + 5) * 6.2, fly = 8 + hash3(y, x, i + 6) * 5.8;
+      s += '<circle cx="' + flx.toFixed(1) + '" cy="' + fly.toFixed(1) + '" r="1.15" fill="' + (i % 2 ? '#f9a8d4' : '#fef08a') + '" opacity=".75"/><circle cx="' + flx.toFixed(1) + '" cy="' + fly.toFixed(1) + '" r=".45" fill="#ffffff" opacity=".9"/>';
     }
     var gx = [8 + h * 3, 24 + (4 - h) * 2, 38 - h * 2];
     for (i = 0; i < 3; i++) {
@@ -1027,94 +1207,114 @@ var ROSTER = {
 function P(id, x, y) { var r = ROSTER[id]; return { id: id, name: r.name, cls: r.cls, wpn: r.wpn, hp: r.base.hp, atk: r.base.atk, def: r.base.def, move: r.move, range: r.range, x: x, y: y, bk: !!r.bk }; }
 var MAPS = [
   {
-    name: 'The Forest Road', chapter: 'Chapter 1', objective: { type: 'rout', text: 'Defeat all enemies' }, bg: 'forest', mood: 'morning', cols: 10, rows: 8,
-    forests: ['1,1', '2,2', '3,1', '4,2', '5,2', '6,1', '8,1', '2,4', '7,5', '8,5', '3,6', '5,6', '6,6', '9,6'],
-    forts: [], rivers: [], bridges: [], shrines: [], hills: ['3,0', '4,0', '7,0'], peaks: [], walls: [], gates: [],
-    roads: ['0,5', '1,5', '2,5', '3,5', '4,5', '5,4', '6,4', '7,3', '8,3', '9,3'],
-    villages: [{ k: '1,6', boon: 'heal', line: 'The village healer presses a warm poultice into the knight\u2019s hands. \u201cFor the road,\u201d she says. \u201cCome back alive.\u201d (Fully healed.)' }],
+    name: 'The Forest Road', chapter: 'Chapter 1', objective: { type: 'rout', text: 'Defeat all enemies' }, bg: 'forest', mood: 'morning', cols: 14, rows: 10,
+    forests: ['2,2', '3,3', '4,2', '5,3', '3,5', '6,2', '8,3', '9,2', '6,5', '10,6', '11,7', '4,6', '7,8', '12,6', '2,4', '12,8'],
+    forts: [], rivers: [], bridges: [], shrines: [], hills: ['5,0', '6,0', '10,1', '13,0'], peaks: [], walls: [], gates: [],
+    roads: ['0,7', '1,7', '2,7', '3,7', '4,7', '5,7', '6,6', '7,6', '8,5', '9,5', '10,4', '11,4', '12,3', '13,3'],
+    villages: [{ k: '3,8', boon: 'heal', line: 'The village healer presses a warm poultice into the knight\u2019s hands. \u201cFor the road,\u201d she says. \u201cCome back alive.\u201d (Fully healed.)' }],
     reinforcements: [],
-    players: [P('bk', 1, 5), P('bors', 0, 5), P('wren', 0, 4)],
+    players: [P('bk', 1, 7), P('bors', 0, 7), P('wren', 0, 6)],
     enemies: [
-      { name: 'Soldier', wpn: 'lance', hp: 22, atk: 8, def: 4, move: 4, range: 1, x: 6, y: 1 },
-      { name: 'Hunter', wpn: 'bow', hp: 20, atk: 8, def: 2, move: 5, range: 2, x: 4, y: 0 },
-      { name: 'Mercenary', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 7, y: 2 },
-      { name: 'Soldier', wpn: 'lance', hp: 22, atk: 8, def: 4, move: 4, range: 1, x: 7, y: 4 },
-      { name: 'Brigand', wpn: 'axe', hp: 26, atk: 10, def: 3, move: 4, range: 1, x: 8, y: 3 },
-      { name: 'Hunter', wpn: 'bow', hp: 20, atk: 8, def: 2, move: 5, range: 2, x: 9, y: 5 },
-      { name: 'Mercenary', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 8, y: 6 },
-      { name: 'Soldier', wpn: 'lance', hp: 23, atk: 9, def: 5, move: 4, range: 1, x: 9, y: 2 },
-      { name: 'Captain Rook', wpn: 'lance', hp: 32, atk: 11, def: 6, move: 4, range: 1, x: 9, y: 0, boss: true }
+      { name: 'Soldier', wpn: 'lance', hp: 22, atk: 8, def: 4, move: 4, range: 1, x: 7, y: 3 },
+      { name: 'Soldier', wpn: 'lance', hp: 22, atk: 8, def: 4, move: 4, range: 1, x: 9, y: 4 },
+      { name: 'Hunter', wpn: 'bow', hp: 20, atk: 8, def: 2, move: 5, range: 2, x: 6, y: 0 },
+      { name: 'Mercenary', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 8, y: 2 },
+      { name: 'Brigand', wpn: 'axe', hp: 26, atk: 10, def: 3, move: 4, range: 1, x: 10, y: 3 },
+      { name: 'Hunter', wpn: 'bow', hp: 20, atk: 8, def: 2, move: 5, range: 2, x: 12, y: 5 },
+      { name: 'Mercenary', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 11, y: 6 },
+      { name: 'Soldier', wpn: 'lance', hp: 23, atk: 9, def: 5, move: 4, range: 1, x: 12, y: 2 },
+      { name: 'Brigand', wpn: 'axe', hp: 26, atk: 10, def: 3, move: 4, range: 1, x: 9, y: 6 },
+      { name: 'Mercenary', wpn: 'sword', hp: 24, atk: 9, def: 4, move: 5, range: 1, x: 13, y: 4 },
+      { name: 'Soldier', wpn: 'lance', hp: 23, atk: 9, def: 5, move: 4, range: 1, x: 10, y: 1 },
+      { name: 'Captain Rook', wpn: 'lance', hp: 32, atk: 11, def: 6, move: 4, range: 1, x: 13, y: 0, boss: true }
     ]
   },
   {
-    name: 'The Fort at Dusk', chapter: 'Chapter 2', objective: { type: 'boss', text: 'Defeat General Vane' }, bg: 'fort', mood: 'dusk', cols: 10, rows: 8,
-    forests: ['2,2', '3,4', '5,6', '4,1', '1,3'],
-    forts: ['8,2', '8,5'], rivers: [], bridges: [], shrines: [], hills: ['5,3', '5,2'], peaks: [],
-    walls: ['7,0', '7,1', '7,2', '7,4', '7,5', '7,6', '7,7', '8,0', '9,0', '8,7', '9,7'], gates: ['7,3', '9,3'],
-    roads: ['0,6', '1,6', '2,6', '3,6', '4,6'],
-    villages: [{ k: '3,7', boon: 'xp', line: 'The farm folk hide the party\u2019s horses and tell tales of the old wars by the fire \u2014 hard lessons, well learned. (+50 XP)' }],
+    name: 'The Fort at Dusk', chapter: 'Chapter 2', objective: { type: 'boss', text: 'Defeat General Vane' }, bg: 'fort', mood: 'dusk', cols: 14, rows: 10,
+    forests: ['2,2', '3,4', '5,7', '4,1', '1,3', '6,8'],
+    forts: ['12,3', '12,7'], rivers: [], bridges: [], shrines: [], hills: ['6,3', '6,2', '8,4'], peaks: [],
+    walls: ['11,0', '11,1', '11,2', '11,3', '11,4', '11,6', '11,7', '11,8', '11,9', '12,0', '13,0', '12,9', '13,9'], gates: ['11,5', '13,5'],
+    roads: ['0,6', '1,6', '2,6', '3,6', '4,6', '5,6', '6,6', '7,5', '8,5', '9,5', '10,5'],
+    villages: [{ k: '3,9', boon: 'xp', line: 'The farm folk hide the party\u2019s horses and tell tales of the old wars by the fire \u2014 hard lessons, well learned. (+50 XP)' }],
     reinforcements: [{ turn: 3, note: 'Reinforcements! Korvath riders sweep in from the south road!', units: [
-      { name: 'Rider', wpn: 'lance', hp: 24, atk: 9, def: 5, move: 4, range: 1, x: 1, y: 7 },
-      { name: 'Rider Captain', wpn: 'sword', hp: 25, atk: 10, def: 4, move: 5, range: 1, x: 2, y: 7 }
+      { name: 'Rider', wpn: 'lance', hp: 24, atk: 9, def: 5, move: 4, range: 1, x: 1, y: 9 },
+      { name: 'Rider Captain', wpn: 'sword', hp: 25, atk: 10, def: 4, move: 5, range: 1, x: 2, y: 9 }
     ] }],
-    players: [P('bk', 0, 6), P('bors', 1, 6), P('wren', 0, 5), P('mira', 8, 4)],
+    players: [P('bk', 0, 6), P('bors', 1, 6), P('wren', 0, 5), P('mira', 12, 4)],
     enemies: [
-      { name: 'Soldier', wpn: 'lance', hp: 24, atk: 9, def: 5, move: 4, range: 1, x: 5, y: 2 },
-      { name: 'Brigand', wpn: 'axe', hp: 28, atk: 11, def: 3, move: 4, range: 1, x: 4, y: 3 },
-      { name: 'Hunter', wpn: 'bow', hp: 22, atk: 9, def: 3, move: 5, range: 2, x: 6, y: 5 },
-      { name: 'Soldier', wpn: 'lance', hp: 25, atk: 10, def: 5, move: 4, range: 1, x: 8, y: 1 },
-      { name: 'Dark Mage', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 9, y: 1 },
-      { name: 'Mercenary', wpn: 'sword', hp: 26, atk: 10, def: 5, move: 5, range: 1, x: 8, y: 5 },
-      { name: 'Hunter', wpn: 'bow', hp: 23, atk: 9, def: 3, move: 5, range: 2, x: 9, y: 6 },
-      { name: 'Soldier', wpn: 'lance', hp: 25, atk: 10, def: 6, move: 4, range: 1, x: 9, y: 4 },
-      { name: 'Mercenary', wpn: 'sword', hp: 27, atk: 11, def: 5, move: 5, range: 1, x: 8, y: 2 },
-      { name: 'General Vane', wpn: 'axe', hp: 38, atk: 13, def: 8, move: 4, range: 1, x: 9, y: 3, boss: true }
+      { name: 'Soldier', wpn: 'lance', hp: 24, atk: 9, def: 5, move: 4, range: 1, x: 6, y: 2 },
+      { name: 'Brigand', wpn: 'axe', hp: 28, atk: 11, def: 3, move: 4, range: 1, x: 5, y: 3 },
+      { name: 'Hunter', wpn: 'bow', hp: 22, atk: 9, def: 3, move: 5, range: 2, x: 7, y: 7 },
+      { name: 'Soldier', wpn: 'lance', hp: 25, atk: 10, def: 5, move: 4, range: 1, x: 9, y: 3 },
+      { name: 'Dark Mage', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 13, y: 1 },
+      { name: 'Mercenary', wpn: 'sword', hp: 26, atk: 10, def: 5, move: 5, range: 1, x: 12, y: 6 },
+      { name: 'Hunter', wpn: 'bow', hp: 23, atk: 9, def: 3, move: 5, range: 2, x: 13, y: 8 },
+      { name: 'Soldier', wpn: 'lance', hp: 25, atk: 10, def: 6, move: 4, range: 1, x: 13, y: 4 },
+      { name: 'Mercenary', wpn: 'sword', hp: 27, atk: 11, def: 5, move: 5, range: 1, x: 12, y: 2 },
+      { name: 'Soldier', wpn: 'lance', hp: 25, atk: 10, def: 5, move: 4, range: 1, x: 10, y: 5 },
+      { name: 'Brigand', wpn: 'axe', hp: 28, atk: 11, def: 3, move: 4, range: 1, x: 8, y: 7 },
+      { name: 'Hunter', wpn: 'bow', hp: 23, atk: 9, def: 3, move: 5, range: 2, x: 10, y: 2 },
+      { name: 'General Vane', wpn: 'axe', hp: 38, atk: 13, def: 8, move: 4, range: 1, x: 13, y: 5, boss: true }
     ]
   },
   {
-    name: 'The Shrine of Stones', chapter: 'Chapter 3', objective: { type: 'seize', text: 'Seize the shrine' }, bg: 'shrine', mood: 'mist', seize: '8,3', cols: 10, rows: 8,
-    forests: ['2,2', '1,4', '3,6', '8,6', '2,5', '7,6'],
-    forts: [], rivers: ['5,0', '5,1', '5,3', '5,4', '5,5', '5,7'], bridges: ['5,2', '5,6'], shrines: ['8,3'],
-    hills: ['3,1', '6,3', '7,2', '7,5', '8,2', '8,4'], peaks: ['6,0', '9,1', '9,5', '0,0'], walls: [], gates: [], roads: [],
+    name: 'The Shrine of Stones', chapter: 'Chapter 3', objective: { type: 'seize', text: 'Seize the shrine' }, bg: 'shrine', mood: 'mist', seize: '11,4', cols: 14, rows: 10,
+    forests: ['2,2', '1,5', '3,7', '2,4', '11,7', '10,8', '5,5'],
+    forts: [], rivers: ['7,0', '7,1', '7,2', '7,4', '7,5', '7,6', '7,8', '7,9'], bridges: ['7,3', '7,7'], shrines: ['11,4'],
+    hills: ['9,3', '10,5', '9,6', '10,3', '4,1'], peaks: ['9,1', '13,2', '13,7'], walls: [], gates: [], roads: [],
     villages: [{ k: '0,4', boon: 'heal', line: 'A riverside hamlet takes the wounded in without a word \u2014 hot broth, clean bandages, and a blessing for the road. (Fully healed.)' }],
     reinforcements: [],
-    players: [P('bk', 0, 7), P('bors', 1, 7), P('wren', 0, 6), P('mira', 1, 5), P('ash', 7, 5)],
+    players: [P('bk', 0, 9), P('bors', 1, 9), P('wren', 0, 8), P('mira', 1, 7), P('ash', 9, 6)],
     enemies: [
-      { name: 'Mercenary', wpn: 'sword', hp: 26, atk: 10, def: 5, move: 5, range: 1, x: 4, y: 2 },
-      { name: 'Soldier', wpn: 'lance', hp: 27, atk: 10, def: 5, move: 4, range: 1, x: 6, y: 2 },
-      { name: 'Soldier', wpn: 'lance', hp: 27, atk: 10, def: 5, move: 4, range: 1, x: 7, y: 2 },
-      { name: 'Brigand', wpn: 'axe', hp: 30, atk: 12, def: 4, move: 4, range: 1, x: 6, y: 6 },
-      { name: 'Hunter', wpn: 'bow', hp: 24, atk: 10, def: 3, move: 5, range: 2, x: 4, y: 6 },
-      { name: 'Dark Mage', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 8, y: 1 },
-      { name: 'Acolyte', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 9, y: 3 },
-      { name: 'Mercenary', wpn: 'sword', hp: 28, atk: 11, def: 5, move: 5, range: 1, x: 6, y: 4 },
-      { name: 'Hunter', wpn: 'bow', hp: 24, atk: 10, def: 3, move: 5, range: 2, x: 9, y: 6 },
-      { id: 'sable', name: 'Hierophant Sable', cls: 'Dark Hierophant', wpn: 'tome', hp: 36, atk: 14, def: 5, move: 4, range: 2, x: 8, y: 3, boss: true }
+      { name: 'Mercenary', wpn: 'sword', hp: 26, atk: 10, def: 5, move: 5, range: 1, x: 5, y: 2 },
+      { name: 'Soldier', wpn: 'lance', hp: 27, atk: 10, def: 5, move: 4, range: 1, x: 8, y: 2 },
+      { name: 'Soldier', wpn: 'lance', hp: 27, atk: 10, def: 5, move: 4, range: 1, x: 8, y: 3 },
+      { name: 'Brigand', wpn: 'axe', hp: 30, atk: 12, def: 4, move: 4, range: 1, x: 8, y: 7 },
+      { name: 'Hunter', wpn: 'bow', hp: 24, atk: 10, def: 3, move: 5, range: 2, x: 5, y: 7 },
+      { name: 'Dark Mage', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 11, y: 1 },
+      { name: 'Acolyte', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 12, y: 4 },
+      { name: 'Mercenary', wpn: 'sword', hp: 28, atk: 11, def: 5, move: 5, range: 1, x: 8, y: 5 },
+      { name: 'Hunter', wpn: 'bow', hp: 24, atk: 10, def: 3, move: 5, range: 2, x: 12, y: 7 },
+      { name: 'Soldier', wpn: 'lance', hp: 27, atk: 10, def: 5, move: 4, range: 1, x: 6, y: 3 },
+      { name: 'Brigand', wpn: 'axe', hp: 30, atk: 12, def: 4, move: 4, range: 1, x: 4, y: 5 },
+      { name: 'Dark Mage', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 10, y: 6 },
+      { name: 'Acolyte', wpn: 'tome', hp: 22, atk: 12, def: 2, move: 4, range: 2, x: 6, y: 8 },
+      { id: 'sable', name: 'Hierophant Sable', cls: 'Dark Hierophant', wpn: 'tome', hp: 36, atk: 14, def: 5, move: 4, range: 2, x: 11, y: 4, boss: true }
     ]
   },
   {
-    name: 'The Hollow Altar', chapter: 'Chapter 4', objective: { type: 'boss', text: 'Defeat Malachar, the Hollow King' }, bg: 'shrine', mood: 'hollow', cols: 10, rows: 8,
-    forests: ['0,2', '9,2', '0,6', '9,6', '1,7', '8,7'],
-    forts: ['3,6', '6,6'], rivers: [], bridges: [], shrines: ['5,1'],
-    hills: ['4,2', '5,2', '6,2', '3,1', '6,1'], peaks: ['4,0', '5,0', '6,0', '0,0', '9,0'],
-    walls: ['2,3', '2,4', '7,3', '7,4'], gates: [], roads: [], villages: [],
-    reinforcements: [{ turn: 4, note: 'Reinforcements! The dark calls its servants \u2014 shades rise at the hall\u2019s edge!', units: [
-      { name: 'Shade Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 0, y: 7 },
-      { name: 'Shade Mage', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 9, y: 7 }
-    ] }],
-    players: [P('bk', 4, 7), P('bors', 3, 7), P('wren', 5, 7), P('mira', 4, 6), P('ash', 6, 7)],
+    name: 'The Hollow Altar', chapter: 'Chapter 4', objective: { type: 'boss', text: 'Defeat Malachar, the Hollow King' }, bg: 'shrine', mood: 'hollow', cols: 14, rows: 10,
+    forests: ['0,3', '13,3', '0,7', '13,7', '1,9', '12,9'],
+    forts: ['5,7', '9,7'], rivers: [], bridges: [], shrines: ['7,1'],
+    hills: ['6,2', '7,2', '8,2', '5,1', '9,1'], peaks: ['6,0', '7,0', '8,0', '0,0', '13,0'],
+    walls: ['4,4', '4,5', '10,4', '10,5'], gates: [], roads: [], villages: [],
+    reinforcements: [
+      { turn: 4, note: 'Reinforcements! The dark calls its servants \u2014 shades rise at the hall\u2019s edge!', units: [
+        { name: 'Shade Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 0, y: 9 },
+        { name: 'Shade Mage', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 13, y: 9 }
+      ] },
+      { turn: 6, note: 'Reinforcements! The Hollow King will not go quietly \u2014 more shades claw up from the dark!', units: [
+        { name: 'Shade Acolyte', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 0, y: 8 },
+        { name: 'Shade Knight', wpn: 'sword', hp: 30, atk: 13, def: 6, move: 5, range: 1, x: 13, y: 8 }
+      ] }
+    ],
+    players: [P('bk', 7, 9), P('bors', 6, 9), P('wren', 8, 9), P('mira', 6, 8), P('ash', 9, 9)],
     enemies: [
-      { name: 'Dark Mage', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 4, y: 3 },
-      { name: 'Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 6, y: 2 },
-      { name: 'Soldier', wpn: 'lance', hp: 28, atk: 11, def: 6, move: 4, range: 1, x: 3, y: 4 },
-      { name: 'Brigand', wpn: 'axe', hp: 32, atk: 13, def: 4, move: 4, range: 1, x: 6, y: 4 },
-      { name: 'Mercenary', wpn: 'sword', hp: 30, atk: 12, def: 6, move: 5, range: 1, x: 1, y: 4 },
-      { name: 'Hunter', wpn: 'bow', hp: 26, atk: 11, def: 4, move: 5, range: 2, x: 8, y: 4 },
-      { name: 'Soldier', wpn: 'lance', hp: 28, atk: 11, def: 6, move: 4, range: 1, x: 5, y: 3 },
-      { name: 'Hunter', wpn: 'bow', hp: 26, atk: 11, def: 4, move: 5, range: 2, x: 8, y: 2 },
-      { name: 'Mercenary', wpn: 'sword', hp: 30, atk: 12, def: 6, move: 5, range: 1, x: 9, y: 5 },
-      { name: 'Brigand', wpn: 'axe', hp: 32, atk: 13, def: 4, move: 4, range: 1, x: 1, y: 2 },
-      { id: 'malachar', name: 'Malachar', cls: 'The Hollow King', wpn: 'tome', hp: 52, atk: 16, def: 9, move: 5, range: 2, x: 5, y: 1, boss: true, malachar: true }
+      { name: 'Dark Mage', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 6, y: 4 },
+      { name: 'Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 8, y: 3 },
+      { name: 'Soldier', wpn: 'lance', hp: 28, atk: 11, def: 6, move: 4, range: 1, x: 5, y: 5 },
+      { name: 'Brigand', wpn: 'axe', hp: 32, atk: 13, def: 4, move: 4, range: 1, x: 9, y: 5 },
+      { name: 'Mercenary', wpn: 'sword', hp: 30, atk: 12, def: 6, move: 5, range: 1, x: 2, y: 5 },
+      { name: 'Hunter', wpn: 'bow', hp: 26, atk: 11, def: 4, move: 5, range: 2, x: 12, y: 5 },
+      { name: 'Soldier', wpn: 'lance', hp: 28, atk: 11, def: 6, move: 4, range: 1, x: 7, y: 4 },
+      { name: 'Hunter', wpn: 'bow', hp: 26, atk: 11, def: 4, move: 5, range: 2, x: 11, y: 3 },
+      { name: 'Mercenary', wpn: 'sword', hp: 30, atk: 12, def: 6, move: 5, range: 1, x: 12, y: 6 },
+      { name: 'Brigand', wpn: 'axe', hp: 32, atk: 13, def: 4, move: 4, range: 1, x: 2, y: 3 },
+      { name: 'Dark Mage', wpn: 'tome', hp: 26, atk: 14, def: 3, move: 4, range: 2, x: 4, y: 2 },
+      { name: 'Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 10, y: 2 },
+      { name: 'Soldier', wpn: 'lance', hp: 28, atk: 11, def: 6, move: 4, range: 1, x: 3, y: 6 },
+      { name: 'Hunter', wpn: 'bow', hp: 26, atk: 11, def: 4, move: 5, range: 2, x: 11, y: 7 },
+      { id: 'malachar', name: 'Malachar', cls: 'The Hollow King', wpn: 'tome', hp: 52, atk: 16, def: 9, move: 5, range: 2, x: 7, y: 1, boss: true, malachar: true }
     ]
   }
 ];
@@ -1163,33 +1363,7 @@ function sceneBgFor(t) {
 }
 function terrDef(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 2 : 0); }
 function terrAvo(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 20 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 20 : (t === 'hill' ? 15 : 0)); }
-function reachable(u) {
-  /* v5: Dijkstra over per-tile move costs (hill = 2; river/wall/peak are
-     impassable). Other units block passing; the unit's own tile is free. */
-  var seen = {}, open = [{ x: u.x, y: u.y, c: 0 }];
-  seen[key(u.x, u.y)] = 0;
-  while (open.length) {
-    var bi = 0;
-    for (var j = 1; j < open.length; j++) if (open[j].c < open[bi].c) bi = j;
-    var cur = open.splice(bi, 1)[0];
-    if (cur.c > seen[key(cur.x, cur.y)]) continue;
-    var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    for (var i = 0; i < 4; i++) {
-      var nx = cur.x + dirs[i][0], ny = cur.y + dirs[i][1];
-      if (!inB(nx, ny)) continue;
-      var cost = moveCostAt(nx, ny);
-      if (!isFinite(cost)) continue;
-      var nc = cur.c + cost;
-      if (nc > u.move) continue;
-      if (seen[key(nx, ny)] !== undefined && seen[key(nx, ny)] <= nc) continue;
-      var occ = unitAt(nx, ny);
-      if (occ && occ !== u) continue;
-      seen[key(nx, ny)] = nc;
-      open.push({ x: nx, y: ny, c: nc });
-    }
-  }
-  return seen;
-}
+function reachable(u) { return dijkstra(u).cost; }
 function forecast(att, def, eclipse) {
   if (att.wpn === 'staff') return { dmg: 0, hit: 0, tri: 0, canCounter: false, cdmg: 0, chit: 0 };
   var t = tri(att.wpn, def.wpn);
@@ -1262,16 +1436,48 @@ function applyInstant(att, def, o, eclipse, isCounter) {
   else showDmg(def, 0, false);
   logHit(att, def, o, eclipse, isCounter);
 }
-function plateHtml(u) {
+var sceneStats = { L: null, R: null };
+function plateHtml(u, side) {
   var pct = Math.max(0, Math.round(100 * u.hp / u.maxhp));
   var hc = pct <= 30 ? 'low' : (pct <= 60 ? 'mid' : '');
-  return '<div class="bName">' + u.name + '</div><div class="bWpn">' + wpnName(u) + ' &middot; ' + classOf(u) + '</div>' +
+  var st = side ? sceneStats[side] : null;
+  var statsHtml = '<div class="bStats">' +
+    '<span>HIT <b>' + (st ? st.hit : '—') + '</b></span>' +
+    '<span>DMG <b>' + (st ? st.dmg : '—') + '</b></span>' +
+    '<span>CRT <b class="bCrt">' + (st ? st.crt : '—') + '</b></span></div>';
+  return '<div class="bName">' + u.name + '</div><div class="bWpn">' + wpnName(u) + ' &middot; ' + classOf(u) + (u.lv ? ' &middot; Lv ' + u.lv : '') + '</div>' + statsHtml +
     '<div class="bHpTrack"><div class="bHpFill ' + hc + '" style="width:' + pct + '%"></div></div>' +
     '<div class="bHpNum">HP ' + u.hp + ' / ' + u.maxhp + '</div>';
 }
 function updatePlates(att, def) {
-  document.getElementById('bPlateL').innerHTML = plateHtml(att);
-  document.getElementById('bPlateR').innerHTML = plateHtml(def);
+  document.getElementById('bPlateL').innerHTML = plateHtml(att, 'L');
+  document.getElementById('bPlateR').innerHTML = plateHtml(def, 'R');
+}
+function plateForEl(unitEl) { return document.getElementById(unitEl.id === 'bLeft' ? 'bPlateL' : 'bPlateR'); }
+function spawnDust(unitEl, n) {
+  var fx = document.getElementById('bFx');
+  if (!fx) return;
+  var right = unitEl.classList.contains('right');
+  var baseX = right ? 76 : 18;
+  for (var i = 0; i < (n || 3); i++) {
+    var d = document.createElement('div');
+    d.className = 'dust';
+    d.style.left = (baseX + (i - 1) * 5) + '%';
+    d.style.top = (78 + (i % 2) * 4) + '%';
+    fx.appendChild(d);
+    (function (el, k) {
+      animOf(el, [
+        { opacity: 0, transform: 'translate(0,0) scale(.5)' },
+        { opacity: .9, transform: 'translate(' + (right ? 10 : -10) + 'px,-4px) scale(1.15)', offset: .4 },
+        { opacity: 0, transform: 'translate(' + (right ? 22 : -22) + 'px,-9px) scale(1.7)' }
+      ], 480 + k * 90).then(function () { if (el.parentNode) el.parentNode.removeChild(el); });
+    })(d, i);
+  }
+}
+function setUnitPos(el, pct, durMs) {
+  el.style.transitionDuration = (durMs || 550) + 'ms';
+  if (el.classList.contains('right')) el.style.right = pct + '%';
+  else el.style.left = pct + '%';
 }
 function baseT(el) { return el.classList && el.classList.contains('right') ? 'scaleX(-1)' : 'none'; }
 function floatNum(defEl, o) {
@@ -1353,22 +1559,47 @@ function weaponFx(attEl, defEl, att) {
 async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
   var banner = document.getElementById('bBanner');
   var dark = document.getElementById('bDark');
+  var plate = plateForEl(attEl);
+  if (plate) plate.classList.add('strike-on');
+  var ranged = att.range > 1;
+  var tag = isCounter ? 'counter' : 'strike';
   if (eclipse) {
     dark.classList.add('on');
     banner.textContent = 'ECLIPSE';
     banner.className = 'bBanner show eclipse';
-    await sceneWait(560);
+    await sceneWait(420);
+    sceneLog.push(tag + ':eclipse-walk');
+    attEl.classList.add('walking');
+    setUnitPos(attEl, 16, 760);
+    await sceneWait(760);
+    attEl.classList.remove('walking');
     banner.className = 'bBanner';
+    sceneLog.push(tag + ':eclipse-dash');
+    attEl.classList.add('running');
+    setUnitPos(attEl, 30, 170);
+    spawnDust(attEl, 3);
+    await sceneWait(190);
+    attEl.classList.remove('running');
+  } else if (!ranged) {
+    sceneLog.push(tag + ':approach');
+    attEl.classList.add('running');
+    setUnitPos(attEl, 30, 640);
+    spawnDust(attEl, 4);
+    await sceneWait(640);
+    attEl.classList.remove('running');
+    sceneLog.push(tag + ':strike');
+  } else {
+    sceneLog.push(tag + ':ranged');
+    var dir0 = attEl.classList.contains('right') ? -14 : 14;
+    var base0 = baseT(attEl);
+    animOf(attEl, [
+      { transform: base0 },
+      { transform: (base0 === 'none' ? '' : base0 + ' ') + 'translateX(' + dir0 + 'px)', offset: .5 },
+      { transform: base0 }
+    ], 300);
+    await sceneWait(120);
   }
-  var dir = attEl.classList.contains('right') ? -34 : 34;
-  var base = baseT(attEl);
-  var lunging = animOf(attEl, [
-    { transform: base },
-    { transform: (base === 'none' ? '' : base + ' ') + 'translateX(' + dir + 'px)', offset: .55 },
-    { transform: base }
-  ], eclipse ? 460 : 340);
   await weaponFx(attEl, defEl, att);
-  await lunging;
   if (o.hit) {
     def.hp = Math.max(0, def.hp - o.dmg);
     defEl.classList.add('hitflash'); spawnSparks(defEl, att.wpn === 'tome');
@@ -1376,6 +1607,8 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
     if (o.crit) {
       banner.textContent = 'CRITICAL!';
       banner.className = 'bBanner show';
+      var crtEl = plate ? plate.querySelector('.bCrt') : null;
+      if (crtEl) crtEl.classList.add('critflash');
       if (sc) { sc.classList.remove('shake'); void sc.offsetWidth; sc.classList.add('shake'); }
     }
     floatNum(defEl, o);
@@ -1393,10 +1626,23 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
     await sceneWait(430);
   }
   if (eclipse) dark.classList.remove('on');
+  if (!ranged && att.hp > 0) {
+    sceneLog.push(tag + ':return');
+    attEl.classList.add('walking', 'faceback');
+    setUnitPos(attEl, 3, 540);
+    await sceneWait(540);
+    attEl.classList.remove('walking', 'faceback');
+  }
+  if (plate) plate.classList.remove('strike-on');
 }
 async function playScene(att, def, plan, eclipse) {
   if (typeof musSetTrack === 'function') musSetTrack('battle');
   sceneSkip = false; skipWaiters = [];
+  sceneLog.length = 0;
+  sceneStats.L = plan.a && plan.a.f ? { hit: plan.a.f.hit, dmg: plan.a.f.dmg, crt: 5 } : null;
+  if (plan.counter && plan.counter.f) sceneStats.R = { hit: plan.counter.f.hit, dmg: plan.counter.f.dmg, crt: 5 };
+  else if (def.wpn !== 'staff' && dist(att, def) === def.range) { var cf0 = forecast(def, att, false); sceneStats.R = { hit: cf0.hit, dmg: cf0.dmg, crt: 5 }; }
+  else sceneStats.R = null;
   var B = document.getElementById('battle');
   var L = document.getElementById('bLeft'), R = document.getElementById('bRight');
   document.getElementById('bBg').innerHTML = sceneBgSVG(sceneBgFor(terrainAt(def.x, def.y)));
@@ -1404,7 +1650,8 @@ async function playScene(att, def, plan, eclipse) {
   L.innerHTML = spriteSVG(att); R.innerHTML = spriteSVG(def);
   L.classList.toggle('big', !!att.malachar); R.classList.toggle('big', !!def.malachar);
   L._u = att; R._u = def;
-  L.classList.remove('fallen'); R.classList.remove('fallen');
+  L.classList.remove('fallen', 'faceback', 'walking', 'running'); R.classList.remove('fallen', 'faceback', 'walking', 'running');
+  L.style.left = ''; L.style.right = ''; R.style.left = ''; R.style.right = '';
   document.getElementById('bFx').innerHTML = '';
   document.getElementById('bDark').classList.remove('on');
   updatePlates(att, def);
@@ -1419,8 +1666,7 @@ async function playScene(att, def, plan, eclipse) {
   }
   B.classList.remove('on'); B.setAttribute('aria-hidden', 'true');
   if (typeof musSetTrack === 'function') musSetTrack('map');
-}
-/* ============ v3: XP and levels ============ */
+}/* ============ v3: XP and levels ============ */
 function showLvlPop(u, gains) {
   var el = document.getElementById('lvlpop');
   if (!el) return;
@@ -1956,13 +2202,14 @@ function startMap(n, mode2) {
     players: buildPlayers(n, mode2 || 'free'),
     enemies: m.enemies.map(function (u) { var c = Object.assign({}, u); c.maxhp = c.hp; c.side = 'enemy'; c.lv = 0; return c; }),
     sel: null, moves: null, mode: 'idle', from: null, eclipseUsed: false, eclipseArmed: false, target: null,
-    feed: [], over: false, busy: false,
+    feed: [], over: false, busy: false, walkingUnit: null, walking: false, terrTile: null, walkPath: null,
     visited: {}, reinfDone: {}, justSpawned: []
   };
   document.getElementById('overlay').style.display = 'none';
   showScreen(null);
   if (typeof padCursor !== 'undefined') { var bk0 = state.players.filter(function (p) { return p.bk; })[0]; padCursor = bk0 ? { x: bk0.x, y: bk0.y } : { x: 0, y: 0 }; }
   if (typeof musSetTrack === 'function') { musSetMood(m.mood); musSetTrack('map'); }
+  applyZoom();
   log((m.chapter || ('Map ' + n)) + ': ' + m.name + '. Objective: ' + m.objective.text + '.');
   if (n === 1) log('Forests give +1 Def and +20 avoid. Hills cost 2 move and grant high ground: +1 dmg / +10 hit striking downhill. \u2694 beats \u2692 beats \u2020 beats \u2694.');
   render();
@@ -1988,6 +2235,7 @@ function render() {
   document.getElementById('hudBest').textContent = state.mode2 === 'campaign' ? '—' : (b ? b + ' turns' : '—');
   document.getElementById('objLine').textContent = 'Objective: ' + state.map.objective.text;
   var mtEl = document.getElementById('moodTint'); if (mtEl) mtEl.className = 'mood-' + (state.map.mood || 'morning');
+  var msEl = document.getElementById('boardMist'); if (msEl) msEl.className = 'mist-' + (state.map.mood || 'morning');
   var pb = document.getElementById('phaseBar');
   pb.textContent = state.phase === 'player' ? 'PLAYER PHASE' : 'ENEMY PHASE';
   pb.className = 'phase ' + state.phase;
@@ -2012,6 +2260,7 @@ function render() {
     if (t === 'village' && state.visited && state.visited[key(x, y)]) cls += ' vis';
     html += '<div class="' + cls + '" data-x="' + x + '" data-y="' + y + '"><div class="terr">' + terrainSVG(x, y, t) + '</div>';
     var u = unitAt(x, y);
+    if (u && state.walkingUnit === u) u = null;
     if (u) {
       var pct = Math.round(100 * u.hp / u.maxhp);
       var hc = pct <= 30 ? 'low' : (pct <= 60 ? 'mid' : '');
@@ -2021,11 +2270,12 @@ function render() {
     }
     html += '</div>';
   }
-  board.innerHTML = html;
+  board.innerHTML = html + '<div id="pathLayer"></div>';
   var tiles = board.querySelectorAll('.tile');
   for (var i = 0; i < tiles.length; i++) tiles[i].addEventListener('click', onTile);
   renderPanel();
   document.getElementById('endTurnBtn').disabled = state.phase !== 'player' || state.busy || state.over;
+  updatePathPreview(); renderTerrBox();
 }
 function hpText(u) { return 'HP ' + u.hp + '/' + u.maxhp; }
 function renderPanel() {
@@ -2051,8 +2301,8 @@ function renderPanel() {
       '<div class="ustats">Tap one of your units (blue / black) to move it. After moving, attack an enemy in range or Wait. The Black Knight has one Eclipse strike per map.</div>';
     return;
   }
-  var head = '<div class="uname">' + u.name + (u.cls ? ' — ' + u.cls : '') + (u.lv ? ' &middot; Lv ' + u.lv : '') + '</div>' +
-    '<div class="ustats">' + hpText(u) + ' &middot; ' + WPN[u.wpn].name + ' &middot; Atk ' + u.atk + ' &middot; Def ' + u.def + ' &middot; Move ' + u.move + ' &middot; Range ' + u.range + (u.side === 'player' && u.xp !== undefined ? ' &middot; XP ' + u.xp + '/100' : '') + '</div>';
+  var head = '<div class="uhead"><div class="uport">' + spriteSVG(u) + '</div><div class="uinfo"><div class="uname">' + u.name + (u.cls ? ' — ' + u.cls : '') + '</div>' +
+    '<div class="ustats">' + (u.lv ? 'Lv ' + u.lv + ' &middot; ' : '') + hpText(u) + ' &middot; ' + wpnName(u) + '<br>Atk ' + u.atk + ' &middot; Def ' + u.def + ' &middot; Move ' + u.move + ' &middot; Range ' + u.range + (u.side === 'player' && u.xp !== undefined ? ' &middot; XP ' + u.xp + '/100' : '') + '</div></div></div>';
   if (state.mode === 'menu') {
     var foes = u.wpn === 'staff' ? [] : state.enemies.filter(function (e) { return e.hp > 0 && dist(u, e) === u.range; });
     var allies = u.wpn === 'staff' ? state.players.filter(function (e) { return e.hp > 0 && e !== u && e.hp < e.maxhp && dist(u, e) === 1; }) : [];
@@ -2103,9 +2353,16 @@ function onTile(e) {
   if (state.mode === 'move' && state.sel) {
     if (u === state.sel) { state.mode = 'menu'; render(); return; }
     if (!u && state.moves[key(x, y)] !== undefined) {
-      state.from = { x: state.sel.x, y: state.sel.y };
-      state.sel.x = x; state.sel.y = y;
-      state.mode = 'menu'; render(); return;
+      var mu = state.sel;
+      state.from = { x: mu.x, y: mu.y };
+      var mpath = computePath(mu, x, y);
+      state.mode = 'idle'; state.moves = null; state.busy = true;
+      render();
+      walkUnit(mu, mpath && mpath.length ? mpath : [{ x: x, y: y }], {}).then(function () {
+        state.busy = false;
+        if (state.sel === mu && !state.over) { state.mode = 'menu'; render(); }
+      });
+      return;
     }
     if (u && u.side === 'player' && !u.acted) { selectUnit(u); return; }
     return;
@@ -2116,7 +2373,8 @@ function onTile(e) {
   if (state.mode === 'target' && state.sel && u && u.side === 'enemy' && dist(state.sel, u) === state.sel.range) {
     state.target = u; state.mode = 'forecast'; render(); return;
   }
-  if ((state.mode === 'idle') && u && u.side === 'player' && !u.acted) selectUnit(u);
+  if ((state.mode === 'idle') && u && u.side === 'player' && !u.acted) { selectUnit(u); return; }
+  if (state.mode === 'idle' || state.mode === 'move') { state.terrTile = { x: x, y: y }; renderTerrBox(); }
 }
 function selectUnit(u) { state.sel = u; state.moves = reachable(u); state.mode = 'move'; if (typeof padCursor !== 'undefined') padCursor = { x: u.x, y: u.y }; render(); focusTile(u.x, u.y); }
 function cancelMove() {
@@ -2296,7 +2554,11 @@ async function enemyAct(en) {
     var score = d * 10 - (terrainAt(px, py) !== 'plain' ? 1 : 0) - elevAt(px, py) * 2;
     if (bestScore === null || score < bestScore) { bestScore = score; best = { x: px, y: py }; }
   });
-  en.x = best.x; en.y = best.y;
+  if (best.x !== en.x || best.y !== en.y) {
+    var epath = computePath(en, best.x, best.y);
+    if (epath && epath.length > 1) await walkUnit(en, epath, { capMs: 1200 });
+    else { en.x = best.x; en.y = best.y; }
+  }
   var inRange = targets.filter(function (p) { return p.hp > 0 && dist(en, p) === en.range; });
   if (inRange.length) {
     inRange.sort(function (a, b) {
@@ -2754,6 +3016,7 @@ function padMoveCursorTo(x, y) {
     if (ne) ne.classList.add('padcur');
   }
   focusTile(x, y);
+  if (state) { state.terrTile = { x: x, y: y }; renderTerrBox(); updatePathPreview(); }
 }
 function padMove(dir) {
   var ctx = padContext();
@@ -2835,6 +3098,7 @@ function padPoll() {
   if (pressed(4)) { musEnsure(); padCycle(-1); }
   if (pressed(5)) { musEnsure(); padCycle(1); }
   if (pressed(9)) { musEnsure(); padStart(); }
+  if (pressed(3)) { musEnsure(); cycleZoom(); }
   padPrev = [];
   for (var j = 0; j < 16; j++) padPrev[j] = btn(j);
 }
@@ -2859,6 +3123,162 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   });
 }
 
+/* ============ v7: Dijkstra paths, walking, zoom, terrain info, scene staging ====
+   Inserted before the BKT export. Function declarations hoist, so the v6
+   code above (reachable is re-pointed at dijkstra by the build splice) can
+   call these freely. */
+function dijkstra(u) {
+  /* Dijkstra over per-tile move costs, retaining the predecessor chain so
+     any reachable tile yields its exact walking path. Occupied tiles block
+     passing, exactly as reachable() always behaved. */
+  var seen = {}, prev = {}, open = [{ x: u.x, y: u.y, c: 0 }];
+  seen[key(u.x, u.y)] = 0;
+  while (open.length) {
+    var bi = 0;
+    for (var j = 1; j < open.length; j++) if (open[j].c < open[bi].c) bi = j;
+    var cur = open.splice(bi, 1)[0];
+    if (cur.c > seen[key(cur.x, cur.y)]) continue;
+    var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (var i = 0; i < 4; i++) {
+      var nx = cur.x + dirs[i][0], ny = cur.y + dirs[i][1];
+      if (!inB(nx, ny)) continue;
+      var cost = moveCostAt(nx, ny);
+      if (!isFinite(cost)) continue;
+      var nc = cur.c + cost;
+      if (nc > u.move) continue;
+      if (seen[key(nx, ny)] !== undefined && seen[key(nx, ny)] <= nc) continue;
+      var occ = unitAt(nx, ny);
+      if (occ && occ !== u) continue;
+      seen[key(nx, ny)] = nc;
+      prev[key(nx, ny)] = key(cur.x, cur.y);
+      open.push({ x: nx, y: ny, c: nc });
+    }
+  }
+  return { cost: seen, prev: prev };
+}
+function computePath(u, tx, ty) {
+  if (tx === u.x && ty === u.y) return [{ x: tx, y: ty }];
+  var d = dijkstra(u), tk = key(tx, ty);
+  if (d.cost[tk] === undefined) return null;
+  var chain = [], ck = tk, guard = 0;
+  while (ck && guard++ < 500) {
+    var p = ck.split(',');
+    chain.unshift({ x: parseInt(p[0], 10), y: parseInt(p[1], 10) });
+    if (ck === key(u.x, u.y)) break;
+    ck = d.prev[ck];
+  }
+  return chain;
+}
+/* ---- terrain info box ---- */
+var TERR_NAMES = { plain: 'Plain', road: 'Road', forest: 'Forest', fort: 'Fort', hill: 'Hill', peak: 'Peak', wall: 'Wall', gate: 'Gate', river: 'River', bridge: 'Bridge', shrine: 'Shrine', village: 'Village' };
+function terrInfo(x, y) {
+  var t = terrainAt(x, y), mc = moveCostAt(x, y), dummy = { x: x, y: y };
+  return { type: t, name: TERR_NAMES[t] || t, elev: elevAt(x, y), cost: isFinite(mc) ? mc : null, def: terrDef(dummy), avo: terrAvo(dummy) };
+}
+function renderTerrBox() {
+  var box = document.getElementById('terrBox');
+  if (!box) return;
+  if (!state || state.sel || !state.terrTile) { box.className = ''; box.innerHTML = ''; return; }
+  var ti = terrInfo(state.terrTile.x, state.terrTile.y), extra = '';
+  if (ti.type === 'village') extra = (state.visited && state.visited[key(state.terrTile.x, state.terrTile.y)]) ? ' &middot; Already visited' : ' &middot; Stop here to Visit for a boon';
+  if (state.map.seize && key(state.terrTile.x, state.terrTile.y) === state.map.seize) extra = ' &middot; Objective — Seize here';
+  if (ti.type === 'river') extra = ' &middot; Cross at a bridge';
+  box.className = 'on';
+  box.innerHTML = '<b>' + ti.name + '</b> &middot; Elevation ' + ti.elev + ' &middot; Move cost ' + (ti.cost === null ? 'Impassable' : ti.cost) +
+    '<br>Defense +' + ti.def + ' &middot; Avoid +' + ti.avo + extra;
+}
+/* ---- board zoom (bk_zoom) ---- */
+var TILE_STEPS = [38, 46, 56];
+var zoomIdx = 1;
+try { var zv0 = localStorage.getItem('bk_zoom'); if (zv0 !== null) { var zi0 = parseInt(zv0, 10); if (zi0 >= 0 && zi0 < TILE_STEPS.length) zoomIdx = zi0; } } catch (e) {}
+function tilePx() { return TILE_STEPS[zoomIdx]; }
+function applyZoom() {
+  var b = document.getElementById('board');
+  if (b && b.style.setProperty) b.style.setProperty('--tile', tilePx() + 'px');
+  var zv = document.getElementById('zoomVal');
+  if (zv) zv.textContent = tilePx() + 'px tiles';
+}
+function saveZoom() { try { localStorage.setItem('bk_zoom', '' + zoomIdx); } catch (e) {} }
+function cycleZoom() { zoomIdx = (zoomIdx + 1) % TILE_STEPS.length; saveZoom(); applyZoom(); if (state) render(); }
+function zoomStep(d) { zoomIdx = Math.max(0, Math.min(TILE_STEPS.length - 1, zoomIdx + d)); saveZoom(); applyZoom(); if (state) render(); }
+var zoomInEl = document.getElementById('zoomIn'); if (zoomInEl) zoomInEl.addEventListener('click', function () { zoomStep(1); });
+var zoomOutEl = document.getElementById('zoomOut'); if (zoomOutEl) zoomOutEl.addEventListener('click', function () { zoomStep(-1); });
+/* ---- walking ---- */
+var WALK_STEP = 125;
+var walkLog = [], sceneLog = [];
+function tileGeom(x, y) {
+  var b = document.getElementById('board');
+  var el = b ? b.querySelector('.tile[data-x="' + x + '"][data-y="' + y + '"]') : null;
+  var ts = tilePx();
+  if (el && typeof el.offsetLeft === 'number') return { left: el.offsetLeft, top: el.offsetTop, w: el.offsetWidth || ts, h: el.offsetHeight || ts };
+  return { left: x * ts, top: y * ts, w: ts, h: ts };
+}
+function walkSleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function walkUnit(u, path, opts) {
+  opts = opts || {};
+  if (!path || !path.length) return;
+  if (path.length === 1) { u.x = path[0].x; u.y = path[0].y; return; }
+  var board = document.getElementById('board');
+  var steps = path.length - 1, stepMs = WALK_STEP;
+  if (opts.capMs && steps * stepMs > opts.capMs) stepMs = Math.max(40, Math.floor(opts.capMs / steps));
+  state.walking = true; state.walkingUnit = u; state.walkPath = path;
+  walkLog.push({ unit: u.name, side: u.side, stepMs: stepMs, path: path.map(function (p) { return { x: p.x, y: p.y }; }) });
+  render(); /* hides the unit at its origin tile (state.walkingUnit) */
+  var walker = null;
+  if (board && board.appendChild) {
+    var g0 = tileGeom(path[0].x, path[0].y);
+    walker = document.createElement('div');
+    walker.className = 'walker walking';
+    walker.style.width = g0.w + 'px'; walker.style.height = g0.h + 'px';
+    walker.style.transform = 'translate(' + g0.left + 'px,' + (g0.top - elevAt(path[0].x, path[0].y) * 7) + 'px)';
+    walker.innerHTML = '<div class="wInner">' + spriteSVG(u) + '</div>';
+    board.appendChild(walker);
+  }
+  for (var i = 1; i < path.length; i++) {
+    var from = path[i - 1], to = path[i];
+    if (walker) {
+      var g = tileGeom(to.x, to.y);
+      var inner = walker.children && walker.children[0];
+      if (inner && inner.classList && to.x !== from.x) inner.classList.toggle('dirL', to.x < from.x);
+      walker.style.transition = 'transform ' + stepMs + 'ms linear';
+      walker.style.transform = 'translate(' + g.left + 'px,' + (g.top - elevAt(to.x, to.y) * 7) + 'px)';
+    }
+    focusTile(to.x, to.y);
+    await walkSleep(stepMs);
+  }
+  u.x = path[path.length - 1].x; u.y = path[path.length - 1].y;
+  if (walker && walker.parentNode) walker.parentNode.removeChild(walker);
+  state.walking = false; state.walkingUnit = null; state.walkPath = null;
+}
+/* ---- path preview ribbon (pad / keyboard cursor, and during walks) ---- */
+var previewPath = null;
+function updatePathPreview() {
+  var layer = document.getElementById('pathLayer');
+  previewPath = null;
+  if (!layer || !state) return;
+  var path = null;
+  if (state.walkingUnit && state.walkPath) path = state.walkPath;
+  else if (state.mode === 'move' && state.sel && typeof padCursor !== 'undefined' && padCursor &&
+           state.moves && state.moves[key(padCursor.x, padCursor.y)] !== undefined &&
+           !(padCursor.x === state.sel.x && padCursor.y === state.sel.y)) {
+    path = computePath(state.sel, padCursor.x, padCursor.y);
+  }
+  if (!path || path.length < 2) { layer.innerHTML = ''; return; }
+  previewPath = path;
+  var pts = path.map(function (p) { return (p.x * 100 + 50) + ',' + (p.y * 100 + 50); }).join(' ');
+  var svg = '<svg viewBox="0 0 ' + (COLS * 100) + ' ' + (ROWS * 100) + '" preserveAspectRatio="none" aria-hidden="true">';
+  svg += '<polyline points="' + pts + '" fill="none" stroke="rgba(56,189,248,.32)" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>';
+  svg += '<polyline points="' + pts + '" fill="none" stroke="rgba(186,230,253,.9)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 24"/>';
+  for (var i = 1; i < path.length; i++) {
+    var a = path[i - 1], b2 = path[i];
+    var ang = Math.atan2(b2.y - a.y, b2.x - a.x) * 180 / Math.PI;
+    var last = i === path.length - 1, sz = last ? 30 : 16;
+    svg += '<g transform="translate(' + (b2.x * 100 + 50) + ' ' + (b2.y * 100 + 50) + ') rotate(' + ang + ')"><polygon points="' + (-sz) + ',' + (-sz * 0.62) + ' ' + sz + ',0 ' + (-sz) + ',' + (sz * 0.62) + '" fill="' + (last ? '#fbbf24' : 'rgba(224,242,254,.95)') + '" stroke="' + (last ? '#b45309' : 'rgba(2,132,199,.85)') + '" stroke-width="3"/></g>';
+  }
+  svg += '</svg>';
+  layer.innerHTML = svg;
+}
+
 window.BKT = {
   get state() { return state; },
   get campaign() { return campaign; },
@@ -2875,6 +3295,13 @@ window.BKT = {
   FOREWORD: FOREWORD, RECAP: RECAP, playForeword: playForeword, skipForeword: skipForeword, fwAdvance: fwAdvance,
   showTale: showTale, doVisit: doVisit, elevAt: elevAt, moveCostAt: moveCostAt, spawnReinf: spawnReinf,
   villageAt: villageAt, sceneBgFor: sceneBgFor, fwBgSVG: fwBgSVG,
+  /* v7 */
+  dijkstra: dijkstra, computePath: computePath, walkUnit: walkUnit, terrInfo: terrInfo,
+  cycleZoom: cycleZoom, zoomStep: zoomStep, applyZoom: applyZoom, updatePathPreview: updatePathPreview, renderTerrBox: renderTerrBox,
+  get sceneLog() { return sceneLog; }, get walkLog() { return walkLog; },
+  get previewPath() { return previewPath; }, get walking() { return !!(state && state.walking); },
+  get tilePx() { return tilePx(); },
+  setWalkStep: function (ms) { WALK_STEP = ms; },
   get COLS() { return COLS; }, get ROWS() { return ROWS; },
   pad: {
     poll: padPoll, move: padMove, confirm: padConfirm, cancel: padCancel, cycle: padCycle, start: padStart,
