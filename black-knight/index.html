@@ -39,16 +39,11 @@
     background: linear-gradient(155deg, #454e61 0%, #1a1e28 55%, #262c39 100%);
     box-shadow: 0 18px 42px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.09), 0 0 36px rgba(56,189,248,.13), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.6); }
   #boardView { position: relative; overflow: auto; max-height: 66vh; border-radius: 10px; scrollbar-width: thin; }
-  #board { display: grid; gap: 0; border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 34px rgba(0,0,0,.4); width: calc(var(--cols, 8) * 46px); }
-  .tile.hill { background: linear-gradient(140deg, #679a44, #4a7834); }
-  .tile.peak { background: linear-gradient(140deg, #4c443e, #2e2a26); }
-  .tile.wall { background: linear-gradient(140deg, #7d766c, #524c45); }
-  .tile.gate { background: linear-gradient(140deg, #8a8177, #5d564d); }
-  .tile.village { background: linear-gradient(140deg, #5f9440, #477636); }
-  .tile.road { background: linear-gradient(140deg, #5f9440, #477636); }
+  #board { display: grid; gap: 0; border-radius: 10px; overflow: hidden; box-shadow: inset 0 0 34px rgba(0,0,0,.4); width: calc(var(--cols, 8) * 46px); padding-top: calc(var(--tile, 46px) * .82); }
   .tile.vis .terr { filter: saturate(.45) brightness(.78); }
-  .unit.e1 { margin-top: -8px; }
-  .unit.e2 { margin-top: -11px; }
+  /* v8: units are bottom-anchored; elevation lifts them by margin */
+  .unit.e1 { margin-bottom: calc(var(--tile, 46px) * .17); }
+  .unit.e2 { margin-bottom: calc(var(--tile, 46px) * .3); }
   .spawnpop { position: absolute; z-index: 5; top: 2px; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 15px; color: #fde68a; text-shadow: 0 1px 2px #000, 0 2px 6px rgba(0,0,0,.8), 0 0 9px #b45309; animation: dmgUp 1.1s ease forwards; pointer-events: none; }
   /* ===== v5: foreword + tale so far ===== */
   #fwScr { display: none; position: fixed; inset: 0; z-index: 47; flex-direction: column; background: #020617; }
@@ -86,26 +81,30 @@
   #moodTint.mood-hollow { background: radial-gradient(ellipse at 50% 38%, rgba(178,110,255,.85), rgba(24,8,54,.8) 78%); }
   #boardVig { position: absolute; inset: 6px; border-radius: 10px; pointer-events: none; z-index: 4;
     background: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%); box-shadow: inset 0 0 44px rgba(0,0,0,.5); }
-  .tile { position: relative; aspect-ratio: 1; cursor: pointer; overflow: hidden; background: linear-gradient(140deg, #5f9440, #477636); }
-  .tile.alt { background: linear-gradient(140deg, #598c3c, #406e2d); }
-  .tile.forest { background: linear-gradient(140deg, #38632c, #22481f); }
-  .tile.fort { background: linear-gradient(140deg, #8a8177, #5d564d); }
-  .terr { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  /* v8: tiles are transparent click targets — the board-spanning
+     #groundLayer paints the continuous ground; .terr carries only the
+     feature, sized 167% of the tile so it can overflow upward. */
+  .tile { position: relative; aspect-ratio: 1; cursor: pointer; }
+  #groundLayer { position: absolute; inset: 0; z-index: 0; border-radius: 10px; overflow: hidden; pointer-events: none; }
+  #groundLayer svg { width: 100%; height: 100%; display: block; }
+  .terr { position: absolute; left: 0; bottom: 0; width: 100%; height: 167%; z-index: 0; pointer-events: none; }
   .terr svg { width: 100%; height: 100%; display: block; }
   .terr .riverShine { animation: riverFlow 2.8s ease-in-out infinite alternate; }
   @keyframes riverFlow { from { transform: translateX(-3.5px); opacity: .45; } to { transform: translateX(3.5px); opacity: .95; } }
   .tile.move::after, .tile.atk::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .tile.move::after { background: radial-gradient(ellipse at 50% 42%, rgba(147,197,253,.34), rgba(37,99,235,.55)); box-shadow: inset 0 0 0 2px rgba(191,219,254,.9), inset 0 0 14px rgba(147,197,253,.55); animation: tilePulse 1.5s ease-in-out infinite; }
-  .tile.atk::after { background: radial-gradient(ellipse at 50% 42%, rgba(252,165,165,.34), rgba(185,28,28,.55)); box-shadow: inset 0 0 0 2px rgba(254,202,202,.9), inset 0 0 14px rgba(248,113,113,.55); animation: tilePulse 1.5s ease-in-out infinite; }
+  .tile.move::after { background: rgba(96,165,250,.15); box-shadow: inset 0 0 0 1px rgba(147,197,253,.28), inset 0 0 10px rgba(147,197,253,.14); animation: tilePulse 1.5s ease-in-out infinite; }
+  .tile.atk::after { background: rgba(248,113,113,.15); box-shadow: inset 0 0 0 1px rgba(254,202,202,.28), inset 0 0 10px rgba(248,113,113,.14); animation: tilePulse 1.5s ease-in-out infinite; }
   @keyframes tilePulse { 0%,100% { opacity: .82; } 50% { opacity: 1; } }
   .tile.sel { box-shadow: inset 0 0 0 3px #fde047, inset 0 0 16px rgba(253,224,71,.65); z-index: 2; }
   /* ===== Humanoid map sprites: shaded, lit, gently idle ===== */
-  .unit { position: absolute; inset: 1px; z-index: 2; display: flex; align-items: flex-start; justify-content: center; pointer-events: none; animation: ubob 2.7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  /* v8: foot-anchored sprites, 170% of the tile tall, overflow visible */
+  .unit { position: absolute; left: 0; bottom: -1.5%; width: 100%; height: 170%; z-index: 2; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; animation: ubob 2.7s ease-in-out infinite; animation-delay: var(--d, 0s); }
   @keyframes ubob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.7px); } }
-  .unit svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
-  .unit.boss svg { transform: scale(1.1); }
+  .unit svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+  .unit.boss svg { transform: scale(1.12); transform-origin: 50% 100%; }
   .unit.acted { opacity: .45; filter: grayscale(.75); animation: none; }
-  .hpbar { position: absolute; left: 8%; right: 8%; bottom: 2px; height: 5px; background: rgba(2,6,23,.78); border-radius: 3px; overflow: hidden; z-index: 3; box-shadow: inset 0 1px 2px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.16); }
+  /* v8: slim HP micro-bar tucked at the unit's feet (was a full-width pill) */
+  .hpbar { position: absolute; left: 27%; right: 27%; bottom: 1px; height: 3px; background: rgba(2,6,23,.55); border-radius: 2px; overflow: hidden; z-index: 3; box-shadow: 0 1px 2px rgba(0,0,0,.45); }
   .hpbar > div { height: 100%; background: linear-gradient(180deg, #d9f99d 0%, #4ade80 48%, #16a34a 100%); transition: width .45s ease; }
   .hpbar > div.low { background: linear-gradient(180deg, #fecaca 0%, #f87171 48%, #b91c1c 100%); }
   .hpbar > div.mid { background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #ca8a04 100%); }
@@ -211,10 +210,7 @@
   .hitflash { animation: bFlash .38s ease; }
   @keyframes bFlash { 0% { filter: brightness(4) saturate(.2) drop-shadow(0 0 12px #fff); } 45% { filter: brightness(1.6) hue-rotate(-45deg) drop-shadow(0 0 10px #ef4444); } 100% { filter: brightness(1) drop-shadow(0 8px 10px rgba(0,0,0,.65)); } }
   /* ===== v3: campaign screens ===== */
-  .tile.river { background: linear-gradient(140deg, #1d6a8a, #0e4258); }
-  .tile.bridge { background: linear-gradient(140deg, #1d6a8a, #0e4258); }
-  .tile.shrine { background: linear-gradient(140deg, #7d766c, #57534e); }
-  .tile.healhl::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, rgba(187,247,208,.4), rgba(22,163,74,.55)); box-shadow: inset 0 0 0 2px rgba(187,247,208,.9), inset 0 0 14px rgba(74,222,128,.5); }
+  .tile.healhl::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(74,222,128,.14); box-shadow: inset 0 0 0 1px rgba(187,247,208,.3), inset 0 0 10px rgba(74,222,128,.12); }
   .healpop { position: absolute; z-index: 5; top: 2px; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 15px; color: #bbf7d0; text-shadow: 0 1px 2px #000, 0 2px 6px rgba(0,0,0,.8), 0 0 9px #16a34a; animation: dmgUp 1.1s ease forwards; pointer-events: none; }
   #objLine { margin-top: 10px; text-align: center; font-size: 12.5px; font-weight: 800; letter-spacing: .05em; color: #fde68a; padding: 6px 8px; border-radius: 10px;
     background: linear-gradient(165deg, rgba(87,64,20,.55), rgba(24,18,8,.72)); border: 1px solid rgba(217,164,65,.4);
@@ -460,7 +456,7 @@
       <div id="feed"></div>
     </div>
   </div>
-  <div class="vtag">v7 Released 12/6/26</div>
+  <div class="vtag">v8 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
@@ -653,296 +649,601 @@ var DEFS = '<defs>' +
   '<linearGradient id="dRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cc3e8"/><stop offset=".55" stop-color="#0e7cab"/><stop offset="1" stop-color="#0a4a68"/></linearGradient>' +
   '<filter id="fGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="2.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
   '</defs>';
-/* ============ v3 sprites, v4 shaded repaint ============ */
-/* ============ v7: HD-2D painterly sprites (approved concept renders) ====
-   Tall natural proportions on the 48x60 grid: head ~y4-16, torso y16-38,
-   legs y38-57. Every figure has TWO DISTINCT LEGS in .legL/.legR groups so
-   the walk/run CSS cycles can swing them; robed figures get a .robeG group
-   plus boot tips that alternate. Multi-tone cel shading, soft gradients,
-   rim light, gold filigree on the Black Knight, per render 3. */
-var DEFS7 = '<defs>' +
-  '<linearGradient id="dBlueSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd7f7"/><stop offset=".45" stop-color="#5b87c4"/><stop offset="1" stop-color="#274a7d"/></linearGradient>' +
-  '<linearGradient id="dCape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f52"/><stop offset=".55" stop-color="#14151f"/><stop offset="1" stop-color="#05060a"/></linearGradient>' +
-  '<linearGradient id="dCapeIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b91c1c"/><stop offset="1" stop-color="#450a0a"/></linearGradient>' +
-  '<linearGradient id="dCrystal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>' +
-  '<linearGradient id="dHairBr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".6" stop-color="#5d3a1a"/><stop offset="1" stop-color="#3a2410"/></linearGradient>' +
-  '<linearGradient id="dHairDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4632"/><stop offset=".6" stop-color="#33241a"/><stop offset="1" stop-color="#1c130c"/></linearGradient>' +
-  '<linearGradient id="dShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c4458"/><stop offset=".55" stop-color="#221d2e"/><stop offset="1" stop-color="#0b0912"/></linearGradient>' +
+/* ============ v8 ART SYSTEM — approved v8-sample prototype, carried in ====
+   Sprites: feet-origin coordinates (ground y=0, up is negative), figures
+   ~150 units tall on a 96-unit tile (1.55x), multi-stop gradients, rim
+   light, soft ellipse ground shadow, NO pill bases. Every figure carries
+   .legL/.legR (hip-pivot groups), .capeG, .plumeG, .robeG and .armW hooks
+   so the v7 walk/run CSS cycles animate them. */
+var DEFS8 = '<defs>' +
+  '<linearGradient id="nGrassBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ab85e"/><stop offset=".42" stop-color="#639544"/><stop offset=".78" stop-color="#487738"/><stop offset="1" stop-color="#3a652c"/></linearGradient>' +
+  '<radialGradient id="nSunGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8" stop-opacity=".32"/><stop offset=".6" stop-color="#fff3c4" stop-opacity=".09"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>' +
+  '<filter id="nGrainDk" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 1.4 1.4 0 -1.55"/></filter>' +
+  '<filter id="nGrainLt" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="2" seed="23" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.78  1.2 1.2 1.2 0 -1.75"/></filter>' +
+  '<radialGradient id="nPatchDk" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1e4416" stop-opacity=".34"/><stop offset=".7" stop-color="#1e4416" stop-opacity=".14"/><stop offset="1" stop-color="#1e4416" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="nPatchLt" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cfe89a" stop-opacity=".30"/><stop offset=".7" stop-color="#cfe89a" stop-opacity=".10"/><stop offset="1" stop-color="#cfe89a" stop-opacity="0"/></radialGradient>' +
+  '<linearGradient id="nDirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bd975e"/><stop offset=".55" stop-color="#997446"/><stop offset="1" stop-color="#7a5a30"/></linearGradient>' +
+  '<linearGradient id="nRiverG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93d2ea"/><stop offset=".45" stop-color="#4a90b8"/><stop offset="1" stop-color="#2c628c"/></linearGradient>' +
+  '<linearGradient id="nWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0824c"/><stop offset="1" stop-color="#77572c"/></linearGradient>' +
+  '<linearGradient id="nTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d5636"/><stop offset=".55" stop-color="#5d3f22"/><stop offset="1" stop-color="#3c2712"/></linearGradient>' +
+  '<linearGradient id="nPineDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c5c2a"/><stop offset="1" stop-color="#122b12"/></linearGradient>' +
+  '<linearGradient id="nPineMd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7d36"/><stop offset="1" stop-color="#1c421c"/></linearGradient>' +
+  '<linearGradient id="nPineLt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5da24c"/><stop offset="1" stop-color="#2c5c2a"/></linearGradient>' +
+  '<linearGradient id="nPlaster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e7c6"/><stop offset="1" stop-color="#d8bf92"/></linearGradient>' +
+  '<linearGradient id="nRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#828a99"/><stop offset="1" stop-color="#454a58"/></linearGradient>' +
+  '<radialGradient id="nWinGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffeeb0" stop-opacity=".95"/><stop offset="1" stop-color="#ffeeb0" stop-opacity="0"/></radialGradient>' +
+  '<linearGradient id="nBlkSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6579"/><stop offset=".5" stop-color="#22252f"/><stop offset="1" stop-color="#0a0b10"/></linearGradient>' +
+  '<linearGradient id="nGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeda6"/><stop offset=".55" stop-color="#f2ba40"/><stop offset="1" stop-color="#99690f"/></linearGradient>' +
+  '<linearGradient id="nPlume" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2604f"/><stop offset=".6" stop-color="#c22418"/><stop offset="1" stop-color="#7c130c"/></linearGradient>' +
+  '<linearGradient id="nCape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363c4e"/><stop offset=".55" stop-color="#12131b"/><stop offset="1" stop-color="#05060a"/></linearGradient>' +
+  '<linearGradient id="nCapeIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8231f"/><stop offset="1" stop-color="#4a0a0a"/></linearGradient>' +
+  '<linearGradient id="nBlade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef2f8"/><stop offset=".55" stop-color="#9fabbd"/><stop offset="1" stop-color="#5b687c"/></linearGradient>' +
+  '<linearGradient id="nBladeDk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#525d72"/><stop offset=".55" stop-color="#181b22"/><stop offset="1" stop-color="#06070a"/></linearGradient>' +
+  '<linearGradient id="nSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbdfae"/><stop offset=".6" stop-color="#eeb07c"/><stop offset="1" stop-color="#cf8a52"/></linearGradient>' +
+  '<linearGradient id="nHairBr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#96683c"/><stop offset=".6" stop-color="#5d3a1a"/><stop offset="1" stop-color="#33200d"/></linearGradient>' +
+  '<linearGradient id="nHairLt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d489"/><stop offset=".6" stop-color="#c9992e"/><stop offset="1" stop-color="#7c5a10"/></linearGradient>' +
+  '<linearGradient id="nHairRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2502e"/><stop offset=".6" stop-color="#8c2f16"/><stop offset="1" stop-color="#571b0a"/></linearGradient>' +
+  '<linearGradient id="nHairDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4632"/><stop offset=".6" stop-color="#33241a"/><stop offset="1" stop-color="#1c130c"/></linearGradient>' +
+  '<linearGradient id="nBlueSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6def9"/><stop offset=".48" stop-color="#5f8cc7"/><stop offset="1" stop-color="#24457a"/></linearGradient>' +
+  '<linearGradient id="nShieldBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f83c6"/><stop offset="1" stop-color="#152a4d"/></linearGradient>' +
+  '<linearGradient id="nLeather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c69052"/><stop offset=".6" stop-color="#8a5a28"/><stop offset="1" stop-color="#54350e"/></linearGradient>' +
+  '<linearGradient id="nPants" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d5c33"/><stop offset="1" stop-color="#453014"/></linearGradient>' +
+  '<linearGradient id="nHood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63ab52"/><stop offset=".55" stop-color="#2f7030"/><stop offset="1" stop-color="#173f1b"/></linearGradient>' +
+  '<linearGradient id="nHoodGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8474"/><stop offset=".55" stop-color="#49523f"/><stop offset="1" stop-color="#232a1e"/></linearGradient>' +
+  '<linearGradient id="nSteelGrey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dfe8"/><stop offset=".5" stop-color="#8d99a9"/><stop offset="1" stop-color="#454e5d"/></linearGradient>' +
+  '<linearGradient id="nShieldPurp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8266b0"/><stop offset="1" stop-color="#291847"/></linearGradient>' +
+  '<radialGradient id="nGem" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#ffedb0"/><stop offset=".55" stop-color="#f6a821"/><stop offset="1" stop-color="#a85a06"/></radialGradient>' +
+  '<radialGradient id="nVisor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0"/><stop offset=".6" stop-color="#ffb020"/><stop offset="1" stop-color="#ff8a00"/></radialGradient>' +
+  '<radialGradient id="nShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#06130a" stop-opacity=".52"/><stop offset=".65" stop-color="#06130a" stop-opacity=".26"/><stop offset="1" stop-color="#06130a" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="nVig" cx=".5" cy=".46" r=".72"><stop offset=".58" stop-color="#0a1a06" stop-opacity="0"/><stop offset=".85" stop-color="#0a1a06" stop-opacity=".14"/><stop offset="1" stop-color="#0a1a06" stop-opacity=".4"/></radialGradient>' +
+  '<linearGradient id="nBottomShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#14300c" stop-opacity="0"/><stop offset="1" stop-color="#14300c" stop-opacity=".22"/></linearGradient>' +
+  '<linearGradient id="nWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset=".6" stop-color="#f1e3bc"/><stop offset="1" stop-color="#c8ab72"/></linearGradient>' +
+  '<linearGradient id="nRobeRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0452f"/><stop offset=".55" stop-color="#8e2418"/><stop offset="1" stop-color="#571208"/></linearGradient>' +
+  '<linearGradient id="nViolet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d4fa1"/><stop offset=".55" stop-color="#3d2566"/><stop offset="1" stop-color="#1c0f36"/></linearGradient>' +
+  '<linearGradient id="nVioletLt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a86bd"/><stop offset=".55" stop-color="#5f4d84"/><stop offset="1" stop-color="#322448"/></linearGradient>' +
+  '<linearGradient id="nIvory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7efdc"/><stop offset=".55" stop-color="#d9c9a3"/><stop offset="1" stop-color="#a68d5c"/></linearGradient>' +
+  '<linearGradient id="nShadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5470"/><stop offset=".55" stop-color="#292438"/><stop offset="1" stop-color="#0d0a16"/></linearGradient>' +
+  '<radialGradient id="nAura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a78bfa" stop-opacity=".5"/><stop offset=".6" stop-color="#7c3aed" stop-opacity=".22"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="nMagic" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#f5d0fe"/><stop offset=".5" stop-color="#c084fc"/><stop offset="1" stop-color="#6d28d9"/></radialGradient>' +
+  '<radialGradient id="nFire" cx=".5" cy=".72" r=".62"><stop offset="0" stop-color="#fff7ae"/><stop offset=".55" stop-color="#fb923c"/><stop offset="1" stop-color="#dc2626"/></radialGradient>' +
+  '<linearGradient id="nCrystal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>' +
+  '<linearGradient id="nHorse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a3d"/><stop offset=".55" stop-color="#6e4520"/><stop offset="1" stop-color="#402610"/></linearGradient>' +
+  '<linearGradient id="nHorseDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54341a"/><stop offset="1" stop-color="#241304"/></linearGradient>' +
+  '<linearGradient id="nStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc9c0"/><stop offset=".55" stop-color="#8a8378"/><stop offset="1" stop-color="#575046"/></linearGradient>' +
+  '<linearGradient id="nStoneDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6a61"/><stop offset="1" stop-color="#37322b"/></linearGradient>' +
+  '<linearGradient id="nHillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fae54"/><stop offset=".6" stop-color="#55803a"/><stop offset="1" stop-color="#3c6128"/></linearGradient>' +
+  '<filter id="nGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="2.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
   '</defs>';
-function legPair(armorG, bootFill, wide) {
-  /* two distinct legs, hip pivots at y~37; classes drive the walk cycle */
-  var w = wide ? 5.6 : 5.0;
-  return '<g class="legL"><path d="M' + (24 - w - 1.6) + ' 37 h' + w + ' l-.4 12.6 h-4.2 Z" fill="' + armorG + '"/>' +
-    '<path d="M' + (24 - w - 1.2) + ' 43.5 h4" stroke="rgba(255,255,255,.28)" stroke-width=".9"/>' +
-    '<path d="M' + (24 - w - 2.1) + ' 49.6 h4.9 l1.3 3.8 q-3.4 1 -6.6 0 Z" fill="' + bootFill + '"/></g>' +
-    '<g class="legR"><path d="M25.6 37 h' + w + ' l.4 12.6 h-4.2 Z" fill="' + armorG + '"/>' +
-    '<path d="M26 43.5 h4" stroke="rgba(0,0,0,.3)" stroke-width=".9"/>' +
-    '<path d="M25.9 49.6 h4.9 l1.3 3.8 q-3.4 1 -6.6 0 Z" fill="' + bootFill + '"/></g>';
+function svgOpen8() { return '<svg viewBox="-50 -164 100 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + DEFS8; }
+function shadow8(rx, ry, dx) { return '<ellipse cx="' + (dx || 4) + '" cy="2" rx="' + rx + '" ry="' + (ry || 7.5) + '" fill="url(#nShadow)"/>'; }
+function eyes8(y, gap, col) {
+  return '<ellipse cx="' + (-gap) + '" cy="' + y + '" rx="1.1" ry="1.45" fill="' + (col || '#26201c') + '"/><ellipse cx="' + gap + '" cy="' + y + '" rx="1.1" ry="1.45" fill="' + (col || '#26201c') + '"/>' +
+         '<circle cx="' + (-gap + 0.4) + '" cy="' + (y - 0.6) + '" r=".45" fill="#fff"/><circle cx="' + (gap + 0.4) + '" cy="' + (y - 0.6) + '" r=".45" fill="#fff"/>';
 }
-function robeBoots(bootFill) {
-  return '<g class="legL"><path d="M18.6 51.5 h5 l.9 3.6 q-3 .9 -5.9 0 Z" fill="' + bootFill + '"/></g>' +
-         '<g class="legR"><path d="M24.6 51.5 h5 l.9 3.6 q-3 .9 -5.9 0 Z" fill="' + bootFill + '"/></g>';
+function brows8(y, gap, col) {
+  return '<path d="M' + (-gap - 1.7) + ' ' + y + ' h3.4 M' + (gap - 1.7) + ' ' + y + ' h3.4" stroke="' + (col || '#4a2f16') + '" stroke-width="1.05" stroke-linecap="round"/>';
 }
-function svgOpen() { return '<svg viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + DEFS + DEFS7; }
-function groundShadow(rx) { return '<ellipse cx="24" cy="56.4" rx="' + (rx || 12.5) + '" ry="3" fill="url(#dShadow)"/>'; }
 
-function bkSprite(u) {
-  var s = svgOpen() + groundShadow(13.5);
-  /* cape: black with crimson lining, gold-trimmed hem — streams when running */
-  s += '<g class="capeG"><path d="M13 14 Q3.5 30 5.5 54 L14 54 Q10.5 32 14.5 18 Z" fill="url(#dCape)"/>' +
-       '<path d="M35 14 Q44.5 30 42.5 54 L34 54 Q37.5 32 33.5 18 Z" fill="url(#dCape)"/>' +
-       '<path d="M7.5 30 Q6.6 42 7.8 51 L10.4 51 Q9.2 40 10 31 Z" fill="url(#dCapeIn)" opacity=".85"/>' +
-       '<path d="M40.5 30 Q41.4 42 40.2 51 L37.6 51 Q38.8 40 38 31 Z" fill="url(#dCapeIn)" opacity=".85"/>' +
-       '<path d="M5.8 52.5 L14 52.5 M34 52.5 L42.2 52.5" stroke="url(#dGold)" stroke-width="1" opacity=".7"/></g>';
-  s += legPair('url(#dBlk)', '#0a0a10', true);
-  /* torso: ornate black plate, gold filigree, layered pauldrons */
-  s += '<path d="M14.5 17.5 h19 l1.8 20 q-11.3 2.6 -22.6 0 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1.3"/>' +
-       '<path d="M16 19 L16.8 34" stroke="rgba(255,255,255,.34)" stroke-width="1.5"/>' +
-       '<path d="M24 18.5 L24 36" stroke="rgba(246,183,60,.35)" stroke-width=".9"/>' +
-       '<path d="M18.5 24 q2.8 -2.4 5.5 0 q-2.7 2 -5.5 0 M29.5 24 q-2.8 -2.4 -5.5 0 q2.7 2 5.5 0" fill="none" stroke="url(#dGold)" stroke-width=".85" opacity=".85"/>' +
-       '<polygon points="24,26.5 27.2,31.5 24,36 20.8,31.5" fill="url(#dGold)"/><polygon points="24,28 25.9,31.5 24,34.6 22.1,31.5" fill="#fff3b0" opacity=".7"/>' +
-       '<path d="M13 16.5 q-3.4 1 -3.8 5 l1 4.5 4.6 -.6 .8 -6.4 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1"/>' +
-       '<path d="M35 16.5 q3.4 1 3.8 5 l-1 4.5 -4.6 -.6 -.8 -6.4 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1"/>' +
-       '<rect x="14.6" y="35.4" width="18.8" height="2.8" fill="rgba(0,0,0,.4)"/><rect x="22.4" y="35.2" width="3.2" height="3.2" fill="url(#dGold)"/>';
-  /* Alondite: oversized black greatsword, gold guard, bright edge */
-  s += '<g class="armW"><polygon points="35.5,29 44.5,2.5 48,1.2 41.5,29.8" fill="url(#dBladeDk)" stroke="url(#dGold)" stroke-width=".9"/>' +
-       '<path d="M37.2 26.5 L45.3 5" stroke="rgba(219,234,254,.9)" stroke-width="1"/>' +
-       '<rect x="32.4" y="28.4" width="9.6" height="3.2" rx="1" fill="url(#dGold)"/><circle cx="32" cy="30" r="1.6" fill="url(#dGold)"/></g>';
-  /* helm: black with gold trim, tall flowing red plume, amber visor glow */
-  s += '<g class="plumeG"><path d="M25 3.5 Q35 -2.5 39.5 4.5 Q32.5 5.5 27.5 9 Q29.5 5.8 25 3.5 Z" fill="url(#dRed)"/>' +
-       '<path d="M26.5 4.5 Q32 1.8 36 3.8" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".9"/></g>' +
-       '<rect x="16.5" y="3.5" width="15" height="15.5" rx="4.5" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width="1.3"/>' +
-       '<path d="M18.6 5.8 L29.4 5.8" stroke="rgba(255,255,255,.5)" stroke-width="1.3" stroke-linecap="round"/>' +
-       '<path d="M18.2 8 L18.2 15.5" stroke="rgba(255,255,255,.25)" stroke-width="1.1" stroke-linecap="round"/>' +
-       '<g filter="url(#fGlow)"><rect x="19.8" y="10.8" width="8.4" height="2.7" rx="1.3" fill="#ffb020"/></g>' +
-       '<path d="M20.5 16.8 h7" stroke="rgba(246,183,60,.55)" stroke-width=".9"/>';
-  return s + '</svg>';
+/* ---- Black Knight (ported from the approved prototype, legs grouped) ---- */
+function sprBK8() {
+  var p = shadow8(31, 8, 5);
+  p += '<g class="capeG"><path d="M-13 -100 C-30 -78 -36 -38 -30 -4 L-26 0 L-12 -2 C-17 -38 -16 -72 -9 -96 Z" fill="url(#nCape)"/>' +
+       '<path d="M13 -100 C24 -80 27 -40 23 -4 L12 -1 C16 -38 15 -74 9 -96 Z" fill="url(#nCape)"/>' +
+       '<path d="M-27 -60 C-29 -40 -28 -20 -25 -6 L-20 -7 C-23 -30 -23 -46 -21 -62 Z" fill="url(#nCapeIn)" opacity=".9"/>' +
+       '<path d="M-29 -3 L-13 -5 M11 -4 L22 -6" stroke="url(#nGold)" stroke-width="1.6" opacity=".75"/></g>';
+  p += '<g class="legL"><path d="M-14.5 -42 C-15 -30 -14 -18 -13 -5 L-4.5 -5 C-5.5 -18 -5.5 -30 -5 -42 Z" fill="url(#nBlkSteel)"/>' +
+       '<polygon points="-9.5,-30 -6,-26 -9.5,-22 -12.5,-26" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".9"/>' +
+       '<path d="M-15 -5 L-3 -5 L-1 0 L-20 1.4 Z" fill="url(#nBlkSteel)"/>' +
+       '<path d="M-11.5 -38 L-10.8 -16" stroke="rgba(255,255,255,.32)" stroke-width="1.5"/></g>';
+  p += '<g class="legR"><path d="M5 -42 C5.5 -30 5.5 -18 4.5 -5 L13 -5 C14 -18 15 -30 14.5 -42 Z" fill="url(#nBlkSteel)"/>' +
+       '<path d="M5 -42 C5.5 -30 5.5 -18 4.5 -5 L9 -5 C8.6 -18 8.6 -30 9 -42 Z" fill="#000" opacity=".28"/>' +
+       '<polygon points="9.5,-30 12.5,-26 9.5,-22 6,-26" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".9"/>' +
+       '<path d="M3 -5 L15 -5 L20 1.4 L1 0 Z" fill="url(#nBlkSteel)"/></g>';
+  p += '<path d="M-13.5 -46 h9 l-1 13 q-3.5 1.6 -7 0 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".9"/>' +
+       '<path d="M-4.5 -46 h9 l-1 13 q-3.5 1.6 -7 0 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".9"/>' +
+       '<path d="M4.5 -46 h9 l-1 13 q-3.5 1.6 -7 0 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".9"/>';
+  p += '<path d="M-17 -82 C-19.5 -64 -18.5 -52 -15 -44 L15 -44 C18.5 -52 19.5 -64 17 -82 C8 -88 -8 -88 -17 -82 Z" fill="url(#nBlkSteel)"/>' +
+       '<path d="M-5.5 -82 L-3.5 -68 M5.5 -82 L3.5 -68" stroke="rgba(246,183,60,.5)" stroke-width="1"/>' +
+       '<path d="M-12.5 -56 q-3.5 1 -3 4.5 q.4 3 3.6 3 M12.5 -56 q3.5 1 3 4.5 q-.4 3 -3.6 3" fill="none" stroke="url(#nGold)" stroke-width="1.05" opacity=".8"/>' +
+       '<polygon points="0,-66 4.6,-59 0,-51 -4.6,-59" fill="url(#nGem)"/><polygon points="0,-63.4 2.6,-59 0,-54.6 -2.6,-59" fill="#fff3b0" opacity=".65"/>' +
+       '<path d="M0 -51 L0 -46" stroke="url(#nGold)" stroke-width="1.1" opacity=".8"/>' +
+       '<rect x="-15.5" y="-46" width="31" height="3.4" fill="#000" opacity=".4"/><rect x="-2.6" y="-46.4" width="5.2" height="4.2" fill="url(#nGold)"/>';
+  p += '<path d="M-13 -85 q-10 0 -12.5 8.5 q-.8 4 2 6.5 l9.5 -.8 q2 -5 -1.5 -13.7 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width="1.2"/>' +
+       '<path d="M13 -85 q10 0 12.5 8.5 q.8 4 -2 6.5 l-9.5 -.8 q-2 -5 1.5 -13.7 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width="1.2"/>' +
+       '<path d="M-22.5 -68.5 q5.5 2 10 .4 l-.6 4.4 q-4.8 1.2 -9.4 -.6 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".8"/>' +
+       '<path d="M22.5 -68.5 q-5.5 2 -10 .4 l.6 4.4 q4.8 1.2 9.4 -.6 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".8"/>' +
+       '<path d="M-23 -78 q5 2.2 9.5.5" fill="none" stroke="rgba(255,233,176,.55)" stroke-width="1.2"/>';
+  p += '<path d="M-20 -66 L-26 -50 L-20.5 -46.5 L-15.5 -60 Z" fill="url(#nBlkSteel)"/>' +
+       '<circle cx="-22.5" cy="-44" r="3.9" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".8"/>';
+  p += '<path d="M20 -66 L26 -52 L31 -47 L24.5 -62 Z" fill="url(#nBlkSteel)"/>' +
+       '<g class="armW"><g transform="rotate(16 31 -45)"><polygon points="28.5,-47 34,-47 33.2,-4 31.6,1.5 30,-4" fill="url(#nBladeDk)"/>' +
+       '<path d="M31.2 -45 L31.4 -6" stroke="rgba(219,234,254,.85)" stroke-width="1.1"/>' +
+       '<rect x="25.5" y="-51" width="11.5" height="3.6" rx="1.2" fill="url(#nGold)"/><circle cx="31.2" cy="-53.6" r="2.1" fill="url(#nGold)"/></g></g>' +
+       '<circle cx="30" cy="-44" r="4" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".8"/>';
+  p += '<g class="plumeG"><path d="M4 -105 C-5 -121 -21 -127 -36 -118 C-23 -114 -15 -106 -12 -95 C-8 -105 -2 -102 4 -105 Z" fill="url(#nPlume)"/>' +
+       '<path d="M2 -103 C-6 -114 -17 -118 -27 -115 M0 -100 C-5 -107 -12 -110 -19 -108" stroke="rgba(90,10,5,.55)" stroke-width="1.3" fill="none"/></g>';
+  p += '<path d="M-10.5 -80 L-9.8 -95 Q-9.2 -104.2 0 -105 Q9.2 -104.2 9.8 -95 L10.5 -80 Z" fill="url(#nBlkSteel)"/>' +
+       '<path d="M3.2 -104.6 Q9.4 -103.8 9.8 -95 L10.5 -80 L3.2 -80 Z" fill="#000" opacity=".26"/>' +
+       '<path d="M-10.6 -88 L-10 -80 L10 -80 L10.6 -88" fill="#000" opacity=".18"/>' +
+       '<rect x="-10.6" y="-98.4" width="21.2" height="2.6" fill="url(#nGold)" opacity=".92"/>' +
+       '<path d="M-8.2 -100.8 A11.5 12 0 0 1 1.5 -103" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.6" stroke-linecap="round"/>' +
+       '<ellipse cx="0" cy="-92.4" rx="8.4" ry="3.3" fill="url(#nVisor)" opacity=".32"/>' +
+       '<rect x="-6.6" y="-93.6" width="13.2" height="2.6" rx="1.3" fill="url(#nVisor)"/>' +
+       '<rect x="-1" y="-96.2" width="2" height="6.2" fill="#ffb020" opacity=".55"/>' +
+       '<path d="M-3.6 -86.8 v2.8 M3.6 -86.8 v2.8" stroke="rgba(246,183,60,.55)" stroke-width="1.1"/>';
+  return svgOpen8() + p + '</svg>';
 }
-function borsSprite(u) {
-  var s = svgOpen() + groundShadow(13);
-  s += '<path d="M14 15 Q7 30 8.5 50 L14.5 50 Q12 32 15.5 19 Z" fill="url(#dBlue)" opacity=".9"/>'; /* blue cloak */
-  s += legPair('url(#dBlueSteel)', '#1c2735', true);
-  /* blue steel cuirass, silver trim, winged shield, long lance */
-  s += '<path d="M14.5 17.5 h19 l1.8 20 q-11.3 2.6 -22.6 0 Z" fill="url(#dBlueSteel)" stroke="#dbeafe" stroke-width="1.1"/>' +
-       '<path d="M16.2 19.5 L17 34" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>' +
-       '<path d="M24 18.5 L24 35" stroke="rgba(219,234,254,.4)" stroke-width=".9"/>' +
-       '<path d="M13.4 16.8 q-3.2 1 -3.6 4.8 l.9 4.2 4.4 -.5 .8 -6 Z" fill="url(#dBlueSteel)" stroke="#bfdbfe" stroke-width=".9"/>' +
-       '<rect x="14.6" y="35.4" width="18.8" height="2.8" fill="url(#dLeather)"/><rect x="22.4" y="35.2" width="3.2" height="3.2" fill="url(#dSteel)"/>';
-  s += '<g class="armW"><line x1="33.5" y1="34" x2="46.5" y2="2.5" stroke="url(#dWood)" stroke-width="2.5"/>' +
-       '<polygon points="47.4,-.5 44,8.6 49.9,7" fill="url(#dBlade)" stroke="#8fa1b8" stroke-width=".7"/>' +
-       '<path d="M46.9 1.2 L45.2 7" stroke="rgba(255,255,255,.85)" stroke-width=".8"/></g>';
-  s += '<path d="M3.4 20.5 h10.6 l.7 9 q-.4 6.4 -5.6 9.4 q-5.2 -3 -5.6 -9.4 Z" fill="url(#dBlue)" stroke="#dbeafe" stroke-width="1.3"/>' +
-       '<path d="M5 22.4 L12.8 22.4 L13.2 30 L5.2 30 Z" fill="rgba(255,255,255,.18)"/>' +
-       '<path d="M8.9 24.2 l-2.6 4.6 2.6 -1.2 2.6 1.2 Z M8.9 28.6 l0 5.4" fill="none" stroke="#e0f2fe" stroke-width="1.2"/>' +
-       '<circle cx="8.9" cy="31.5" r="1.5" fill="url(#dSteel)"/>';
-  /* bare head: dark-brown hair, short beard, steady face (render 3) */
-  s += '<circle cx="24" cy="10.5" r="5.6" fill="url(#dSkin)"/>' +
-       '<path d="M18.6 12.5 Q18 4.8 24 4.4 Q30 4.8 29.4 12.5 Q29.6 7.8 27 7 Q24.5 9.5 21 7.2 Q19 8 18.6 12.5 Z" fill="url(#dHairDk)"/>' +
-       '<path d="M19.6 13.8 Q20.4 18.4 24 18.6 Q27.6 18.4 28.4 13.8 Q26.4 16.2 24 16.1 Q21.6 16.2 19.6 13.8 Z" fill="url(#dHairDk)"/>' +
-       '<circle cx="21.9" cy="11" r=".9" fill="#292524"/><circle cx="26.1" cy="11" r=".9" fill="#292524"/>' +
-       '<path d="M21.4 8.6 h2 M24.6 8.6 h2" stroke="#33241a" stroke-width=".9" stroke-linecap="round"/>';
-  return s + '</svg>';
+
+/* ---- Bors the Steady (prototype port) ---- */
+function sprBors8() {
+  var p = shadow8(29, 7.5, 4);
+  p += '<path d="M-12 -98 C-22 -76 -25 -40 -20 -6 L-9 -4 C-13 -40 -12 -72 -7 -94 Z" fill="url(#nShieldBlue)"/>';
+  p += '<g class="legL"><path d="M-13.5 -42 C-14 -30 -13.5 -17 -12.5 -5 L-4 -5 C-4.8 -17 -4.8 -30 -4.5 -42 Z" fill="url(#nBlueSteel)"/>' +
+       '<polygon points="-8.5,-30 -5.4,-26 -8.5,-22 -11.6,-26" fill="url(#nBlueSteel)"/>' +
+       '<path d="M-14.5 -5 L-2.5 -5 L-.5 .6 L-17.5 .6 Z" fill="url(#nBlueSteel)"/></g>';
+  p += '<g class="legR"><path d="M4.5 -42 C4.8 -30 4.8 -17 4 -5 L12.5 -5 C13.5 -17 14 -30 13.5 -42 Z" fill="url(#nBlueSteel)"/>' +
+       '<path d="M4.5 -42 C4.8 -30 4.8 -17 4 -5 L8.5 -5 C8 -17 8 -30 8.4 -42 Z" fill="#0c1e3a" opacity=".3"/>' +
+       '<polygon points="8.5,-30 11.6,-26 8.5,-22 5.4,-26" fill="url(#nBlueSteel)"/>' +
+       '<path d="M2.5 -5 L14.5 -5 L17.5 .6 L.5 .6 Z" fill="url(#nBlueSteel)"/></g>';
+  p += '<path d="M-16 -80 C-18 -63 -17.5 -52 -14.5 -44 L14.5 -44 C17.5 -52 18 -63 16 -80 C7.5 -86 -7.5 -86 -16 -80 Z" fill="url(#nBlueSteel)"/>' +
+       '<path d="M-6.5 -82.5 L6.5 -82.5 L7.6 -44 L-7.6 -44 Z" fill="url(#nShieldBlue)"/>' +
+       '<path d="M-6.5 -82.5 L6.5 -82.5 L7.6 -44 L-7.6 -44 Z" fill="none" stroke="#c9dcf5" stroke-width="1"/>' +
+       '<path d="M0 -78 l-3.4 4.6 3 -1.2 -2.2 4 3.6 -1.8 M0 -78 l3.4 4.6 -3 -1.2 2.2 4 -3.6 -1.8" fill="none" stroke="#e8f1fc" stroke-width="1.3" stroke-linecap="round"/>' +
+       '<path d="M-11.5 -75 L-10.8 -52" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>' +
+       '<rect x="-14.5" y="-46" width="29" height="3.2" fill="url(#nLeather)"/><rect x="-2.4" y="-46.4" width="4.8" height="4" fill="url(#nBlade)"/>';
+  p += '<path d="M-14 -82 q-8.4 1 -10.2 8.4 l1.2 5.6 8.4 -1 2.2 -8 Z" fill="url(#nBlueSteel)" stroke="#c9dcf5" stroke-width="1"/>' +
+       '<path d="M14 -82 q8.4 1 10.2 8.4 l-1.2 5.6 -8.4 -1 -2.2 -8 Z" fill="url(#nBlueSteel)" stroke="#c9dcf5" stroke-width="1"/>';
+  p += '<g class="armW"><line x1="24" y1="-6" x2="33" y2="-118" stroke="#6f4c22" stroke-width="3.4" stroke-linecap="round"/>' +
+       '<polygon points="34.6,-132 30.6,-112 38,-113.5" fill="url(#nBlade)" stroke="#8fa1b8" stroke-width=".7"/>' +
+       '<path d="M33.2 -109 L45 -103.5 L33.4 -98 Z" fill="url(#nShieldBlue)" stroke="#c9dcf5" stroke-width=".7"/>' +
+       '<path d="M16 -68 L24.5 -55 L28.5 -51.5 L21.5 -66 Z" fill="url(#nBlueSteel)"/><circle cx="27.5" cy="-50" r="3.6" fill="url(#nBlueSteel)"/></g>';
+  p += '<path d="M-19 -66 L-24 -52 L-19 -49 L-14.5 -60 Z" fill="url(#nBlueSteel)"/>';
+  p += '<path d="M-33 -72 h25 l1.2 15 q-.6 15.5 -12.4 22.5 q-11.8 -7 -12.4 -22.5 Z" fill="url(#nShieldBlue)" stroke="#dbeafe" stroke-width="1.8"/>' +
+       '<path d="M-30.5 -69.5 h20" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>' +
+       '<path d="M-20.5 -63 l-5.6 7.6 4.8 -2 -3.6 6.2 6 -3 M-20.5 -63 l5.6 7.6 -4.8 -2 3.6 6.2 -6 -3" fill="none" stroke="#eef5fd" stroke-width="2.3" stroke-linecap="round"/>' +
+       '<polygon points="-20.5,-67.5 -17.6,-59.5 -20.5,-51.5 -23.4,-59.5" fill="#eef5fd"/>' +
+       '<path d="M-20.5 -49.5 v4.6" stroke="#eef5fd" stroke-width="2"/>' +
+       '<circle cx="-20.5" cy="-41.5" r="1.8" fill="url(#nGold)"/>';
+  p += '<circle cx="0" cy="-94" r="10.6" fill="url(#nSkin)"/>' +
+       '<path d="M-10.4 -96 Q-11 -106.5 0 -107 Q11 -106.5 10.4 -96 Q10 -101 -6.5 -101.5 Q-10 -99 -10.4 -96 Z" fill="url(#nHairBr)"/>' +
+       '<path d="M-7 -101.5 q2 -1.8 4.4 -1 M1 -102.4 q2.4 -.8 4.6 .2" stroke="#33200d" stroke-width="1" fill="none"/>' +
+       '<path d="M-8.2 -89.5 Q-7 -82.6 0 -82.2 Q7 -82.6 8.2 -89.5 Q5 -86.4 0 -86.5 Q-5 -86.4 -8.2 -89.5 Z" fill="url(#nHairBr)"/>' +
+       eyes8(-93.4, 3.8) + brows8(-96.6, 3.9) +
+       '<path d="M.4 -92.4 q1 2 -.2 3.2" stroke="rgba(150,90,40,.6)" stroke-width=".9" fill="none"/>';
+  return svgOpen8() + p + '</svg>';
 }
-function wrenSprite(u) {
-  var s = svgOpen() + groundShadow(11.5);
-  s += legPair('url(#dLeather)', '#2e1c0c');
-  /* green hood + cloak, brown leathers, quiver, longbow */
-  s += '<path d="M13.5 16 Q8 30 9.5 48 L14 48 Q12 32 15 20 Z" fill="url(#dGreen)"/>' +
-       '<path d="M15 18 h18 l1.6 19 q-10.6 2.4 -21.2 0 Z" fill="url(#dLeather)"/>' +
-       '<path d="M24 18 L24 35.5" stroke="rgba(30,16,0,.35)" stroke-width=".9"/>' +
-       '<path d="M16.6 20 L17.2 32" stroke="rgba(255,255,255,.28)" stroke-width="1.3"/>' +
-       '<path d="M15.4 27.5 h17.2" stroke="rgba(30,16,0,.4)" stroke-width="2"/>' +
-       '<rect x="22.6" y="26.4" width="2.8" height="2.6" fill="url(#dGold)"/>' +
-       '<path d="M13.5 20 l-3.4 -6 M11.8 13.4 l-1 -3.4 M14.5 20.6 l-4.6 -4.6" stroke="#e7e5e4" stroke-width="1.3"/>' +
-       '<path d="M12.5 12.5 l-1.8 -2.6 M10.2 14.8 l-2.8 -1.4" stroke="#a8a29e" stroke-width="1.6"/>';
-  s += '<g class="armW"><path d="M39.5 4 Q51 27 39.5 50" fill="none" stroke="url(#dWood)" stroke-width="2.5"/>' +
-       '<path d="M40.3 6.5 Q49 27 40.3 47.5" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>' +
-       '<line x1="39.5" y1="4" x2="39.5" y2="50" stroke="#f5f0e6" stroke-width=".95"/>' +
-       '<line x1="30" y1="27" x2="39.8" y2="27" stroke="#e7e5e4" stroke-width="1.4"/>' +
-       '<polygon points="39.8,25.5 43.6,27 39.8,28.5" fill="url(#dSteel)"/></g>';
-  /* hooded female face + braid over the shoulder */
-  s += '<circle cx="24" cy="11" r="7.6" fill="url(#dGreen)"/>' +
-       '<path d="M17.6 8.8 A7.6 7.6 0 0 1 27.5 4.2" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.3"/>' +
-       '<circle cx="24" cy="12.6" r="4.9" fill="url(#dSkin)"/>' +
-       '<path d="M19.6 11 A4.9 4.9 0 0 1 28.4 11 L28.4 12.6 A4.9 3.2 0 0 0 19.6 12.6 Z" fill="rgba(20,60,30,.3)"/>' +
-       '<circle cx="22.1" cy="12.8" r=".85" fill="#292524"/><circle cx="25.9" cy="12.8" r=".85" fill="#292524"/>' +
-       '<path d="M22.3 15.6 Q24 16.5 25.7 15.6" fill="none" stroke="#9a6a2f" stroke-width=".85"/>' +
-       '<path d="M28.6 13.5 q1.8 3 .8 5.4 q2 2.6 .8 5.2" fill="none" stroke="url(#dHairBr)" stroke-width="2.2" stroke-linecap="round"/>';
-  return s + '</svg>';
+
+/* ---- Wren (prototype port) ---- */
+function sprWren8() {
+  var p = shadow8(26, 7, 4);
+  p += '<path d="M-11 -96 C-19 -74 -21 -40 -16 -8 L-7 -5 C-10 -40 -9 -70 -5 -92 Z" fill="url(#nHood)"/>';
+  p += '<g class="legL"><path d="M-10.5 -38 L-2.8 -38 L-2.2 -12 L-2.8 -3 L-10.5 -3 Z" fill="url(#nPants)"/>' +
+       '<rect x="-10.6" y="-13.5" width="8" height="3.4" fill="#2e1c0c"/>' +
+       '<path d="M-11.5 -3 L-1 -3 L.6 1.4 L-13.5 1.4 Z" fill="#3a2410"/>' +
+       '<path d="M-9.5 -24 h6.4" stroke="rgba(40,22,4,.45)" stroke-width="1"/></g>';
+  p += '<g class="legR"><path d="M2.8 -38 L10.5 -38 L10.5 -3 L2.8 -3 L2.2 -12 Z" fill="url(#nPants)"/>' +
+       '<path d="M2.8 -38 L10.5 -38 L10.5 -3 L6.4 -3 L6 -38 Z" fill="#000" opacity=".22"/>' +
+       '<rect x="2.6" y="-13.5" width="8" height="3.4" fill="#2e1c0c"/>' +
+       '<path d="M1 -3 L11.5 -3 L13.5 1.4 L-.6 1.4 Z" fill="#3a2410"/>' +
+       '<path d="M3.1 -24 h6.4" stroke="rgba(40,22,4,.45)" stroke-width="1"/></g>';
+  p += '<path d="M-2.8 -38 h5.6 l.7 15 h-7 Z" fill="rgba(18,9,0,.4)"/>';
+  p += '<path d="M-13.5 -78 C-14.5 -66 -13.8 -58 -11.5 -52 L-13.5 -40 L-8 -46.5 L-3.5 -39.5 L0 -46 L3.5 -39.5 L8 -46.5 L13.5 -40 L11.5 -52 C13.8 -58 14.5 -66 13.5 -78 C6 -83.5 -6 -83.5 -13.5 -78 Z" fill="url(#nLeather)"/>' +
+       '<path d="M-10 -74 L-9.2 -56" stroke="rgba(255,255,255,.28)" stroke-width="1.3"/>' +
+       '<path d="M-11.5 -54 L12 -67" stroke="#54350e" stroke-width="3.2"/>' +
+       '<rect x="-12.5" y="-51.5" width="25" height="3" fill="#54350e"/><rect x="-2.2" y="-51.9" width="4.4" height="3.8" fill="url(#nGold)"/>';
+  p += '<path d="M-13.5 -86 Q0 -92.5 13.5 -86 L15.5 -71 Q0 -78.5 -15.5 -71 Z" fill="url(#nHood)"/>' +
+       '<path d="M-13.5 -86 Q0 -92.5 13.5 -86" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/>';
+  p += '<path d="M-12.5 -72 L-16.5 -52 L-11.5 -49.5 L-8 -66 Z" fill="url(#nLeather)"/>' +
+       '<circle cx="-14.5" cy="-47.5" r="3.2" fill="url(#nSkin)"/>';
+  p += '<path d="M12 -84 l7 -3 2.6 11 -7.4 2.4 Z" fill="#6d4c26" stroke="#3c2712" stroke-width="1"/>' +
+       '<path d="M14 -86 l-1.6 -6.4 M18 -87.4 l.4 -6.8 M21.6 -86.6 l2.8 -5.6" stroke="#e7e5e4" stroke-width="1.5"/>' +
+       '<path d="M11 -93 l2.6 2 -3 .8 Z M16.6 -94.6 l2.4 2.2 -3.2 .4 Z M22.8 -93 l1.8 2.6 -3.2 -.2 Z" fill="#c2452d"/>';
+  p += '<g class="armW"><path d="M27 -112 Q40 -62 27 -16" fill="none" stroke="#6f4c22" stroke-width="3"/>' +
+       '<path d="M27.8 -108 Q37.5 -62 27.8 -20" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".9"/>' +
+       '<line x1="27" y1="-112" x2="27" y2="-16" stroke="#f5f0e6" stroke-width="1"/>' +
+       '<line x1="8" y1="-63" x2="27.4" y2="-63" stroke="#d9d2c4" stroke-width="1.5"/>' +
+       '<polygon points="27.4,-65 32,-63 27.4,-61" fill="url(#nBlade)"/>' +
+       '<path d="M8 -63 l-4.4 -2.6 M8 -63 l-4.4 2.6" stroke="#c2452d" stroke-width="1.6"/>' +
+       '<path d="M12.5 -70 L20 -64 L25.5 -62 L19 -74 Z" fill="url(#nLeather)"/><circle cx="24" cy="-61" r="3.3" fill="url(#nLeather)"/></g>';
+  p += '<path d="M-12.5 -92 A13 14 0 0 1 12.5 -92 L10.5 -80 L-10.5 -80 Z" fill="url(#nHood)"/>' +
+       '<path d="M-9.5 -100 A13 14 0 0 1 4 -103.6" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round"/>' +
+       '<ellipse cx="0" cy="-91" rx="8.2" ry="9.4" fill="url(#nSkin)"/>' +
+       '<path d="M-8 -96 A8.6 9.6 0 0 1 8 -96 L8 -94.2 A8.6 4 0 0 0 -8 -94.2 Z" fill="rgba(30,70,35,.2)"/>' +
+       eyes8(-90.6, 3.2) + brows8(-93.8, 3.3) +
+       '<path d="M-1.8 -85.4 Q0 -84.4 1.8 -85.4" fill="none" stroke="#9a5a30" stroke-width="1"/>' +
+       '<path d="M7.5 -84 q3.4 4 1.6 8 q3 3.6 1.2 7.6 q2.4 3.4.4 7" fill="none" stroke="url(#nHairBr)" stroke-width="3.6" stroke-linecap="round"/>' +
+       '<path d="M6.4 -78.5 l3.4 1.4 M5.8 -71 l3.4 1.2" stroke="#c9a24a" stroke-width="1.1"/>';
+  return svgOpen8() + p + '</svg>';
 }
-function staffSprite(u) {
-  /* Sister Mira: white-and-gold robes, long brown hair, crystal staff */
-  var s = svgOpen() + groundShadow(12);
-  s += robeBoots('#8a6d2f');
-  s += '<g class="robeG"><path d="M14.5 17 L33.5 17 L38 54 L10 54 Z" fill="url(#dWhite)"/>' +
-       '<path d="M24 17 L33.5 17 L38 54 L24 54 Z" fill="rgba(146,110,30,.16)"/>' +
-       '<path d="M17.5 24 Q18.8 38 17.6 52 M30.5 24 Q29.2 38 30.4 52" fill="none" stroke="rgba(160,125,45,.4)" stroke-width="1"/>' +
-       '<path d="M14.5 17 L33.5 17 L34.6 23.5 L13.4 23.5 Z" fill="url(#dGold)" opacity=".92"/>' +
-       '<path d="M22.8 23.5 h2.4 L24.8 52 h-1.6 Z" fill="url(#dGold)" opacity=".5"/>' +
-       '<path d="M11 51.5 h26" stroke="url(#dGold)" stroke-width="1.1" opacity=".75"/></g>';
-  s += '<g class="armW"><line x1="38.5" y1="52" x2="38.5" y2="14" stroke="url(#dWood)" stroke-width="2.4"/>' +
-       '<line x1="37.5" y1="49" x2="37.5" y2="17" stroke="rgba(255,255,255,.35)" stroke-width=".75"/>' +
-       '<g filter="url(#fGlow)"><polygon points="38.5,2.5 42,8.5 38.5,14.5 35,8.5" fill="url(#dCrystal)"/>' +
-       '<polygon points="38.5,4.5 40.4,8.5 38.5,12.5 36.6,8.5" fill="#e0f2fe" opacity=".8"/></g></g>';
-  /* woman's face, long wavy brown hair framing it */
-  s += '<circle cx="24" cy="11" r="5.6" fill="url(#dSkin)"/>' +
-       '<path d="M17.8 12.5 Q16.6 3.8 24 3.4 Q31.4 3.8 30.2 12.5 Q29.6 7.4 27.2 6.4 Q28.6 9.2 27.8 11.2 Q25.8 6.8 21.6 7.6 Q19.2 8.2 19 12.2 Q18.4 13.8 17.8 12.5 Z" fill="url(#dHairBr)"/>' +
-       '<path d="M18.4 12.5 Q17.8 20 19 25 L21 25 Q19.8 18.5 20 13 Z M29.6 12.5 Q30.2 20 29 25 L27 25 Q28.2 18.5 28 13 Z" fill="url(#dHairBr)"/>' +
-       '<circle cx="21.9" cy="11.2" r=".9" fill="#292524"/><circle cx="26.1" cy="11.2" r=".9" fill="#292524"/>' +
-       '<path d="M22 14.6 Q24 15.8 26 14.6" fill="none" stroke="#9a6a2f" stroke-width=".95"/>' +
-       '<circle cx="24" cy="16.4" r="1.15" fill="url(#dCrystal)"/>';
-  return s + '</svg>';
+
+/* ---- Imperial soldier (prototype port); gold=true -> Captain Rook ---- */
+function sprSoldier8(gold) {
+  var trim = gold ? 'url(#nGold)' : '#5d6878';
+  var p = shadow8(28, 7.5, 4);
+  if (gold) p += '<g class="capeG"><path d="M-13 -98 C-26 -78 -30 -40 -25 -4 L-13 -2 C-17 -40 -16 -74 -9 -96 Z" fill="url(#nCape)"/><path d="M-24 -30 C-25 -18 -24 -10 -22 -5 L-17 -6 C-19 -16 -19 -24 -18 -32 Z" fill="url(#nCapeIn)" opacity=".9"/></g>';
+  p += '<g class="legL"><path d="M-12 -40 L-4 -40 L-3 -12 L-4 -3 L-12 -3 Z" fill="url(#nSteelGrey)"/>' +
+       '<path d="M-14 -3 L-2 -3 L0 1.6 L-16 1.6 Z" fill="#3c3428"/></g>';
+  p += '<g class="legR"><path d="M4 -40 L12 -40 L12 -3 L4 -3 L3 -12 Z" fill="url(#nSteelGrey)"/>' +
+       '<path d="M4 -40 L12 -40 L12 -3 L8 -3 L7 -40 Z" fill="#000" opacity=".26"/>' +
+       '<path d="M2 -3 L14 -3 L16 1.6 L0 1.6 Z" fill="#3c3428"/></g>';
+  p += '<path d="M-14 -44 h28 l-1.6 13 q-12.4 3.2 -24.8 0 Z" fill="url(#nPlume)"/>' +
+       '<path d="M-6 -44 l1.2 12.4 M1 -44 l.4 12.8 M8 -44 l-.8 12.2" stroke="rgba(60,0,0,.4)" stroke-width="1.2"/>';
+  p += '<path d="M-15.5 -79 C-17.5 -63 -17 -52 -14.5 -44 L14.5 -44 C17 -52 17.5 -63 15.5 -79 C7 -85 -7 -85 -15.5 -79 Z" fill="url(#nSteelGrey)"/>' +
+       '<path d="M-11.5 -75 L-10.6 -50" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>' +
+       '<path d="M-14 -58 L14.5 -66" stroke="#8e1f1f" stroke-width="4"/>' +
+       '<rect x="-14.5" y="-46" width="29" height="3" fill="#4a3520"/><rect x="-2.2" y="-46.4" width="4.4" height="3.8" fill="url(#nBlade)"/>';
+  p += '<path d="M-13.5 -81 q-8 1 -9.6 8 l1.1 5.2 8 -1 2 -7.6 Z" fill="url(#nSteelGrey)" stroke="' + trim + '" stroke-width="' + (gold ? 1.2 : .9) + '"/>' +
+       '<path d="M13.5 -81 q8 1 9.6 8 l-1.1 5.2 -8 -1 -2 -7.6 Z" fill="url(#nSteelGrey)" stroke="' + trim + '" stroke-width="' + (gold ? 1.2 : .9) + '"/>';
+  p += '<g class="armW"><line x1="25" y1="-4" x2="25" y2="-116" stroke="#5d3f22" stroke-width="3.4" stroke-linecap="round"/>' +
+       '<polygon points="25,-130 21.4,-112 28.6,-112" fill="url(#nBlade)" stroke="#7c8a9e" stroke-width=".7"/>' +
+       '<path d="M18 -66 L23 -52 L27 -48 L23 -64 Z" fill="url(#nSteelGrey)"/><circle cx="25.5" cy="-47" r="3.6" fill="url(#nSteelGrey)"/></g>';
+  p += '<path d="M-34 -76 h27 l1 17 q-.5 19 -13.5 27.5 q-13 -8.5 -13.5 -27.5 Z" fill="url(#nShieldPurp)" stroke="url(#nGold)" stroke-width="1.8"/>' +
+       '<path d="M-31 -73 h21" stroke="rgba(255,255,255,.3)" stroke-width="1.3"/>' +
+       '<path d="M-20.5 -66 l-5 7 4.4 -1.8 -3.4 6 5.4 -2.6 M-20.5 -66 l5 7 -4.4 -1.8 3.4 6 -5.4 -2.6" fill="none" stroke="url(#nGold)" stroke-width="1.5" stroke-linecap="round"/>' +
+       '<polygon points="-20.5,-70 -18,-62.5 -20.5,-55 -23,-62.5" fill="url(#nGold)"/>';
+  p += '<ellipse cx="0" cy="-86" rx="9.6" ry="10.5" fill="url(#nSkin)"/>' +
+       '<path d="M-10.5 -90 A11 11.5 0 0 1 10.5 -90 L10.5 -84 L-10.5 -84 Z" fill="url(#nSteelGrey)" stroke="' + trim + '" stroke-width="' + (gold ? 1.2 : .9) + '"/>' +
+       '<path d="M-8 -98.5 A11 11.5 0 0 1 3 -100.6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round"/>' +
+       '<rect x="-1.3" y="-90" width="2.6" height="7.5" fill="url(#nSteelGrey)" stroke="#5d6878" stroke-width=".6"/>' +
+       '<path d="M-9 -89.5 h18 v3.4 q-9 2 -18 0 Z" fill="rgba(20,16,30,.45)"/>' +
+       eyes8(-87.6, 3.6);
+  if (gold) p += '<g class="plumeG"><path d="M2 -102 C-4 -116 -16 -122 -28 -116 C-17 -112 -10 -105 -8 -96 C-5 -104 -1 -100 2 -102 Z" fill="url(#nGold)"/></g>';
+  else p += '<path d="M-2 -104.5 q4 -4.5 8.5 -2.5 q-3.5 2 -5 4.5 Z" fill="url(#nShieldPurp)"/>';
+  return svgOpen8() + p + '</svg>';
 }
-function ashSprite(u) {
-  /* Ash: deep-red robe, gold flame trim, open spellbook, living flame */
-  var s = svgOpen() + groundShadow(12);
-  s += robeBoots('#3a1410');
-  s += '<g class="robeG"><path d="M14.5 17 L33.5 17 L38 54 L10 54 Z" fill="url(#dRed)"/>' +
-       '<path d="M24 17 L33.5 17 L38 54 L24 54 Z" fill="rgba(40,0,0,.28)"/>' +
-       '<path d="M17.5 24 Q18.8 38 17.6 52 M30.5 24 Q29.2 38 30.4 52" fill="none" stroke="rgba(60,0,0,.4)" stroke-width="1"/>' +
-       '<path d="M14.5 17 L33.5 17 L34.4 22.5 L13.6 22.5 Z" fill="rgba(255,255,255,.16)"/>' +
-       '<path d="M14 47 q1.8 -3.4 3 0 q1.4 -4 3.2 -.4 M28 47 q1.8 -3.4 3 0 q1.4 -4 3.2 -.4" fill="none" stroke="url(#dGold)" stroke-width="1.1" opacity=".85"/></g>';
-  s += '<rect x="2.5" y="24" width="12.5" height="10.5" rx="1.4" fill="#450a0a" stroke="url(#dGold)" stroke-width="1.2"/>' +
-       '<path d="M4.2 26.6 h9.2 M4.2 29.6 h9.2 M4.2 32.4 h6.5" stroke="rgba(254,240,138,.55)" stroke-width=".85"/>' +
-       '<line x1="8.8" y1="24.6" x2="8.8" y2="33.9" stroke="url(#dGold)" stroke-width=".9"/>';
-  s += '<g class="armW"><g filter="url(#fGlow)"><path d="M41 19.5 Q36.8 27 41 32.5 Q46.8 27 41 19.5 Z" fill="url(#dFire)"><animate attributeName="opacity" values="1;.62;1" dur="1.1s" repeatCount="indefinite"/></path>' +
-       '<path d="M41.6 25 Q39.7 28.3 41.6 31.2 Q44 28.3 41.6 25 Z" fill="#fff7ae"/></g></g>';
-  /* tousled auburn hair, young determined face */
-  s += '<circle cx="24" cy="11" r="5.6" fill="url(#dSkin)"/>' +
-       '<path d="M17.8 12.3 Q16.8 4.6 20.2 4.2 L19.4 7.6 L22.4 4.8 L23.2 8 L26.4 4.6 L27 8.2 L29.9 6 Q31.4 8.6 30.2 12.3 Q28.6 8.2 24.4 8 Q20.2 7.8 17.8 12.3 Z" fill="url(#dHairR)"/>' +
-       '<circle cx="21.9" cy="11.2" r=".9" fill="#292524"/><circle cx="26.1" cy="11.2" r=".9" fill="#292524"/>' +
-       '<path d="M21.6 14.8 L26.4 14" stroke="#7c2d12" stroke-width="1.2" stroke-linecap="round"/>';
-  return s + '</svg>';
+
+/* ---- Sister Mira: white-gold robes, crystal staff, a woman ---- */
+function sprMira8() {
+  var p = shadow8(27, 7, 4);
+  /* hair behind the robe */
+  p += '<path d="M-11 -100 C-15 -84 -15 -60 -12 -44 L-6 -44 C-8 -62 -8 -82 -6 -96 Z" fill="url(#nHairLt)"/>' +
+       '<path d="M11 -100 C15 -84 15 -60 12 -44 L6 -44 C8 -62 8 -82 6 -96 Z" fill="url(#nHairLt)"/>';
+  p += '<g class="legL"><path d="M-10 -6 L-3 -6 L-1.4 -.6 L-13 .8 Z" fill="#8a6a34"/></g>';
+  p += '<g class="legR"><path d="M3 -6 L10 -6 L13 .8 L1.4 -.6 Z" fill="#8a6a34"/></g>';
+  p += '<g class="robeG"><path d="M-14.5 -80 C-16 -62 -15 -48 -12.5 -34 L-16 0 Q0 4.5 16 0 L12.5 -34 C15 -48 16 -62 14.5 -80 C7 -86.5 -7 -86.5 -14.5 -80 Z" fill="url(#nWhite)"/>' +
+       '<path d="M4 -84 C5 -64 4.5 -46 3 -34 L6 0 L12 1 L9.5 -34 C11.5 -50 12 -66 11 -80 Z" fill="rgba(146,110,40,.18)"/>' +
+       '<path d="M-13 -30 Q0 -24 13 -30" fill="none" stroke="url(#nGold)" stroke-width="1.6"/>' +
+       '<path d="M-15 -3 Q0 2 15 -3" fill="none" stroke="url(#nGold)" stroke-width="1.8"/>' +
+       '<path d="M-6 -80 L-4 -50 M6 -80 L4 -50" stroke="rgba(201,153,46,.55)" stroke-width="1.1"/>' +
+       '<path d="M-14.5 -80 C-7 -86.5 7 -86.5 14.5 -80 L13 -73 C6 -78 -6 -78 -13 -73 Z" fill="url(#nGold)" opacity=".85"/>' +
+       '<rect x="-13" y="-49" width="26" height="3.2" fill="url(#nGold)" opacity=".9"/>' +
+       '<path d="M0 -62 l2.6 3.8 -2.6 6.4 -2.6 -6.4 Z" fill="url(#nCrystal)"/>' +
+       '<path d="M-10.5 -76 L-9.8 -56" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/></g>';
+  p += '<path d="M-13 -78 L-19 -58 L-14 -54 L-9.5 -70 Z" fill="url(#nWhite)"/><circle cx="-16.5" cy="-52.5" r="3.1" fill="url(#nSkin)"/>';
+  p += '<g class="armW"><line x1="30" y1="-2" x2="30" y2="-104" stroke="#7c5a24" stroke-width="3" stroke-linecap="round"/>' +
+       '<path d="M30 -104 l5.5 9 -5.5 12 -5.5 -12 Z" fill="url(#nCrystal)" stroke="#bae6fd" stroke-width=".8"/>' +
+       '<circle cx="30" cy="-95" r="8.5" fill="url(#nCrystal)" opacity=".3"/>' +
+       '<path d="M13 -74 L22 -58 L27 -50 L20 -70 Z" fill="url(#nWhite)"/><circle cx="28.5" cy="-48" r="3.4" fill="url(#nSkin)"/></g>';
+  /* face: soft features, long fair hair, gold circlet */
+  p += '<ellipse cx="0" cy="-93" rx="9.3" ry="10.4" fill="url(#nSkin)"/>' +
+       '<path d="M-9.6 -95 Q-10.6 -106 0 -106.8 Q10.6 -106 9.6 -95 Q8.8 -101.5 0 -101.8 Q-8.8 -101.5 -9.6 -95 Z" fill="url(#nHairLt)"/>' +
+       '<path d="M-9.6 -95 Q-10 -86 -8.6 -80 L-5.4 -81 Q-6.6 -88 -6.2 -94 Z" fill="url(#nHairLt)"/>' +
+       '<path d="M9.6 -95 Q10 -86 8.6 -80 L5.4 -81 Q6.6 -88 6.2 -94 Z" fill="url(#nHairLt)"/>' +
+       '<path d="M-9.8 -99.5 Q0 -103.5 9.8 -99.5" fill="none" stroke="url(#nGold)" stroke-width="1.7"/>' +
+       '<polygon points="0,-101.5 1.9,-98.6 0,-95.7 -1.9,-98.6" fill="url(#nCrystal)"/>' +
+       eyes8(-92.8, 3.4) + brows8(-95.8, 3.5, '#7c5a10') +
+       '<path d="M-2 -87.6 Q0 -86.4 2 -87.6" fill="none" stroke="#b06a3a" stroke-width="1"/>' +
+       '<ellipse cx="-6.4" cy="-89" rx="1.7" ry="1.1" fill="#f2a18c" opacity=".55"/><ellipse cx="6.4" cy="-89" rx="1.7" ry="1.1" fill="#f2a18c" opacity=".55"/>';
+  return svgOpen8() + p + '</svg>';
 }
-function malacharSprite(u) {
-  var s = svgOpen() + groundShadow(14.5);
-  s += '<path d="M12.5 12 Q1.5 28 4 53 L13.5 53 Q10.5 32 15.5 18 Z" fill="url(#dPurp)" opacity=".92"/>' +
-       '<path d="M35.5 12 Q46.5 28 44 53 L34.5 53 Q37.5 32 32.5 18 Z" fill="url(#dPurp)" opacity=".92"/>' +
-       '<path d="M7.5 28 Q6.6 40 8.2 50 M40.5 28 Q41.4 40 39.8 50" fill="none" stroke="rgba(20,4,44,.55)" stroke-width="1.2"/>';
-  s += legPair('url(#dBlk)', '#0a0812', true);
-  s += '<path d="M12.5 17.5 h23 l1.6 21 q-13.1 2.8 -26.2 0 Z" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1.7"/>' +
-       '<path d="M14.5 20 L15.2 34" stroke="rgba(255,255,255,.14)" stroke-width="1.4"/>' +
-       '<g filter="url(#fGlow)"><polygon points="24,22.5 28.4,30.5 24,38 19.6,30.5" fill="url(#dMagic)"/>' +
-       '<circle cx="24" cy="30.5" r="2.2" fill="#f5d0fe"><animate attributeName="r" values="2.2;3;2.2" dur="1.5s" repeatCount="indefinite"/></circle></g>';
-  s += '<g class="armW"><path d="M35.5 22 Q44.5 16.5 45.2 7" fill="none" stroke="url(#dBlk)" stroke-width="4.4" stroke-linecap="round"/>' +
-       '<path d="M45.2 7 l-4.6 -3.4 M45.2 7 l-.8 -5.4 M45.2 7 l3.8 -3.8" stroke="#d8b4fe" stroke-width="1.7" stroke-linecap="round"/>' +
-       '<g filter="url(#fGlow)"><circle cx="7.4" cy="25" r="3.9" fill="url(#dMagic)"><animate attributeName="r" values="3.9;4.8;3.9" dur="1.5s" repeatCount="indefinite"/></circle></g></g>';
-  s += '<path d="M15 5.5 L6 -2 L13 9.5 Z" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1"/>' +
-       '<path d="M33 5.5 L42 -2 L35 9.5 Z" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1"/>' +
-       '<rect x="15" y="2.5" width="18" height="17" rx="4" fill="url(#dBlk)" stroke="url(#dPurp)" stroke-width="1.6"/>' +
-       '<path d="M16.8 5 L31.2 5" stroke="rgba(233,213,255,.5)" stroke-width="1.3" stroke-linecap="round"/>' +
-       '<g filter="url(#fGlow)"><rect x="18" y="9.8" width="4.2" height="2.7" rx="1.3" fill="#d8b4fe"/><rect x="25.8" y="9.8" width="4.2" height="2.7" rx="1.3" fill="#d8b4fe"/></g>' +
-       '<path d="M19.2 16.4 Q24 14.8 28.8 16.4" fill="none" stroke="#a855f7" stroke-width="1.1"/>';
-  return s + '</svg>';
+
+/* ---- Ash: red robes, spellbook, living flame ---- */
+function sprAsh8() {
+  var p = shadow8(26, 7, 4);
+  p += '<g class="legL"><path d="M-10.5 -5 L-3 -5 L-1.4 -.4 L-13.5 1 Z" fill="#2e1c0c"/></g>';
+  p += '<g class="legR"><path d="M3 -5 L10.5 -5 L13.5 1 L1.4 -.4 Z" fill="#2e1c0c"/></g>';
+  p += '<g class="robeG"><path d="M-14 -79 C-15.5 -62 -14.5 -47 -12 -33 L-15.5 1 Q0 5 15.5 1 L12 -33 C14.5 -47 15.5 -62 14 -79 C6.5 -85 -6.5 -85 -14 -79 Z" fill="url(#nRobeRed)"/>' +
+       '<path d="M4 -83 C5 -63 4.5 -45 3 -33 L5.5 1 L11 1.8 L8.5 -33 C10.5 -49 11 -65 10 -79 Z" fill="rgba(40,4,0,.3)"/>' +
+       '<path d="M-12 -36 L-4 -46 L0 -37 L4 -46 L12 -36 L10 -30 Q0 -35 -10 -30 Z" fill="url(#nGold)" opacity=".8"/>' +
+       '<path d="M-14.5 -2 Q-8 -6 -5 0 Q-2 -5 1 -1 Q4 -6 7 -1 Q10 -5 14.5 -2 L14.5 1 Q0 5 -14.5 1 Z" fill="url(#nGold)" opacity=".55"/>' +
+       '<rect x="-12.5" y="-48" width="25" height="3" fill="#4a1408"/><rect x="-2.2" y="-48.4" width="4.4" height="3.8" fill="url(#nGold)"/>' +
+       '<path d="M-10.5 -74 L-9.8 -55" stroke="rgba(255,190,150,.4)" stroke-width="1.3"/></g>';
+  /* spellbook in the left arm */
+  p += '<path d="M-13 -72 L-20 -56 L-15 -52 L-9 -64 Z" fill="url(#nRobeRed)"/>' +
+       '<g transform="rotate(-14 -24 -46)"><rect x="-33" y="-56" width="17" height="13" rx="1.4" fill="#3d0d06" stroke="url(#nGold)" stroke-width="1"/>' +
+       '<path d="M-24.5 -56 v13" stroke="url(#nGold)" stroke-width=".9"/>' +
+       '<path d="M-31 -52.5 h5 M-31 -49.5 h5 M-22 -52.5 h5 M-22 -49.5 h5" stroke="rgba(255,220,160,.65)" stroke-width=".8"/></g>' +
+       '<circle cx="-17" cy="-51" r="3.1" fill="url(#nSkin)"/>';
+  /* flame in the raised right hand */
+  p += '<g class="armW"><path d="M13 -72 L21 -60 L26 -54 L19 -70 Z" fill="url(#nRobeRed)"/>' +
+       '<circle cx="27" cy="-52" r="3.3" fill="url(#nSkin)"/>' +
+       '<g filter="url(#nGlow)"><path d="M33 -74 Q26.5 -62 33 -52 Q39.5 -62 33 -74 Z" fill="url(#nFire)"><animate attributeName="opacity" values="1;.65;1" dur="1.1s" repeatCount="indefinite"/></path>' +
+       '<path d="M33 -64 Q30 -58.5 33 -54.5 Q36 -58.5 33 -64 Z" fill="#fff7ae"/></g></g>';
+  /* young face, messy ember-red hair */
+  p += '<ellipse cx="0" cy="-93" rx="9.4" ry="10.3" fill="url(#nSkin)"/>' +
+       '<path d="M-9.8 -94 Q-11 -107 0 -107.5 Q11 -107 9.8 -94 Q9 -100 -3 -101 L-6 -96 L-7.5 -100.5 Q-9.5 -98 -9.8 -94 Z" fill="url(#nHairRed)"/>' +
+       '<path d="M-3 -106.5 q1 -4.5 4 -5.5 M3.5 -106 q2.5 -3.5 5.5 -3.8" stroke="url(#nHairRed)" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+       eyes8(-92.6, 3.5) + brows8(-95.6, 3.6, '#571b0a') +
+       '<path d="M-2.2 -87.2 Q0 -86.2 2.2 -87.2" fill="none" stroke="#9a5a30" stroke-width="1"/>';
+  return svgOpen8() + p + '</svg>';
 }
-/* Generic figure for soldiers/mercenaries/brigands/hunters/mages and the
-   named bosses Rook (lance), Vane (axe), Sable (tome) — same painterly
-   language as the party, imperial steel + red for Korvath. */
-function spriteSVG(u) {
-  if (u.bk) return bkSprite(u);
-  if (u.id === 'bors') return borsSprite(u);
-  if (u.id === 'wren') return wrenSprite(u);
-  if (u.wpn === 'staff') return staffSprite(u);
-  if (u.id === 'ash') return ashSprite(u);
-  if (u.id === 'malachar') return malacharSprite(u);
-  var player = u.side === 'player';
-  var shade = (u.name || '').indexOf('Shade') === 0;
-  var boss = !!u.boss;
-  var trim = boss ? 'url(#dGold)' : (player ? '#bfdbfe' : '#fca5a5');
-  var s = svgOpen() + groundShadow(boss ? 13.5 : 12);
-  if (u.wpn === 'tome') {
-    /* robe: dark mage violet / acolyte grey-violet / shade near-black */
-    var robeG = shade ? 'url(#dShade)' : 'url(#dPurp)';
-    s += robeBoots(shade ? '#0a0812' : '#241040');
-    s += '<g class="robeG"><path d="M14.5 17 L33.5 17 L38 54 L10 54 Z" fill="' + robeG + '"/>' +
-         '<path d="M24 17 L33.5 17 L38 54 L24 54 Z" fill="rgba(10,2,26,.32)"/>' +
-         '<path d="M17.5 24 Q18.8 38 17.6 52 M30.5 24 Q29.2 38 30.4 52" fill="none" stroke="rgba(16,4,40,.5)" stroke-width="1"/>' +
-         '<path d="M14.5 17 L33.5 17 L34.4 22.5 L13.6 22.5 Z" fill="' + (boss ? 'url(#dGold)' : 'rgba(255,255,255,.16)') + '" opacity=".9"/></g>';
-    s += '<rect x="2.5" y="24" width="12" height="10" rx="1.4" fill="#2b0606" stroke="' + (boss ? 'url(#dGold)' : '#a78bfa') + '" stroke-width="1.1"/>' +
-         '<path d="M4.2 27.8 h8.6 M4.2 30.8 h8.6" stroke="rgba(216,180,254,.5)" stroke-width=".85"/>' +
-         '<g class="armW"><g filter="url(#fGlow)"><circle cx="41.5" cy="27" r="3.6" fill="url(#dMagic)"><animate attributeName="r" values="3.6;4.4;3.6" dur="1.6s" repeatCount="indefinite"/></circle></g></g>';
-    if (shade) {
-      s += '<circle cx="24" cy="11" r="5.6" fill="#17141f"/>' +
-           '<path d="M17.5 13 A6.8 7.4 0 0 1 30.5 13 L29 17.5 L19 17.5 Z" fill="url(#dShade)"/>' +
-           '<g filter="url(#fGlow)"><circle cx="21.9" cy="11.4" r="1.05" fill="#c4b5fd"/><circle cx="26.1" cy="11.4" r="1.05" fill="#c4b5fd"/></g>';
-    } else {
-      s += '<circle cx="24" cy="11" r="5.6" fill="url(#dSkin)"/>' +
-           '<path d="M16.8 13.5 A7.4 8 0 0 1 31.2 13.5 L29.6 18 L18.4 18 Z" fill="' + robeG + '" stroke="' + (boss ? 'url(#dGold)' : '#d8b4fe') + '" stroke-width="1"/>' +
-           '<path d="M18.6 9.6 A7.4 7.6 0 0 1 25.5 4.6" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/>' +
-           '<circle cx="21.9" cy="11.2" r=".9" fill="#1e1b4b"/><circle cx="26.1" cy="11.2" r=".9" fill="#1e1b4b"/>' +
-           (boss ? '<path d="M18.5 4.2 L24 1.2 L29.5 4.2 L28.4 6.4 L24 4 L19.6 6.4 Z" fill="url(#dGold)"/>' : '');
-    }
-    return s + '</svg>';
-  }
-  /* armored / leather figures */
-  var armorG, pantsG;
-  if (u.wpn === 'lance') { armorG = player ? 'url(#dBlue)' : 'url(#dSteelDk)'; pantsG = 'url(#dSteelDk)'; }
-  else if (u.wpn === 'bow') { armorG = 'url(#dGreen)'; pantsG = 'url(#dLeather)'; }
-  else if (u.wpn === 'axe') { armorG = 'url(#dLeather)'; pantsG = 'url(#dLeather)'; }
-  else { armorG = player ? 'url(#dSteel)' : 'url(#dSteelDk)'; pantsG = 'url(#dSteelDk)'; }
-  if (shade) { armorG = 'url(#dShade)'; pantsG = 'url(#dShade)'; }
-  s += legPair(pantsG, shade ? '#0a0812' : '#191411');
-  s += '<path d="M14.5 17.5 h19 l1.8 20 q-11.3 2.6 -22.6 0 Z" fill="' + armorG + '" stroke="' + trim + '" stroke-width="1.4"/>' +
-       '<path d="M16.2 19.5 L17 34" stroke="rgba(255,255,255,.34)" stroke-width="1.4"/>' +
-       '<path d="M26.5 18.5 L33 18.5 L33.8 36 L26.5 36 Z" fill="rgba(0,0,0,.2)"/>' +
-       '<rect x="14.6" y="35.4" width="18.8" height="2.8" fill="rgba(0,0,0,.34)"/><rect x="22.4" y="35.2" width="3.2" height="3.2" fill="url(#dGold)"/>';
-  if (u.wpn === 'sword') {
-    s += '<g class="armW"><polygon points="35.5,28 43,7.5 46,5.4 41.3,29" fill="url(#dBlade)" stroke="#8fa1b8" stroke-width=".8"/>' +
-         '<path d="M37.2 26 L44 9.5" stroke="rgba(255,255,255,.8)" stroke-width=".85"/>' +
-         '<rect x="32.2" y="26.6" width="8.4" height="2.9" rx="1" fill="url(#dGold)"/></g>';
-  } else if (u.wpn === 'lance') {
-    s += '<g class="armW"><line x1="33" y1="33.5" x2="46.5" y2="3" stroke="url(#dWood)" stroke-width="2.6"/>' +
-         '<polygon points="47.2,-.2 43.8,8.8 49.8,7.4" fill="url(#dBlade)" stroke="#8fa1b8" stroke-width=".7"/></g>' +
-         '<path d="M3.2 20.5 h10.8 l.7 9.2 q-.4 6.2 -5.7 9.2 q-5.3 -3 -5.7 -9.2 Z" fill="' + (player ? 'url(#dBlue)' : 'url(#dRedC)') + '" stroke="' + trim + '" stroke-width="1.4"/>' +
-         '<path d="M4.8 22.4 L13 22.4 L13.3 29.5 L5 29.5 Z" fill="rgba(255,255,255,.16)"/>' +
-         '<path d="M9 24 l-2.2 3.8 2.2 -1 2.2 1 Z" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1"/>' +
-         '<circle cx="9" cy="30.6" r="1.7" fill="url(#dGold)"/>';
-  } else if (u.wpn === 'axe') {
-    s += '<g class="armW"><line x1="34.5" y1="30.5" x2="43" y2="7" stroke="url(#dWood)" stroke-width="2.8"/>' +
-         '<path d="M37 3 Q52 5 48 17 Q43 11 37.2 11.4 Z" fill="url(#dSteel)"/>' +
-         '<path d="M39 5.8 Q48.4 7.2 46.8 14.2" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.05"/>' +
-         '<path d="M37.2 11.4 Q42.5 12 48 17 Q41.5 14.6 37 15 Z" fill="rgba(30,41,59,.35)"/></g>';
-  } else if (u.wpn === 'bow') {
-    s += '<g class="armW"><path d="M39.5 4.5 Q50.5 27 39.5 49.5" fill="none" stroke="url(#dWood)" stroke-width="2.6"/>' +
-         '<line x1="39.5" y1="4.5" x2="39.5" y2="49.5" stroke="#f5f0e6" stroke-width=".95"/>' +
-         '<line x1="30" y1="26.5" x2="39.8" y2="26.5" stroke="#e7e5e4" stroke-width="1.4"/>' +
-         '<polygon points="39.8,25 43.6,26.5 39.8,28" fill="url(#dSteel)"/></g>' +
-         '<path d="M13.8 20 l-3.2 -5.6 M12.2 13.8 l-.9 -3.2" stroke="#e7e5e4" stroke-width="1.2"/>';
-  }
-  /* heads */
-  if (shade) {
-    s += '<circle cx="24" cy="10.8" r="5.7" fill="#17141f"/>' +
-         '<path d="M16.9 12.6 A7.2 7.6 0 0 1 31.1 12.6 L31.1 15 L16.9 15 Z" fill="url(#dShade)"/>' +
-         '<g filter="url(#fGlow)"><circle cx="21.9" cy="11.2" r="1" fill="#c4b5fd"/><circle cx="26.1" cy="11.2" r="1" fill="#c4b5fd"/></g>';
-  } else if (u.wpn === 'bow') {
-    s += '<circle cx="24" cy="10.6" r="7.4" fill="' + armorG + '"/>' +
-         '<path d="M17.8 8.4 A7.4 7.4 0 0 1 26.8 3.8" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.3"/>' +
-         '<circle cx="24" cy="12.8" r="4.9" fill="url(#dSkin)"/>' +
-         '<path d="M19.6 11.4 A4.9 4.9 0 0 1 28.4 11.4 L28.4 13 A4.9 3.2 0 0 0 19.6 13 Z" fill="rgba(20,50,26,.32)"/>' +
-         '<circle cx="22.1" cy="13" r=".85" fill="#292524"/><circle cx="25.9" cy="13" r=".85" fill="#292524"/>';
-  } else if (u.wpn === 'axe') {
-    s += '<circle cx="24" cy="11" r="5.7" fill="url(#dSkin)"/>' +
-         '<path d="M18.8 13.2 Q19.6 17.8 24 18 Q28.4 17.8 29.2 13.2 Q26.6 15.8 24 15.7 Q21.4 15.8 18.8 13.2 Z" fill="url(#dHairDk)"/>' +
-         '<rect x="18" y="5.4" width="12" height="3.7" rx="1.6" fill="' + (boss ? 'url(#dGold)' : 'url(#dRed)') + '"/>' +
-         (boss ? '<path d="M17.5 7 L12 3.5 L15.5 10 Z M30.5 7 L36 3.5 L32.5 10 Z" fill="url(#dBlk)" stroke="url(#dGold)" stroke-width=".8"/>' : '<path d="M30 7.2 L33.8 5.2 L33.2 9.8 L30 9.4 Z" fill="url(#dRed)"/>') +
-         '<circle cx="21.9" cy="10.8" r=".9" fill="#292524"/><circle cx="26.1" cy="10.8" r=".9" fill="#292524"/>';
+
+/* ---- Mages: kind 'dark' | 'acolyte' | 'sable' (boss hierophant) ---- */
+function sprMage8(kind) {
+  var sable = kind === 'sable', aco = kind === 'acolyte';
+  var robe = sable ? 'url(#nIvory)' : (aco ? 'url(#nVioletLt)' : 'url(#nViolet)');
+  var trim = sable ? 'url(#nGold)' : (aco ? '#c4b5fd' : '#a78bfa');
+  var p = shadow8(27, 7, 4);
+  p += '<g class="legL"><path d="M-10 -5 L-3 -5 L-1.4 -.4 L-13 1 Z" fill="#160b26"/></g>';
+  p += '<g class="legR"><path d="M3 -5 L10 -5 L13 1 L1.4 -.4 Z" fill="#160b26"/></g>';
+  p += '<g class="robeG"><path d="M-14.5 -80 C-16 -62 -15 -47 -12.5 -33 L-16 1 Q0 5 16 1 L12.5 -33 C15 -47 16 -62 14.5 -80 C7 -86.5 -7 -86.5 -14.5 -80 Z" fill="' + robe + '"/>' +
+       '<path d="M4 -84 C5 -64 4.5 -46 3 -33 L6 1 L12 1.8 L9.5 -33 C11.5 -49 12 -66 11 -80 Z" fill="rgba(8,2,20,.3)"/>' +
+       '<path d="M-14.5 -80 C-7 -86.5 7 -86.5 14.5 -80 L13.4 -73.5 C6 -78.5 -6 -78.5 -13.4 -73.5 Z" fill="' + trim + '" opacity=".9"/>' +
+       '<path d="M-13 -28 Q0 -22.5 13 -28 M-14.5 -2 Q0 2.5 14.5 -2" fill="none" stroke="' + trim + '" stroke-width="1.5" opacity=".85"/>' +
+       '<path d="M-6 -78 L-4.5 -50 M6 -78 L4.5 -50" stroke="rgba(0,0,0,.25)" stroke-width="1"/>' +
+       '<path d="M-10.5 -75 L-9.8 -56" stroke="rgba(255,255,255,.3)" stroke-width="1.3"/></g>';
+  /* tome in the left arm */
+  p += '<path d="M-13 -74 L-19.5 -58 L-14.5 -54.5 L-9.5 -66 Z" fill="' + robe + '"/>' +
+       '<g transform="rotate(-10 -23 -47)"><rect x="-31.5" y="-56" width="16" height="12.5" rx="1.3" fill="#20060a" stroke="' + trim + '" stroke-width="1.1"/>' +
+       '<path d="M-29.5 -52 h4.5 M-29.5 -49.4 h4.5 M-21 -52 h4.5 M-21 -49.4 h4.5" stroke="rgba(216,180,254,.55)" stroke-width=".8"/></g>';
+  p += '<g class="armW"><g filter="url(#nGlow)"><circle cx="30" cy="-56" r="6.4" fill="url(#nMagic)"><animate attributeName="r" values="6.4;7.4;6.4" dur="1.6s" repeatCount="indefinite"/></circle></g>' +
+       '<path d="M12.5 -70 L21 -59 L26 -54 L19.5 -68 Z" fill="' + robe + '"/><circle cx="27" cy="-52.5" r="3.2" fill="url(#nSkin)"/></g>';
+  if (sable) {
+    /* pale face, gold mitre-circlet */
+    p += '<ellipse cx="0" cy="-93" rx="9.2" ry="10.3" fill="url(#nSkin)"/>' +
+         '<path d="M-8 -97.5 Q-6 -88 -6.5 -82 L-3.5 -82 Q-4 -90 -3.4 -96 Z" fill="#e8e2d2"/>' +
+         '<path d="M8 -97.5 Q6 -88 6.5 -82 L3.5 -82 Q4 -90 3.4 -96 Z" fill="#e8e2d2"/>' +
+         '<path d="M-9.5 -98 L0 -112 L9.5 -98 L7.5 -95.5 L0 -104.5 L-7.5 -95.5 Z" fill="url(#nGold)"/>' +
+         '<polygon points="0,-104 2.2,-100.4 0,-96.8 -2.2,-100.4" fill="url(#nMagic)"/>' +
+         eyes8(-92.4, 3.4, '#3b0764') + brows8(-95.6, 3.5, '#7c5a10') +
+         '<path d="M-1.8 -87 Q0 -86.2 1.8 -87" fill="none" stroke="#9a5a30" stroke-width="1"/>';
   } else {
-    var crestG = boss ? 'url(#dGold)' : (player ? 'url(#dBlue)' : 'url(#dRedC)');
-    var helmG = player || u.wpn === 'sword' ? 'url(#dSteel)' : 'url(#dSteelDk)';
-    s += '<circle cx="24" cy="11.2" r="5.6" fill="url(#dSkin)"/>' +
-         '<path d="M19.6 12.8 A5.6 3.8 0 0 0 28.4 12.8 L28.4 14.2 L19.6 14.2 Z" fill="rgba(90,60,20,.28)"/>' +
-         '<path d="M17 11.8 A7.1 7.1 0 0 1 31 11.8 L31 14.6 L17 14.6 Z" fill="' + helmG + '" stroke="#5b6a82" stroke-width=".85"/>' +
-         '<path d="M18.6 9 A7.1 7.1 0 0 1 25 5" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="1.3"/>' +
-         '<path d="M23 2.6 q4.5 -1.6 6.5 1.6 q-3.4 1.2 -6.5 .4 Z" fill="' + crestG + '"/>' +
-         '<rect x="23.1" y="9.8" width="1.8" height="4.4" fill="url(#dSteelDk)"/>' +
-         '<circle cx="21.9" cy="11.6" r=".88" fill="#292524"/><circle cx="26.1" cy="11.6" r=".88" fill="#292524"/>';
+    /* deep hood, face in shadow */
+    p += '<path d="M-12.5 -92 A13.5 14.5 0 0 1 12.5 -92 L10.8 -79 L-10.8 -79 Z" fill="' + robe + '" stroke="' + trim + '" stroke-width="1"/>' +
+         '<path d="M-9.5 -100.5 A13.5 14.5 0 0 1 4 -104.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-linecap="round"/>' +
+         '<ellipse cx="0" cy="-90.5" rx="8" ry="9" fill="url(#nSkin)"/>' +
+         '<path d="M-8 -95.5 A8.6 9.4 0 0 1 8 -95.5 L8 -93.4 A8.6 4.2 0 0 0 -8 -93.4 Z" fill="rgba(16,4,36,.45)"/>' +
+         eyes8(-90, 3.1, '#2e1065') + brows8(-93.2, 3.2, '#1c0f36');
   }
-  return s + '</svg>';
+  return svgOpen8() + p + '</svg>';
+}
+
+/* ---- Sister Mira is wpn 'staff'; Ash/Mages are 'tome' ---- */
+
+/* ---- Mercenary swordsman; gold=true -> boss trim ---- */
+function sprMerc8(gold) {
+  var trim = gold ? 'url(#nGold)' : '#7c8a9e';
+  var p = shadow8(28, 7.5, 4);
+  if (gold) p += '<g class="capeG"><path d="M13 -98 C24 -80 27 -42 23 -5 L12 -2 C16 -40 15 -74 9 -95 Z" fill="url(#nCape)"/><path d="M21 -32 C22 -20 22 -11 21 -5 L16 -6 C17 -17 17 -25 16 -34 Z" fill="url(#nCapeIn)" opacity=".9"/></g>';
+  p += '<g class="legL"><path d="M-12.5 -41 L-4 -41 L-3.2 -13 L-4 -3.5 L-12 -3.5 Z" fill="url(#nSteelGrey)"/>' +
+       '<path d="M-14 -3.5 L-2 -3.5 L0 1.4 L-16.5 1.4 Z" fill="#2e2a24"/></g>';
+  p += '<g class="legR"><path d="M4 -41 L12.5 -41 L12 -3.5 L4 -3.5 L3.2 -13 Z" fill="url(#nSteelGrey)"/>' +
+       '<path d="M4 -41 L12.5 -41 L12 -3.5 L8 -3.5 L7.6 -41 Z" fill="#000" opacity=".25"/>' +
+       '<path d="M2 -3.5 L14 -3.5 L16.5 1.4 L0 1.4 Z" fill="#2e2a24"/></g>';
+  p += '<path d="M-15.5 -80 C-17.5 -64 -17 -52 -14.5 -44.5 L14.5 -44.5 C17 -52 17.5 -64 15.5 -80 C7 -86 -7 -86 -15.5 -80 Z" fill="url(#nSteelGrey)" stroke="' + trim + '" stroke-width="' + (gold ? 1.3 : .8) + '"/>' +
+       '<path d="M-11.5 -75.5 L-10.7 -51" stroke="rgba(255,255,255,.5)" stroke-width="1.6"/>' +
+       '<path d="M-13 -60 L13.5 -67" stroke="#5b3a6e" stroke-width="3.6"/>' +
+       '<rect x="-14.5" y="-46.5" width="29" height="3.1" fill="#4a3520"/><rect x="-2.3" y="-46.9" width="4.6" height="3.9" fill="url(#nGold)"/>';
+  p += '<path d="M-14 -82 q-8.4 1 -10.2 8.4 l1.2 5.6 8.4 -1 2.2 -8 Z" fill="url(#nSteelGrey)" stroke="' + trim + '" stroke-width=".9"/>' +
+       '<path d="M14 -82 q8.4 1 10.2 8.4 l-1.2 5.6 -8.4 -1 -2.2 -8 Z" fill="url(#nSteelGrey)" stroke="' + trim + '" stroke-width=".9"/>';
+  p += '<path d="M-19.5 -66 L-24.5 -52 L-19.5 -49 L-14.5 -60 Z" fill="url(#nSteelGrey)"/><circle cx="-22" cy="-47.5" r="3.5" fill="url(#nSteelGrey)"/>';
+  p += '<g class="armW"><path d="M19.5 -66 L25.5 -53 L29.5 -48.5 L23 -63.5 Z" fill="url(#nSteelGrey)"/>' +
+       '<g transform="rotate(24 30 -46)"><polygon points="27.6,-48 33,-48 32.4,-14 30.8,-8 29.2,-14" fill="url(#nBlade)"/>' +
+       '<path d="M30.4 -46 L30.6 -16" stroke="rgba(255,255,255,.75)" stroke-width="1"/>' +
+       '<rect x="25" y="-51.5" width="11" height="3.4" rx="1.1" fill="' + (gold ? 'url(#nGold)' : '#6b543a') + '"/><circle cx="30.5" cy="-54" r="1.9" fill="' + (gold ? 'url(#nGold)' : '#6b543a') + '"/></g>' +
+       '<circle cx="29" cy="-45.5" r="3.7" fill="url(#nSteelGrey)"/></g>';
+  p += '<ellipse cx="0" cy="-87" rx="9.4" ry="10.3" fill="url(#nSkin)"/>' +
+       '<path d="M-10.3 -90.5 A11 11.5 0 0 1 10.3 -90.5 L10.3 -84.5 L-10.3 -84.5 Z" fill="url(#nSteelGrey)" stroke="' + trim + '" stroke-width="' + (gold ? 1.2 : .8) + '"/>' +
+       '<path d="M-8 -99 A11 11.5 0 0 1 3 -101" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round"/>' +
+       '<rect x="-1.3" y="-90.5" width="2.6" height="7" fill="url(#nSteelGrey)"/>' +
+       '<path d="M-8.8 -89.8 h17.6 v3.2 q-8.8 1.9 -17.6 0 Z" fill="rgba(20,16,30,.4)"/>' +
+       eyes8(-88, 3.6) + brows8(-91.4, 3.7, '#33241a');
+  p += '<g class="plumeG"><path d="M1 -103 q6 -5 11 -3 q-4.5 2.5 -6 5.5 Z" fill="' + (gold ? 'url(#nGold)' : 'url(#nPlume)') + '"/></g>';
+  return svgOpen8() + p + '</svg>';
+}
+
+/* ---- Brigand axeman; gold=true -> General Vane (horned helm, gold trim) ---- */
+function sprBrigand8(gold) {
+  var p = shadow8(29, 7.5, 4);
+  if (gold) p += '<g class="capeG"><path d="M-13 -96 C-25 -76 -28 -40 -24 -5 L-12 -3 C-16 -38 -15 -72 -9 -93 Z" fill="url(#nCape)"/></g>';
+  p += '<g class="legL"><path d="M-12.5 -40 L-4 -40 L-3.2 -12 L-4 -3 L-12 -3 Z" fill="url(#nPants)"/>' +
+       '<rect x="-12.2" y="-13" width="8.2" height="3.2" fill="#2e1c0c"/>' +
+       '<path d="M-14 -3 L-2 -3 L0 1.5 L-16.5 1.5 Z" fill="#33241a"/></g>';
+  p += '<g class="legR"><path d="M4 -40 L12.5 -40 L12 -3 L4 -3 L3.2 -12 Z" fill="url(#nPants)"/>' +
+       '<path d="M4 -40 L12.5 -40 L12 -3 L8 -3 L7.4 -40 Z" fill="#000" opacity=".22"/>' +
+       '<rect x="4" y="-13" width="8.2" height="3.2" fill="#2e1c0c"/>' +
+       '<path d="M2 -3 L14 -3 L16.5 1.5 L0 1.5 Z" fill="#33241a"/></g>';
+  /* leather cuirass over a bare chest, fur trim */
+  p += '<path d="M-15 -79 C-17 -63 -16.5 -52 -14 -45 L14 -45 C16.5 -52 17 -63 15 -79 C7 -85 -7 -85 -15 -79 Z" fill="url(#nLeather)"/>' +
+       '<path d="M-5 -82 L0 -68 L5 -82 L3 -45 L-3 -45 Z" fill="url(#nSkin)" opacity=".9"/>' +
+       '<path d="M-11 -74 L-10.4 -54" stroke="rgba(255,255,255,.3)" stroke-width="1.4"/>' +
+       '<path d="M-15 -79 q15 6 30 0 l-.8 4.5 q-14.2 5 -28.4 0 Z" fill="#e8ddc8" opacity=".85"/>' +
+       '<rect x="-14" y="-47" width="28" height="3.4" fill="#3c2712"/><rect x="-2.4" y="-47.4" width="4.8" height="4.2" fill="url(#nGold)"/>';
+  if (gold) p += '<path d="M-15 -79 C-7 -85 7 -85 15 -79 L14 -72 C7 -77 -7 -77 -14 -72 Z" fill="url(#nGold)" opacity=".9"/>';
+  /* bare arms, muscle shading */
+  p += '<path d="M-14.5 -76 L-21 -56 L-16 -52 L-10.5 -66 Z" fill="url(#nSkin)"/>' +
+       '<path d="M-19 -62 q2.5 1 4.5 -.4" stroke="rgba(150,90,40,.55)" stroke-width="1.1" fill="none"/>' +
+       '<circle cx="-18" cy="-50" r="3.6" fill="url(#nSkin)"/>';
+  p += '<g class="armW"><path d="M14.5 -76 L22 -60 L27 -54 L19 -72 Z" fill="url(#nSkin)"/>' +
+       '<path d="M20 -66 q2.5 1 4.5 -.4" stroke="rgba(150,90,40,.55)" stroke-width="1.1" fill="none"/>' +
+       '<g transform="rotate(18 28 -52)"><line x1="28" y1="-30" x2="28" y2="-78" stroke="#6f4c22" stroke-width="3.6" stroke-linecap="round"/>' +
+       '<path d="M28 -84 Q44 -80 45 -64 Q36 -70 28 -68 Z" fill="url(#nSteelGrey)" stroke="#5d6878" stroke-width=".8"/>' +
+       '<path d="M30 -79 Q40 -76.5 41.5 -68" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.1"/></g>' +
+       '<circle cx="26.5" cy="-51" r="3.8" fill="url(#nSkin)"/></g>';
+  /* head: beard + headband (or horned gold helm for Vane) */
+  p += '<ellipse cx="0" cy="-93" rx="9.8" ry="10.6" fill="url(#nSkin)"/>' +
+       '<path d="M-8.6 -89 Q-7.6 -81.5 0 -81.2 Q7.6 -81.5 8.6 -89 Q5.4 -85.8 0 -86 Q-5.4 -85.8 -8.6 -89 Z" fill="url(#nHairDk)"/>';
+  if (gold) {
+    p += '<path d="M-10.5 -96 A11.5 12 0 0 1 10.5 -96 L10.5 -90 L-10.5 -90 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width="1.1"/>' +
+         '<path d="M-10.5 -99 L-17 -106 L-15.5 -95 Z M10.5 -99 L17 -106 L15.5 -95 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".9"/>' +
+         '<rect x="-10.5" y="-93" width="21" height="2.2" fill="url(#nGold)"/>';
+  } else {
+    p += '<path d="M-10.2 -97 A11 11.5 0 0 1 10.2 -97 L10.2 -93.5 L-10.2 -93.5 Z" fill="url(#nHairDk)"/>' +
+         '<rect x="-10.4" y="-94.5" width="20.8" height="3.6" rx="1.6" fill="#a8231f"/>' +
+         '<path d="M10.2 -93 L14.5 -90.5 L10.6 -88.6 Z" fill="#a8231f"/>';
+  }
+  p += eyes8(-92.6, 3.7) + brows8(-96, 3.8, '#1c130c');
+  return svgOpen8() + p + '</svg>';
+}
+
+/* ---- Enemy hunter: Wren's language in imperial grey-green ---- */
+function sprHunter8() {
+  var p = shadow8(26, 7, 4);
+  p += '<path d="M-11 -96 C-19 -74 -21 -40 -16 -8 L-7 -5 C-10 -40 -9 -70 -5 -92 Z" fill="url(#nHoodGrey)"/>';
+  p += '<g class="legL"><path d="M-10.5 -38 L-2.8 -38 L-2.2 -12 L-2.8 -3 L-10.5 -3 Z" fill="url(#nPants)"/>' +
+       '<rect x="-10.6" y="-13.5" width="8" height="3.4" fill="#241708"/>' +
+       '<path d="M-11.5 -3 L-1 -3 L.6 1.4 L-13.5 1.4 Z" fill="#2e1c0c"/></g>';
+  p += '<g class="legR"><path d="M2.8 -38 L10.5 -38 L10.5 -3 L2.8 -3 L2.2 -12 Z" fill="url(#nPants)"/>' +
+       '<path d="M2.8 -38 L10.5 -38 L10.5 -3 L6.4 -3 L6 -38 Z" fill="#000" opacity=".22"/>' +
+       '<rect x="2.6" y="-13.5" width="8" height="3.4" fill="#241708"/>' +
+       '<path d="M1 -3 L11.5 -3 L13.5 1.4 L-.6 1.4 Z" fill="#2e1c0c"/></g>';
+  p += '<path d="M-2.8 -38 h5.6 l.7 15 h-7 Z" fill="rgba(18,9,0,.4)"/>';
+  p += '<path d="M-13.5 -78 C-14.5 -66 -13.8 -58 -11.5 -52 L-13.5 -40 L-8 -46.5 L-3.5 -39.5 L0 -46 L3.5 -39.5 L8 -46.5 L13.5 -40 L11.5 -52 C13.8 -58 14.5 -66 13.5 -78 C6 -83.5 -6 -83.5 -13.5 -78 Z" fill="url(#nLeather)"/>' +
+       '<path d="M-13 -58 L13.5 -64" stroke="#8e1f1f" stroke-width="4"/>' +
+       '<rect x="-12.5" y="-51.5" width="25" height="3" fill="#3c2712"/><rect x="-2.2" y="-51.9" width="4.4" height="3.8" fill="url(#nBlade)"/>';
+  p += '<path d="M-13.5 -86 Q0 -92.5 13.5 -86 L15.5 -71 Q0 -78.5 -15.5 -71 Z" fill="url(#nHoodGrey)"/>';
+  p += '<path d="M-12.5 -72 L-16.5 -52 L-11.5 -49.5 L-8 -66 Z" fill="url(#nLeather)"/><circle cx="-14.5" cy="-47.5" r="3.2" fill="url(#nSkin)"/>';
+  p += '<path d="M12 -84 l7 -3 2.6 11 -7.4 2.4 Z" fill="#54380f" stroke="#2e1c0c" stroke-width="1"/>' +
+       '<path d="M14 -86 l-1.6 -6.4 M18 -87.4 l.4 -6.8 M21.6 -86.6 l2.8 -5.6" stroke="#d6d3cd" stroke-width="1.5"/>' +
+       '<path d="M11 -93 l2.6 2 -3 .8 Z M16.6 -94.6 l2.4 2.2 -3.2 .4 Z M22.8 -93 l1.8 2.6 -3.2 -.2 Z" fill="#8e1f1f"/>';
+  p += '<g class="armW"><path d="M27 -112 Q40 -62 27 -16" fill="none" stroke="#54380f" stroke-width="3"/>' +
+       '<line x1="27" y1="-112" x2="27" y2="-16" stroke="#e8e2d4" stroke-width="1"/>' +
+       '<line x1="8" y1="-63" x2="27.4" y2="-63" stroke="#cfc9bc" stroke-width="1.5"/>' +
+       '<polygon points="27.4,-65 32,-63 27.4,-61" fill="url(#nBlade)"/>' +
+       '<path d="M12.5 -70 L20 -64 L25.5 -62 L19 -74 Z" fill="url(#nLeather)"/><circle cx="24" cy="-61" r="3.3" fill="url(#nLeather)"/></g>';
+  p += '<path d="M-12.5 -92 A13 14 0 0 1 12.5 -92 L10.5 -80 L-10.5 -80 Z" fill="url(#nHoodGrey)"/>' +
+       '<ellipse cx="0" cy="-91" rx="8.2" ry="9.4" fill="url(#nSkin)"/>' +
+       '<path d="M-8 -96 A8.6 9.6 0 0 1 8 -96 L8 -94.2 A8.6 4 0 0 0 -8 -94.2 Z" fill="rgba(24,30,20,.35)"/>' +
+       eyes8(-90.6, 3.2) + brows8(-93.8, 3.3, '#241708');
+  return svgOpen8() + p + '</svg>';
+}
+
+/* ---- Korvath rider: horse + lancer (rider captain = sword + gold) ---- */
+function sprRider8(captain) {
+  var p = shadow8(40, 8, 4);
+  /* far legs (darker) */
+  p += '<g class="legR"><path d="M26 -52 L31 -52 L30 -12 L33 0 L24 .5 L25.5 -12 Z" fill="url(#nHorseDk)"/><path d="M-30 -50 L-25 -50 L-24 -12 L-21 .5 L-30 0 L-29 -12 Z" fill="url(#nHorseDk)"/></g>';
+  /* tail */
+  p += '<g class="capeG"><path d="M-40 -72 C-48 -58 -49 -36 -44 -18 C-40 -32 -39 -52 -36 -66 Z" fill="url(#nHorseDk)"/></g>';
+  /* body */
+  p += '<path d="M-38 -74 C-40 -58 -34 -48 -20 -45.5 L22 -45.5 C34 -46 40 -54 39 -66 C38 -76 30 -80 18 -81 L-22 -81 C-32 -81 -37 -79 -38 -74 Z" fill="url(#nHorse)"/>' +
+       '<path d="M-38 -74 C-30 -70 -10 -68 10 -69 L34 -72 C38 -68 39 -60 36 -54 L-30 -52 C-36 -58 -39 -66 -38 -74 Z" fill="rgba(0,0,0,.18)"/>' +
+       '<ellipse cx="-14" cy="-74" rx="13" ry="4.5" fill="rgba(255,235,200,.22)"/>';
+  /* neck + head */
+  p += '<path d="M30 -80 C38 -88 44 -96 47 -106 L56 -100 C53 -88 47 -76 39 -68 Z" fill="url(#nHorse)"/>' +
+       '<path d="M47 -106 L56 -100 L54 -90 L63 -84 L61 -76 L46 -80 C43 -88 43 -97 47 -106 Z" fill="url(#nHorse)"/>' +
+       '<path d="M48 -105 L45 -114 L51 -108 Z M55 -101 L55 -110 L59 -103 Z" fill="url(#nHorseDk)"/>' +
+       '<path d="M44 -100 C47 -108 51 -113 56 -116 C52 -108 50 -100 50 -92 Z" fill="url(#nHorseDk)"/>' +
+       '<circle cx="53" cy="-94" r="1.7" fill="#140a02"/>' +
+       '<ellipse cx="59" cy="-79" rx="2" ry="1.4" fill="#241304"/>' +
+       '<path d="M40 -84 L58 -80" stroke="url(#nLeather)" stroke-width="2.4"/>';
+  /* near legs */
+  p += '<g class="legL"><path d="M18 -50 L23.5 -50 L23 -12 L26 .5 L17 0 L18 -12 Z" fill="url(#nHorse)"/><path d="M-24 -49 L-18.5 -49 L-18 -12 L-15 .5 L-24 0 L-23.5 -12 Z" fill="url(#nHorse)"/>' +
+       '<path d="M17 0 L26 .5 L26.5 2.6 L16.5 2.4 Z M-24 0 L-15 .5 L-14.5 2.6 L-24.5 2.4 Z" fill="#1d1206"/></g>';
+  /* saddle + cloth */
+  p += '<path d="M-12 -84 L14 -84 L16 -72 L-14 -72 Z" fill="url(#nShieldPurp)"/>' +
+       '<path d="M-12 -84 L14 -84 L16 -72 L-14 -72 Z" fill="none" stroke="url(#nGold)" stroke-width="1.2"/>' +
+       '<path d="M-14 -72 L16 -72 L13 -58 L-11 -58 Z" fill="url(#nShieldPurp)" opacity=".92"/>' +
+       '<polygon points="1,-68 -2.5,-62 1,-56 4.5,-62" fill="url(#nGold)"/>';
+  /* rider: legs over the barrel (static), torso, helm, weapon */
+  p += '<path d="M-8 -84 L-4 -84 L-6 -58 L-12 -57 Z" fill="url(#nSteelGrey)"/><path d="M8 -84 L12 -84 L12 -57 L6 -58 Z" fill="url(#nSteelGrey)"/>';
+  p += '<path d="M-11 -108 C-12.5 -96 -12 -88 -10 -82 L12 -82 C14 -88 14.5 -96 13 -108 C6 -113 -6 -113 -11 -108 Z" fill="url(#nSteelGrey)"/>' +
+       '<path d="M-8.5 -104 L-8 -88" stroke="rgba(255,255,255,.45)" stroke-width="1.4"/>' +
+       '<path d="M-10 -96 L12.5 -102" stroke="#8e1f1f" stroke-width="3.4"/>' +
+       '<rect x="-10.5" y="-84" width="23" height="2.8" fill="#4a3520"/><rect x="-1.8" y="-84.4" width="4" height="3.6" fill="url(#nBlade)"/>';
+  p += '<path d="M-10.5 -106 q-6.5 1 -7.8 6.8 l.9 4.4 6.8 -.8 1.8 -6.2 Z" fill="url(#nSteelGrey)"/>' +
+       '<path d="M-16 -96 L-20 -86 L-15.5 -83.5 L-11.5 -92 Z" fill="url(#nSteelGrey)"/>';
+  if (captain) {
+    p += '<g class="armW"><path d="M12 -100 L19 -88 L23 -84 L17 -98 Z" fill="url(#nSteelGrey)"/>' +
+         '<g transform="rotate(28 24 -82)"><polygon points="21.8,-84 26.6,-84 26,-52 24.4,-46.5 22.6,-52" fill="url(#nBlade)"/>' +
+         '<rect x="19.5" y="-87.5" width="9.5" height="3" rx="1" fill="url(#nGold)"/><circle cx="24.2" cy="-89.6" r="1.7" fill="url(#nGold)"/></g>' +
+         '<circle cx="23" cy="-82" r="3.4" fill="url(#nSteelGrey)" stroke="url(#nGold)" stroke-width=".7"/></g>';
+  } else {
+    p += '<g class="armW"><line x1="20" y1="-44" x2="27" y2="-128" stroke="#5d3f22" stroke-width="3.2" stroke-linecap="round"/>' +
+         '<polygon points="28.4,-142 24.6,-124 31.8,-125.4" fill="url(#nBlade)" stroke="#7c8a9e" stroke-width=".7"/>' +
+         '<path d="M13 -100 L20 -88 L24 -84 L18 -98 Z" fill="url(#nSteelGrey)"/><circle cx="23" cy="-83" r="3.4" fill="url(#nSteelGrey)"/></g>';
+  }
+  p += '<ellipse cx="1" cy="-116" rx="8.6" ry="9.4" fill="url(#nSkin)"/>' +
+       '<path d="M-8.5 -119 A9.5 10 0 0 1 10.5 -119 L10.5 -113.5 L-8.5 -113.5 Z" fill="url(#nSteelGrey)" stroke="' + (captain ? 'url(#nGold)' : '#5d6878') + '" stroke-width=".9"/>' +
+       '<path d="M-6.8 -124.5 A9.5 10 0 0 1 2.5 -126.4" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.3" stroke-linecap="round"/>' +
+       '<rect x="-.2" y="-119" width="2.4" height="6.4" fill="url(#nSteelGrey)"/>' +
+       '<path d="M-7.8 -118 h17.6 v3 q-8.8 1.8 -17.6 0 Z" fill="rgba(20,16,30,.45)"/>' +
+       eyes8(-116.4, 3.3);
+  if (captain) p += '<g class="plumeG"><path d="M3 -126 q6 -5 11 -3 q-4.5 2.5 -6 5.5 Z" fill="url(#nGold)"/></g>';
+  return svgOpen8() + p + '</svg>';
+}
+
+/* ---- Shades: spectral silhouettes, wispy hems, glowing eyes ---- */
+function sprShade8(wpn) {
+  var p = '<ellipse cx="2" cy="4" rx="46" ry="13" fill="url(#nAura)"/>' + shadow8(26, 6.5, 4);
+  if (wpn === 'tome') {
+    p += '<g class="legL"><path d="M-9 -4 L-3 -4 L-2 0 L-11 1 Z" fill="#0a0812"/></g><g class="legR"><path d="M3 -4 L9 -4 L11 1 L2 0 Z" fill="#0a0812"/></g>';
+    p += '<g class="robeG"><path d="M-14.5 -80 C-16 -62 -15 -46 -12.5 -32 L-15 -2 L-8 -7 L-3 -1 L2 -6 L7 -1 L11 -6 L16 -2 L12.5 -32 C15 -46 16 -62 14.5 -80 C7 -86.5 -7 -86.5 -14.5 -80 Z" fill="url(#nShadeG)" opacity=".94"/>' +
+         '<path d="M4 -84 C5 -64 4.5 -46 3 -32 L6 -4 L11 -6 L9.5 -32 C11.5 -49 12 -66 11 -80 Z" fill="rgba(167,139,250,.14)"/>' +
+         '<path d="M-13 -28 Q0 -22.5 13 -28" fill="none" stroke="rgba(167,139,250,.5)" stroke-width="1.4"/></g>';
+    p += '<g class="armW"><g filter="url(#nGlow)"><circle cx="29" cy="-56" r="6" fill="url(#nMagic)"><animate attributeName="r" values="6;7;6" dur="1.5s" repeatCount="indefinite"/></circle></g>' +
+         '<path d="M12.5 -70 L21 -59 L25 -54 L19 -68 Z" fill="url(#nShadeG)"/></g>';
+    p += '<path d="M-12.5 -92 A13.5 14.5 0 0 1 12.5 -92 L10.8 -79 L-10.8 -79 Z" fill="url(#nShadeG)"/>' +
+         '<ellipse cx="0" cy="-90" rx="7.8" ry="8.8" fill="#12101c"/>' +
+         '<g filter="url(#nGlow)"><ellipse cx="-3.1" cy="-90.5" rx="1.15" ry="1.5" fill="#c4b5fd"/><ellipse cx="3.1" cy="-90.5" rx="1.15" ry="1.5" fill="#c4b5fd"/></g>';
+  } else {
+    p += '<g class="capeG"><path d="M-12 -98 C-24 -78 -27 -40 -22 -4 L-11 -2 C-15 -38 -14 -72 -8 -94 Z" fill="url(#nShadeG)" opacity=".85"/></g>';
+    p += '<g class="legL"><path d="M-12 -40 L-4 -40 L-3 -8 L-6 -1 L-11 -5 L-13 -12 Z" fill="url(#nShadeG)" opacity=".94"/></g>';
+    p += '<g class="legR"><path d="M4 -40 L12 -40 L13 -12 L11 -5 L6 -1 L3 -8 Z" fill="url(#nShadeG)" opacity=".94"/></g>';
+    p += '<path d="M-15 -79 C-17 -63 -16.5 -52 -14 -44.5 L14 -44.5 C16.5 -52 17 -63 15 -79 C7 -85 -7 -85 -15 -79 Z" fill="url(#nShadeG)" opacity=".96"/>' +
+         '<path d="M-11 -74 L-10.3 -52" stroke="rgba(196,181,253,.4)" stroke-width="1.4"/>' +
+         '<rect x="-14" y="-46.5" width="28" height="3" fill="rgba(10,6,20,.6)"/>';
+    p += '<g class="armW"><path d="M14.5 -66 L21 -53 L25 -48.5 L19 -63.5 Z" fill="url(#nShadeG)"/>' +
+         '<g transform="rotate(22 26 -46)" filter="url(#nGlow)"><polygon points="23.8,-48 28.6,-48 27.9,-14 26.4,-8.5 24.9,-14" fill="#c4b5fd" opacity=".9"/>' +
+         '<rect x="21.5" y="-51.5" width="9.5" height="3.2" rx="1" fill="#7c6bb0"/></g></g>';
+    p += '<path d="M-10.3 -90.5 A11 11.5 0 0 1 10.3 -90.5 L10.3 -84 L-10.3 -84 Z" fill="url(#nShadeG)"/>' +
+         '<path d="M-8.8 -89.5 h17.6 v4 q-8.8 2 -17.6 0 Z" fill="#0d0a16"/>' +
+         '<g filter="url(#nGlow)"><ellipse cx="-3.5" cy="-87.8" rx="1.15" ry="1.5" fill="#c4b5fd"/><ellipse cx="3.5" cy="-87.8" rx="1.15" ry="1.5" fill="#c4b5fd"/></g>';
+  }
+  return svgOpen8() + p + '</svg>';
+}
+
+/* ---- Malachar, the Hollow King: tall, horned, tattered ---- */
+function sprMalachar8() {
+  var p = '<ellipse cx="2" cy="4" rx="52" ry="15" fill="url(#nAura)"/>' + shadow8(34, 8.5, 5);
+  p += '<g class="legL"><path d="M-12 -6 L-4 -6 L-2.5 -.5 L-14 .8 Z" fill="#07050d"/></g>';
+  p += '<g class="legR"><path d="M4 -6 L12 -6 L14 .8 L2.5 -.5 Z" fill="#07050d"/></g>';
+  p += '<g class="robeG"><path d="M-19 -108 C-22 -84 -20 -58 -16 -36 L-19 -2 L-11 -8 L-5 -1 L1 -7 L7 -1 L13 -8 L19 -2 L16 -36 C20 -58 22 -84 19 -108 C9 -117 -9 -117 -19 -108 Z" fill="url(#nShadeG)"/>' +
+       '<path d="M6 -114 C7.5 -88 7 -60 5 -38 L8 -4 L14 -7 L12 -36 C14.5 -60 15.5 -86 14.5 -106 Z" fill="rgba(0,0,0,.4)"/>' +
+       '<path d="M-19 -108 C-9 -117 9 -117 19 -108 L17.5 -99 C8 -106 -8 -106 -17.5 -99 Z" fill="url(#nGold)" opacity=".8"/>' +
+       '<path d="M-14 -34 Q0 -27 14 -34 M-16 -14 Q0 -8 16 -14" fill="none" stroke="rgba(167,139,250,.4)" stroke-width="1.5"/>' +
+       '<g filter="url(#nGlow)"><polygon points="0,-84 5.5,-74 0,-62 -5.5,-74" fill="url(#nMagic)"><animate attributeName="opacity" values="1;.55;1" dur="1.9s" repeatCount="indefinite"/></polygon></g>' +
+       '<path d="M-13 -100 L-12 -60" stroke="rgba(216,180,254,.35)" stroke-width="1.6"/></g>';
+  /* claw arm with the dark grasp */
+  p += '<g class="armW"><path d="M17 -100 L27 -80 L33 -70 L24 -96 Z" fill="url(#nShadeG)"/>' +
+       '<g filter="url(#nGlow)"><circle cx="36" cy="-66" r="7.5" fill="url(#nMagic)"><animate attributeName="r" values="7.5;8.8;7.5" dur="1.7s" repeatCount="indefinite"/></circle></g>' +
+       '<path d="M30 -72 l-3.5 -5 M34 -74 l-.5 -6 M38 -73 l2.5 -5.5" stroke="#171225" stroke-width="2.2" stroke-linecap="round"/></g>';
+  p += '<path d="M-17 -100 L-25 -82 L-20 -78 L-13 -92 Z" fill="url(#nShadeG)"/>';
+  /* horned crown over a shadowed face */
+  p += '<ellipse cx="0" cy="-122" rx="11" ry="12" fill="#100d1a"/>' +
+       '<path d="M-11.5 -126 A12.5 13 0 0 1 11.5 -126 L11 -116 L-11 -116 Z" fill="url(#nShadeG)"/>' +
+       '<path d="M-11 -130 C-16 -140 -15 -150 -9 -157 C-8 -148 -6 -141 -3 -136 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".9"/>' +
+       '<path d="M11 -130 C16 -140 15 -150 9 -157 C8 -148 6 -141 3 -136 Z" fill="url(#nBlkSteel)" stroke="url(#nGold)" stroke-width=".9"/>' +
+       '<path d="M-11 -128 Q0 -133 11 -128" fill="none" stroke="url(#nGold)" stroke-width="1.8"/>' +
+       '<polygon points="0,-133 2.4,-129 0,-125 -2.4,-129" fill="url(#nMagic)"/>' +
+       '<g filter="url(#nGlow)"><ellipse cx="-4" cy="-121" rx="1.4" ry="1.9" fill="#d8b4fe"/><ellipse cx="4" cy="-121" rx="1.4" ry="1.9" fill="#d8b4fe"/></g>' +
+       '<path d="M-3.5 -112.5 Q0 -111 3.5 -112.5" fill="none" stroke="rgba(167,139,250,.6)" stroke-width="1.1"/>';
+  return svgOpen8() + p + '</svg>';
+}
+
+/* ---- dispatcher (same routing as v7) ---- */
+function spriteSVG(u) {
+  if (u.bk) return sprBK8();
+  if (u.id === 'bors') return sprBors8();
+  if (u.id === 'wren') return sprWren8();
+  if (u.id === 'mira' || u.wpn === 'staff') return sprMira8();
+  if (u.id === 'ash') return sprAsh8();
+  if (u.id === 'malachar') return sprMalachar8();
+  if (u.id === 'sable') return sprMage8('sable');
+  var nm = u.name || '';
+  if (nm.indexOf('Shade') === 0) return sprShade8(u.wpn);
+  if (nm.indexOf('Rider') === 0) return sprRider8(nm.indexOf('Captain') >= 0);
+  if (u.wpn === 'tome') return sprMage8(nm.indexOf('Acolyte') === 0 ? 'acolyte' : 'dark');
+  if (u.wpn === 'lance') return sprSoldier8(!!u.boss);
+  if (u.wpn === 'axe') return sprBrigand8(!!u.boss);
+  if (u.wpn === 'bow') return sprHunter8();
+  return sprMerc8(!!u.boss);
 }
 function hash2(x, y) { return ((x * 31 + y * 17) % 5 + 5) % 5; }
 function hash3(x, y, n) { return ((x * 47 + y * 29 + n * 13) % 7 + 7) % 7; }
 /* Layered pine: ground shadow, trunk with a shadow side, three canopy
-   layers (dark back, main gradient, lit top) for real depth. */
+   layers (dark back, main gradient, lit top) for real depth.
+   (Kept for the battle-scene backgrounds, which draw at scene scale.) */
 function pine(cx, base, sc, dark) {
   var main = dark ? 'url(#dCanopyDk)' : 'url(#dCanopy)';
   var s = '<ellipse cx="' + cx + '" cy="' + base + '" rx="' + (11 * sc) + '" ry="' + (2.6 * sc) + '" fill="rgba(8,30,10,.4)"/>';
@@ -957,168 +1258,285 @@ function pine(cx, base, sc, dark) {
        '<path d="M' + (cx - 6 * sc) + ' ' + (base - 8 * sc) + ' Q' + cx + ' ' + (base - 4.5 * sc) + ' ' + (cx + 6 * sc) + ' ' + (base - 8 * sc) + ' L' + (cx + 6 * sc) + ' ' + (base - 5 * sc) + ' Q' + cx + ' ' + (base - 1.8 * sc) + ' ' + (cx - 6 * sc) + ' ' + (base - 5 * sc) + ' Z" fill="rgba(6,26,8,.35)"/>';
   return s;
 }
-function terrainSVG(x, y, t) {
-  var s = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">' + DEFS;
-  var h = hash2(x, y), i;
-  if (t === 'river') {
-    s += '<rect width="48" height="48" fill="url(#dRiver)"/>' +
-         '<rect width="48" height="48" fill="rgba(6,50,80,.22)"/>' +
-         '<ellipse cx="24" cy="24" rx="26" ry="15" fill="rgba(4,40,66,.35)"/>' +
-         '<rect x="0" width="3.4" height="48" fill="rgba(30,50,20,.5)"/><rect x="44.6" width="3.4" height="48" fill="rgba(30,50,20,.5)"/>' +
-         '<g class="riverShine"><path d="M-4 11 Q12 6 24 11 T52 11 M-4 25 Q12 20 24 25 T52 25 M-4 39 Q12 34 24 39 T52 39" fill="none" stroke="rgba(224,250,255,.75)" stroke-width="1.7"/></g>' +
-         '<path d="M0 18 Q12 13.5 24 18 T48 18 M0 32 Q12 27.5 24 32 T48 32" fill="none" stroke="rgba(140,220,250,.5)" stroke-width="1.1"/>';
-    for (i = 0; i < 3; i++) {
-      var fx = 6 + hash3(x, y, i) * 6, fy = 7 + hash3(y, x, i + 2) * 6;
-      s += '<circle cx="' + fx + '" cy="' + fy + '" r="1" fill="rgba(255,255,255,.55)"/>';
-    }
-  } else if (t === 'bridge') {
-    s += '<rect width="48" height="48" fill="url(#dRiver)"/>' +
-         '<path d="M0 8 Q12 3.5 24 8 T48 8 M0 42 Q12 37.5 24 42 T48 42" fill="none" stroke="rgba(190,240,255,.6)" stroke-width="1.5"/>' +
-         '<rect x="0" y="13" width="48" height="22" fill="rgba(20,10,0,.35)"/>' +
-         '<rect x="0" y="12" width="48" height="22" fill="url(#dWood)"/>';
-    for (i = 0; i < 5; i++) {
-      s += '<path d="M' + (i * 10 + 1.5) + ' 15.5 q4.5 1.6 8 .4 M' + (i * 10 + 1) + ' 25 q5 -1.4 8.4 -.2 M' + (i * 10 + 2) + ' 31 q4 1.2 7.6 0" stroke="rgba(52,30,4,.5)" stroke-width=".85" fill="none"/>' +
-           (i < 4 ? '<rect x="' + (i * 10 + 9.2) + '" y="12" width="1.9" height="22" fill="rgba(24,12,0,.65)"/>' : '');
-    }
-    s += '<rect x="0" y="12" width="48" height="3" fill="url(#dLeather)"/><rect x="0" y="31" width="48" height="3" fill="url(#dLeather)"/>' +
-         '<rect x="0" y="12" width="48" height="1.1" fill="rgba(255,255,255,.35)"/>' +
-         '<circle cx="5" cy="13.5" r="1" fill="#2b1a05"/><circle cx="43" cy="13.5" r="1" fill="#2b1a05"/><circle cx="5" cy="32.5" r="1" fill="#2b1a05"/><circle cx="43" cy="32.5" r="1" fill="#2b1a05"/>';
-  } else if (t === 'shrine') {
-    s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
-         '<circle cx="24" cy="26" r="17.5" fill="url(#dStone)"/>' +
-         '<circle cx="24" cy="26" r="17.5" fill="none" stroke="rgba(20,16,10,.5)" stroke-width="1.6"/>' +
-         '<circle cx="24" cy="26" r="13" fill="none" stroke="#7dd3fc" stroke-width="1.5" opacity=".9" filter="url(#fGlow)"/>' +
-         '<path d="M8 32 A17.5 17.5 0 0 1 40 32" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.4"/>' +
-         '<ellipse cx="24" cy="38" rx="8.5" ry="2.4" fill="rgba(0,0,0,.4)"/>' +
-         '<path d="M20 37 V13.5 Q24 8.5 28 13.5 V37 Z" fill="url(#dStone)" stroke="rgba(30,25,18,.6)" stroke-width="1.2"/>' +
-         '<path d="M21.4 14.5 V35" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>' +
-         '<g filter="url(#fGlow)"><path d="M24 16.5 l2 4 4.4.6 -3.2 3.1.8 4.4 -4 -2.1 -4 2.1.8 -4.4 -3.2 -3.1 4.4 -.6 Z" fill="#a5f3fc"><animate attributeName="opacity" values="1;.5;1" dur="2s" repeatCount="indefinite"/></path></g>';
-  } else if (t === 'road') {
-    s += '<rect width="48" height="48" fill="url(#dGrass)"/>' +
-         '<rect width="48" height="48" fill="#1d4d12" opacity="' + (0.05 + h * 0.04).toFixed(3) + '"/>' +
-         '<path d="M0 17 Q14 13 24 17.5 T48 16 L48 33 Q34 37 24 32.5 T0 34 Z" fill="#a9854e"/>' +
-         '<path d="M0 19.5 Q14 15.5 24 20 T48 18.5 M0 30.5 Q14 34 24 30 T48 31" fill="none" stroke="rgba(84,56,20,.55)" stroke-width="1.6"/>' +
-         '<path d="M0 17 Q14 13 24 17.5 T48 16 M0 34 Q14 37 24 32.5 T48 33" fill="none" stroke="rgba(230,205,150,.5)" stroke-width="1"/>' +
-         '<circle cx="' + (9 + h * 6) + '" cy="24" r="1.4" fill="rgba(90,80,70,.6)"/><circle cx="' + (30 + h * 3) + '" cy="27" r="1.1" fill="rgba(90,80,70,.55)"/>' +
-         '<path d="M6 8 l-2 -5 M6 8 l1.6 -5.4 M42 44 l-2 -5 M42 44 l1.6 -5.4" stroke="#2c5a1e" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
-  } else if (t === 'village') {
-    s += '<rect width="48" height="48" fill="url(#dGrass)"/>' +
-         '<rect width="48" height="48" fill="#1d4d12" opacity=".08"/>' +
-         '<path d="M4 48 Q10 38 24 37.5 T44 48 Z" fill="#a9854e" opacity=".8"/>' +
-         '<ellipse cx="16" cy="40" rx="11" ry="2.6" fill="rgba(10,40,8,.35)"/><ellipse cx="34" cy="41" rx="9" ry="2.2" fill="rgba(10,40,8,.32)"/>' +
-         '<rect x="6" y="26" width="19" height="14" fill="url(#dWhite)"/><rect x="6" y="26" width="19" height="14" fill="rgba(120,80,30,.14)"/>' +
-         '<path d="M3.5 27 L15.5 15 L27.5 27 Z" fill="url(#dRed)"/><path d="M15.5 15 L27.5 27 L15.5 27 Z" fill="rgba(60,0,0,.28)"/>' +
-         '<path d="M5 25.4 L26 25.4" stroke="rgba(255,255,255,.35)" stroke-width="1.1"/>' +
-         '<rect x="12.8" y="32" width="5" height="8" fill="#4a2f16"/><rect x="19" y="29.5" width="4.4" height="4.4" fill="#fde68a" filter="url(#fGlow)"/>' +
-         '<rect x="28" y="30" width="14" height="11" fill="url(#dLeather)"/>' +
-         '<path d="M26 31 L35 21.5 L44 31 Z" fill="#7c4a21"/><path d="M35 21.5 L44 31 L35 31 Z" fill="rgba(30,14,0,.3)"/>' +
-         '<rect x="33" y="34" width="4" height="7" fill="#2f1c0c"/><rect x="29.6" y="24" width="3" height="6" fill="#8a8177"/>' +
-         '<path d="M31.1 24 q-1.5 -3.4 1 -5" fill="none" stroke="rgba(240,240,240,.55)" stroke-width="1.3"/>';
-  } else if (t === 'hill') {
-    s += '<rect width="48" height="48" fill="url(#dGrass)"/>' +
-         '<rect width="48" height="48" fill="#1d4d12" opacity=".06"/>' +
-         '<ellipse cx="25" cy="43" rx="22" ry="5" fill="rgba(12,44,10,.45)"/>' +
-         '<path d="M1 45 Q2 12 24 7 Q46 12 47 45 Q24 39 1 45 Z" fill="url(#dGrass)"/>' +
-         '<path d="M24 7 Q46 12 47 45 Q34 41 24 39.5 Z" fill="rgba(24,66,18,.42)"/>' +
-         '<path d="M1 45 Q2 12 24 7 Q46 12 47 45 Q24 39 1 45 Z" fill="#939b80" opacity=".34"/>' +
-         '<polygon points="20,20 26,13 31,21 26,24 21,23" fill="url(#dStone)" opacity=".8"/><polygon points="27,35 31,30 35,36 31,38" fill="url(#dStone)" opacity=".7"/>' +
-         '<ellipse cx="19" cy="16" rx="12" ry="6.5" fill="rgba(255,250,190,.22)"/>' +
-         '<path d="M6 22 Q11 11 22 8.5" fill="none" stroke="rgba(235,255,195,.65)" stroke-width="2.2"/>' +
-         '<path d="M4 41 Q24 35.5 44 41" fill="none" stroke="rgba(10,36,8,.5)" stroke-width="2.4"/>' +
-         '<polygon points="33,29 38,23 42,30 38,33 34,32" fill="url(#dStone)"/><polygon points="11,33 14,29 17,33.5 14,35.5" fill="url(#dStone)"/>' +
-         '<path d="M13 19 l-1.8 -5 M13 19 l1.4 -5.6 M31 16 l-1.8 -5 M31 16 l1.4 -5.6" stroke="#2c5a1e" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
-  } else if (t === 'peak') {
-    s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
-         '<ellipse cx="24" cy="44" rx="20" ry="4" fill="rgba(0,0,0,.5)"/>' +
-         '<polygon points="24,1 43,45 5,45" fill="url(#dStone)"/>' +
-         '<polygon points="24,1 43,45 24,45" fill="rgba(16,12,20,.42)"/>' +
-         '<polygon points="24,1 31,15 26.5,12.5 24,17 20.5,12 17,15" fill="#f8fafc"/>' +
-         '<path d="M24 1 L19 20 L24 45" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>' +
-         '<path d="M31 22 L38 38 M14 26 L10 38" stroke="rgba(10,8,12,.35)" stroke-width="1.4"/>' +
-         '<polygon points="7,45 13,34 18,45" fill="url(#dStone)"/><polygon points="36,45 40,37 45,45" fill="url(#dStone)"/>';
-  } else if (t === 'wall') {
-    s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
-         '<rect x="0" y="34" width="48" height="14" fill="rgba(6,20,4,.45)"/>' +
-         '<rect x="0" y="11" width="48" height="25" fill="url(#dStone)"/>' +
-         '<path d="M0 19.5 H48 M0 28 H48" stroke="rgba(24,20,14,.55)" stroke-width="1.4"/>' +
-         '<path d="M0 18.2 H48 M0 26.7 H48" stroke="rgba(255,255,255,.2)" stroke-width=".8"/>' +
-         '<path d="M12 11 V19.5 M28 11 V19.5 M38 19.5 V28 M18 19.5 V28 M32 28 V36 M8 28 V36" stroke="rgba(24,20,14,.45)" stroke-width="1.1"/>';
-    for (i = 0; i < 4; i++) {
-      s += '<rect x="' + (2 + i * 12.2) + '" y="4.5" width="8" height="7" fill="url(#dStone)" stroke="rgba(24,20,14,.5)" stroke-width=".9"/>' +
-           '<path d="M' + (2 + i * 12.2) + ' 6 L' + (10 + i * 12.2) + ' 6" stroke="rgba(255,255,255,.4)" stroke-width="1"/>';
-    }
-    s += '<rect x="0" y="11" width="48" height="2" fill="rgba(255,255,255,.3)"/>' +
-         '<rect x="0" y="31" width="48" height="5" fill="rgba(10,8,4,.3)"/>';
-  } else if (t === 'gate') {
-    s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
-         '<rect x="3" y="12" width="42" height="35" fill="url(#dStone)"/>' +
-         '<path d="M3 23.5 H45 M3 34.5 H45" stroke="rgba(24,20,14,.5)" stroke-width="1.3"/>' +
-         '<path d="M17 12 V23.5 M31 12 V23.5 M10 23.5 V34.5 M24 23.5 V34.5 M38 23.5 V34.5" stroke="rgba(24,20,14,.42)" stroke-width="1.1"/>' +
-         '<path d="M3 14 L45 14" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>' +
-         '<path d="M17 47 V26 a7 8 0 0 1 14 0 V47 Z" fill="#171310"/>' +
-         '<path d="M19 28 a5.4 6 0 0 1 10 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.1"/>' +
-         '<rect x="8" y="40" width="32" height="3.4" fill="rgba(255,255,255,.16)"/><rect x="5" y="44" width="38" height="3.4" fill="rgba(0,0,0,.28)"/>' +
-         '<line x1="7" y1="2" x2="7" y2="13" stroke="#241a10" stroke-width="1.6"/><path d="M7 2.4 L14 4.8 L7 8 Q8.8 5.2 7 2.4 Z" fill="url(#dRed)"/>' +
-         '<line x1="41" y1="2" x2="41" y2="13" stroke="#241a10" stroke-width="1.6"/><path d="M41 2.4 L48 4.8 L41 8 Q42.8 5.2 41 2.4 Z" fill="url(#dGold)"/>' +
-         '<path d="M21 20 h6 l-1.2 5 h-3.6 Z" fill="url(#dGold)" opacity=".85"/>';
-  } else if (t === 'forest') {
-    s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
-         '<ellipse cx="24" cy="44" rx="21" ry="4.6" fill="rgba(4,22,6,.5)"/>' +
-         pine(11 + h, 40, 0.82, true) + pine(37 - h, 38, 0.72, true) + pine(23 + (h - 2), 46, 1.22, false);
-  } else if (t === 'fort') {
-    s += '<rect width="48" height="48" fill="url(#dGrassDk)"/>' +
-         '<rect x="2" y="13" width="44" height="34" fill="url(#dStone)"/>';
-    var rowsY = [25, 36];
-    for (i = 0; i < rowsY.length; i++) {
-      s += '<path d="M2 ' + rowsY[i] + ' H46" stroke="rgba(24,20,14,.55)" stroke-width="1.3"/>' +
-           '<path d="M2 ' + (rowsY[i] - 1.1) + ' H46" stroke="rgba(255,255,255,.22)" stroke-width=".8"/>';
-    }
-    s += '<path d="M16 13 V25 M31 13 V25 M9 25 V36 M24 25 V36 M38 25 V36 M17 36 V47 M32 36 V47" stroke="rgba(24,20,14,.45)" stroke-width="1.1"/>' +
-         '<path d="M2 15 L46 15" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>';
-    for (i = 0; i < 4; i++) {
-      s += '<rect x="' + (3.5 + i * 11.4) + '" y="6.5" width="7.4" height="7" fill="url(#dStone)" stroke="rgba(24,20,14,.5)" stroke-width=".9"/>' +
-           '<path d="M' + (3.5 + i * 11.4) + ' 8 L' + (10.9 + i * 11.4) + ' 8" stroke="rgba(255,255,255,.4)" stroke-width="1"/>';
-    }
-    s += '<line x1="41.5" y1="2.5" x2="41.5" y2="16" stroke="#241a10" stroke-width="1.7"/>' +
-         '<path d="M41.5 2.8 L48.5 5.2 L41.5 8.4 Q43.4 5.6 41.5 2.8 Z" fill="url(#dRed)"/>' +
-         '<path d="M41.5 2.8 L48.5 5.2 L41.5 8.4" fill="none" stroke="rgba(90,0,0,.4)" stroke-width=".7"/>' +
-         '<circle cx="44" cy="5.4" r="1.15" fill="url(#dGold)"/>' +
-         '<path d="M19 47 V35.5 a5 5.5 0 0 1 10 0 V47 Z" fill="#171310"/>' +
-         '<path d="M20.6 36.5 a3.6 4.2 0 0 1 6.8 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/>' +
-         '<rect x="2" y="41" width="44" height="6" fill="rgba(10,8,4,.34)"/>';
-  } else {
-    s += '<rect width="48" height="48" fill="url(#dGrass)"/>' +
-         '<rect width="48" height="48" fill="#1d4d12" opacity="' + (0.04 + h * 0.018).toFixed(3) + '"/>' +
-         '<ellipse cx="' + (8 + h * 7) + '" cy="' + (10 + h * 5) + '" rx="17" ry="9" fill="rgba(255,250,190,.09)"/>';
-    for (i = 0; i < 6; i++) {
-      var sx = 4 + hash3(x, y, i) * 6.4, sy = 6 + hash3(y, x, i + 3) * 6.2;
-      s += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="1.05" fill="' + (i % 2 ? 'rgba(16,52,14,.35)' : 'rgba(220,255,170,.28)') + '"/>';
-    }
-    for (i = 0; i < 3; i++) {
-      var flx = 6 + hash3(x, y, i + 5) * 6.2, fly = 8 + hash3(y, x, i + 6) * 5.8;
-      s += '<circle cx="' + flx.toFixed(1) + '" cy="' + fly.toFixed(1) + '" r="1.15" fill="' + (i % 2 ? '#f9a8d4' : '#fef08a') + '" opacity=".75"/><circle cx="' + flx.toFixed(1) + '" cy="' + fly.toFixed(1) + '" r=".45" fill="#ffffff" opacity=".9"/>';
-    }
-    var gx = [8 + h * 3, 24 + (4 - h) * 2, 38 - h * 2];
-    for (i = 0; i < 3; i++) {
-      var bx = gx[i], by = 15 + ((h + i * 2) % 3) * 11;
-      s += '<path d="M' + bx + ' ' + by + ' l-2.6 -6.4 M' + bx + ' ' + by + ' l0 -8 M' + bx + ' ' + by + ' l2.6 -6.4" stroke="#2c5a1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-           '<path d="M' + bx + ' ' + by + ' l-1.2 -5 M' + bx + ' ' + by + ' l1.4 -5.4" stroke="#a3d977" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
-           '<path d="M' + (bx + 5.5) + ' ' + (by + 2.5) + ' l-1.7 -4.6 M' + (bx + 5.5) + ' ' + (by + 2.5) + ' l1.7 -4.6" stroke="#79b34a" stroke-width="1.2" fill="none" stroke-linecap="round"/>';
+/* ============ v8 ground + terrain features (approved prototype system) ====
+   The board's ground is ONE board-spanning SVG: base gradient, soft tonal
+   patches that cross tile boundaries, two feTurbulence grain overlays and a
+   seeded board-wide scatter — no per-tile fills, no checkerboard. Rivers,
+   roads and village dirt are painted into that same layer from the map
+   grid so they flow continuously. Per-tile .terr SVGs now carry only the
+   FEATURES (pines, houses, stonework) on transparency, drawn taller than
+   the tile (viewBox 0 -64 96 160, base at y=96) so they overflow upward
+   like the sprites do. */
+function rng32(seed) {
+  var a = seed | 0;
+  return function () {
+    a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+var groundCache = {};
+function groundSVG() {
+  var mk = state ? state.mapNum : 1;
+  if (groundCache[mk]) return groundCache[mk];
+  var W = COLS * 96, H = ROWS * 96, GY = 65;
+  var rnd = rng32(1234 + mk * 777);
+  var s = '<svg viewBox="0 -' + GY + ' ' + W + ' ' + (H + GY) + '" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + DEFS8;
+  s += '<rect x="0" y="-' + GY + '" width="' + W + '" height="' + (H + GY) + '" fill="url(#nGrassBase)"/>';
+  var i, x, y;
+  for (i = 0; i < 18; i++) {
+    var px = -60 + rnd() * (W + 60), py = -50 + rnd() * (H + 50), rx = 90 + rnd() * 150, ry = rx * (0.38 + rnd() * 0.17);
+    s += '<ellipse cx="' + px.toFixed(0) + '" cy="' + py.toFixed(0) + '" rx="' + rx.toFixed(0) + '" ry="' + ry.toFixed(0) + '" fill="url(#' + (i % 2 ? 'nPatchDk' : 'nPatchLt') + ')"/>';
+  }
+  s += '<rect x="0" y="-' + GY + '" width="' + W + '" height="' + (H + GY) + '" filter="url(#nGrainDk)" opacity=".55"/>' +
+       '<rect x="0" y="-' + GY + '" width="' + W + '" height="' + (H + GY) + '" filter="url(#nGrainLt)" opacity=".5"/>';
+  /* water under every river/bridge tile, with depth, shine and banks */
+  function isWater(tx, ty) { if (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return false; var tt = terrainAt(tx, ty); return tt === 'river' || tt === 'bridge'; }
+  for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
+    if (!isWater(x, y)) continue;
+    s += '<rect x="' + (x * 96 - 2) + '" y="' + (y * 96 - 2) + '" width="100" height="100" fill="url(#nRiverG)"/>';
+  }
+  for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
+    if (!isWater(x, y)) continue;
+    var cx = x * 96 + 48, cy = y * 96 + 48, hh = hash3(x, y, 1);
+    s += '<ellipse cx="' + (cx + (hh - 3) * 4) + '" cy="' + cy + '" rx="17" ry="27" fill="#173f5e" opacity=".13"/>' +
+         '<path d="M' + (cx - 26) + ' ' + (cy - 14) + ' q 5 16 0 34" stroke="rgba(235,250,255,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+         '<path d="M' + (cx + 16) + ' ' + (cy + 6) + ' q 4 11 0 24" stroke="rgba(235,250,255,.38)" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+         '<circle cx="' + (cx - 12 + hh * 4) + '" cy="' + (cy - 24) + '" r="1.4" fill="#fff" opacity=".7"/><circle cx="' + (cx + 20 - hh * 3) + '" cy="' + (cy + 26) + '" r="1.2" fill="#fff" opacity=".6"/>';
+    if (!isWater(x, y - 1)) s += '<path d="M' + (x * 96 - 2) + ' ' + (y * 96) + ' H' + ((x + 1) * 96 + 2) + '" stroke="rgba(28,56,22,.5)" stroke-width="5"/>';
+    if (!isWater(x, y + 1)) s += '<path d="M' + (x * 96 - 2) + ' ' + ((y + 1) * 96) + ' H' + ((x + 1) * 96 + 2) + '" stroke="rgba(28,56,22,.5)" stroke-width="5"/>';
+    if (!isWater(x - 1, y)) s += '<path d="M' + (x * 96) + ' ' + (y * 96 - 2) + ' V' + ((y + 1) * 96 + 2) + '" stroke="rgba(28,56,22,.5)" stroke-width="5"/>';
+    if (!isWater(x + 1, y)) s += '<path d="M' + ((x + 1) * 96) + ' ' + (y * 96 - 2) + ' V' + ((y + 1) * 96 + 2) + '" stroke="rgba(28,56,22,.5)" stroke-width="5"/>';
+  }
+  /* dirt: roads drawn as CONNECTED strokes between tile centers first
+     (so the road reads as one worn track, even on diagonals), then a
+     soft textured blob + ruts per tile; village yards get dirt too */
+  function isRoad(tx, ty) { if (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return false; var tt = terrainAt(tx, ty); return tt === 'road' || tt === 'bridge'; }
+  for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
+    if (terrainAt(x, y) !== 'road') continue;
+    var ccx = x * 96 + 48, ccy = y * 96 + 48;
+    s += '<circle cx="' + ccx + '" cy="' + ccy + '" r="37" fill="#8a6b42"/>';
+    if (isRoad(x + 1, y)) s += '<line x1="' + ccx + '" y1="' + ccy + '" x2="' + (ccx + 96) + '" y2="' + ccy + '" stroke="#8a6b42" stroke-width="68"/>';
+    if (isRoad(x, y + 1)) s += '<line x1="' + ccx + '" y1="' + ccy + '" x2="' + ccx + '" y2="' + (ccy + 96) + '" stroke="#8a6b42" stroke-width="68"/>';
+    if (isRoad(x + 1, y + 1) && !isRoad(x + 1, y) && !isRoad(x, y + 1)) s += '<line x1="' + ccx + '" y1="' + ccy + '" x2="' + (ccx + 96) + '" y2="' + (ccy + 96) + '" stroke="#8a6b42" stroke-width="60"/>';
+    if (isRoad(x - 1, y + 1) && !isRoad(x - 1, y) && !isRoad(x, y + 1)) s += '<line x1="' + ccx + '" y1="' + ccy + '" x2="' + (ccx - 96) + '" y2="' + (ccy + 96) + '" stroke="#8a6b42" stroke-width="60"/>';
+  }
+  for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
+    var tt2 = terrainAt(x, y);
+    if (tt2 === 'road') {
+      var ry2 = y * 96 + 22 + hash2(x, y);
+      s += '<rect x="' + (x * 96 + 2) + '" y="' + ry2 + '" width="92" height="52" rx="20" fill="url(#nDirt)" opacity=".92"/>' +
+           '<path d="M' + (x * 96 + 2) + ' ' + (ry2 + 13) + ' Q ' + (x * 96 + 48) + ' ' + (ry2 + 8) + ' ' + (x * 96 + 94) + ' ' + (ry2 + 12) + ' M' + (x * 96 + 2) + ' ' + (ry2 + 39) + ' Q ' + (x * 96 + 48) + ' ' + (ry2 + 44) + ' ' + (x * 96 + 94) + ' ' + (ry2 + 38) + '" stroke="rgba(96,66,30,.4)" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+           '<circle cx="' + (x * 96 + 16 + hash3(x, y, 2) * 9) + '" cy="' + (ry2 + 20) + '" r="1.9" fill="rgba(80,66,50,.55)"/><circle cx="' + (x * 96 + 58 + hash3(x, y, 3) * 7) + '" cy="' + (ry2 + 34) + '" r="1.5" fill="rgba(80,66,50,.5)"/>';
+    } else if (tt2 === 'village') {
+      s += '<ellipse cx="' + (x * 96 + 48) + '" cy="' + (y * 96 + 62) + '" rx="55" ry="29" fill="url(#nDirt)" opacity=".8"/>' +
+           '<ellipse cx="' + (x * 96 + 30) + '" cy="' + (y * 96 + 74) + '" rx="20" ry="7" fill="#6e5230" opacity=".18"/>';
     }
   }
-  var FH = { hill: 9, fort: 9, shrine: 9, gate: 10, wall: 11, peak: 6 }[t] || 0;
-  if (FH) {
-    /* v5 pseudo-3D: the top face ends at 48-FH; below it a darker SOUTH face
-       and a shaded EAST face make the tile stand proud of the ground. */
-    var dkF = (t === 'hill') ? 'rgba(43,70,24,.92)' : ((t === 'peak') ? 'rgba(34,30,36,.94)' : 'rgba(36,31,26,.92)');
-    s += '<rect x="0" y="' + (48 - FH) + '" width="48" height="' + FH + '" fill="' + dkF + '"/>' +
-         '<path d="M0 ' + (48 - FH) + ' H48" stroke="rgba(0,0,0,.5)" stroke-width="1.7"/>' +
-         '<path d="M6 ' + (48 - FH + 2) + ' V48 M19 ' + (48 - FH + 2) + ' V48 M31 ' + (48 - FH + 2) + ' V48" stroke="rgba(0,0,0,.3)" stroke-width="1.1"/>' +
-         '<polygon points="40.5,0 48,0 48,48 40.5,' + (48 - FH) + '" fill="rgba(8,6,12,.36)"/>' +
-         '<path d="M0 1.4 H48" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>';
+  /* board-wide scatter: tufts + speckles, avoiding water */
+  var tuftCols = ['#2e5c22', '#3c7030', '#578f3e', '#6fa34c', '#2e5c22'];
+  var nT = COLS * ROWS * 6;
+  for (i = 0; i < nT; i++) {
+    var tx = 4 + rnd() * (W - 8), ty = -GY + 4 + rnd() * (H + GY - 8);
+    if (ty >= 0 && isWater(Math.floor(tx / 96), Math.floor(ty / 96))) continue;
+    var th = 4.5 + rnd() * 3.5, tc = tuftCols[Math.floor(rnd() * tuftCols.length)];
+    s += '<path d="M' + tx.toFixed(0) + ' ' + ty.toFixed(0) + ' l-2.2 -' + th.toFixed(1) + ' M' + tx.toFixed(0) + ' ' + ty.toFixed(0) + ' l.2 -' + (th + 1.6).toFixed(1) + ' M' + tx.toFixed(0) + ' ' + ty.toFixed(0) + ' l2.4 -' + (th - 0.6).toFixed(1) + '" stroke="' + tc + '" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".8"/>';
   }
+  var nS = COLS * ROWS * 2;
+  for (i = 0; i < nS; i++) {
+    var sx = 4 + rnd() * (W - 8), sy = -GY + 4 + rnd() * (H + GY - 8);
+    if (sy >= 0 && isWater(Math.floor(sx / 96), Math.floor(sy / 96))) continue;
+    if (i % 5 === 0) s += '<circle cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r="1.7" fill="' + ['#f6c6d9', '#fdf0a0', '#ffffff'][i % 3] + '" opacity=".85"/><circle cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r=".7" fill="#fff" opacity=".9"/>';
+    else s += '<circle cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r="1.1" fill="#e6f5b8" opacity=".5"/>';
+  }
+  s += '<ellipse cx="' + (W * 0.3) + '" cy="-6" rx="' + (W * 0.55) + '" ry="' + (H * 0.42) + '" fill="url(#nSunGlow)"/>' +
+       '<rect x="0" y="-' + GY + '" width="' + W + '" height="' + (H + GY) + '" fill="url(#nBottomShade)"/>';
   s += '</svg>';
+  groundCache[mk] = s;
   return s;
+}
+/* Layered pine v8 (prototype port): dark underside copy under each tier
+   for a real overlap shadow, needle clusters, sun-side lit tips.
+   Local space: cx = trunk center, base = ground line. Height ~150*s. */
+function pineTree(cx, base, s, seed) {
+  function tier(cxp, top, wdt, bot, fill, dy) {
+    var n = 6, step = (2 * wdt) / n, d = 'M' + (cxp - wdt).toFixed(1) + ' ' + (bot + dy).toFixed(1), i;
+    for (i = 0; i < n; i++) {
+      var xm = cxp - wdt + step * (i + 0.5), xe = cxp - wdt + step * (i + 1);
+      d += ' Q ' + xm.toFixed(1) + ' ' + (bot + 7 * s + dy).toFixed(1) + ' ' + xe.toFixed(1) + ' ' + (bot + dy).toFixed(1);
+    }
+    d += ' Q ' + (cxp + wdt * 0.32).toFixed(1) + ' ' + (top + (bot - top) * 0.34 + dy).toFixed(1) + ' ' + cxp.toFixed(1) + ' ' + (top + dy).toFixed(1);
+    d += ' Q ' + (cxp - wdt * 0.32).toFixed(1) + ' ' + (top + (bot - top) * 0.34 + dy).toFixed(1) + ' ' + (cxp - wdt).toFixed(1) + ' ' + (bot + dy).toFixed(1) + ' Z';
+    return '<path d="' + d + '" fill="' + fill + '"/>';
+  }
+  var tiers = [
+    [base - 62 * s, 56 * s, base - 16 * s, 'url(#nPineDk)'],
+    [base - 88 * s, 47 * s, base - 40 * s, 'url(#nPineMd)'],
+    [base - 112 * s, 37 * s, base - 64 * s, 'url(#nPineMd)'],
+    [base - 138 * s, 26 * s, base - 88 * s, 'url(#nPineLt)']
+  ];
+  var out = '<ellipse cx="' + (cx + 13 * s).toFixed(1) + '" cy="' + (base + 3) + '" rx="' + (50 * s).toFixed(1) + '" ry="' + (9 * s).toFixed(1) + '" fill="url(#nShadow)"/>';
+  out += '<path d="M' + (cx - 4.6 * s).toFixed(1) + ' ' + base + ' L' + (cx - 2.2 * s).toFixed(1) + ' ' + (base - 34 * s).toFixed(1) + ' L' + (cx + 2.2 * s).toFixed(1) + ' ' + (base - 34 * s).toFixed(1) + ' L' + (cx + 5.2 * s).toFixed(1) + ' ' + base + ' Z" fill="url(#nTrunk)"/>';
+  var ti;
+  for (ti = 0; ti < tiers.length; ti++) {
+    out += tier(cx, tiers[ti][0], tiers[ti][1], tiers[ti][2], '#0c2210', 5.5 * s);
+    out += tier(cx, tiers[ti][0], tiers[ti][1], tiers[ti][2], tiers[ti][3], 0);
+  }
+  var rnd = rng32(seed || 7), i2, nx, ny, ln;
+  for (i2 = 0; i2 < 22; i2++) {
+    nx = cx + (rnd() * 1.6 - 0.8) * 44 * s; ny = base - (24 + rnd() * 104) * s; ln = (5 + rnd() * 4) * s;
+    out += '<path d="M' + nx.toFixed(0) + ' ' + ny.toFixed(0) + ' l' + (-ln * 0.5).toFixed(1) + ' ' + ln.toFixed(1) + ' M' + nx.toFixed(0) + ' ' + ny.toFixed(0) + ' l' + (ln * 0.15).toFixed(1) + ' ' + (ln * 1.15).toFixed(1) + ' M' + nx.toFixed(0) + ' ' + ny.toFixed(0) + ' l' + (ln * 0.55).toFixed(1) + ' ' + (ln * 0.9).toFixed(1) + '" stroke="#12300f" stroke-width="' + (1.5 * s).toFixed(1) + '" opacity=".42" fill="none" stroke-linecap="round"/>';
+  }
+  for (i2 = 0; i2 < 10; i2++) {
+    nx = cx - (0.15 + rnd() * 0.8) * 40 * s; ny = base - (30 + rnd() * 100) * s; ln = (4 + rnd() * 3) * s;
+    out += '<path d="M' + nx.toFixed(0) + ' ' + ny.toFixed(0) + ' l' + (-ln * 0.4).toFixed(1) + ' ' + ln.toFixed(1) + ' M' + nx.toFixed(0) + ' ' + ny.toFixed(0) + ' l' + (ln * 0.4).toFixed(1) + ' ' + (ln * 0.9).toFixed(1) + '" stroke="#9ccb6d" stroke-width="' + (1.4 * s).toFixed(1) + '" opacity=".5" fill="none" stroke-linecap="round"/>';
+  }
+  out += '<ellipse cx="' + (cx - 11 * s).toFixed(1) + '" cy="' + (base - 118 * s).toFixed(1) + '" rx="' + (12 * s).toFixed(1) + '" ry="' + (5.5 * s).toFixed(1) + '" fill="#a8d97e" opacity=".4"/>';
+  return out;
+}
+/* Village house (prototype port): local coords, center x=0, base y=0. */
+function house8() {
+  var o = '<ellipse cx="8" cy="4" rx="76" ry="11" fill="url(#nShadow)"/>';
+  o += '<rect x="-56" y="-58" width="112" height="58" fill="url(#nPlaster)"/>' +
+       '<rect x="-56" y="-58" width="112" height="58" fill="none" stroke="#6d4c26" stroke-width="2"/>';
+  var bx;
+  for (bx = 0; bx < 4; bx++) o += '<rect x="' + [-56, -30, 26, 50][bx] + '" y="-58" width="6" height="58" fill="#6d4c26"/>';
+  o += '<rect x="-56" y="-34" width="112" height="6" fill="#6d4c26"/>' +
+       '<path d="M-56 -58 L-26 -34 M56 -58 L26 -34" stroke="#6d4c26" stroke-width="5"/>' +
+       '<path d="M-70 -54 L0 -112 L70 -54 L58 -54 L0 -98 L-58 -54 Z" fill="url(#nRoof)"/>';
+  var i;
+  for (i = 0; i < 4; i++) {
+    var yy = -62 - i * 11, inset = 8 + i * 13;
+    o += '<path d="M' + (-58 + inset) + ' ' + yy + ' L0 ' + (yy - 13) + ' L' + (58 - inset) + ' ' + yy + '" stroke="rgba(20,22,30,.4)" stroke-width="1.6" fill="none"/>';
+  }
+  o += '<path d="M-70 -54 L0 -112" stroke="rgba(255,255,255,.4)" stroke-width="2.4" fill="none"/>' +
+       '<rect x="33" y="-88" width="13" height="32" fill="#7d838f" stroke="rgba(20,22,30,.4)" stroke-width="1.2"/>' +
+       '<rect x="31" y="-91" width="17" height="5" fill="#5b606c"/>' +
+       '<path d="M39 -96 q-6 -9 2 -13 q10 -4 9 5 q8 3 2 10 q-6 6 -13 2" fill="#ffffff" opacity=".3"/>' +
+       '<rect x="-9" y="-30" width="18" height="30" rx="2" fill="#4a3018"/>' +
+       '<rect x="-9" y="-30" width="18" height="30" rx="2" fill="none" stroke="#2e1c0c" stroke-width="1.6"/><circle cx="5" cy="-15" r="1.8" fill="url(#nGold)"/>' +
+       '<circle cx="34" cy="-26" r="13" fill="url(#nWinGlow)"/>' +
+       '<rect x="27" y="-33" width="14" height="15" fill="#ffd97a" stroke="#5d3f22" stroke-width="2"/>' +
+       '<path d="M34 -33 V-18 M27 -25 H41" stroke="#5d3f22" stroke-width="1.6"/>' +
+       '<rect x="-58" y="-4" width="116" height="5" fill="#7c766b"/>';
+  return o;
+}
+/* Beveled stone courses for fort / wall / gate: light top edge and a
+   shadow line under every course, staggered vertical joints. */
+function stoneCourses(x0, y0, w, yBot, courseH) {
+  var o = '', row = 0, yy;
+  for (yy = y0; yy < yBot; yy += courseH, row++) {
+    o += '<path d="M' + x0 + ' ' + (yy + 1.1) + ' H' + (x0 + w) + '" stroke="rgba(255,255,255,.28)" stroke-width="1"/>' +
+         '<path d="M' + x0 + ' ' + (yy + courseH - 1) + ' H' + (x0 + w) + '" stroke="rgba(16,12,8,.5)" stroke-width="1.3"/>';
+    var jx = x0 + (row % 2 ? 12 : 26);
+    while (jx < x0 + w - 4) { o += '<path d="M' + jx + ' ' + yy + ' V' + Math.min(yy + courseH, yBot) + '" stroke="rgba(16,12,8,.38)" stroke-width="1"/>'; jx += 24; }
+  }
+  return o;
+}
+function crenels(x0, y, w, n, cw, chh) {
+  var o = '', i;
+  for (i = 0; i < n; i++) {
+    var cx0 = x0 + i * (w / n);
+    o += '<rect x="' + cx0.toFixed(1) + '" y="' + y + '" width="' + cw + '" height="' + chh + '" fill="url(#nStone)" stroke="rgba(16,12,8,.45)" stroke-width=".9"/>' +
+         '<path d="M' + cx0.toFixed(1) + ' ' + (y + 1.6) + ' H' + (cx0 + cw).toFixed(1) + '" stroke="rgba(255,255,255,.4)" stroke-width="1"/>';
+  }
+  return o;
+}
+/* Terrain FEATURES only — the ground layer paints plain/road/river.
+   viewBox 0 -64 96 160: tile box is y 0..96, base at y=96, features may
+   rise 64 units above the tile. */
+function terrainSVG(x, y, t) {
+  var h = hash2(x, y);
+  var inner = '';
+  if (t === 'forest') {
+    inner = pineTree(24 + h * 2, 95, 0.62, 31 + x * 7 + y * 131) + pineTree(50 + (h - 2), 97.5, 1.02, 77 + x * 13 + y * 57);
+  } else if (t === 'village') {
+    inner = '<g transform="translate(48 98) scale(.74)">' + house8() + '</g>';
+  } else if (t === 'hill') {
+    inner = '<ellipse cx="50" cy="95" rx="47" ry="7" fill="url(#nShadow)"/>' +
+      '<path d="M1 96 Q6 52 48 43 Q90 52 95 96 Q48 88 1 96 Z" fill="url(#nHillG)"/>' +
+      '<path d="M48 43 Q90 52 95 96 Q70 91 48 89 Z" fill="rgba(24,56,16,.3)"/>' +
+      '<ellipse cx="35" cy="55" rx="17" ry="6" fill="rgba(255,250,190,.2)"/>' +
+      '<path d="M8 60 Q18 48 36 44" fill="none" stroke="rgba(235,255,195,.45)" stroke-width="2"/>' +
+      '<polygon points="58,58 66,48 73,59 66,63 59,62" fill="url(#nStone)"/><polygon points="66,48 73,59 66,63" fill="rgba(20,16,10,.35)"/>' +
+      '<polygon points="20,72 25,65 30,73 25,76 21,75" fill="url(#nStone)" opacity=".85"/>' +
+      '<polygon points="76,76 81,70 86,77 81,80 77,79" fill="url(#nStone)" opacity=".75"/>' +
+      '<path d="M14 44 l-1.8 -5.4 M14 44 l1.4 -6 M84 50 l-1.8 -5.4 M84 50 l1.4 -6" stroke="#2c5a1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M2 96 Q48 88 94 96 L94 96 L2 96 Z" fill="rgba(20,44,12,.22)"/>' +
+      '<path d="M4 93 Q48 86 92 93" fill="none" stroke="rgba(10,30,6,.28)" stroke-width="2"/>';
+  } else if (t === 'peak') {
+    inner = '<ellipse cx="48" cy="95" rx="40" ry="6.5" fill="url(#nShadow)"/>' +
+      '<polygon points="48,0 80,96 16,96" fill="url(#nStone)"/>' +
+      '<polygon points="48,0 80,96 48,96" fill="rgba(14,10,18,.42)"/>' +
+      '<polygon points="48,0 57,19 51.5,15.5 48,21 44,15 39,19" fill="#f8fafc"/>' +
+      '<path d="M48 0 L42 26 L48 96" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6"/>' +
+      '<path d="M58 30 L70 62 M36 38 L27 66" stroke="rgba(10,8,12,.35)" stroke-width="1.6"/>' +
+      '<polygon points="10,96 19,80 27,96" fill="url(#nStoneDk)"/><polygon points="71,96 78,84 88,96" fill="url(#nStoneDk)"/>' +
+      '<path d="M16 96 L80 96" stroke="rgba(0,0,0,.4)" stroke-width="2.4"/>';
+  } else if (t === 'fort') {
+    inner = '<ellipse cx="48" cy="97" rx="50" ry="6" fill="url(#nShadow)"/>' +
+      '<rect x="2" y="26" width="92" height="70" fill="url(#nStone)"/>' +
+      stoneCourses(2, 38, 92, 80, 13) +
+      '<rect x="2" y="26" width="92" height="4" fill="rgba(255,255,255,.32)"/>' +
+      crenels(3, 18, 90, 4, 13, 9) +
+      '<rect x="2" y="80" width="92" height="16" fill="url(#nStoneDk)"/>' +
+      '<path d="M2 80 H94" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>' +
+      '<path d="M38 96 V82 a10 11 0 0 1 20 0 V96 Z" fill="#171310"/>' +
+      '<path d="M41 84 a7.4 8.4 0 0 1 14 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.1"/>' +
+      '<line x1="76" y1="2" x2="76" y2="26" stroke="#241a10" stroke-width="1.8"/>' +
+      '<path d="M76 2.6 L90 6 L76 10.6 Q78.2 6.6 76 2.6 Z" fill="url(#nPlume)"/>' +
+      '<circle cx="81" cy="6.4" r="1.5" fill="url(#nGold)"/>';
+  } else if (t === 'wall') {
+    inner = '<ellipse cx="48" cy="97" rx="50" ry="6" fill="url(#nShadow)"/>' +
+      '<rect x="0" y="16" width="96" height="80" fill="url(#nStone)"/>' +
+      stoneCourses(0, 28, 96, 78, 12.5) +
+      '<rect x="0" y="16" width="96" height="4" fill="rgba(255,255,255,.32)"/>' +
+      crenels(1, 7, 94, 5, 12, 10) +
+      '<rect x="0" y="78" width="96" height="18" fill="url(#nStoneDk)"/>' +
+      '<path d="M0 78 H96" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>';
+  } else if (t === 'gate') {
+    inner = '<ellipse cx="48" cy="97" rx="50" ry="6" fill="url(#nShadow)"/>' +
+      '<rect x="2" y="22" width="92" height="74" fill="url(#nStone)"/>' +
+      stoneCourses(2, 34, 92, 78, 13) +
+      '<rect x="2" y="22" width="92" height="4" fill="rgba(255,255,255,.32)"/>' +
+      crenels(3, 14, 90, 4, 13, 9) +
+      '<rect x="2" y="78" width="92" height="18" fill="url(#nStoneDk)"/>' +
+      '<path d="M30 96 V58 a18 20 0 0 1 36 0 V96 Z" fill="#241a10"/>' +
+      '<path d="M33 96 V60 a15 17 0 0 1 30 0 V96 Z" fill="url(#nWood)"/>' +
+      '<path d="M48 44 V96" stroke="rgba(20,10,0,.65)" stroke-width="2"/>' +
+      '<path d="M35 66 H61 M35 80 H61" stroke="rgba(24,12,0,.55)" stroke-width="1.6"/>' +
+      '<circle cx="44" cy="74" r="1.8" fill="url(#nGold)"/><circle cx="52" cy="74" r="1.8" fill="url(#nGold)"/>' +
+      '<path d="M40 22 h16 l-2.4 7 h-11.2 Z" fill="url(#nGold)" opacity=".9"/>' +
+      '<line x1="10" y1="0" x2="10" y2="22" stroke="#241a10" stroke-width="1.7"/><path d="M10 0.6 L21 3.6 L10 7.4 Q11.8 4 10 0.6 Z" fill="url(#nPlume)"/>' +
+      '<line x1="86" y1="0" x2="86" y2="22" stroke="#241a10" stroke-width="1.7"/><path d="M86 0.6 L97 3.6 L86 7.4 Q87.8 4 86 0.6 Z" fill="url(#nGold)"/>';
+  } else if (t === 'shrine') {
+    inner = '<ellipse cx="48" cy="88" rx="40" ry="10" fill="url(#nStone)" opacity=".9"/>' +
+      '<ellipse cx="48" cy="87" rx="40" ry="10" fill="none" stroke="rgba(20,16,10,.45)" stroke-width="1.4"/>' +
+      '<ellipse cx="48" cy="86" rx="29" ry="7" fill="none" stroke="#7dd3fc" stroke-width="1.8" opacity=".9" filter="url(#nGlow)"/>' +
+      '<path d="M14 62 L17 34 L23 34 L25 62 Z" fill="url(#nStone)" stroke="rgba(20,16,10,.4)" stroke-width="1"/>' +
+      '<path d="M71 62 L73 34 L79 34 L82 62 Z" fill="url(#nStone)" stroke="rgba(20,16,10,.4)" stroke-width="1"/>' +
+      '<path d="M30 56 L32 40 L37 40 L38 56 Z" fill="url(#nStoneDk)"/>' +
+      '<path d="M58 56 L59 40 L64 40 L66 56 Z" fill="url(#nStoneDk)"/>' +
+      '<ellipse cx="48" cy="80" rx="13" ry="3.4" fill="rgba(0,0,0,.35)"/>' +
+      '<path d="M40 79 V48 Q48 40 56 48 V79 Z" fill="url(#nStone)" stroke="rgba(30,25,18,.55)" stroke-width="1.2"/>' +
+      '<path d="M42.6 51 V76" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>' +
+      '<g filter="url(#nGlow)"><path d="M48 54 l2.2 4.4 4.9.7 -3.5 3.4.8 4.9 -4.4 -2.3 -4.4 2.3.8 -4.9 -3.5 -3.4 4.9 -.7 Z" fill="#a5f3fc"><animate attributeName="opacity" values="1;.5;1" dur="2s" repeatCount="indefinite"/></path></g>' +
+      '<rect x="6" y="82" width="84" height="14" fill="url(#nStoneDk)" opacity=".85"/>' +
+      '<path d="M6 82 H90" stroke="rgba(0,0,0,.4)" stroke-width="1.4"/>';
+  } else if (t === 'bridge') {
+    inner = '<ellipse cx="48" cy="76" rx="52" ry="6" fill="#0d2c40" opacity=".4"/>' +
+      '<rect x="-6" y="30" width="108" height="38" fill="url(#nWood)"/>';
+    var bx2;
+    for (bx2 = 0; bx2 < 9; bx2++) inner += '<line x1="' + (bx2 * 12 + 5) + '" y1="30" x2="' + (bx2 * 12 + 5) + '" y2="68" stroke="rgba(46,28,8,.5)" stroke-width="1.6"/>';
+    inner += '<path d="M0 40 q48 5 96 1 M0 58 q48 5 96 0" stroke="rgba(52,32,10,.4)" stroke-width="1.1" fill="none"/>' +
+      '<rect x="-8" y="25" width="112" height="5.5" rx="2" fill="#6f4c22"/><rect x="-8" y="67.5" width="112" height="5.5" rx="2" fill="#6f4c22"/>';
+    for (bx2 = 0; bx2 < 5; bx2++) inner += '<rect x="' + (bx2 * 24 - 4) + '" y="21" width="4.6" height="10" fill="#54380f"/><rect x="' + (bx2 * 24 - 4) + '" y="67" width="4.6" height="10" fill="#54380f"/>';
+    inner += '<path d="M2 84 q22 6 44 2 M52 86 q22 -4 42 2" stroke="rgba(240,252,255,.5)" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  } else {
+    return '';
+  }
+  return '<svg viewBox="0 -64 96 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">' + DEFS8 + inner + '</svg>';
 }
 /* Layered scene background: far / mid / near divs so the battle scene can
    drift them at different rates (parallax). Each layer is its own SVG. */
@@ -2256,7 +2674,6 @@ function render() {
     }
     if (state.sel && state.sel.x === x && state.sel.y === y) cls += ' sel';
     if (typeof padCursor !== 'undefined' && padCursor && padCursor.x === x && padCursor.y === y && padConnected()) cls += ' padcur';
-    if (t === 'plain' && (x + y) % 2 === 0) cls += ' alt';
     if (t === 'village' && state.visited && state.visited[key(x, y)]) cls += ' vis';
     html += '<div class="' + cls + '" data-x="' + x + '" data-y="' + y + '"><div class="terr">' + terrainSVG(x, y, t) + '</div>';
     var u = unitAt(x, y);
@@ -2270,7 +2687,7 @@ function render() {
     }
     html += '</div>';
   }
-  board.innerHTML = html + '<div id="pathLayer"></div>';
+  board.innerHTML = '<div id="groundLayer">' + groundSVG() + '</div>' + html + '<div id="pathLayer"></div>';
   var tiles = board.querySelectorAll('.tile');
   for (var i = 0; i < tiles.length; i++) tiles[i].addEventListener('click', onTile);
   renderPanel();
@@ -3229,8 +3646,8 @@ async function walkUnit(u, path, opts) {
     var g0 = tileGeom(path[0].x, path[0].y);
     walker = document.createElement('div');
     walker.className = 'walker walking';
-    walker.style.width = g0.w + 'px'; walker.style.height = g0.h + 'px';
-    walker.style.transform = 'translate(' + g0.left + 'px,' + (g0.top - elevAt(path[0].x, path[0].y) * 7) + 'px)';
+    walker.style.width = g0.w + 'px'; walker.style.height = (g0.h * 1.7) + 'px';
+    walker.style.transform = 'translate(' + g0.left + 'px,' + (g0.top - Math.round(g0.h * 0.7) - elevAt(path[0].x, path[0].y) * 7) + 'px)';
     walker.innerHTML = '<div class="wInner">' + spriteSVG(u) + '</div>';
     board.appendChild(walker);
   }
@@ -3241,7 +3658,7 @@ async function walkUnit(u, path, opts) {
       var inner = walker.children && walker.children[0];
       if (inner && inner.classList && to.x !== from.x) inner.classList.toggle('dirL', to.x < from.x);
       walker.style.transition = 'transform ' + stepMs + 'ms linear';
-      walker.style.transform = 'translate(' + g.left + 'px,' + (g.top - elevAt(to.x, to.y) * 7) + 'px)';
+      walker.style.transform = 'translate(' + g.left + 'px,' + (g.top - Math.round(g.h * 0.7) - elevAt(to.x, to.y) * 7) + 'px)';
     }
     focusTile(to.x, to.y);
     await walkSleep(stepMs);
@@ -3266,7 +3683,7 @@ function updatePathPreview() {
   if (!path || path.length < 2) { layer.innerHTML = ''; return; }
   previewPath = path;
   var pts = path.map(function (p) { return (p.x * 100 + 50) + ',' + (p.y * 100 + 50); }).join(' ');
-  var svg = '<svg viewBox="0 0 ' + (COLS * 100) + ' ' + (ROWS * 100) + '" preserveAspectRatio="none" aria-hidden="true">';
+  var svg = '<svg viewBox="0 -82 ' + (COLS * 100) + ' ' + (ROWS * 100 + 82) + '" preserveAspectRatio="none" aria-hidden="true">';
   svg += '<polyline points="' + pts + '" fill="none" stroke="rgba(56,189,248,.32)" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>';
   svg += '<polyline points="' + pts + '" fill="none" stroke="rgba(186,230,253,.9)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 24"/>';
   for (var i = 1; i < path.length; i++) {
@@ -3283,7 +3700,7 @@ window.BKT = {
   get state() { return state; },
   get campaign() { return campaign; },
   startMap: startMap, strike: strike, forecast: forecast, checkEnd: checkEnd, enemyPhase: enemyPhase,
-  spriteSVG: spriteSVG, terrainSVG: terrainSVG, sceneBgSVG: sceneBgSVG,
+  spriteSVG: spriteSVG, terrainSVG: terrainSVG, sceneBgSVG: sceneBgSVG, groundSVG: groundSVG,
   setScenes: function (v) { sceneOn = !!v; }, scenesOn: scenesOn, skipScene: skipScene,
   /* v3 */
   MAPS: MAPS, ROSTER: ROSTER, STORY: STORY, reachable: reachable, terrainAt: terrainAt,
