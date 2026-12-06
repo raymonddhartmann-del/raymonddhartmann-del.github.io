@@ -1,0 +1,499 @@
+#!/bin/bash
+# Hartmann Apps — Batocera menu & game installer
+#
+# Lists the Games from the Hartmann Apps store catalog, installs/updates
+# them as local files under /userdata/hartmann-apps/, and generates
+# EmulationStation Ports launchers that run them fullscreen in Chromium.
+#
+# Usage:
+#   hartmann-apps.sh                  interactive menu
+#   hartmann-apps.sh --list           list games + install state
+#   hartmann-apps.sh --install <id>   install or update a game
+#   hartmann-apps.sh --update <id>    same as --install
+#   hartmann-apps.sh --uninstall <id> remove a game completely
+#   hartmann-apps.sh --store          open the web store in Chromium
+#
+# Everything lives under $HARTMANN_USERDATA (testing) or /userdata.
+
+set -u
+
+SITE="https://raymonddhartmann-del.github.io"
+CATALOG_URL="$SITE/store/catalog.json"
+STORE_URL="$SITE/store/"
+CHROMIUM_ID="org.chromium.Chromium"
+
+# --- Resolve the userdata root -------------------------------------------
+if [ -n "${HARTMANN_USERDATA:-}" ]; then
+  ROOT="$HARTMANN_USERDATA"
+elif [ -d /userdata ]; then
+  ROOT="/userdata"
+else
+  echo "ERROR: no userdata folder found." >&2
+  echo "This script is meant to run on Batocera (where /userdata exists)." >&2
+  echo "For testing, set HARTMANN_USERDATA to a scratch folder." >&2
+  exit 1
+fi
+
+APPS_DIR="$ROOT/hartmann-apps"
+BIN_DIR="$APPS_DIR/bin"
+GAMES_DIR="$APPS_DIR/games"
+STAMPS_DIR="$APPS_DIR/stamps"
+CACHE_CATALOG="$APPS_DIR/catalog.json"
+PROFILE_DIR="$APPS_DIR/chromium-profile"
+PORTS_DIR="$ROOT/roms/ports"
+GAMELIST="$PORTS_DIR/gamelist.xml"
+
+# --- Tool checks -----------------------------------------------------------
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "ERROR: python3 is required but was not found on this system." >&2
+  echo "Batocera normally ships python3 — if this persists, the catalog" >&2
+  echo "cannot be read and no games can be installed." >&2
+  exit 1
+fi
+if ! command -v curl >/dev/null 2>&1; then
+  echo "ERROR: curl is required but was not found on this system." >&2
+  exit 1
+fi
+
+mkdir -p "$BIN_DIR" "$GAMES_DIR" "$STAMPS_DIR" "$PORTS_DIR"
+
+# --- Small helpers -----------------------------------------------------------
+
+# ask "prompt" "default" -> echoes the answer (or the default).
+# Reads from /dev/tty when a controlling terminal exists (so prompts work
+# even when the script itself arrived via `curl | bash`), else from stdin
+# (so piped answers work in tests).
+ask() {
+  local prompt="$1" default="$2" ans=""
+  printf '%s' "$prompt"
+  if ( exec 9</dev/tty ) 2>/dev/null; then
+    read -r ans </dev/tty || ans=""
+  else
+    read -r ans || ans=""
+  fi
+  printf '%s' "${ans:-$default}"
+}
+
+version_lt() {
+  # version_lt A B -> success if A < B
+  local a="$1" b="$2"
+  [ "$a" = "$b" ] && return 1
+  if printf '%s' "$a" | grep -qE '^[0-9]+$' && printf '%s' "$b" | grep -qE '^[0-9]+$'; then
+    [ "$a" -lt "$b" ] && return 0 || return 1
+  fi
+  # Non-numeric versions: any difference counts as "older".
+  return 0
+}
+
+installed_version() {
+  local f="$STAMPS_DIR/$1.version"
+  if [ -f "$f" ]; then tr -d '[:space:]' < "$f"; else printf ''; fi
+}
+
+game_name_for() {
+  # $1 = id -> display name from the install-time stamp, else the id
+  local f="$STAMPS_DIR/$1.name"
+  if [ -f "$f" ]; then tr -d '\n' < "$f"; else printf '%s' "$1"; fi
+}
+
+status_for() {
+  # $1 = installed version (may be empty), $2 = catalog version
+  local inst="$1" cat="$2"
+  if [ -z "$inst" ]; then
+    printf 'not installed'
+  elif version_lt "$inst" "$cat"; then
+    printf 'UPDATE AVAILABLE'
+  elif [ "$inst" = "$cat" ]; then
+    printf 'up to date'
+  else
+    printf 'installed (ahead of catalog)'
+  fi
+}
+
+# --- Catalog -----------------------------------------------------------------
+
+fetch_catalog() {
+  # Refresh the cached catalog from the store; fall back to the cache.
+  # Returns 0 if a usable catalog exists afterwards.
+  local tmp="$CACHE_CATALOG.tmp"
+  if curl -fsSL --max-time 30 "$CATALOG_URL" -o "$tmp" 2>/dev/null \
+     && python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$tmp" 2>/dev/null; then
+    mv "$tmp" "$CACHE_CATALOG"
+    return 0
+  fi
+  rm -f "$tmp"
+  if [ -f "$CACHE_CATALOG" ]; then
+    echo "(offline — using the last downloaded catalog)" >&2
+    return 0
+  fi
+  echo "ERROR: could not download the catalog from $CATALOG_URL" >&2
+  echo "Check the console's internet connection and try again." >&2
+  return 1
+}
+
+catalog_games() {
+  # Emits one TAB-separated line per store game:
+  # id <TAB> name <TAB> latest-version <TAB> base-url <TAB> tagline
+  python3 - "$CACHE_CATALOG" "$SITE" <<'PYEOF'
+import json, sys, urllib.parse
+
+path, site = sys.argv[1], sys.argv[2]
+with open(path) as fh:
+    data = json.load(fh)
+store_base = site + "/store/"
+
+def clean(value):
+    return str(value or "").replace("\t", " ").replace("\n", " ").strip()
+
+for app in data.get("apps", []):
+    if app.get("origin") != "house":
+        continue
+    if "Games" not in (app.get("categories") or []):
+        continue
+    history = app.get("history") or []
+    version = history[0].get("version", "") if history else ""
+    base = urllib.parse.urljoin(store_base, app.get("folder") or "")
+    print("\t".join([
+        clean(app.get("id")),
+        clean(app.get("name")),
+        clean(version),
+        base,
+        clean(app.get("tagline")),
+    ]))
+PYEOF
+}
+
+game_row() {
+  # $1 = id -> the catalog row for that game (empty if unknown)
+  catalog_games | awk -F '\t' -v want="$1" '$1 == want'
+}
+
+# --- Downloads -----------------------------------------------------------------
+
+dl() {
+  # dl URL DEST REQUIRED(1|0)
+  local url="$1" dest="$2" required="$3"
+  if curl -fsSL --max-time 300 "$url" -o "$dest.tmp" 2>/dev/null && [ -s "$dest.tmp" ]; then
+    mv "$dest.tmp" "$dest"
+    return 0
+  fi
+  rm -f "$dest.tmp"
+  if [ "$required" = "1" ]; then
+    echo "ERROR: download failed: $url" >&2
+    return 1
+  fi
+  echo "  (optional file not found, skipped: ${url##*/})"
+  return 0
+}
+
+# --- Ports launcher + gamelist -------------------------------------------------
+
+write_game_launcher() {
+  # $1 = id, $2 = display name
+  local id="$1" name="$2" f="$PORTS_DIR/$2.sh"
+  mkdir -p "$PORTS_DIR"
+  {
+    printf '%s\n' '#!/bin/bash'
+    printf '# Hartmann Apps launcher: %s\n' "$name"
+    printf '# Generated by hartmann-apps.sh — re-run Install to regenerate.\n'
+    printf 'GAME_FILE="%s/games/%s/index.html"\n' "$APPS_DIR" "$id"
+    printf 'PROFILE="%s"\n' "$PROFILE_DIR"
+    printf '%s\n' 'if command -v unclutter-remote >/dev/null 2>&1; then unclutter-remote -s; fi'
+    printf '%s\n' 'if command -v flatpak >/dev/null 2>&1 && flatpak info org.chromium.Chromium >/dev/null 2>&1; then'
+    printf '%s\n' '  mkdir -p "$PROFILE"'
+    printf '%s\n' '  flatpak run org.chromium.Chromium --user-data-dir="$PROFILE" --kiosk --app="file://$GAME_FILE"'
+    printf '%s\n' 'else'
+    printf '%s\n' '  echo "Chromium is not installed yet, so this game cannot start."'
+    printf '%s\n' '  echo "Install it from the Hartmann Apps menu (Ports > Hartmann Apps),"'
+    printf '%s\n' '  echo "or run this in a terminal:"'
+    printf '%s\n' '  echo "  flatpak install -y flathub org.chromium.Chromium"'
+    printf '%s\n' '  sleep 10'
+    printf '%s\n' 'fi'
+    printf '%s\n' 'if command -v unclutter-remote >/dev/null 2>&1; then unclutter-remote -h; fi'
+  } > "$f"
+  chmod +x "$f"
+}
+
+gamelist_op() {
+  # gamelist_op add|remove RELPATH NAME DESC IMAGE
+  python3 - "$GAMELIST" "$@" <<'PYEOF'
+import os, sys
+import xml.etree.ElementTree as ET
+
+gamelist = sys.argv[1]
+op = sys.argv[2]
+relpath = sys.argv[3]
+name = sys.argv[4] if len(sys.argv) > 4 else ""
+desc = sys.argv[5] if len(sys.argv) > 5 else ""
+image = sys.argv[6] if len(sys.argv) > 6 else ""
+
+os.makedirs(os.path.dirname(gamelist), exist_ok=True)
+if os.path.exists(gamelist) and os.path.getsize(gamelist) > 0:
+    tree = ET.parse(gamelist)
+    root = tree.getroot()
+else:
+    root = ET.Element("gameList")
+    tree = ET.ElementTree(root)
+
+# Drop any existing entry for this path (add = replace, remove = delete).
+for game in list(root.findall("game")):
+    path_el = game.find("path")
+    if path_el is not None and (path_el.text or "").strip() == relpath:
+        root.remove(game)
+
+if op == "add":
+    game = ET.SubElement(root, "game")
+    ET.SubElement(game, "path").text = relpath
+    ET.SubElement(game, "name").text = name
+    if desc:
+        ET.SubElement(game, "desc").text = desc
+    if image:
+        ET.SubElement(game, "image").text = image
+
+try:
+    ET.indent(tree, space="  ")
+except Exception:
+    pass
+tree.write(gamelist, encoding="utf-8", xml_declaration=True)
+PYEOF
+}
+
+# --- Chromium ------------------------------------------------------------------
+
+chromium_ready() {
+  command -v flatpak >/dev/null 2>&1 && flatpak info "$CHROMIUM_ID" >/dev/null 2>&1
+}
+
+chromium_ensure() {
+  if ! command -v flatpak >/dev/null 2>&1; then
+    echo "Flatpak was not found on this system, so Chromium cannot be"
+    echo "installed automatically. Batocera normally includes Flatpak —"
+    echo "the games need a Chromium browser, so check that Flatpak is"
+    echo "enabled (or install Chromium another way) and try again."
+    return 1
+  fi
+  if chromium_ready; then
+    echo "Chromium is installed and ready."
+    return 0
+  fi
+  echo "Chromium is the browser the games run in, and it is not installed yet."
+  local ans
+  ans="$(ask 'Install Chromium now from Flathub? [y/N] ' 'n')"
+  case "$ans" in
+    y|Y|yes|YES)
+      flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+      if flatpak install -y flathub "$CHROMIUM_ID"; then
+        echo "Chromium installed."
+        return 0
+      fi
+      echo "Chromium install failed — check the internet connection and retry."
+      return 1
+      ;;
+    *)
+      echo "Skipped. Games will remind you again when you try to launch one."
+      return 1
+      ;;
+  esac
+}
+
+# --- Commands ------------------------------------------------------------------
+
+cmd_list() {
+  fetch_catalog || exit 1
+  local found=0 id name ver base tag inst st
+  while IFS=$'\t' read -r id name ver base tag; do
+    [ -n "$id" ] || continue
+    found=1
+    inst="$(installed_version "$id")"
+    st="$(status_for "$inst" "$ver")"
+    if [ -n "$inst" ]; then
+      printf '%s | %s | catalog v%s | installed v%s | %s\n' "$id" "$name" "$ver" "$inst" "$st"
+    else
+      printf '%s | %s | catalog v%s | not installed | %s\n' "$id" "$name" "$ver" "$st"
+    fi
+  done < <(catalog_games)
+  [ "$found" = "1" ] || echo "No games in the catalog right now."
+}
+
+cmd_install() {
+  local id="$1"
+  fetch_catalog || exit 1
+  local row name ver base tag
+  row="$(game_row "$id")"
+  if [ -z "$row" ]; then
+    echo "ERROR: unknown game id: $id" >&2
+    echo "Known game ids:" >&2
+    catalog_games | awk -F '\t' '{print "  " $1}' >&2
+    exit 1
+  fi
+  IFS=$'\t' read -r _id name ver base tag <<< "$row"
+
+  local inst
+  inst="$(installed_version "$id")"
+  if [ "$inst" = "$ver" ] && [ -f "$GAMES_DIR/$id/index.html" ]; then
+    echo "$name is already installed at v$ver — nothing to do."
+    # Still repair the launcher/gamelist in case they were deleted by hand.
+    write_game_launcher "$id" "$name"
+    gamelist_op add "./$name.sh" "$name" "$tag" "$GAMES_DIR/$id/icon-512-v2.png" || true
+    return 0
+  fi
+
+  if [ -n "$inst" ]; then
+    echo "Updating $name: v$inst -> v$ver ..."
+  else
+    echo "Installing $name v$ver ..."
+  fi
+
+  local dest="$GAMES_DIR/$id"
+  mkdir -p "$dest"
+  dl "$base/index.html"           "$dest/index.html"           1 || exit 1
+  dl "$base/manifest.webmanifest" "$dest/manifest.webmanifest" 1 || exit 1
+  dl "$base/sw.js"                "$dest/sw.js"                0 || true
+  dl "$base/icon-512-v2.png"      "$dest/icon-512-v2.png"      0 || true
+  dl "$base/icon-192-v2.png"      "$dest/icon-192-v2.png"      0 || true
+  dl "$base/icon-maskable-512.png" "$dest/icon-maskable-512.png" 0 || true
+
+  printf '%s\n' "$ver"  > "$STAMPS_DIR/$id.version"
+  printf '%s\n' "$name" > "$STAMPS_DIR/$id.name"
+
+  write_game_launcher "$id" "$name"
+  gamelist_op add "./$name.sh" "$name" "$tag" "$dest/icon-512-v2.png" || \
+    echo "WARNING: could not update gamelist.xml (the game is still in Ports after a refresh)." >&2
+
+  echo "$name v$ver installed."
+  echo "In EmulationStation: START > Game Settings > Refresh Gamelists (or restart it),"
+  echo "then find \"$name\" in the Ports menu."
+  chromium_ready || echo "Note: Chromium is not installed yet — the game will guide you when launched."
+}
+
+cmd_uninstall() {
+  local id="$1"
+  local inst name
+  inst="$(installed_version "$id")"
+  name="$(game_name_for "$id")"
+  if [ -z "$inst" ] && [ ! -d "$GAMES_DIR/$id" ]; then
+    echo "$id is not installed — nothing to remove."
+    return 0
+  fi
+  echo "Uninstalling $name ..."
+  rm -rf "$GAMES_DIR/$id"
+  rm -f "$STAMPS_DIR/$id.version" "$STAMPS_DIR/$id.name"
+  rm -f "$PORTS_DIR/$name.sh"
+  if [ -f "$GAMELIST" ]; then
+    gamelist_op remove "./$name.sh" "" "" "" || \
+      echo "WARNING: could not clean gamelist.xml — remove the \"$name\" entry by hand if it lingers." >&2
+  fi
+  echo "$name removed. Refresh the gamelists in EmulationStation to update the Ports menu."
+}
+
+cmd_store() {
+  if chromium_ready; then
+    [ -z "${DISPLAY:-}" ] && export DISPLAY=:0
+    mkdir -p "$PROFILE_DIR"
+    echo "Opening the Hartmann Apps store ..."
+    flatpak run "$CHROMIUM_ID" --user-data-dir="$PROFILE_DIR" --kiosk "$STORE_URL" &
+  else
+    echo "Chromium is not installed yet, so the store cannot open."
+    chromium_ensure || true
+  fi
+}
+
+# --- Interactive menu ------------------------------------------------------------
+
+menu() {
+  local choice id name ver base tag inst st ans action i
+  while true; do
+    fetch_catalog || return 1
+    local ids=() names=() vers=()
+    while IFS=$'\t' read -r id name ver base tag; do
+      [ -n "$id" ] || continue
+      ids+=("$id"); names+=("$name"); vers+=("$ver")
+    done < <(catalog_games)
+
+    if [ -t 1 ]; then clear 2>/dev/null || true; fi
+    echo "======================================"
+    echo " Hartmann Apps — Batocera"
+    echo " Games from your Hartmann Apps store"
+    echo "======================================"
+    if [ "${#ids[@]}" -eq 0 ]; then
+      echo " (no games in the catalog right now)"
+    else
+      for i in "${!ids[@]}"; do
+        inst="$(installed_version "${ids[$i]}")"
+        st="$(status_for "$inst" "${vers[$i]}")"
+        if [ -n "$inst" ]; then
+          printf ' %d) %-28s v%s  [installed v%s — %s]\n' "$((i+1))" "${names[$i]}" "${vers[$i]}" "$inst" "$st"
+        else
+          printf ' %d) %-28s v%s  [%s]\n' "$((i+1))" "${names[$i]}" "${vers[$i]}" "$st"
+        fi
+      done
+    fi
+    echo "--------------------------------------"
+    echo " C) Chromium check / install"
+    echo " S) Open the web store"
+    echo " R) Refresh catalog"
+    echo " Q) Quit"
+    printf 'Choose a game number or an option: '
+    read -r choice || break
+    case "$choice" in
+      q|Q) echo "Bye."; break ;;
+      r|R) fetch_catalog || true ;;
+      s|S) cmd_store ;;
+      c|C) chromium_ensure || true ;;
+      ''|*[!0-9]*) echo "Please enter a game number, or C / S / R / Q." ;;
+      *)
+        local n=$((choice - 1))
+        if [ "$n" -lt 0 ] || [ "$n" -ge "${#ids[@]}" ]; then
+          echo "No game with that number."
+          continue
+        fi
+        id="${ids[$n]}"; name="${names[$n]}"; ver="${vers[$n]}"
+        inst="$(installed_version "$id")"
+        st="$(status_for "$inst" "$ver")"
+        echo "--------------------------------------"
+        printf '%s — catalog v%s, %s\n' "$name" "$ver" "$st"
+        echo " I) Install / Update"
+        echo " U) Uninstall"
+        echo " B) Back"
+        printf 'Action: '
+        read -r action || break
+        case "$action" in
+          i|I) cmd_install "$id" ;;
+          u|U)
+            ans="$(ask "Remove $name completely? [y/N] " 'n')"
+            case "$ans" in y|Y|yes|YES) cmd_uninstall "$id" ;; *) echo "Kept $name." ;; esac
+            ;;
+          *) : ;;
+        esac
+        ;;
+    esac
+    printf 'Press Enter to continue... '
+    read -r _ || break
+  done
+}
+
+usage() {
+  cat <<EOF
+Hartmann Apps for Batocera
+
+  hartmann-apps.sh                  interactive menu
+  hartmann-apps.sh --list           list games + install state
+  hartmann-apps.sh --install <id>   install or update a game
+  hartmann-apps.sh --update <id>    same as --install
+  hartmann-apps.sh --uninstall <id> remove a game completely
+  hartmann-apps.sh --store          open the web store in Chromium
+EOF
+}
+
+# --- Entry point -------------------------------------------------------------------
+
+case "${1:-}" in
+  "")          menu ;;
+  --list)      cmd_list ;;
+  --install)   [ -n "${2:-}" ] || { echo "Usage: $0 --install <id>" >&2; exit 2; }; cmd_install "$2" ;;
+  --update)    [ -n "${2:-}" ] || { echo "Usage: $0 --update <id>" >&2; exit 2; }; cmd_install "$2" ;;
+  --uninstall) [ -n "${2:-}" ] || { echo "Usage: $0 --uninstall <id>" >&2; exit 2; }; cmd_uninstall "$2" ;;
+  --store)     cmd_store ;;
+  -h|--help)   usage ;;
+  *)           usage >&2; exit 2 ;;
+esac
