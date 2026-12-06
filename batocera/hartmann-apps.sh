@@ -65,10 +65,14 @@ mkdir -p "$BIN_DIR" "$GAMES_DIR" "$STAMPS_DIR" "$PORTS_DIR"
 # (so piped answers work in tests).
 ask() {
   local prompt="$1" default="$2" ans=""
-  printf '%s' "$prompt"
+  # The prompt must NOT go to stdout: callers capture ask's stdout as the
+  # answer, so a stdout prompt would contaminate the answer and every
+  # y/N check would fail. Prompt goes to the tty, else stderr.
   if ( exec 9</dev/tty ) 2>/dev/null; then
+    printf '%s' "$prompt" >/dev/tty
     read -r ans </dev/tty || ans=""
   else
+    printf '%s' "$prompt" >&2
     read -r ans || ans=""
   fi
   printf '%s' "${ans:-$default}"
