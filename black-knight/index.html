@@ -414,6 +414,27 @@
     #battle .bUnit { width: 24%; max-width: 235px; }
     #battle .bUnit.big { width: 30%; max-width: 290px; }
   }
+
+  /* ===== v9: painted raster art — cutout sprites, painted maps + battlefields ===== */
+  #groundLayer img.mapBg { width: 100%; height: 100%; display: block; }
+  .tile.vis::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(24,24,38,.38); }
+  .unit .spr9 { height: 100%; width: auto; max-width: 280%; display: block; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+  .unit.boss .spr9 { transform: scale(1.12); transform-origin: 50% 100%; }
+  .spr9.boss9 { filter: sepia(.5) saturate(1.75) hue-rotate(-12deg) brightness(1.05) drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+  .walker .spr9 { height: 100%; width: auto; display: block; margin: 0 auto; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+  .walker.walking .wInner { animation: walkBob .26s ease-in-out infinite; }
+  #panel .uport .spr9 { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+  .fscreen .heroSprite .spr9 { width: 100%; height: 100%; object-fit: contain; }
+  #dlg .dlgSprite .spr9 { width: 100%; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.7)); }
+  #fwFig .fwUnit .spr9 { width: 100%; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.7)); }
+  .bBgImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: bgDrift9 26s ease-in-out infinite alternate; }
+  @keyframes bgDrift9 { from { transform: scale(1.03) translateX(-.5%); } to { transform: scale(1.09) translateX(.5%); } }
+  .bBgEclipse { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 60%, rgba(220,38,38,.16), rgba(2,6,23,.5) 78%); }
+  #battle .bUnit { bottom: 5%; height: 86%; width: 47%; max-width: 470px; }
+  #battle .bUnit.big { height: 95%; width: 57%; max-width: 580px; }
+  #battle .bUnit .spr9 { width: 100%; height: 100%; object-fit: contain; object-position: 0% 100%; display: block; filter: drop-shadow(0 10px 12px rgba(0,0,0,.6)); }
+  #battle .bUnit.running .spr9 { animation: walkBob .16s ease-in-out infinite; }
+  #battle .bUnit.walking .spr9 { animation: walkBob .3s ease-in-out infinite; }
 </style>
 </head>
 <body>
@@ -456,7 +477,7 @@
       <div id="feed"></div>
     </div>
   </div>
-  <div class="vtag">v8 Released 12/6/26</div>
+  <div class="vtag">v9 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
@@ -1222,22 +1243,29 @@ function sprMalachar8() {
 }
 
 /* ---- dispatcher (same routing as v7) ---- */
-function spriteSVG(u) {
-  if (u.bk) return sprBK8();
-  if (u.id === 'bors') return sprBors8();
-  if (u.id === 'wren') return sprWren8();
-  if (u.id === 'mira' || u.wpn === 'staff') return sprMira8();
-  if (u.id === 'ash') return sprAsh8();
-  if (u.id === 'malachar') return sprMalachar8();
-  if (u.id === 'sable') return sprMage8('sable');
+function spriteKey9(u) {
+  if (u.bk) return 'bk';
+  if (u.id === 'bors') return 'bors';
+  if (u.id === 'wren') return 'wren';
+  if (u.id === 'mira' || u.wpn === 'staff') return 'mira';
+  if (u.id === 'ash') return 'ash';
+  if (u.id === 'malachar') return 'malachar';
+  if (u.id === 'sable') return 'sable';
   var nm = u.name || '';
-  if (nm.indexOf('Shade') === 0) return sprShade8(u.wpn);
-  if (nm.indexOf('Rider') === 0) return sprRider8(nm.indexOf('Captain') >= 0);
-  if (u.wpn === 'tome') return sprMage8(nm.indexOf('Acolyte') === 0 ? 'acolyte' : 'dark');
-  if (u.wpn === 'lance') return sprSoldier8(!!u.boss);
-  if (u.wpn === 'axe') return sprBrigand8(!!u.boss);
-  if (u.wpn === 'bow') return sprHunter8();
-  return sprMerc8(!!u.boss);
+  if (nm.indexOf('Shade') === 0) return u.wpn === 'sword' ? 'shade-sword' : 'shade-tome';
+  if (nm.indexOf('Rider') === 0) return nm.indexOf('Captain') >= 0 ? 'rider-captain' : 'rider';
+  if (u.wpn === 'tome') return nm.indexOf('Acolyte') === 0 ? 'acolyte' : 'mage';
+  if (u.wpn === 'lance') return 'soldier';
+  if (u.wpn === 'axe') return 'brigand';
+  if (u.wpn === 'bow') return 'hunter';
+  return 'merc';
+}
+/* v9: units are painted raster cutouts (assets/units/<key>.webp), keyed from
+   generated sprite sheets. Boss variants of the rank-and-file get a gold tint. */
+function spriteSVG(u) {
+  var k = spriteKey9(u);
+  var boss = u.boss && (k === 'soldier' || k === 'brigand' || k === 'merc');
+  return '<img class="spr9' + (boss ? ' boss9' : '') + '" src="assets/units/' + k + '.webp" alt="" draggable="false">';
 }
 function hash2(x, y) { return ((x * 31 + y * 17) % 5 + 5) % 5; }
 function hash3(x, y, n) { return ((x * 47 + y * 29 + n * 13) % 7 + 7) % 7; }
@@ -1277,84 +1305,15 @@ function rng32(seed) {
   };
 }
 var groundCache = {};
+/* v9: the board ground is ONE painted illustration per chapter
+   (assets/maps/chN.webp), generated to the chapter's tactical layout and
+   warp/transplant-aligned so painted features sit on their logic tiles
+   (verified with grid overlays in v9-sample/align-chN.png). */
+var groundCache9 = {};
 function groundSVG() {
   var mk = state ? state.mapNum : 1;
-  if (groundCache[mk]) return groundCache[mk];
-  var W = COLS * 96, H = ROWS * 96, GY = 65;
-  var rnd = rng32(1234 + mk * 777);
-  var s = '<svg viewBox="0 -' + GY + ' ' + W + ' ' + (H + GY) + '" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + DEFS8;
-  s += '<rect x="0" y="-' + GY + '" width="' + W + '" height="' + (H + GY) + '" fill="url(#nGrassBase)"/>';
-  var i, x, y;
-  for (i = 0; i < 18; i++) {
-    var px = -60 + rnd() * (W + 60), py = -50 + rnd() * (H + 50), rx = 90 + rnd() * 150, ry = rx * (0.38 + rnd() * 0.17);
-    s += '<ellipse cx="' + px.toFixed(0) + '" cy="' + py.toFixed(0) + '" rx="' + rx.toFixed(0) + '" ry="' + ry.toFixed(0) + '" fill="url(#' + (i % 2 ? 'nPatchDk' : 'nPatchLt') + ')"/>';
-  }
-  s += '<rect x="0" y="-' + GY + '" width="' + W + '" height="' + (H + GY) + '" filter="url(#nGrainDk)" opacity=".55"/>' +
-       '<rect x="0" y="-' + GY + '" width="' + W + '" height="' + (H + GY) + '" filter="url(#nGrainLt)" opacity=".5"/>';
-  /* water under every river/bridge tile, with depth, shine and banks */
-  function isWater(tx, ty) { if (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return false; var tt = terrainAt(tx, ty); return tt === 'river' || tt === 'bridge'; }
-  for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
-    if (!isWater(x, y)) continue;
-    s += '<rect x="' + (x * 96 - 2) + '" y="' + (y * 96 - 2) + '" width="100" height="100" fill="url(#nRiverG)"/>';
-  }
-  for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
-    if (!isWater(x, y)) continue;
-    var cx = x * 96 + 48, cy = y * 96 + 48, hh = hash3(x, y, 1);
-    s += '<ellipse cx="' + (cx + (hh - 3) * 4) + '" cy="' + cy + '" rx="17" ry="27" fill="#173f5e" opacity=".13"/>' +
-         '<path d="M' + (cx - 26) + ' ' + (cy - 14) + ' q 5 16 0 34" stroke="rgba(235,250,255,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-         '<path d="M' + (cx + 16) + ' ' + (cy + 6) + ' q 4 11 0 24" stroke="rgba(235,250,255,.38)" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-         '<circle cx="' + (cx - 12 + hh * 4) + '" cy="' + (cy - 24) + '" r="1.4" fill="#fff" opacity=".7"/><circle cx="' + (cx + 20 - hh * 3) + '" cy="' + (cy + 26) + '" r="1.2" fill="#fff" opacity=".6"/>';
-    if (!isWater(x, y - 1)) s += '<path d="M' + (x * 96 - 2) + ' ' + (y * 96) + ' H' + ((x + 1) * 96 + 2) + '" stroke="rgba(28,56,22,.5)" stroke-width="5"/>';
-    if (!isWater(x, y + 1)) s += '<path d="M' + (x * 96 - 2) + ' ' + ((y + 1) * 96) + ' H' + ((x + 1) * 96 + 2) + '" stroke="rgba(28,56,22,.5)" stroke-width="5"/>';
-    if (!isWater(x - 1, y)) s += '<path d="M' + (x * 96) + ' ' + (y * 96 - 2) + ' V' + ((y + 1) * 96 + 2) + '" stroke="rgba(28,56,22,.5)" stroke-width="5"/>';
-    if (!isWater(x + 1, y)) s += '<path d="M' + ((x + 1) * 96) + ' ' + (y * 96 - 2) + ' V' + ((y + 1) * 96 + 2) + '" stroke="rgba(28,56,22,.5)" stroke-width="5"/>';
-  }
-  /* dirt: roads drawn as CONNECTED strokes between tile centers first
-     (so the road reads as one worn track, even on diagonals), then a
-     soft textured blob + ruts per tile; village yards get dirt too */
-  function isRoad(tx, ty) { if (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return false; var tt = terrainAt(tx, ty); return tt === 'road' || tt === 'bridge'; }
-  for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
-    if (terrainAt(x, y) !== 'road') continue;
-    var ccx = x * 96 + 48, ccy = y * 96 + 48;
-    s += '<circle cx="' + ccx + '" cy="' + ccy + '" r="37" fill="#8a6b42"/>';
-    if (isRoad(x + 1, y)) s += '<line x1="' + ccx + '" y1="' + ccy + '" x2="' + (ccx + 96) + '" y2="' + ccy + '" stroke="#8a6b42" stroke-width="68"/>';
-    if (isRoad(x, y + 1)) s += '<line x1="' + ccx + '" y1="' + ccy + '" x2="' + ccx + '" y2="' + (ccy + 96) + '" stroke="#8a6b42" stroke-width="68"/>';
-    if (isRoad(x + 1, y + 1) && !isRoad(x + 1, y) && !isRoad(x, y + 1)) s += '<line x1="' + ccx + '" y1="' + ccy + '" x2="' + (ccx + 96) + '" y2="' + (ccy + 96) + '" stroke="#8a6b42" stroke-width="60"/>';
-    if (isRoad(x - 1, y + 1) && !isRoad(x - 1, y) && !isRoad(x, y + 1)) s += '<line x1="' + ccx + '" y1="' + ccy + '" x2="' + (ccx - 96) + '" y2="' + (ccy + 96) + '" stroke="#8a6b42" stroke-width="60"/>';
-  }
-  for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
-    var tt2 = terrainAt(x, y);
-    if (tt2 === 'road') {
-      var ry2 = y * 96 + 22 + hash2(x, y);
-      s += '<rect x="' + (x * 96 + 2) + '" y="' + ry2 + '" width="92" height="52" rx="20" fill="url(#nDirt)" opacity=".92"/>' +
-           '<path d="M' + (x * 96 + 2) + ' ' + (ry2 + 13) + ' Q ' + (x * 96 + 48) + ' ' + (ry2 + 8) + ' ' + (x * 96 + 94) + ' ' + (ry2 + 12) + ' M' + (x * 96 + 2) + ' ' + (ry2 + 39) + ' Q ' + (x * 96 + 48) + ' ' + (ry2 + 44) + ' ' + (x * 96 + 94) + ' ' + (ry2 + 38) + '" stroke="rgba(96,66,30,.4)" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-           '<circle cx="' + (x * 96 + 16 + hash3(x, y, 2) * 9) + '" cy="' + (ry2 + 20) + '" r="1.9" fill="rgba(80,66,50,.55)"/><circle cx="' + (x * 96 + 58 + hash3(x, y, 3) * 7) + '" cy="' + (ry2 + 34) + '" r="1.5" fill="rgba(80,66,50,.5)"/>';
-    } else if (tt2 === 'village') {
-      s += '<ellipse cx="' + (x * 96 + 48) + '" cy="' + (y * 96 + 62) + '" rx="55" ry="29" fill="url(#nDirt)" opacity=".8"/>' +
-           '<ellipse cx="' + (x * 96 + 30) + '" cy="' + (y * 96 + 74) + '" rx="20" ry="7" fill="#6e5230" opacity=".18"/>';
-    }
-  }
-  /* board-wide scatter: tufts + speckles, avoiding water */
-  var tuftCols = ['#2e5c22', '#3c7030', '#578f3e', '#6fa34c', '#2e5c22'];
-  var nT = COLS * ROWS * 6;
-  for (i = 0; i < nT; i++) {
-    var tx = 4 + rnd() * (W - 8), ty = -GY + 4 + rnd() * (H + GY - 8);
-    if (ty >= 0 && isWater(Math.floor(tx / 96), Math.floor(ty / 96))) continue;
-    var th = 4.5 + rnd() * 3.5, tc = tuftCols[Math.floor(rnd() * tuftCols.length)];
-    s += '<path d="M' + tx.toFixed(0) + ' ' + ty.toFixed(0) + ' l-2.2 -' + th.toFixed(1) + ' M' + tx.toFixed(0) + ' ' + ty.toFixed(0) + ' l.2 -' + (th + 1.6).toFixed(1) + ' M' + tx.toFixed(0) + ' ' + ty.toFixed(0) + ' l2.4 -' + (th - 0.6).toFixed(1) + '" stroke="' + tc + '" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".8"/>';
-  }
-  var nS = COLS * ROWS * 2;
-  for (i = 0; i < nS; i++) {
-    var sx = 4 + rnd() * (W - 8), sy = -GY + 4 + rnd() * (H + GY - 8);
-    if (sy >= 0 && isWater(Math.floor(sx / 96), Math.floor(sy / 96))) continue;
-    if (i % 5 === 0) s += '<circle cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r="1.7" fill="' + ['#f6c6d9', '#fdf0a0', '#ffffff'][i % 3] + '" opacity=".85"/><circle cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r=".7" fill="#fff" opacity=".9"/>';
-    else s += '<circle cx="' + sx.toFixed(0) + '" cy="' + sy.toFixed(0) + '" r="1.1" fill="#e6f5b8" opacity=".5"/>';
-  }
-  s += '<ellipse cx="' + (W * 0.3) + '" cy="-6" rx="' + (W * 0.55) + '" ry="' + (H * 0.42) + '" fill="url(#nSunGlow)"/>' +
-       '<rect x="0" y="-' + GY + '" width="' + W + '" height="' + (H + GY) + '" fill="url(#nBottomShade)"/>';
-  s += '</svg>';
-  groundCache[mk] = s;
-  return s;
+  if (!groundCache9[mk]) groundCache9[mk] = '<img class="mapBg" src="assets/maps/ch' + mk + '.webp" alt="" draggable="false">';
+  return groundCache9[mk];
 }
 /* Layered pine v8 (prototype port): dark underside copy under each tier
    for a real overlap shadow, needle clusters, sun-side lit tips.
@@ -1446,98 +1405,10 @@ function crenels(x0, y, w, n, cw, chh) {
 /* Terrain FEATURES only — the ground layer paints plain/road/river.
    viewBox 0 -64 96 160: tile box is y 0..96, base at y=96, features may
    rise 64 units above the tile. */
-function terrainSVG(x, y, t) {
-  var h = hash2(x, y);
-  var inner = '';
-  if (t === 'forest') {
-    inner = pineTree(24 + h * 2, 95, 0.62, 31 + x * 7 + y * 131) + pineTree(50 + (h - 2), 97.5, 1.02, 77 + x * 13 + y * 57);
-  } else if (t === 'village') {
-    inner = '<g transform="translate(48 98) scale(.74)">' + house8() + '</g>';
-  } else if (t === 'hill') {
-    inner = '<ellipse cx="50" cy="95" rx="47" ry="7" fill="url(#nShadow)"/>' +
-      '<path d="M1 96 Q6 52 48 43 Q90 52 95 96 Q48 88 1 96 Z" fill="url(#nHillG)"/>' +
-      '<path d="M48 43 Q90 52 95 96 Q70 91 48 89 Z" fill="rgba(24,56,16,.3)"/>' +
-      '<ellipse cx="35" cy="55" rx="17" ry="6" fill="rgba(255,250,190,.2)"/>' +
-      '<path d="M8 60 Q18 48 36 44" fill="none" stroke="rgba(235,255,195,.45)" stroke-width="2"/>' +
-      '<polygon points="58,58 66,48 73,59 66,63 59,62" fill="url(#nStone)"/><polygon points="66,48 73,59 66,63" fill="rgba(20,16,10,.35)"/>' +
-      '<polygon points="20,72 25,65 30,73 25,76 21,75" fill="url(#nStone)" opacity=".85"/>' +
-      '<polygon points="76,76 81,70 86,77 81,80 77,79" fill="url(#nStone)" opacity=".75"/>' +
-      '<path d="M14 44 l-1.8 -5.4 M14 44 l1.4 -6 M84 50 l-1.8 -5.4 M84 50 l1.4 -6" stroke="#2c5a1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-      '<path d="M2 96 Q48 88 94 96 L94 96 L2 96 Z" fill="rgba(20,44,12,.22)"/>' +
-      '<path d="M4 93 Q48 86 92 93" fill="none" stroke="rgba(10,30,6,.28)" stroke-width="2"/>';
-  } else if (t === 'peak') {
-    inner = '<ellipse cx="48" cy="95" rx="40" ry="6.5" fill="url(#nShadow)"/>' +
-      '<polygon points="48,0 80,96 16,96" fill="url(#nStone)"/>' +
-      '<polygon points="48,0 80,96 48,96" fill="rgba(14,10,18,.42)"/>' +
-      '<polygon points="48,0 57,19 51.5,15.5 48,21 44,15 39,19" fill="#f8fafc"/>' +
-      '<path d="M48 0 L42 26 L48 96" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6"/>' +
-      '<path d="M58 30 L70 62 M36 38 L27 66" stroke="rgba(10,8,12,.35)" stroke-width="1.6"/>' +
-      '<polygon points="10,96 19,80 27,96" fill="url(#nStoneDk)"/><polygon points="71,96 78,84 88,96" fill="url(#nStoneDk)"/>' +
-      '<path d="M16 96 L80 96" stroke="rgba(0,0,0,.4)" stroke-width="2.4"/>';
-  } else if (t === 'fort') {
-    inner = '<ellipse cx="48" cy="97" rx="50" ry="6" fill="url(#nShadow)"/>' +
-      '<rect x="2" y="26" width="92" height="70" fill="url(#nStone)"/>' +
-      stoneCourses(2, 38, 92, 80, 13) +
-      '<rect x="2" y="26" width="92" height="4" fill="rgba(255,255,255,.32)"/>' +
-      crenels(3, 18, 90, 4, 13, 9) +
-      '<rect x="2" y="80" width="92" height="16" fill="url(#nStoneDk)"/>' +
-      '<path d="M2 80 H94" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>' +
-      '<path d="M38 96 V82 a10 11 0 0 1 20 0 V96 Z" fill="#171310"/>' +
-      '<path d="M41 84 a7.4 8.4 0 0 1 14 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.1"/>' +
-      '<line x1="76" y1="2" x2="76" y2="26" stroke="#241a10" stroke-width="1.8"/>' +
-      '<path d="M76 2.6 L90 6 L76 10.6 Q78.2 6.6 76 2.6 Z" fill="url(#nPlume)"/>' +
-      '<circle cx="81" cy="6.4" r="1.5" fill="url(#nGold)"/>';
-  } else if (t === 'wall') {
-    inner = '<ellipse cx="48" cy="97" rx="50" ry="6" fill="url(#nShadow)"/>' +
-      '<rect x="0" y="16" width="96" height="80" fill="url(#nStone)"/>' +
-      stoneCourses(0, 28, 96, 78, 12.5) +
-      '<rect x="0" y="16" width="96" height="4" fill="rgba(255,255,255,.32)"/>' +
-      crenels(1, 7, 94, 5, 12, 10) +
-      '<rect x="0" y="78" width="96" height="18" fill="url(#nStoneDk)"/>' +
-      '<path d="M0 78 H96" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>';
-  } else if (t === 'gate') {
-    inner = '<ellipse cx="48" cy="97" rx="50" ry="6" fill="url(#nShadow)"/>' +
-      '<rect x="2" y="22" width="92" height="74" fill="url(#nStone)"/>' +
-      stoneCourses(2, 34, 92, 78, 13) +
-      '<rect x="2" y="22" width="92" height="4" fill="rgba(255,255,255,.32)"/>' +
-      crenels(3, 14, 90, 4, 13, 9) +
-      '<rect x="2" y="78" width="92" height="18" fill="url(#nStoneDk)"/>' +
-      '<path d="M30 96 V58 a18 20 0 0 1 36 0 V96 Z" fill="#241a10"/>' +
-      '<path d="M33 96 V60 a15 17 0 0 1 30 0 V96 Z" fill="url(#nWood)"/>' +
-      '<path d="M48 44 V96" stroke="rgba(20,10,0,.65)" stroke-width="2"/>' +
-      '<path d="M35 66 H61 M35 80 H61" stroke="rgba(24,12,0,.55)" stroke-width="1.6"/>' +
-      '<circle cx="44" cy="74" r="1.8" fill="url(#nGold)"/><circle cx="52" cy="74" r="1.8" fill="url(#nGold)"/>' +
-      '<path d="M40 22 h16 l-2.4 7 h-11.2 Z" fill="url(#nGold)" opacity=".9"/>' +
-      '<line x1="10" y1="0" x2="10" y2="22" stroke="#241a10" stroke-width="1.7"/><path d="M10 0.6 L21 3.6 L10 7.4 Q11.8 4 10 0.6 Z" fill="url(#nPlume)"/>' +
-      '<line x1="86" y1="0" x2="86" y2="22" stroke="#241a10" stroke-width="1.7"/><path d="M86 0.6 L97 3.6 L86 7.4 Q87.8 4 86 0.6 Z" fill="url(#nGold)"/>';
-  } else if (t === 'shrine') {
-    inner = '<ellipse cx="48" cy="88" rx="40" ry="10" fill="url(#nStone)" opacity=".9"/>' +
-      '<ellipse cx="48" cy="87" rx="40" ry="10" fill="none" stroke="rgba(20,16,10,.45)" stroke-width="1.4"/>' +
-      '<ellipse cx="48" cy="86" rx="29" ry="7" fill="none" stroke="#7dd3fc" stroke-width="1.8" opacity=".9" filter="url(#nGlow)"/>' +
-      '<path d="M14 62 L17 34 L23 34 L25 62 Z" fill="url(#nStone)" stroke="rgba(20,16,10,.4)" stroke-width="1"/>' +
-      '<path d="M71 62 L73 34 L79 34 L82 62 Z" fill="url(#nStone)" stroke="rgba(20,16,10,.4)" stroke-width="1"/>' +
-      '<path d="M30 56 L32 40 L37 40 L38 56 Z" fill="url(#nStoneDk)"/>' +
-      '<path d="M58 56 L59 40 L64 40 L66 56 Z" fill="url(#nStoneDk)"/>' +
-      '<ellipse cx="48" cy="80" rx="13" ry="3.4" fill="rgba(0,0,0,.35)"/>' +
-      '<path d="M40 79 V48 Q48 40 56 48 V79 Z" fill="url(#nStone)" stroke="rgba(30,25,18,.55)" stroke-width="1.2"/>' +
-      '<path d="M42.6 51 V76" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>' +
-      '<g filter="url(#nGlow)"><path d="M48 54 l2.2 4.4 4.9.7 -3.5 3.4.8 4.9 -4.4 -2.3 -4.4 2.3.8 -4.9 -3.5 -3.4 4.9 -.7 Z" fill="#a5f3fc"><animate attributeName="opacity" values="1;.5;1" dur="2s" repeatCount="indefinite"/></path></g>' +
-      '<rect x="6" y="82" width="84" height="14" fill="url(#nStoneDk)" opacity=".85"/>' +
-      '<path d="M6 82 H90" stroke="rgba(0,0,0,.4)" stroke-width="1.4"/>';
-  } else if (t === 'bridge') {
-    inner = '<ellipse cx="48" cy="76" rx="52" ry="6" fill="#0d2c40" opacity=".4"/>' +
-      '<rect x="-6" y="30" width="108" height="38" fill="url(#nWood)"/>';
-    var bx2;
-    for (bx2 = 0; bx2 < 9; bx2++) inner += '<line x1="' + (bx2 * 12 + 5) + '" y1="30" x2="' + (bx2 * 12 + 5) + '" y2="68" stroke="rgba(46,28,8,.5)" stroke-width="1.6"/>';
-    inner += '<path d="M0 40 q48 5 96 1 M0 58 q48 5 96 0" stroke="rgba(52,32,10,.4)" stroke-width="1.1" fill="none"/>' +
-      '<rect x="-8" y="25" width="112" height="5.5" rx="2" fill="#6f4c22"/><rect x="-8" y="67.5" width="112" height="5.5" rx="2" fill="#6f4c22"/>';
-    for (bx2 = 0; bx2 < 5; bx2++) inner += '<rect x="' + (bx2 * 24 - 4) + '" y="21" width="4.6" height="10" fill="#54380f"/><rect x="' + (bx2 * 24 - 4) + '" y="67" width="4.6" height="10" fill="#54380f"/>';
-    inner += '<path d="M2 84 q22 6 44 2 M52 86 q22 -4 42 2" stroke="rgba(240,252,255,.5)" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
-  } else {
-    return '';
-  }
-  return '<svg viewBox="0 -64 96 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">' + DEFS8 + inner + '</svg>';
-}
+/* v9: terrain features (forests, walls, the shrine, villages) are painted
+   into the chapter backdrop itself, so per-tile feature art returns nothing.
+   Kept as a function because render() and the BKT API call it. */
+function terrainSVG(x, y, t) { return ''; }
 /* Layered scene background: far / mid / near divs so the battle scene can
    drift them at different rates (parallax). Each layer is its own SVG. */
 function sceneBgSVG(t) {
@@ -1778,6 +1649,19 @@ function sceneBgFor(t) {
   if (t === 'gate' || t === 'wall') return 'fort';
   if (t === 'hill' || t === 'peak' || t === 'village' || t === 'road') return 'plain';
   return t;
+}
+/* v9: painted battle backdrops (assets/battle/<name>.webp). Eclipse fights
+   use the dark throne-hall painting plus a red vignette. */
+function battleBgHTML(t, eclipse) {
+  var name = { plain: 'plain', forest: 'forest', fort: 'fort', shrine: 'shrine', river: 'river', bridge: 'river' }[t] || 'plain';
+  if (eclipse) name = 'shrine';
+  return '<img class="bBgImg" src="assets/battle/' + name + '.webp" alt="" draggable="false">' + (eclipse ? '<div class="bBgEclipse"></div>' : '');
+}
+function preloadArt9(n) {
+  try {
+    ['plain', 'forest', 'fort', 'shrine', 'river'].forEach(function (b) { var i = new Image(); i.src = 'assets/battle/' + b + '.webp'; });
+    var m = new Image(); m.src = 'assets/maps/ch' + n + '.webp';
+  } catch (e) {}
 }
 function terrDef(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 2 : 0); }
 function terrAvo(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 20 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 20 : (t === 'hill' ? 15 : 0)); }
@@ -2063,7 +1947,7 @@ async function playScene(att, def, plan, eclipse) {
   else sceneStats.R = null;
   var B = document.getElementById('battle');
   var L = document.getElementById('bLeft'), R = document.getElementById('bRight');
-  document.getElementById('bBg').innerHTML = sceneBgSVG(sceneBgFor(terrainAt(def.x, def.y)));
+  document.getElementById('bBg').innerHTML = battleBgHTML(sceneBgFor(terrainAt(def.x, def.y)), eclipse);
   var bmEl = document.getElementById('bMood'); if (bmEl) bmEl.className = 'bMood mood-' + (state.map.mood || 'morning');
   L.innerHTML = spriteSVG(att); R.innerHTML = spriteSVG(def);
   L.classList.toggle('big', !!att.malachar); R.classList.toggle('big', !!def.malachar);
@@ -2613,6 +2497,7 @@ function onChapterDefeat() {
 }
 
 function startMap(n, mode2) {
+  preloadArt9(n);
   var m = MAPS[n - 1];
   COLS = m.cols || 8; ROWS = m.rows || 6;
   state = {

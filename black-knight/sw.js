@@ -1,5 +1,31 @@
-const CACHE = 'black-knight-v8';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
+const CACHE = 'black-knight-v9';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png',
+  './assets/maps/ch1.webp',
+  './assets/maps/ch2.webp',
+  './assets/maps/ch3.webp',
+  './assets/maps/ch4.webp',
+  './assets/battle/plain.webp',
+  './assets/battle/forest.webp',
+  './assets/battle/fort.webp',
+  './assets/battle/shrine.webp',
+  './assets/battle/river.webp',
+  './assets/units/bk.webp',
+  './assets/units/bors.webp',
+  './assets/units/wren.webp',
+  './assets/units/mira.webp',
+  './assets/units/ash.webp',
+  './assets/units/soldier.webp',
+  './assets/units/brigand.webp',
+  './assets/units/merc.webp',
+  './assets/units/hunter.webp',
+  './assets/units/mage.webp',
+  './assets/units/acolyte.webp',
+  './assets/units/sable.webp',
+  './assets/units/shade-sword.webp',
+  './assets/units/shade-tome.webp',
+  './assets/units/rider.webp',
+  './assets/units/rider-captain.webp',
+  './assets/units/malachar.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
