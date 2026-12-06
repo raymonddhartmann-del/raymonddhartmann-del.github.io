@@ -269,36 +269,112 @@
   #lvlpop { display: none; position: fixed; left: 50%; top: 16%; transform: translateX(-50%); z-index: 55; color: #fef3c7; border-radius: 12px; padding: 10px 18px; font-weight: 800; font-size: 14px; text-align: center; pointer-events: none;
     background: linear-gradient(180deg, #a16207, #713f12); border: 1.5px solid #facc15; box-shadow: 0 10px 30px rgba(0,0,0,.6), 0 0 22px rgba(250,204,21,.35), inset 0 1px 0 rgba(255,255,255,.4); }
   .bUnit.big { width: 44%; max-width: 260px; }
+  /* ===== v6: header extras — controller indicator + music controls ===== */
+  .htitle { flex: 1; min-width: 0; }
+  #padInd { display: none; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: #bbf7d0; padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+    background: linear-gradient(165deg, rgba(22,101,52,.75), rgba(6,40,20,.85)); border: 1px solid rgba(74,222,128,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+  #padInd.on { display: inline-flex; }
+  #padInd span { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+  .musCtl { display: flex; align-items: center; gap: 7px; }
+  #musicBtn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(148,163,184,.45); cursor: pointer; font-size: 16px; line-height: 1; color: #f1f5f9;
+    background: linear-gradient(180deg, #5b6b82, #334155 60%, #1e293b); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 5px 12px rgba(0,0,0,.4); }
+  #musicBtn.off { opacity: .55; filter: grayscale(.8); }
+  #musicVol { width: 64px; accent-color: #38bdf8; cursor: pointer; }
+  #padToast { display: none; position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 70; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #ecfdf5;
+    background: linear-gradient(165deg, rgba(22,101,52,.92), rgba(4,32,16,.95)); border: 1px solid rgba(74,222,128,.55); box-shadow: 0 12px 28px rgba(0,0,0,.5); pointer-events: none; }
+  #padToast.on { display: block; }
+  #padHint { display: none; margin-top: 8px; text-align: center; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; color: #9db2cc; }
+  #padHint.on { display: block; }
+  /* ===== v6: gamepad button focus + board cursor ===== */
+  .pad-focus { outline: 3px solid #fbbf24 !important; outline-offset: 2px; filter: brightness(1.18); }
+  .tile.padcur { z-index: 3; }
+  .tile.padcur::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 4px;
+    box-shadow: inset 0 0 0 2.5px #ffffff, inset 0 0 0 5px #f59e0b, inset 0 0 15px rgba(245,158,11,.75), 0 0 10px rgba(245,158,11,.8);
+    animation: padCurPulse 1.1s ease-in-out infinite; }
+  @keyframes padCurPulse { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
+  /* ===== v6: landscape / wide two-pane battle layout ===== */
+  #battleLayout { display: block; }
+  @media (orientation: landscape) and (min-width: 640px), (min-width: 1100px) {
+    .wrap { max-width: none; width: 100%; height: 100vh; height: 100dvh; padding: 8px 10px 10px; display: flex; flex-direction: column; }
+    header img { width: 32px; height: 32px; border-radius: 8px; }
+    header h1 { font-size: 17px; }
+    header .sub { display: none; }
+    #musicVol { width: 52px; }
+    #battleLayout { display: flex; gap: 10px; flex: 1; min-height: 0; margin-top: 8px; }
+    #boardPane { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+    #boardFrame { margin-top: 0; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    #boardView { flex: 1; max-height: none; min-height: 0; }
+    #board { width: calc(var(--cols, 10) * 10.5vh); }
+    #padHint { margin-top: 6px; }
+    #sidePane { flex: 0 0 322px; overflow-y: auto; min-height: 0; padding: 0 2px 4px; scrollbar-width: thin; }
+    #sidePane .hud { margin-top: 0; }
+    #sidePane .phase { margin-top: 8px; }
+    #sidePane #objLine { margin-top: 8px; }
+    #sidePane #panel { margin-top: 8px; }
+    #sidePane #feed { height: 104px; }
+    .vtag { position: static; text-align: right; margin-top: 4px; }
+    /* full screens in landscape: scroll if short, slimmer hero */
+    .fscreen { overflow-y: auto; justify-content: flex-start; padding-top: 14px; }
+    .fscreen .heroSprite { width: 84px; height: 105px; }
+    .fscreen h1.gameTitle { font-size: 27px; }
+    .fscreen .menuBtns { margin-top: 14px; }
+    #worldScr .mapWrap { max-width: 460px; }
+    /* dialogue + foreword: portrait/text side by side */
+    #dlg, #fwScr { flex-direction: row; }
+    #dlg .dlgBg, #fwScr .fwBgWrap { flex: 1 1 auto; }
+    #dlg .dlgBox { flex: 0 0 44%; border-top: none; border-left: 1px solid rgba(251,191,36,.55); display: flex; flex-direction: column; justify-content: center; }
+    #fwScr .fwBox { flex: 0 0 44%; border-top: none; border-left: 1px solid rgba(251,191,36,.55); display: flex; flex-direction: column; justify-content: center; }
+    #dlg .dlgSprite { width: 30%; max-width: 170px; }
+    /* cutscene: fighters spread across the wide frame */
+    .bUnit { width: 23%; max-width: 230px; bottom: 11%; }
+    .bUnit.left { left: 10%; }
+    .bUnit.right { right: 10%; }
+    .bUnit.big { width: 29%; max-width: 280px; }
+    .bBars { padding: 8px 14px 10px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <img src="icon-512-v2.png" alt="">
-    <div>
+    <div class="htitle">
       <h1>Black Knight Tactics</h1>
       <div class="sub">A Fire Emblem-lite battle, built for the house</div>
     </div>
+    <div id="padInd">🎮 <span id="padName"></span></div>
+    <div class="musCtl">
+      <button id="musicBtn" type="button" aria-label="Toggle music">🔊</button>
+      <input type="range" id="musicVol" min="0" max="100" value="80" aria-label="Music volume">
+    </div>
   </header>
-  <div class="hud">
-    <div class="pill">MAP<b id="hudMap">1</b></div>
-    <div class="pill">TURN<b id="hudTurn">1</b></div>
-    <div class="pill">ENEMIES<b id="hudFoes">5</b></div>
-    <div class="pill">BEST<b id="hudBest">—</b></div>
+  <div id="battleLayout">
+    <div id="boardPane">
+      <div id="boardFrame"><div id="boardView"><div id="board"></div></div><div id="moodTint" class="mood-morning"></div><div id="boardVig"></div></div>
+      <div id="padHint">D-pad / stick: move cursor &middot; A: confirm &middot; B: cancel &middot; LB/RB: switch unit &middot; Start: end turn</div>
+    </div>
+    <div id="sidePane">
+      <div class="hud">
+        <div class="pill">MAP<b id="hudMap">1</b></div>
+        <div class="pill">TURN<b id="hudTurn">1</b></div>
+        <div class="pill">ENEMIES<b id="hudFoes">5</b></div>
+        <div class="pill">BEST<b id="hudBest">—</b></div>
+      </div>
+      <div class="phase player" id="phaseBar">PLAYER PHASE</div>
+      <div id="objLine">Objective: Defeat all enemies</div>
+      <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
+      <div id="panel"></div>
+      <div id="forecast"></div>
+      <div class="controls">
+        <button class="act red" id="endTurnBtn">End Turn</button>
+        <button class="act dark" id="restartBtn">Restart Map</button>
+      </div>
+      <div id="feed"></div>
+    </div>
   </div>
-  <div class="phase player" id="phaseBar">PLAYER PHASE</div>
-  <div id="objLine">Objective: Defeat all enemies</div>
-  <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
-  <div id="boardFrame"><div id="boardView"><div id="board"></div></div><div id="moodTint" class="mood-morning"></div><div id="boardVig"></div></div>
-  <div id="panel"></div>
-  <div id="forecast"></div>
-  <div class="controls">
-    <button class="act red" id="endTurnBtn">End Turn</button>
-    <button class="act dark" id="restartBtn">Restart Map</button>
-  </div>
-  <div id="feed"></div>
-  <div class="vtag">v5 Released 12/5/26</div>
+  <div class="vtag">v6 Released 12/6/26</div>
 </div>
+<div id="padToast"></div>
 
 <div class="fscreen" id="titleScr">
   <div class="heroSprite" id="titleHero"></div>
@@ -309,6 +385,7 @@
     <button class="act gold" id="btnNewCamp">New Campaign</button>
     <button class="act dark" id="btnForeword">Foreword — The Tale of the Stones</button>
     <button class="act dark" id="btnFree">Free Battle</button>
+    <button class="act dark" id="btnMusicTitle">Music: On 🔊</button>
     <div id="freePick" style="display:none"></div>
   </div>
   <div class="foot">Casual mode: a knight who falls in battle returns for the next chapter, wounded but alive. Only the Black Knight's fall ends a chapter.<br>Free Battle plays any chapter's map on its own, best turns saved as before.</div>
@@ -420,7 +497,7 @@
 
 <script>
 'use strict';
-/* ============ Black Knight Tactics v5 ============ */
+/* ============ Black Knight Tactics v6 ============ */
 var COLS = 8, ROWS = 6;
 var WPN = {
   sword: { name: 'Sword', glyph: '\u2694', beats: 'axe' },
@@ -1318,6 +1395,7 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
   if (eclipse) dark.classList.remove('on');
 }
 async function playScene(att, def, plan, eclipse) {
+  if (typeof musSetTrack === 'function') musSetTrack('battle');
   sceneSkip = false; skipWaiters = [];
   var B = document.getElementById('battle');
   var L = document.getElementById('bLeft'), R = document.getElementById('bRight');
@@ -1340,6 +1418,7 @@ async function playScene(att, def, plan, eclipse) {
     if (att.hp <= 0) { L.classList.add('fallen'); log(att.name + ' falls!'); await sceneWait(560); }
   }
   B.classList.remove('on'); B.setAttribute('aria-hidden', 'true');
+  if (typeof musSetTrack === 'function') musSetTrack('map');
 }
 /* ============ v3: XP and levels ============ */
 function showLvlPop(u, gains) {
@@ -1359,6 +1438,7 @@ function gainXP(u, amt) {
     var gains = '+1 HP';
     if (u.lv % 2 === 0) { u.atk += 1; gains += ', +1 Atk'; } else { u.def += 1; gains += ', +1 Def'; }
     log(u.name + ' grew to level ' + u.lv + '! (' + gains + ')');
+    if (typeof musJingle === 'function') musJingle('levelup');
     showLvlPop(u, gains);
   }
   if (leveled) persistUnit(u);
@@ -1815,6 +1895,7 @@ function worldMapSVG() {
   return s;
 }
 function showWorld() {
+  if (typeof musSetTrack === 'function') musSetTrack('title');
   document.getElementById('worldMap').innerHTML = worldMapSVG();
   var cur = campaign ? campaign.ch : 1;
   document.getElementById('btnBeginChap').textContent = campaign && campaign.complete ? 'Replay Final Chapter' : 'Begin Chapter ' + cur + ' — ' + MAPS[cur - 1].name;
@@ -1836,6 +1917,7 @@ function showComplete() {
   showScreen('completeScr');
 }
 function showTitle() {
+  if (typeof musSetTrack === 'function') musSetTrack('title');
   document.getElementById('titleHero').innerHTML = spriteSVG({ id: 'bk', name: 'Black Knight', wpn: 'sword', bk: true, side: 'player' });
   var sv = loadCampaign();
   var bc = document.getElementById('btnContinue');
@@ -1858,6 +1940,7 @@ async function onChapterVictory() {
   showWorld();
 }
 function onChapterDefeat() {
+  if (typeof musJingle === 'function') musJingle('defeat');
   if (state.mode2 === 'campaign') {
     showOverlay('Defeat\u2026', 'The Black Knight has fallen. The chapter is lost — but the campaign remembers where it began.', false, 'Retry Chapter');
   } else {
@@ -1878,6 +1961,8 @@ function startMap(n, mode2) {
   };
   document.getElementById('overlay').style.display = 'none';
   showScreen(null);
+  if (typeof padCursor !== 'undefined') { var bk0 = state.players.filter(function (p) { return p.bk; })[0]; padCursor = bk0 ? { x: bk0.x, y: bk0.y } : { x: 0, y: 0 }; }
+  if (typeof musSetTrack === 'function') { musSetMood(m.mood); musSetTrack('map'); }
   log((m.chapter || ('Map ' + n)) + ': ' + m.name + '. Objective: ' + m.objective.text + '.');
   if (n === 1) log('Forests give +1 Def and +20 avoid. Hills cost 2 move and grant high ground: +1 dmg / +10 hit striking downhill. \u2694 beats \u2692 beats \u2020 beats \u2694.');
   render();
@@ -1908,7 +1993,7 @@ function render() {
   pb.className = 'phase ' + state.phase;
   var board = document.getElementById('board');
   board.style.gridTemplateColumns = 'repeat(' + COLS + ', 1fr)';
-  if (board.style.setProperty) board.style.setProperty('--cols', COLS);
+  if (board.style.setProperty) { board.style.setProperty('--cols', COLS); board.style.setProperty('--rows', ROWS); }
   var html = '';
   for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
     var t = terrainAt(x, y), cls = 'tile' + (t !== 'plain' ? ' ' + t : '');
@@ -1922,6 +2007,7 @@ function render() {
       if (hu && hu.side === 'player' && hu !== state.sel && hu.hp < hu.maxhp && dist(state.sel, hu) === 1) cls += ' healhl';
     }
     if (state.sel && state.sel.x === x && state.sel.y === y) cls += ' sel';
+    if (typeof padCursor !== 'undefined' && padCursor && padCursor.x === x && padCursor.y === y && padConnected()) cls += ' padcur';
     if (t === 'plain' && (x + y) % 2 === 0) cls += ' alt';
     if (t === 'village' && state.visited && state.visited[key(x, y)]) cls += ' vis';
     html += '<div class="' + cls + '" data-x="' + x + '" data-y="' + y + '"><div class="terr">' + terrainSVG(x, y, t) + '</div>';
@@ -2032,7 +2118,7 @@ function onTile(e) {
   }
   if ((state.mode === 'idle') && u && u.side === 'player' && !u.acted) selectUnit(u);
 }
-function selectUnit(u) { state.sel = u; state.moves = reachable(u); state.mode = 'move'; render(); focusTile(u.x, u.y); }
+function selectUnit(u) { state.sel = u; state.moves = reachable(u); state.mode = 'move'; if (typeof padCursor !== 'undefined') padCursor = { x: u.x, y: u.y }; render(); focusTile(u.x, u.y); }
 function cancelMove() {
   if (state.from && state.sel) { state.sel.x = state.from.x; state.sel.y = state.from.y; }
   state.from = null; state.sel = null; state.moves = null; state.mode = 'idle'; state.eclipseArmed = false; render();
@@ -2095,6 +2181,7 @@ async function doFight() {
   else if (!state.over) { state.sel = null; render(); }
 }
 function victoryFlow() {
+  if (typeof musJingle === 'function') musJingle('victory');
   if (state.mode2 === 'campaign' && campaign) { onChapterVictory(); return; }
   var prev = getBest(state.mapNum);
   if (!prev || state.turn < prev) setBest(state.mapNum, state.turn);
@@ -2315,6 +2402,463 @@ if (stEl) {
 }
 document.getElementById('bSkip').addEventListener('click', function (e) { e.stopPropagation(); skipScene(); });
 document.getElementById('battle').addEventListener('click', function () { skipScene(); });
+/* ============ v6: MUSIC — self-contained WebAudio soundtrack ============
+   Original compositions in D minor (a somber motif that recurs across the
+   title, map and battle tracks). No audio files, no copyrighted melodies.
+   The AudioContext is only created/resumed after a user gesture. */
+function mtof(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+function seqEv(seq) {
+  var ev = [], b = 0;
+  seq.forEach(function (p) { if (p[0]) ev.push({ b: b, n: p[0], l: p[1] }); b += p[1]; });
+  return ev;
+}
+function padEv(seq) {
+  var ev = [], b = 0;
+  seq.forEach(function (p) { ev.push({ b: b, notes: p[0], l: p[1] }); b += p[1]; });
+  return ev;
+}
+var CH_DM = [50, 57, 62, 65], CH_BB = [46, 53, 58, 62], CH_F = [53, 57, 60, 65], CH_A = [45, 52, 57, 61];
+function battleBass() {
+  var roots = [38, 34, 41, 33], seq = [];
+  roots.forEach(function (r) { for (var i = 0; i < 8; i++) seq.push([r, 1]); });
+  return seqEv(seq);
+}
+var MUS_TRACKS = {
+  title: {
+    bpm: 72, loop: 32, perc: false, filter: 1700, leadGain: 0.20, bassGain: 0.20, padGain: 0.050,
+    leadEv: seqEv([[74, 2], [77, 1.5], [76, 0.5], [74, 1], [72, 1], [74, 2], [69, 2], [70, 1], [72, 1], [74, 4], [74, 2], [77, 1.5], [76, 0.5], [74, 1], [72, 1], [69, 2], [65, 2], [69, 1], [70, 1], [69, 4]]),
+    bassEv: seqEv([[50, 4], [50, 4], [46, 4], [46, 4], [53, 4], [53, 4], [45, 4], [45, 4]]),
+    padEv: padEv([[CH_DM, 8], [CH_BB, 8], [CH_F, 8], [CH_A, 8]])
+  },
+  map: {
+    bpm: 84, loop: 32, perc: false, filter: 1350, leadGain: 0.15, bassGain: 0.17, padGain: 0.045,
+    leadEv: seqEv([[74, 1], [0, 1], [72, 1], [74, 1], [77, 2], [76, 1], [74, 1], [69, 2], [0, 2], [70, 1], [72, 1], [74, 2], [72, 1], [0, 1], [74, 1], [72, 1], [69, 2], [65, 2], [69, 4], [0, 4]]),
+    bassEv: seqEv([[50, 4], [50, 4], [46, 4], [46, 4], [53, 4], [53, 4], [45, 4], [45, 4]]),
+    padEv: padEv([[CH_DM, 8], [CH_BB, 8], [CH_F, 8], [CH_A, 8]])
+  },
+  battle: {
+    bpm: 118, loop: 32, perc: true, filter: 2200, leadGain: 0.20, bassGain: 0.23, padGain: 0.042,
+    leadEv: seqEv([[74, 0.5], [74, 0.5], [77, 1], [76, 0.5], [74, 0.5], [72, 1], [74, 1], [69, 1], [70, 1], [72, 1], [74, 0.5], [74, 0.5], [77, 1], [81, 1], [77, 1], [76, 1], [74, 1], [76, 2], [77, 1], [76, 1], [74, 1], [72, 1], [74, 1], [76, 1], [77, 1], [81, 1], [82, 1], [81, 1], [77, 1], [76, 1], [74, 2], [69, 2]]),
+    bassEv: battleBass(),
+    padEv: padEv([[CH_DM, 4], [CH_BB, 4], [CH_F, 4], [CH_A, 4], [CH_DM, 4], [CH_BB, 4], [CH_F, 4], [CH_A, 4]])
+  }
+};
+var MUS_MOOD_BPM = { morning: 1, dusk: 0.93, mist: 0.96, hollow: 0.88 };
+var MUS_MOOD_LP = { morning: 1, dusk: 0.9, mist: 0.85, hollow: 0.75 };
+var MUS = { ctx: null, master: null, loopGain: null, jingleGain: null, noiseBuf: null, on: true, vol: 0.8, started: false, trackName: null, track: null, beat: 0, nextT: 0, timer: null, hidden: false, mood: 'morning' };
+try {
+  MUS.on = localStorage.getItem('bk_music') !== 'off';
+  var vv0 = localStorage.getItem('bk_vol');
+  if (vv0 !== null) MUS.vol = Math.max(0, Math.min(1, parseInt(vv0, 10) / 100)) || 0;
+} catch (e) {}
+function musState() {
+  return { on: MUS.on, vol: MUS.vol, started: MUS.started, track: MUS.trackName, mood: MUS.mood, hasCtx: !!MUS.ctx, hidden: MUS.hidden };
+}
+function musApplyGain() {
+  if (!MUS.master) return;
+  var v = MUS.on ? MUS.vol : 0;
+  try {
+    if (MUS.master.gain.setTargetAtTime) MUS.master.gain.setTargetAtTime(v, MUS.ctx.currentTime, 0.05);
+    else MUS.master.gain.value = v;
+  } catch (e) { try { MUS.master.gain.value = v; } catch (e2) {} }
+}
+function musEnsure() {
+  var AC = (typeof window !== 'undefined') ? (window.AudioContext || window.webkitAudioContext) : null;
+  if (!AC) return false;
+  if (!MUS.ctx) {
+    try {
+      MUS.ctx = new AC();
+      MUS.master = MUS.ctx.createGain(); MUS.master.connect(MUS.ctx.destination);
+      MUS.loopGain = MUS.ctx.createGain(); MUS.loopGain.gain.value = 0.9; MUS.loopGain.connect(MUS.master);
+      MUS.jingleGain = MUS.ctx.createGain(); MUS.jingleGain.gain.value = 0.9; MUS.jingleGain.connect(MUS.master);
+      var sr = MUS.ctx.sampleRate || 44100;
+      MUS.noiseBuf = MUS.ctx.createBuffer(1, sr, sr);
+      var d = MUS.noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      musApplyGain();
+      if (!MUS.trackName) musSetTrack('title');
+      MUS.started = true;
+      if (!MUS.timer && typeof setInterval === 'function') MUS.timer = setInterval(musTick, 120);
+    } catch (e) { return false; }
+  }
+  if (MUS.ctx.state === 'suspended' && !MUS.hidden && MUS.ctx.resume) { try { MUS.ctx.resume(); } catch (e) {} }
+  return true;
+}
+function musSetTrack(name) {
+  if (!MUS_TRACKS[name]) return;
+  if (MUS.trackName === name && MUS.track) return;
+  MUS.trackName = name; MUS.track = MUS_TRACKS[name]; MUS.beat = 0;
+  if (MUS.ctx) MUS.nextT = MUS.ctx.currentTime + 0.08;
+}
+function musSetMood(m) { if (m) MUS.mood = m; }
+function tone(o) {
+  var ct = MUS.ctx; if (!ct) return;
+  var osc = ct.createOscillator(); osc.type = o.type; osc.frequency.value = o.f;
+  if (o.det && osc.detune) osc.detune.value = o.det;
+  var g = ct.createGain();
+  var dest = o.dest || MUS.loopGain;
+  g.gain.setValueAtTime(0.0001, o.t);
+  g.gain.linearRampToValueAtTime(o.g, o.t + (o.a || 0.02));
+  g.gain.setTargetAtTime(o.g * 0.55, o.t + (o.a || 0.02), Math.max(0.05, o.d * 0.3));
+  g.gain.setTargetAtTime(0.0001, o.t + Math.max(0.03, o.d - 0.08), 0.06);
+  var node = osc;
+  if (o.lp && ct.createBiquadFilter) { var f = ct.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; osc.connect(f); node = f; }
+  node.connect(g); g.connect(dest);
+  if (o.vib) {
+    try {
+      var lfo = ct.createOscillator(); lfo.frequency.value = 5;
+      var lg = ct.createGain(); lg.gain.value = o.vib;
+      lfo.connect(lg); lg.connect(osc.frequency);
+      lfo.start(o.t); lfo.stop(o.t + o.d + 0.1);
+    } catch (e) {}
+  }
+  osc.start(o.t); osc.stop(o.t + o.d + 0.15);
+}
+function noteOn(voice, ev, t, spb) {
+  var tr = MUS.track; if (!tr) return;
+  var dur = Math.max(0.09, ev.l * spb);
+  if (voice === 'pad') {
+    ev.notes.forEach(function (n, ix) {
+      tone({ type: 'triangle', f: mtof(n), t: t, a: Math.min(0.5, dur * 0.35), d: dur, g: tr.padGain, det: (ix - 1) * 5 });
+    });
+    return;
+  }
+  if (voice === 'bass') {
+    tone({ type: 'sine', f: mtof(ev.n), t: t, a: 0.015, d: Math.min(dur, spb * 1.9), g: tr.bassGain });
+    tone({ type: 'triangle', f: mtof(ev.n), t: t, a: 0.015, d: Math.min(dur, spb * 1.9), g: tr.bassGain * 0.4 });
+    return;
+  }
+  var lp = tr.filter * (MUS.trackName === 'map' ? (MUS_MOOD_LP[MUS.mood] || 1) : 1);
+  tone({ type: 'triangle', f: mtof(ev.n), t: t, a: 0.03, d: dur, g: tr.leadGain, lp: lp, vib: 3.5 });
+}
+function percKick(t) {
+  try {
+    var ct = MUS.ctx, o = ct.createOscillator(), g = ct.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(130, t);
+    o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+    g.gain.setValueAtTime(0.5, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+    o.connect(g); g.connect(MUS.loopGain);
+    o.start(t); o.stop(t + 0.16);
+  } catch (e) {}
+}
+function percNoise(t, dur, g0, hp) {
+  if (!MUS.noiseBuf) return;
+  try {
+    var ct = MUS.ctx, src = ct.createBufferSource(), g = ct.createGain();
+    src.buffer = MUS.noiseBuf;
+    g.gain.setValueAtTime(g0, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    var node = src;
+    if (ct.createBiquadFilter) { var f = ct.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; src.connect(f); node = f; }
+    node.connect(g); g.connect(MUS.loopGain);
+    src.start(t); src.stop(t + dur + 0.02);
+  } catch (e) {}
+}
+function fireEv(list, b, t, spb, voice) {
+  for (var i = 0; i < list.length; i++) if (Math.abs(list[i].b - b) < 0.001) noteOn(voice, list[i], t, spb);
+}
+function musTick() {
+  if (!MUS.ctx || !MUS.track || MUS.hidden || !MUS.on) return;
+  if (MUS.ctx.state && MUS.ctx.state !== 'running') return;
+  var ct = MUS.ctx, ahead = ct.currentTime + 0.35;
+  if (!MUS.nextT || MUS.nextT < ct.currentTime - 0.5) MUS.nextT = ct.currentTime + 0.05;
+  var bpmScale = MUS.trackName === 'map' ? (MUS_MOOD_BPM[MUS.mood] || 1) : 1;
+  var spb = 60 / (MUS.track.bpm * bpmScale);
+  while (MUS.nextT < ahead) {
+    var b = MUS.beat % MUS.track.loop, tr = MUS.track;
+    fireEv(tr.leadEv, b, MUS.nextT, spb, 'lead');
+    fireEv(tr.bassEv, b, MUS.nextT, spb, 'bass');
+    fireEv(tr.padEv, b, MUS.nextT, spb, 'pad');
+    if (tr.perc) {
+      var bar = Math.round(b * 2) / 2;
+      if (Math.abs(bar % 4) < 0.001) percKick(MUS.nextT);
+      else if (Math.abs(bar % 4 - 2) < 0.001 && Math.abs(bar % 1) < 0.001) percNoise(MUS.nextT, 0.12, 0.15, 1800);
+      if (Math.abs(bar % 1) < 0.001) percNoise(MUS.nextT, 0.045, Math.abs(bar % 2) < 0.001 ? 0.05 : 0.03, 6500);
+    }
+    MUS.beat += 0.5; MUS.nextT += 0.5 * spb;
+    if (MUS.beat >= 100000) MUS.beat = MUS.beat % MUS.track.loop;
+  }
+}
+var JINGLES = {
+  victory: { notes: [[74, 0.22], [78, 0.22], [81, 0.22], [86, 0.7], [85, 0.22], [86, 1.4]], type: 'triangle', g: 0.22 },
+  defeat: { notes: [[62, 0.9], [61, 0.9], [58, 0.9], [57, 2.2]], type: 'triangle', g: 0.17 },
+  levelup: { notes: [[86, 0.1], [88, 0.1], [89, 0.1], [93, 0.7]], type: 'square', g: 0.09 }
+};
+function musJingle(name) {
+  var j = JINGLES[name]; if (!j) return;
+  if (!musEnsure()) return;
+  if (!MUS.on) return;
+  if (MUS.ctx.state && MUS.ctx.state !== 'running') return;
+  var ct = MUS.ctx, t = ct.currentTime + 0.03, b = t;
+  try { if (MUS.loopGain.gain.setTargetAtTime) MUS.loopGain.gain.setTargetAtTime(0.22, t, 0.05); } catch (e) {}
+  j.notes.forEach(function (p) {
+    tone({ type: j.type, f: mtof(p[0]), t: b, a: 0.02, d: Math.max(0.16, p[1] * 0.55), g: j.g, dest: MUS.jingleGain });
+    b += p[1] * 0.55;
+  });
+  try { if (MUS.loopGain.gain.setTargetAtTime) MUS.loopGain.gain.setTargetAtTime(0.9, b + 0.1, 0.18); } catch (e) {}
+}
+function musToggle() {
+  MUS.on = !MUS.on;
+  try { localStorage.setItem('bk_music', MUS.on ? 'on' : 'off'); } catch (e) {}
+  if (MUS.on) musEnsure();
+  musApplyGain();
+  musSyncBtns();
+}
+function musSyncBtns() {
+  var b = document.getElementById('musicBtn');
+  if (b) { b.textContent = MUS.on ? '🔊' : '🔇'; b.classList.toggle('off', !MUS.on); }
+  var t = document.getElementById('btnMusicTitle');
+  if (t) t.textContent = MUS.on ? 'Music: On 🔊' : 'Music: Off 🔇';
+  var v = document.getElementById('musicVol');
+  if (v && document.activeElement !== v) v.value = Math.round(MUS.vol * 100);
+}
+function musVis() {
+  MUS.hidden = (typeof document.hidden === 'boolean') ? document.hidden : (document.visibilityState === 'hidden');
+  if (!MUS.ctx) return;
+  if (MUS.hidden) { if (MUS.ctx.suspend) { try { MUS.ctx.suspend(); } catch (e) {} } }
+  else if (MUS.on && MUS.ctx.resume) { try { MUS.ctx.resume(); } catch (e) {} }
+}
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('visibilitychange', musVis);
+  document.addEventListener('pointerdown', function () { musEnsure(); });
+  document.addEventListener('click', function () { musEnsure(); });
+}
+var musicBtnEl = document.getElementById('musicBtn');
+if (musicBtnEl) musicBtnEl.addEventListener('click', function () { musEnsure(); musToggle(); });
+var musicVolEl = document.getElementById('musicVol');
+if (musicVolEl) musicVolEl.addEventListener('input', function () {
+  MUS.vol = Math.max(0, Math.min(100, parseInt(musicVolEl.value, 10) || 0)) / 100;
+  try { localStorage.setItem('bk_vol', '' + musicVolEl.value); } catch (e) {}
+  musEnsure(); musApplyGain();
+});
+var musicTitleEl = document.getElementById('btnMusicTitle');
+if (musicTitleEl) musicTitleEl.addEventListener('click', function () { musEnsure(); musToggle(); });
+musSyncBtns();
+
+/* ============ v6: GAMEPAD — Bluetooth controller support ============
+   Standard mapping: D-pad 12-15 / left stick move, A(0) confirm, B(1)
+   cancel, LB/RB(4/5) cycle units, Start(9) end turn. On the map the pad
+   drives a visible cursor through the SAME onTile path touch uses; in
+   menus and on full screens it drives a button-focus model. */
+var padCursor = null, padId = null, padPrev = [], padDirState = { dir: null, next: 0 };
+var padFocusList = [], padFocusIdx = 0, padFocusKey = '', padFocusEl = null;
+function padConnected() { return !!padId; }
+function padShortId(id) {
+  var s = String(id || 'Controller').replace(/\s*\(.*?\)\s*/g, '').trim();
+  return s.length > 26 ? s.slice(0, 26) + '…' : s;
+}
+function padToast(msg) {
+  var t = document.getElementById('padToast'); if (!t) return;
+  t.textContent = msg; t.classList.add('on');
+  setTimeout(function () { t.classList.remove('on'); }, 3200);
+}
+function padAdopt(gp) {
+  padId = (gp && gp.id) || 'Controller';
+  var ind = document.getElementById('padInd');
+  if (ind) { ind.classList.add('on'); var nm = document.getElementById('padName'); if (nm) nm.textContent = padShortId(padId); }
+  var hint = document.getElementById('padHint'); if (hint) hint.classList.add('on');
+  padToast('🎮 Controller connected: ' + padShortId(padId));
+  if (state && !padCursor) {
+    var bk = state.players.filter(function (p) { return p.bk; })[0];
+    if (bk) padCursor = { x: bk.x, y: bk.y };
+  }
+  if (state && state.feed) { log('Controller connected: ' + padShortId(padId)); render(); }
+}
+function padDrop() {
+  padId = null; padPrev = [];
+  var ind = document.getElementById('padInd'); if (ind) ind.classList.remove('on');
+  var hint = document.getElementById('padHint'); if (hint) hint.classList.remove('on');
+  padToast('🎮 Controller disconnected');
+  padClearFocus();
+  if (state) render();
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('gamepadconnected', function (e) { padAdopt(e.gamepad || {}); });
+  window.addEventListener('gamepaddisconnected', function () { padDrop(); });
+}
+function padScreenEl() {
+  var ids = ['titleScr', 'chapCard', 'worldScr', 'completeScr', 'taleScr'];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el && el.classList.contains('on')) return el;
+  }
+  return null;
+}
+function padContext() {
+  var b = document.getElementById('battle'); if (b && b.classList.contains('on')) return 'battle';
+  var d = document.getElementById('dlg'); if (d && d.classList.contains('on')) return 'dlg';
+  var f = document.getElementById('fwScr'); if (f && f.classList.contains('on')) return 'fw';
+  var ip = document.getElementById('installPanel'); if (ip && ip.style.display === 'block') return 'install';
+  if (padScreenEl()) return 'screen';
+  var ov = document.getElementById('overlay'); if (ov && ov.style.display === 'flex') return 'overlay';
+  if (state && (state.mode === 'menu' || state.mode === 'forecast')) return 'menu';
+  return 'map';
+}
+function padVisible(el) {
+  var n = el;
+  while (n && n !== document.body) {
+    if (n.style && n.style.display === 'none') return false;
+    n = n.parentNode;
+  }
+  return true;
+}
+function padFocusables(ctx) {
+  var list = [];
+  function add(el) { if (el && !el.disabled && padVisible(el)) list.push(el); }
+  function addAll(root) { if (root) Array.prototype.forEach.call(root.querySelectorAll('button'), add); }
+  if (ctx === 'battle') add(document.getElementById('bSkip'));
+  else if (ctx === 'dlg') { add(document.getElementById('dlgNext')); add(document.getElementById('dlgSkip')); }
+  else if (ctx === 'fw') { add(document.getElementById('fwNext')); add(document.getElementById('fwSkip')); }
+  else if (ctx === 'install') add(document.getElementById('installBtn'));
+  else if (ctx === 'overlay') addAll(document.getElementById('overlay'));
+  else if (ctx === 'screen') addAll(padScreenEl());
+  else if (ctx === 'menu') { addAll(document.getElementById('panel')); add(document.getElementById('musicBtn')); }
+  return list;
+}
+function padClearFocus() {
+  if (padFocusEl) padFocusEl.classList.remove('pad-focus');
+  padFocusEl = null; padFocusList = []; padFocusKey = ''; padFocusIdx = 0;
+}
+function padSyncFocus(ctx) {
+  var list = padFocusables(ctx);
+  var keyNow = ctx + ':' + list.map(function (el) { return el.id || el.textContent; }).join('|');
+  if (keyNow !== padFocusKey) {
+    padFocusKey = keyNow; padFocusList = list;
+    padFocusIdx = 0;
+    for (var i = 0; i < list.length; i++) if (list[i].id === 'btnFight') { padFocusIdx = i; break; }
+    if (padFocusEl) padFocusEl.classList.remove('pad-focus');
+    padFocusEl = list[padFocusIdx] || null;
+    if (padFocusEl) padFocusEl.classList.add('pad-focus');
+  }
+  return list;
+}
+function padFocusMove(dir) {
+  var ctx = padContext();
+  var list = padSyncFocus(ctx);
+  if (!list.length) return;
+  var d = (dir === 'down' || dir === 'right') ? 1 : -1;
+  padFocusIdx = (padFocusIdx + d + list.length) % list.length;
+  if (padFocusEl) padFocusEl.classList.remove('pad-focus');
+  padFocusEl = list[padFocusIdx];
+  if (padFocusEl) padFocusEl.classList.add('pad-focus');
+}
+function padMoveCursorTo(x, y) {
+  var old = padCursor;
+  padCursor = { x: x, y: y };
+  var b = document.getElementById('board');
+  if (b) {
+    if (old) { var oe = b.querySelector('.tile[data-x="' + old.x + '"][data-y="' + old.y + '"]'); if (oe) oe.classList.remove('padcur'); }
+    var ne = b.querySelector('.tile[data-x="' + x + '"][data-y="' + y + '"]');
+    if (ne) ne.classList.add('padcur');
+  }
+  focusTile(x, y);
+}
+function padMove(dir) {
+  var ctx = padContext();
+  if (ctx !== 'map') { padFocusMove(dir); return; }
+  if (!state || state.over) return;
+  if (!padCursor) {
+    var bk = state.players.filter(function (p) { return p.bk; })[0];
+    padCursor = bk ? { x: bk.x, y: bk.y } : { x: 0, y: 0 };
+  }
+  var nx = padCursor.x, ny = padCursor.y;
+  if (dir === 'up') ny--; else if (dir === 'down') ny++; else if (dir === 'left') nx--; else if (dir === 'right') nx++;
+  nx = Math.max(0, Math.min(COLS - 1, nx));
+  ny = Math.max(0, Math.min(ROWS - 1, ny));
+  if (nx !== padCursor.x || ny !== padCursor.y) padMoveCursorTo(nx, ny);
+}
+function padConfirm() {
+  var ctx = padContext();
+  if (ctx === 'battle') { skipScene(); return; }
+  if (ctx !== 'map') {
+    var cc = document.getElementById('chapCard');
+    if (ctx === 'screen' && cc && cc.classList.contains('on')) { cc.click(); return; }
+    var list = padSyncFocus(ctx);
+    if (!list.length) return;
+    var el = list[Math.max(0, Math.min(padFocusIdx, list.length - 1))];
+    if (el) el.click();
+    return;
+  }
+  if (!state || !padCursor) return;
+  var tile = document.querySelector('.tile[data-x="' + padCursor.x + '"][data-y="' + padCursor.y + '"]');
+  if (tile) onTile({ currentTarget: tile });
+}
+function padCancel() {
+  var ctx = padContext();
+  if (ctx === 'battle') { skipScene(); return; }
+  if (!state) return;
+  if (state.mode === 'forecast') { state.mode = 'target'; state.target = null; render(); return; }
+  if (state.mode === 'target' || state.mode === 'heal') { state.eclipseArmed = false; state.mode = 'menu'; render(); return; }
+  if (state.mode === 'menu') { cancelMove(); return; }
+  if (state.mode === 'move') { state.sel = null; state.moves = null; state.mode = 'idle'; render(); return; }
+}
+function padCycle(d) {
+  if (!state || state.phase !== 'player' || state.busy || state.over) return;
+  if (state.mode !== 'idle' && state.mode !== 'move') return;
+  var units = state.players.filter(function (p) { return p.hp > 0 && !p.acted; });
+  if (!units.length) return;
+  var ix = state.sel ? units.indexOf(state.sel) : -1;
+  var nxt = units[(ix + d + units.length) % units.length];
+  if (state.mode === 'move' && state.sel) { state.sel = null; state.moves = null; state.mode = 'idle'; }
+  selectUnit(nxt);
+}
+function padStart() {
+  var b = document.getElementById('endTurnBtn');
+  if (b && !b.disabled) b.click();
+}
+function padPoll() {
+  var gps = null;
+  try { gps = (typeof navigator !== 'undefined' && navigator.getGamepads) ? navigator.getGamepads() : null; } catch (e) {}
+  if (!gps) return;
+  var gp = null;
+  for (var i = 0; i < gps.length; i++) if (gps[i] && gps[i].buttons && gps[i].connected !== false) { gp = gps[i]; break; }
+  if (!gp) { padPrev = []; return; }
+  if (!padId) padAdopt(gp);
+  var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  function btn(i) { return !!(gp.buttons[i] && gp.buttons[i].pressed); }
+  function pressed(i) { return btn(i) && !padPrev[i]; }
+  var dir = null;
+  if (btn(12)) dir = 'up'; else if (btn(13)) dir = 'down'; else if (btn(14)) dir = 'left'; else if (btn(15)) dir = 'right';
+  if (!dir && gp.axes && gp.axes.length >= 2) {
+    var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
+    if (Math.abs(ax) > Math.abs(ay) && Math.abs(ax) > 0.5) dir = ax > 0 ? 'right' : 'left';
+    else if (Math.abs(ay) > 0.5) dir = ay > 0 ? 'down' : 'up';
+  }
+  if (dir) {
+    if (padDirState.dir !== dir) { padMove(dir); padDirState = { dir: dir, next: now + 350 }; }
+    else if (now >= padDirState.next) { padMove(dir); padDirState.next = now + 120; }
+  } else padDirState = { dir: null, next: 0 };
+  if (pressed(0)) { musEnsure(); padConfirm(); }
+  if (pressed(1)) { musEnsure(); padCancel(); }
+  if (pressed(4)) { musEnsure(); padCycle(-1); }
+  if (pressed(5)) { musEnsure(); padCycle(1); }
+  if (pressed(9)) { musEnsure(); padStart(); }
+  padPrev = [];
+  for (var j = 0; j < 16; j++) padPrev[j] = btn(j);
+}
+if (typeof setInterval === 'function') setInterval(padPoll, 50);
+/* Keyboard bonus (work-PC testing): arrows + Enter/Space + Esc drive the
+   exact same cursor / focus / confirm / cancel paths as the gamepad. */
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('keydown', function (e) {
+    var k = e.key || '';
+    if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight') {
+      e.preventDefault();
+      padMove(k.replace('Arrow', '').toLowerCase());
+    } else if (k === 'Enter' || k === ' ') {
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;
+      e.preventDefault();
+      musEnsure();
+      padConfirm();
+    } else if (k === 'Escape') {
+      padCancel();
+    }
+  });
+}
+
 window.BKT = {
   get state() { return state; },
   get campaign() { return campaign; },
@@ -2331,7 +2875,16 @@ window.BKT = {
   FOREWORD: FOREWORD, RECAP: RECAP, playForeword: playForeword, skipForeword: skipForeword, fwAdvance: fwAdvance,
   showTale: showTale, doVisit: doVisit, elevAt: elevAt, moveCostAt: moveCostAt, spawnReinf: spawnReinf,
   villageAt: villageAt, sceneBgFor: sceneBgFor, fwBgSVG: fwBgSVG,
-  get COLS() { return COLS; }, get ROWS() { return ROWS; }
+  get COLS() { return COLS; }, get ROWS() { return ROWS; },
+  pad: {
+    poll: padPoll, move: padMove, confirm: padConfirm, cancel: padCancel, cycle: padCycle, start: padStart,
+    context: padContext, focusables: padFocusables, adopt: padAdopt, drop: padDrop,
+    get cursor() { return padCursor; }, get connected() { return padConnected(); }
+  },
+  mus: {
+    ensure: musEnsure, setTrack: musSetTrack, setMood: musSetMood, jingle: musJingle, toggle: musToggle,
+    tick: musTick, vis: musVis, state: musState, tracks: MUS_TRACKS
+  }
 };
 if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
 </script>

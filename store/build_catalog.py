@@ -153,8 +153,11 @@ APPS = [
             "and the Black Knight carries one Eclipse strike per chapter. The v4 overhaul gives it "
             "a modern HD look — cel-shaded, gradient-lit sprites and terrain, per-chapter mood "
             "lighting, glassy menus, typewriter dialogue and letterboxed battle scenes. The v5 update adds an illustrated eleven-screen Foreword (the 800-year tale of the Stones, and the name the Black Knight was ordered to forget) with a Tale So Far recap on the world map, and rebuilds every map at 10x8 with raised, 3D-looking terrain — hills, peaks, walls, a gated fort, villages to visit, high-ground bonuses and reinforcements. Free Battle mode still "
-            "offers any map standalone with best-turns saved. A private household game, made for "
-            "the phone."
+            "offers any map standalone with best-turns saved. The v6 update adds the house game "
+            "standards: full Bluetooth controller support (cursor, menus and End Turn on the pad), "
+            "a two-pane landscape layout alongside portrait, and an original built-in soundtrack "
+            "(title, map and battle themes plus jingles — no audio files). A private household "
+            "game, made for the phone."
         ),
     },
 ]
