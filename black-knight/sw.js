@@ -1,4 +1,4 @@
-const CACHE = 'black-knight-v12';
+const CACHE = 'black-knight-v13';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
 const ASSETS = [
   './assets/maps/ch1.webp',
@@ -37,7 +37,48 @@ const ASSETS = [
   './assets/units/shade-tome.webp',
   './assets/units/rider.webp',
   './assets/units/rider-captain.webp',
-  './assets/units/malachar.webp'];
+  './assets/units/malachar.webp',
+  /* v13: painted action poses (best-effort like everything here) */
+  './assets/units/bk-strike.webp',
+  './assets/units/bk-hurt.webp',
+  './assets/units/bors-strike.webp',
+  './assets/units/bors-hurt.webp',
+  './assets/units/wren-strike.webp',
+  './assets/units/wren-hurt.webp',
+  './assets/units/mira-strike.webp',
+  './assets/units/mira-hurt.webp',
+  './assets/units/mira-cast.webp',
+  './assets/units/ash-strike.webp',
+  './assets/units/ash-hurt.webp',
+  './assets/units/ash-cast.webp',
+  './assets/units/soldier-strike.webp',
+  './assets/units/soldier-hurt.webp',
+  './assets/units/brigand-strike.webp',
+  './assets/units/brigand-hurt.webp',
+  './assets/units/merc-strike.webp',
+  './assets/units/merc-hurt.webp',
+  './assets/units/hunter-strike.webp',
+  './assets/units/hunter-hurt.webp',
+  './assets/units/mage-strike.webp',
+  './assets/units/mage-hurt.webp',
+  './assets/units/mage-cast.webp',
+  './assets/units/acolyte-strike.webp',
+  './assets/units/acolyte-hurt.webp',
+  './assets/units/acolyte-cast.webp',
+  './assets/units/sable-strike.webp',
+  './assets/units/sable-hurt.webp',
+  './assets/units/shade-sword-strike.webp',
+  './assets/units/shade-sword-hurt.webp',
+  './assets/units/shade-tome-strike.webp',
+  './assets/units/shade-tome-hurt.webp',
+  './assets/units/shade-tome-cast.webp',
+  './assets/units/rider-strike.webp',
+  './assets/units/rider-hurt.webp',
+  './assets/units/rider-captain-strike.webp',
+  './assets/units/rider-captain-hurt.webp',
+  './assets/units/malachar-strike.webp',
+  './assets/units/malachar-hurt.webp',
+  './assets/units/malachar-cast.webp'];
 self.addEventListener('install', e => {
   /* v11: the core shell MUST install even where the painted assets are
      absent (the Batocera store install has no assets/ folder — a single

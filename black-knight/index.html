@@ -227,9 +227,6 @@
   .fscreen .menuBtns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; width: 100%; max-width: 300px; }
   .fscreen button.act { min-width: 0; }
   .fscreen .foot { margin-top: 20px; font-size: 11.5px; color: #7488a3; line-height: 1.6; max-width: 330px; }
-  .fscreen .heroSprite { width: 128px; height: 160px; filter: drop-shadow(0 0 28px rgba(220,38,38,.4)) drop-shadow(0 12px 18px rgba(0,0,0,.65)); animation: heroFloat 3.4s ease-in-out infinite; }
-  @keyframes heroFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-  .fscreen .heroSprite svg { width: 100%; height: 100%; }
   #chapCard { cursor: pointer; background: radial-gradient(ellipse 80% 42% at 50% 32%, rgba(90,70,30,.5), rgba(90,70,30,0) 62%), radial-gradient(ellipse at 50% 35%, #24344f, #020617 78%); }
   #chapCard .chKicker { color: #fbbf24; font-size: 13px; font-weight: 800; letter-spacing: .26em; text-shadow: 0 0 14px rgba(245,158,11,.5); }
   #chapCard .chName { font-size: 31px; font-weight: 900; margin-top: 8px; line-height: 1.2; text-shadow: 0 3px 12px rgba(0,0,0,.7); }
@@ -311,7 +308,6 @@
     .vtag { position: static; text-align: right; margin-top: 4px; }
     /* full screens in landscape: scroll if short, slimmer hero */
     .fscreen { overflow-y: auto; justify-content: flex-start; padding-top: 14px; }
-    .fscreen .heroSprite { width: 84px; height: 105px; }
     .fscreen h1.gameTitle { font-size: 27px; }
     .fscreen .menuBtns { margin-top: 14px; }
     #worldScr .mapWrap { max-width: 460px; }
@@ -424,7 +420,6 @@
   .walker .spr9 { height: 100%; width: auto; display: block; margin: 0 auto; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
   .walker.walking .wInner { animation: walkBob .26s ease-in-out infinite; }
   #panel .uport .spr9 { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
-  .fscreen .heroSprite .spr9 { width: 100%; height: 100%; object-fit: contain; }
   #dlg .dlgSprite .spr9 { width: 100%; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.7)); }
   #fwFig .fwUnit .spr9 { width: 100%; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.7)); }
   .bBgImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: bgDrift9 26s ease-in-out infinite alternate; }
@@ -435,6 +430,40 @@
   #battle .bUnit .spr9 { width: 100%; height: 100%; object-fit: contain; object-position: 0% 100%; display: block; filter: drop-shadow(0 10px 12px rgba(0,0,0,.6)); }
   #battle .bUnit.running .spr9 { animation: walkBob .16s ease-in-out infinite; }
   #battle .bUnit.walking .spr9 { animation: walkBob .3s ease-in-out infinite; }
+  /* v13: idle breathing — fighters are alive even at rest (Ray: "they
+     aren't moving like 3d humans, just 2d objects moving whole"). A
+     very slight scale/translate sine on the battle sprite only;
+     walk/run animations outrank it by specificity, and playScene
+     desynchronizes the two fighters inline. Map sprites untouched. */
+  #battle .bUnit .spr9 { animation: breathe13 2.9s ease-in-out infinite; }
+  @keyframes breathe13 { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.012); } }
+  /* v13: phase banner — an original full-width band in the Sacred
+     Stones / Path of Radiance tradition: sweeps in fast, holds a beat,
+     sweeps out; faction-colored with trim, display serif capitals.
+     Pure CSS, no image assets. Height/text scale with the viewport so
+     phone and TV read the same. */
+  #phaseBanner { position: fixed; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 90; display: none; pointer-events: none; }
+  #phaseBanner.on { display: block; pointer-events: auto; }
+  #phaseBanner .pbBand { height: 15vh; min-height: 84px; max-height: 176px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    transform: translateX(-103%); transition: transform .18s ease-out;
+    box-shadow: 0 16px 38px rgba(0,0,0,.55), 0 -10px 30px rgba(0,0,0,.35); }
+  #phaseBanner.in .pbBand { transform: translateX(0); }
+  #phaseBanner.out .pbBand { transform: translateX(103%); transition: transform .22s ease-in; }
+  #phaseBanner .pbBand::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.16) 48%, rgba(255,255,255,0) 66%); }
+  #phaseBanner.player .pbBand { background: linear-gradient(180deg, #2563eb 0%, #1e40af 58%, #172554 100%); border-top: 3px solid #fbbf24; border-bottom: 3px solid #fbbf24; }
+  #phaseBanner.enemy .pbBand { background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 58%, #450a0a 100%); border-top: 3px solid #1c0505; border-bottom: 3px solid #1c0505; }
+  #phaseBanner .pbText { position: relative; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: .34em; padding-left: .34em;
+    color: #f8fafc; font-size: clamp(24px, 6vh, 52px); text-shadow: 0 2px 12px rgba(0,0,0,.65);
+    opacity: 0; transform: scale(.92); transition: opacity .16s ease-out, transform .16s ease-out; }
+  #phaseBanner.in .pbText { opacity: 1; transform: scale(1); }
+  /* v13: terminal exit screen — the always-works last layer of Exit
+     Game: dark, still, input-dead; the session has ended. */
+  #exitScr { display: none; position: fixed; inset: 0; z-index: 200; background: #020617; color: #e2e8f0;
+    flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  #exitScr.on { display: flex; }
+  #exitScr .exTitle { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(26px, 5vh, 44px); font-weight: 700; letter-spacing: .06em; color: #fbbf24; }
+  #exitScr .exMsg { margin-top: 16px; font-size: clamp(15px, 2.4vh, 21px); line-height: 1.6; color: #cbd5e1; max-width: 560px; }
+  #sysMenu .sysItem.exitItem { color: #fca5a5; border-color: rgba(248,113,113,.45); font-weight: 800; }
 
   /* ===== v10: board-first layout, pop-ups, painted screens, fx sprites ===== */
   #boardView { max-height: 78vh; }
@@ -505,9 +534,19 @@
   #titleEmbers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   #titleEmbers .ember { position: absolute; bottom: -8px; border-radius: 50%; background: radial-gradient(circle, #fff7ae 0%, #f59e0b 55%, rgba(245,158,11,0) 100%); opacity: 0; animation: emberRise linear infinite; }
   @keyframes emberRise { 0% { transform: translateY(0) translateX(0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translateY(-92vh) translateX(26px); opacity: 0; } }
-  #titleScr .heroSprite .spr9 { animation: plumeSway 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
-  @keyframes plumeSway { 0%,100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.3deg) translateY(-2px); } }
   #titleScr h1.gameTitle { font-size: 42px; }
+  /* v13: title legibility (Ray's TV photo: the pale tagline washed out
+     against the bright sky of the key visual). A soft radial scrim is
+     stacked onto .scrShade behind the title block — strongest behind
+     the text lines, feathering out so the painting still shows — and
+     the title/tagline get real text-shadows. The bobbing hero cutout
+     that floated above the title is gone entirely (v13, Ray): the
+     knight inside the painting itself stays. */
+  #titleScr .scrShade { background:
+    radial-gradient(ellipse 80% 48% at 50% 36%, rgba(2,6,23,.58) 0%, rgba(2,6,23,.30) 55%, rgba(2,6,23,0) 78%),
+    linear-gradient(180deg, rgba(2,6,23,.34) 0%, rgba(2,6,23,.08) 34%, rgba(2,6,23,.55) 72%, rgba(2,6,23,.88) 100%); }
+  .fscreen h1.gameTitle { text-shadow: 0 2px 16px rgba(2,6,23,.9), 0 1px 3px rgba(2,6,23,.95); }
+  .fscreen .tagline { color: #d7e5f8; text-shadow: 0 1px 9px rgba(2,6,23,.95), 0 1px 2px rgba(2,6,23,.95); }
   /* battle fx: painted sprites, casting glow, run stride */
   .bProjImg { position: absolute; z-index: 4; pointer-events: none; }
   .bSlashImg { position: absolute; z-index: 4; pointer-events: none; filter: drop-shadow(0 0 10px rgba(255,255,255,.5)); }
@@ -632,6 +671,23 @@
     #battle .bUnit { max-width: 430px; }
     #battle .bUnit.big { max-width: 560px; }
     .bBars { max-width: 1100px; margin-left: auto; margin-right: auto; width: 100%; }
+    /* v13 INK FIX (Ray's TV photo of v12 dialogue): the parchment strip
+       rendered but the dialogue text stayed WHITE on the pale paper.
+       Root cause is the cascade, not the strip: (1) narration lines use
+       #dlg.narr .dlgText, whose base color #cbd5e1 (specificity 1 ID +
+       2 classes) beats the v12 strip rule #dlg .dlgText (1 ID + 1
+       class); (2) v11 big-screen size leftovers later in this same
+       block shrank the v12 couch sizes back down. These rules sit at
+       the END of the block and re-assert ink + size for EVERY
+       text-bearing descendant of both strips at winning specificity. */
+    #fwScr .fwBox { color: #2e2115; }
+    #fwScr .fwKick { color: #8a5a24; }
+    #fwScr .fwTitle { color: #33240f; font-size: 33px; text-shadow: none; }
+    #fwScr .fwText { color: #2e2115; font-size: 27px; text-shadow: none; }
+    #fwScr .fwCount { color: #7c5a2e; }
+    #dlg .dlgBox { color: #2e2115; }
+    #dlg .dlgName { color: #33240f; font-size: 32px; }
+    #dlg .dlgText, #dlg.narr .dlgText { color: #2e2115; font-size: 27px; text-shadow: none; }
   }
 </style>
 </head>
@@ -662,6 +718,7 @@
           <button type="button" class="sysItem" id="logBtn">Battle Log</button>
           <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
           <div class="zoomRow"><span class="zLbl">ZOOM</span><button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button><button type="button" id="zoomIn" aria-label="Zoom in">+</button><span class="zVal" id="zoomVal">46px tiles</span></div>
+          <button type="button" class="sysItem exitItem" id="btnExitGame">Exit Game</button>
         </div>
         <div id="feedPop"><div class="sysTitle">BATTLE LOG</div><div id="feed"></div></div>
       </div>
@@ -670,13 +727,12 @@
       <div id="panel" style="display:none"></div>
     </div>
   </div>
-  <div class="vtag">v12 Released 12/6/26</div>
+  <div class="vtag">v13 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
 <div class="fscreen" id="titleScr">
   <div class="scrArt"><img class="kenburns" src="assets/screens/fw-knight.webp" alt="" draggable="false"><div class="scrShade"></div><div id="titleEmbers"></div></div>
-  <div class="heroSprite" id="titleHero"></div>
   <h1 class="gameTitle">Black Knight Tactics</h1>
   <div class="tagline">The Hollow Crown — a four-chapter campaign. The empire he once served is waking what the Stones were made to seal. He rides to stop it.</div>
   <div class="menuBtns">
@@ -775,6 +831,8 @@
   </div>
 </div>
 
+<div id="phaseBanner" aria-hidden="true"><div class="pbBand"><span class="pbText"></span></div></div>
+<div id="exitScr"><div class="exTitle">Black Knight Tactics</div><div class="exMsg">The campaign is saved. You can now close the game.</div></div>
 <div id="overlay">
   <div class="card">
     <h2 id="ovTitle">Victory!</h2>
@@ -2123,6 +2181,9 @@ async function weaponFx(attEl, defEl, att, tag, eclipse) {
   if (att.range > 1 && kind) {
     sceneLog.push(tag + ':projectile:' + kind);
     if (att.wpn === 'tome' || att.wpn === 'staff') {
+      /* v13: casters raise staff/tome into the painted cast pose as the
+         spell charges — the pose is up before the projectile launches */
+      setPose(attEl, att, 'cast');
       var glow = document.createElement('div');
       glow.className = 'castGlow';
       var gc = kind === 'fire' ? 'rgba(251,146,60,.85)' : (kind === 'light' ? 'rgba(253,224,71,.85)' : 'rgba(168,85,247,.85)');
@@ -2135,6 +2196,9 @@ async function weaponFx(attEl, defEl, att, tag, eclipse) {
       if (glow.parentNode) glow.parentNode.removeChild(glow);
     }
     var p = fxImg('bProjImg', FX_FILE[kind], kind === 'arrow' ? 88 : 62);
+    /* v13: the bow arm snaps into the painted release pose as the
+       arrow leaves (casters already hold their cast pose) */
+    if (kind === 'arrow') setPose(attEl, att, 'strike');
     p.style.top = '40%';
     if (attRight) p.style.right = '15%'; else p.style.left = '15%';
     fx.appendChild(p);
@@ -2186,15 +2250,36 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
     spawnDust(attEl, 3);
     await sceneWait(190);
     attEl.classList.remove('running');
+    /* v13: Eclipse lands in the painted strike pose, camera pushed in */
+    setPose(attEl, att, 'strike');
+    cameraPush13(1.07);
   } else if (!ranged) {
+    /* v13 choreography (GBA-FE method): a shorter run-up, an
+       anticipation pull-back, then a fast committed lunge — and AT
+       IMPACT the attacker swaps to the painted strike pose while the
+       camera pushes in. The old single 640ms glide read as a cardboard
+       cutout sliding whole (Ray's v11 note). */
     sceneLog.push(tag + ':approach');
     attEl.classList.add('running');
-    setUnitPos(attEl, 30, 640);
+    setUnitPos(attEl, 26, 300);
     spawnDust(attEl, 4);
-    setTimeout(function () { spawnDust(attEl, 3); }, 300);
-    await sceneWait(640);
+    await sceneWait(300);
     attEl.classList.remove('running');
+    sceneLog.push(tag + ':anticipation');
+    var abT = baseT(attEl);
+    await animOf(attEl, [
+      { transform: abT },
+      { transform: (abT === 'none' ? '' : abT + ' ') + 'translateX(-10px) translateY(2px)', offset: .55 },
+      { transform: abT }
+    ], 150);
     sceneLog.push(tag + ':strike');
+    attEl.classList.add('running');
+    setUnitPos(attEl, 30, 130);
+    spawnDust(attEl, 3);
+    await sceneWait(130);
+    attEl.classList.remove('running');
+    setPose(attEl, att, 'strike');
+    cameraPush13(1.04);
   } else {
     sceneLog.push(tag + ':ranged');
     var dir0 = attEl.classList.contains('right') ? -14 : 14;
@@ -2209,6 +2294,10 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
   await weaponFx(attEl, defEl, att, tag, eclipse);
   if (o.hit) {
     def.hp = Math.max(0, def.hp - o.dmg);
+    /* v13: the defender snaps into the painted hurt pose at the impact
+       instant (a miss never earns it — the dodge below keeps the idle
+       cutout), with the v10 flinch jolt layered on top. */
+    if (o.dmg > 0 || o.crit) setPose(defEl, def, 'hurt');
     defEl.classList.add('hitflash'); spawnSparks(defEl, att.wpn === 'tome');
     /* v10: defender flinch — a translate/rotate jolt in local space
        (local -x is away from the attacker on both sides, since the right
@@ -2227,6 +2316,10 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
       if (crtEl) crtEl.classList.add('critflash');
       if (sc) { sc.classList.remove('shake'); void sc.offsetWidth; sc.classList.add('shake'); }
     }
+    /* v13 HIT-STOP: the whole scene freezes at the impact instant
+       (~90ms, ~120ms for Eclipse) BEFORE the damage number floats and
+       the HP plate drops — the freeze is what sells the blow. */
+    await hitStop13(eclipse ? 120 : 90, tag);
     floatNum(defEl, o);
     updatePlates(document.getElementById('bLeft')._u, document.getElementById('bRight')._u);
     logHit(att, def, o, eclipse, isCounter);
@@ -2242,6 +2335,12 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
     await sceneWait(430);
   }
   if (eclipse) dark.classList.remove('on');
+  /* v13: poses melt back to idle as the return glide begins (ranged
+     and Eclipse attackers recover in place) — a scene never ends, and
+     tap-to-skip never lands, on a held pose. */
+  setPose(attEl, att, null);
+  setPose(defEl, def, null);
+  sceneLog.push(tag + ':pose:idle');
   if (!ranged && att.hp > 0) {
     sceneLog.push(tag + ':return');
     attEl.classList.add('walking', 'faceback');
@@ -2250,6 +2349,158 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
     attEl.classList.remove('walking', 'faceback');
   }
   if (plate) plate.classList.remove('strike-on');
+}
+/* ============ v13: combat feel — painted poses, hit-stop, camera,
+   phase banners, exit game ============
+   Poses: every battle unit has painted strike/hurt cutouts (casters a
+   cast pose too) in the v9 style, height-normalized to the idle cutout.
+   Swapping only the img src would change the rendered height (the
+   battle img is width-driven), so setPose compensates the img width by
+   the pose/idle aspect ratio — the figure's height never changes, and
+   the wider weapon poses overflow toward the enemy from the
+   feet-anchored left edge (mirrored for the right fighter). */
+var POSE_ASPECT13 = { bk: 0.57, 'bk-strike': 0.7737, 'bk-hurt': 0.6767, bors: 0.4579, 'bors-strike': 1.3845, 'bors-hurt': 0.8126, wren: 0.6198, 'wren-strike': 0.9053, 'wren-hurt': 0.4847, mira: 0.5175, 'mira-strike': 0.6803, 'mira-hurt': 0.6357, 'mira-cast': 0.8733, ash: 0.608, 'ash-strike': 0.9688, 'ash-hurt': 0.6349, 'ash-cast': 0.8636, soldier: 0.6254, 'soldier-strike': 1.252, 'soldier-hurt': 0.8316, brigand: 0.5908, 'brigand-strike': 0.6402, 'brigand-hurt': 0.8264, merc: 0.4947, 'merc-strike': 1.1193, 'merc-hurt': 0.7883, hunter: 0.7239, 'hunter-strike': 0.8989, 'hunter-hurt': 0.6698, mage: 0.4432, 'mage-strike': 0.7026, 'mage-hurt': 0.775, 'mage-cast': 0.8266, acolyte: 0.3651, 'acolyte-strike': 0.5291, 'acolyte-hurt': 0.607, 'acolyte-cast': 0.5465, sable: 0.4159, 'sable-strike': 0.6871, 'sable-hurt': 0.7156, 'shade-sword': 0.5669, 'shade-sword-strike': 2.1545, 'shade-sword-hurt': 0.5049, 'shade-tome': 0.5436, 'shade-tome-strike': 0.7048, 'shade-tome-hurt': 0.5588, 'shade-tome-cast': 0.451, rider: 0.4841, 'rider-strike': 1.5004, 'rider-hurt': 1.0973, 'rider-captain': 0.5041, 'rider-captain-strike': 1.1799, 'rider-captain-hurt': 0.8694, malachar: 0.5929, 'malachar-strike': 1.4677, 'malachar-hurt': 0.8947, 'malachar-cast': 0.5862 };
+var CASTERS13 = { mira: 1, ash: 1, mage: 1, acolyte: 1, 'shade-tome': 1, malachar: 1 };
+function setPose(el, unit, pose) {
+  if (!el || !unit) return;
+  var img = el.querySelector ? el.querySelector('.spr9') : null;
+  if (!img) return;
+  var key = spriteKey9(unit);
+  if (pose) {
+    var pa = POSE_ASPECT13[key + '-' + pose], ia = POSE_ASPECT13[key];
+    img.src = assetUrl('assets/units/' + key + '-' + pose + '.webp');
+    img.style.width = (pa && ia) ? (pa / ia * 100).toFixed(1) + '%' : '';
+    sceneLog.push('pose:' + pose + ':' + key);
+  } else {
+    img.src = assetUrl('assets/units/' + key + '.webp');
+    img.style.width = '';
+  }
+}
+function preloadPoses13(unit) {
+  if (!unit || typeof Image !== 'function') return;
+  var key = spriteKey9(unit);
+  var list = ['strike', 'hurt'];
+  if (CASTERS13[key]) list.push('cast');
+  list.forEach(function (p) { var im = new Image(); im.src = assetUrl('assets/units/' + key + '-' + p + '.webp'); });
+}
+/* Hit-stop: freeze every animation inside the battle scene for a beat
+   at the impact instant — the GBA-FE punch. Guarded for engines/stubs
+   without subtree getAnimations; resumes only what it paused. */
+function hitStop13(ms, tag) {
+  if (tag) sceneLog.push(tag + ':hitstop');
+  var sc = document.getElementById('battle');
+  var anims = [];
+  try {
+    if (sc && typeof sc.getAnimations === 'function') {
+      anims = sc.getAnimations({ subtree: true }).filter(function (a) { return a.playState === 'running'; });
+      anims.forEach(function (a) { try { a.pause(); } catch (e) {} });
+    }
+  } catch (e) { anims = []; }
+  return new Promise(function (res) {
+    setTimeout(function () {
+      anims.forEach(function (a) { try { if (a.playState === 'paused') a.play(); } catch (e) {} });
+      res();
+    }, sceneSkip ? Math.min(ms, 20) : ms);
+  });
+}
+/* Camera push-in on the standalone CSS `scale` property so it composes
+   with the crit shake's transform animation on the same element. */
+function cameraPush13(mag) {
+  var sc = document.getElementById('bScene');
+  if (!sc || typeof sc.animate !== 'function') return;
+  sceneLog.push('camera:push');
+  try {
+    sc.animate([
+      { scale: '1', offset: 0 },
+      { scale: '' + mag, offset: .3 },
+      { scale: '' + mag, offset: .62 },
+      { scale: '1', offset: 1 }
+    ], { duration: sceneSkip ? 60 : 900, easing: 'ease-out' });
+  } catch (e) {}
+}
+/* Phase banners: sweep in (~180ms), hold (~700ms), sweep out (~220ms).
+   onExit fires as the exit sweep begins (player input unlocks there —
+   no dead time); the returned promise resolves when the band has fully
+   cleared (enemy units never move before that). Tap / pad confirm
+   skips the remainder. */
+var bannerLog13 = [];
+var phaseBannerState = null;
+function showPhaseBanner(kind, onExit) {
+  var el = document.getElementById('phaseBanner');
+  bannerLog13.push(kind);
+  if (!el) { if (onExit) onExit(); return Promise.resolve(); }
+  if (phaseBannerState) phaseBannerSkip();
+  var txt = el.querySelector('.pbText');
+  if (txt) txt.textContent = kind === 'enemy' ? 'ENEMY TURN' : 'PLAYER TURN';
+  el.className = kind === 'enemy' ? 'enemy' : 'player';
+  el.classList.add('on');
+  el.setAttribute('aria-hidden', 'false');
+  if (!el._pbWired) {
+    el._pbWired = 1;
+    el.addEventListener('pointerdown', function () { phaseBannerSkip(); });
+  }
+  var st = { el: el, timers: [], done: false, exited: false, onExit: onExit || null, resolve: null };
+  phaseBannerState = st;
+  var prom = new Promise(function (r) { st.resolve = r; });
+  var raf = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame : function (f) { return setTimeout(f, 16); };
+  raf(function () { raf(function () { if (!st.done) el.classList.add('in'); }); });
+  st.timers.push(setTimeout(function () { bannerExitBegin(st); }, 880));
+  st.timers.push(setTimeout(function () { bannerFinish(st); }, 1100));
+  return prom;
+}
+function bannerExitBegin(st) {
+  if (st.done || st.exited) return;
+  st.exited = true;
+  st.el.classList.add('out');
+  if (st.onExit) st.onExit();
+}
+function bannerFinish(st) {
+  if (st.done) return;
+  st.done = true;
+  st.timers.forEach(function (t) { clearTimeout(t); });
+  st.el.classList.remove('on', 'in', 'out');
+  st.el.setAttribute('aria-hidden', 'true');
+  if (phaseBannerState === st) phaseBannerState = null;
+  if (st.resolve) st.resolve();
+}
+function phaseBannerSkip() {
+  var st = phaseBannerState;
+  if (!st || st.done) return false;
+  st.timers.forEach(function (t) { clearTimeout(t); });
+  st.el.classList.add('in');
+  bannerExitBegin(st);
+  st.timers.push(setTimeout(function () { bannerFinish(st); }, 130));
+  return true;
+}
+/* Exit Game (new standing standard: every game must terminate from
+   inside itself — no Alt+F4 on the kiosk). Layered: (1) if the pad
+   bridge probe found the Hartmann store server, fire the quit
+   endpoints fire-and-forget (the server may implement them later; a
+   failure is silent); (2) window.close(); (3) the terminal exit
+   screen — save forced first, music + narration stopped, bridge and
+   music loops halted, pad loop gated by gameExited13, input dead. */
+var gameExited13 = false;
+function exitGame13() {
+  if (gameExited13) return;
+  gameExited13 = true;
+  try { saveCampaign(); } catch (e) {}
+  if (typeof bridgeState !== 'undefined' && bridgeState && bridgeState.alive && typeof fetch === 'function') {
+    try { fetch('/api/exit-game', { method: 'POST' }).catch(function () {}); } catch (e) {}
+    try { fetch('/api/quit', { method: 'POST' }).catch(function () {}); } catch (e) {}
+  }
+  try { if (typeof narrStop === 'function') narrStop(); } catch (e) {}
+  try {
+    if (typeof MUS !== 'undefined' && MUS) {
+      if (MUS.timer) { clearInterval(MUS.timer); MUS.timer = null; }
+      MUS.on = false;
+      if (MUS.ctx && typeof MUS.ctx.close === 'function') MUS.ctx.close();
+    }
+  } catch (e) {}
+  try { if (typeof bridgeKill === 'function') bridgeKill(); } catch (e) {}
+  try { sysMenuToggle(false); } catch (e) {}
+  try { window.close(); } catch (e) {}
+  var ex = document.getElementById('exitScr');
+  if (ex) ex.classList.add('on');
 }
 async function playScene(att, def, plan, eclipse) {
   /* v10 context music: boss track for named bosses and the whole Ch.4 finale */
@@ -2268,6 +2519,12 @@ async function playScene(att, def, plan, eclipse) {
   L.innerHTML = spriteSVG(att); R.innerHTML = spriteSVG(def);
   L.classList.toggle('big', !!att.malachar); R.classList.toggle('big', !!def.malachar);
   L._u = att; R._u = def;
+  /* v13: warm this fight's pose images so the impact swap never
+     flickers, and desynchronize the idle breathing per fighter */
+  preloadPoses13(att); preloadPoses13(def);
+  var li13 = L.querySelector('.spr9'), ri13 = R.querySelector('.spr9');
+  if (li13) { li13.style.animationDuration = '2.9s'; li13.style.animationDelay = '0s'; }
+  if (ri13) { ri13.style.animationDuration = '3.3s'; ri13.style.animationDelay = '-1.37s'; }
   L.classList.remove('fallen', 'faceback', 'walking', 'running'); R.classList.remove('fallen', 'faceback', 'walking', 'running');
   L.style.left = ''; L.style.right = ''; R.style.left = ''; R.style.right = '';
   document.getElementById('bFx').innerHTML = '';
@@ -2282,6 +2539,9 @@ async function playScene(att, def, plan, eclipse) {
     await sceneStrike(R, L, def, att, plan.counter, false, true);
     if (att.hp <= 0) { L.classList.add('fallen'); log(att.name + ' falls!'); await sceneWait(560); }
   }
+  /* v13: belt-and-braces — both fighters stand in idle poses as the
+     scene closes, whatever path (or skip) the fight took */
+  setPose(L, att, null); setPose(R, def, null);
   B.classList.remove('on'); B.setAttribute('aria-hidden', 'true');
   if (typeof musSetTrack === 'function') musSetTrack('map');
 }/* ============ v3: XP and levels ============ */
@@ -2748,7 +3008,6 @@ function showTitle() {
     }
     emb.innerHTML = eh;
   }
-  document.getElementById('titleHero').innerHTML = spriteSVG({ id: 'bk', name: 'Black Knight', wpn: 'sword', bk: true, side: 'player' });
   var sv = loadCampaign();
   var bc = document.getElementById('btnContinue');
   bc.style.display = sv ? 'block' : 'none';
@@ -2802,6 +3061,10 @@ function startMap(n, mode2) {
   render();
   var bkU = state.players.filter(function (p) { return p.bk; })[0];
   if (bkU) focusTile(bkU.x, bkU.y);
+  /* v13: the first player phase of a chapter gets the banner too
+     (pure flourish here — campaign starts sit behind dialogue, and
+     free battles keep input live underneath the sweep) */
+  showPhaseBanner('player');
 }
 /* ============ v5: keep the active unit in view on the scrolling board ============ */
 function focusTile(x, y) {
@@ -2884,6 +3147,10 @@ function renderPanel() {
   pop.className = ''; pop.innerHTML = '';
   card.className = ''; card.innerHTML = '';
   var u = state.sel;
+  /* v13: prompts are input-aware — with a pad (Gamepad API or the
+     console bridge) connected, nothing on a TV can be "tapped", so the
+     pick-a-tile prompts say Select; touch-only sessions keep Tap. */
+  var padOn13 = (typeof padConnected === 'function') && padConnected();
   var viewW = (view && view.clientWidth) || 340;
   var sl = (view && view.scrollLeft) || 0, st = (view && view.scrollTop) || 0;
   function showCard(hint) {
@@ -2958,20 +3225,21 @@ function renderPanel() {
     return;
   }
   if (state.mode === 'heal') {
-    pop.innerHTML = '<div class="popHint">Tap a wounded ally beside Mira to heal ' + (10 + u.atk) + ' HP.</div><button class="act dark" id="btnBackM">Back</button>';
+    pop.innerHTML = '<div class="popHint">' + (padOn13 ? 'Select a wounded ally beside Mira to heal ' : 'Tap a wounded ally beside Mira to heal ') + (10 + u.atk) + ' HP.</div><button class="act dark" id="btnBackM">Back</button>';
     pop.className = 'on'; anchorPop(); showCard('');
     document.getElementById('btnBackM').addEventListener('click', function () { state.mode = 'menu'; render(); });
     return;
   }
   if (state.mode === 'target') {
-    pop.innerHTML = '<div class="popHint">Tap a highlighted enemy to see the forecast' + (state.eclipseArmed ? ' — Eclipse ignores most defenses.' : '') + '</div><button class="act dark" id="btnBackM">Back</button>';
+    pop.innerHTML = '<div class="popHint">' + (padOn13 ? 'Select a highlighted enemy to see the forecast' : 'Tap a highlighted enemy to see the forecast') + (state.eclipseArmed ? ' — Eclipse ignores most defenses.' : '') + '</div><button class="act dark" id="btnBackM">Back</button>';
     pop.className = 'on'; anchorPop(); showCard('');
     document.getElementById('btnBackM').addEventListener('click', function () { state.eclipseArmed = false; state.mode = 'menu'; render(); });
     return;
   }
-  showCard(state.mode === 'move' ? 'Tap a blue tile to move.' : '');
+  showCard(state.mode === 'move' ? (padOn13 ? 'Select a blue tile to move.' : 'Tap a blue tile to move.') : '');
 }
 function onTile(e) {
+  if (gameExited13) return; /* v13: input is dead on the exit screen */
   if (state.phase !== 'player' || state.busy || state.over) return;
   var x = parseInt(e.currentTarget.getAttribute('data-x'), 10), y = parseInt(e.currentTarget.getAttribute('data-y'), 10);
   var u = unitAt(x, y);
@@ -3149,9 +3417,13 @@ function enemyPhase() {
       state.phase = 'player'; state.turn++;
       state.justSpawned = [];
       state.players.forEach(function (pl) { pl.acted = false; });
-      state.busy = false;
       log('\u2014 Player phase, turn ' + state.turn + ' \u2014');
-      render(); return;
+      /* v13: the PLAYER TURN banner sweeps over the fresh phase; input
+         stays locked until its exit sweep begins (no dead time after) */
+      state.busy = true;
+      render();
+      showPhaseBanner('player', function () { state.busy = false; render(); });
+      return;
     }
     var en = foes[i++];
     if (en.hp <= 0 || !state.players.length) { return step(); }
@@ -3163,7 +3435,9 @@ function enemyPhase() {
     await new Promise(function (r) { setTimeout(r, 300); });
     return step();
   }
-  setTimeout(function () { step(); }, 420);
+  /* v13: the ENEMY TURN banner gates the phase — no enemy moves until
+     the band has fully swept away (or the player skips it) */
+  showPhaseBanner('enemy').then(function () { step(); });
 }
 async function enemyAct(en) {
   focusTile(en.x, en.y);
@@ -3202,6 +3476,7 @@ document.getElementById('endTurnBtn').addEventListener('click', function () {
   enemyPhase();
 });
 document.getElementById('restartBtn').addEventListener('click', function () { retryChapter(); });
+document.getElementById('btnExitGame').addEventListener('click', function () { exitGame13(); });
 /* ============ v10: system menu (floating ☰ pop-up) ============ */
 function sysMenuToggle(force) {
   var sm = document.getElementById('sysMenu'); if (!sm) return;
@@ -3756,7 +4031,15 @@ function padContext() {
   if (padScreenEl()) return 'screen';
   var ov = document.getElementById('overlay'); if (ov && ov.style.display === 'flex') return 'overlay';
   var sm = document.getElementById('sysMenu'); if (sm && sm.classList.contains('on')) return 'sysmenu';
-  if (state && (state.mode === 'menu' || state.mode === 'forecast' || state.mode === 'target' || state.mode === 'heal')) return 'menu';
+  if (state && (state.mode === 'menu' || state.mode === 'forecast')) return 'menu';
+  /* v13: 'target'/'heal' are TILE-picking states and deliberately fall
+     through to 'map': the pad cursor must move over the board and
+     confirm must select the tile under it, exactly like a tap. v12
+     grouped them into 'menu', so directions cycled the pop-up's Back
+     button and confirm clicked it — with a controller there was NO way
+     to pick an enemy (Ray's console bug, the v13 headline fix). Cancel
+     (B / bridge back) still exits targeting to the pop-up, matching
+     the pop-up's own Back button. */
   return 'map';
 }
 function padVisible(el) {
@@ -3778,7 +4061,7 @@ function padFocusables(ctx) {
   else if (ctx === 'overlay') addAll(document.getElementById('overlay'));
   else if (ctx === 'screen') addAll(padScreenEl());
   else if (ctx === 'sysmenu') {
-    ['btnToTitle', 'restartBtn', 'narrBtn', 'logBtn', 'zoomOut', 'zoomIn', 'musicBtn'].forEach(function (id) { add(document.getElementById(id)); });
+    ['btnToTitle', 'restartBtn', 'narrBtn', 'logBtn', 'zoomOut', 'zoomIn', 'musicBtn', 'btnExitGame'].forEach(function (id) { add(document.getElementById(id)); });
   }
   else if (ctx === 'menu') {
     addAll(document.getElementById('actPop'));
@@ -3850,6 +4133,9 @@ function padMove(dir) {
   if (nx !== padCursor.x || ny !== padCursor.y) padMoveCursorTo(nx, ny);
 }
 function padConfirm() {
+  if (gameExited13) return;
+  /* v13: a pad confirm skips a showing phase banner, like a tap does */
+  if (phaseBannerState && phaseBannerSkip()) return;
   var ctx = padContext();
   if (ctx === 'battle') { skipScene(); return; }
   if (ctx !== 'map') {
@@ -3890,6 +4176,7 @@ function padStart() {
   if (b && !b.disabled) b.click();
 }
 function padPoll() {
+  if (gameExited13) return; /* v13: the pad loop halts on the exit screen */
   var gps = null;
   try { gps = (typeof navigator !== 'undefined' && navigator.getGamepads) ? navigator.getGamepads() : null; } catch (e) {}
   if (!gps) return;
@@ -4260,6 +4547,13 @@ window.BKT = {
   bridge: {
     probe: bridgeProbe, pollNow: bridgePollNow, dispatch: bridgeDispatch, kill: bridgeKill,
     get state() { return { alive: bridgeState.alive, dead: bridgeState.dead, connected: bridgeState.connected }; }
+  },
+  /* v13 */
+  v13: {
+    setPose: setPose, poseAspect: POSE_ASPECT13, casters: CASTERS13,
+    banner: showPhaseBanner, bannerSkip: phaseBannerSkip,
+    get bannerLog() { return bannerLog13; }, get bannerActive() { return !!phaseBannerState; },
+    exitGame: exitGame13, get exited() { return gameExited13; }
   }
 };
 if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
