@@ -338,22 +338,49 @@ the root. Focus navigation works with arrow keys and the Gamepad
 API (D-pad/stick move, A activates, X focuses search), with a
 high-visibility focus ring.
 
-**Controllers.** The flatpak sandbox hides game controllers from
-Chromium: the pad works in EmulationStation (which talks to it
-directly) but is invisible to the browser's Gamepad API, so at
-first the GUI could only be driven by keyboard. Every launcher now
-applies `flatpak override --user org.chromium.Chromium
+**Controllers.** The pad works in EmulationStation (which talks
+to it directly) but not, at first, in the GUI. Round one: every
+launcher applies `flatpak override --user org.chromium.Chromium
 --device=all` before launching Chromium — `install.sh` (once,
 after the Chromium check), the generated `hartmann-gui.sh`, each
-per-game Ports launcher, `--store`, and `--install-chromium` after
-a successful install. The override is idempotent and guarded
-(`|| true`), so it can never break a launch. Two browser rules
-still apply: Chromium only exposes a pad **after a button press**
-on it (press any button once if the pad seems dead), and the
-override must be in place before Chromium starts — which is why
-the launchers re-apply it on every launch. In `gui.html`, D-pad
-and stick share the keyboard's geometric focus system; holding the
-D-pad auto-repeats after a short delay, like the stick.
+per-game Ports launcher, `--store`, and `--install-chromium`
+after a successful install. The override is idempotent and
+guarded (`|| true`), so it can never break a launch. But console
+evidence (Dec 6, 2026) proved the override **necessary but not
+sufficient**: `flatpak override --user --show` on the console
+reports `devices=all;`, and listing `/dev/input` from inside the
+sandbox shows every device (event0–event22, js0, js1, by-id,
+by-path) — yet the pad still did nothing in the GUI. Chromium's
+Gamepad API enumerates pads through **udev**, and there is no
+udev inside the flatpak sandbox, so the devices are present but
+never delivered to the page.
+
+Round two therefore stops depending on Chromium's gamepad stack:
+**`gui.py` bridges the pad itself.** It runs as root on the host,
+outside the sandbox, so a background thread opens every
+`/dev/input/event*` device (non-blocking, rescanned every ~5 s
+for hot-plugs, disconnects dropped silently) and parses evdev
+`input_event` records (native `llHHI` — 24-byte records on
+64-bit, 16-byte on 32-bit). Only gamepad signals are translated:
+the D-pad hat (`ABS_HAT0X/Y`) and the left stick (deadzone
+±20000 of ±32767), both edge-triggered, become directions;
+`BTN_SOUTH`/`BTN_NORTH` → activate, `BTN_EAST` → back,
+`BTN_WEST` → search. Keyboard `KEY_*` and mouse `BTN_*` codes are
+ignored. The page polls **`GET /api/pad`** every 60 ms, which
+drains the pending nav events (anything older than ~2 s is
+dropped rather than delivered stale) and reports
+`{connected, devices}`. Events feed the *same* `moveFocus` /
+activate / back / search functions the keyboard uses. The
+Gamepad API path is kept and takes precedence: once a pad has
+actually reported through it, bridge events are ignored so the
+two sources never double-drive the focus. The footer's
+**Controller:** indicator is a permanent readout of which state
+applies — the API pad's id, `connected (bridge · N devices)`,
+or `not detected — press any button`. One browser rule still
+applies to the Gamepad API path: Chromium only exposes a pad
+**after a button press** on it. In `gui.html`, D-pad and stick
+share the keyboard's geometric focus system; holding the D-pad
+auto-repeats after a short delay, like the stick.
 
 **Architecture.** HTML can't run shell commands, so a tiny local
 server bridges the page and the engine:
@@ -382,6 +409,7 @@ server bridges the page and the engine:
   |---|---|
   | `GET /play/<id>/` and `GET /play/<id>/<path>` | Serves the installed game's files from `hartmann-apps/games/<id>/` (the bare route serves `index.html`), with content types for html/js/css/json/webmanifest/images/fonts/audio. The id must be a plain slug and the folder must exist; the path is URL-decoded, fully resolved, and refused (404) unless it stays inside the game folder — `..`, absolute paths, and encoded traversal all fail. |
   | `GET /api/games` | Relays `hartmann-apps.sh --json` verbatim (502 if the engine fails). |
+  | `GET /api/pad` | Drains the server-side evdev gamepad bridge: `{events: [{type, t}, …], connected, devices}` — pending nav events (stale ones dropped) plus how many input devices the bridge is reading. See **Controllers** above. |
   | `GET /api/status` | `{busy, action, id, log (last lines), lastResult}` for the progress overlay. |
   | `POST /api/install/<id>` | Runs `--install <id>` in a background thread (202); unknown id → 404, bad id → 400, busy → 409. |
   | `POST /api/uninstall/<id>` | Same, with `--uninstall <id>`. |
@@ -539,6 +567,24 @@ at a scratch folder, against the live site and live catalog):
   removed, the launcher fell back to the old `--app=file://…`
   command. A fresh sandbox `install.sh` run still completes and
   its `hartmann-gui.sh` still targets 8770.
+- Evdev pad bridge (Dec 6, 2026): the bridge's translate/feed
+  path is unit-tested with synthetic `input_event` byte streams —
+  hat presses in all four directions (edge-triggered, no repeat
+  while held, release re-arms), all four face buttons (presses
+  only; releases and autorepeat ignored), stick deflections past
+  the ±20000 deadzone (edge-triggered per zone), keyboard `KEY_*`
+  / mouse `BTN_*` / unmapped codes ignored, batched records and a
+  record split across two reads both parsed, and stale events
+  (>2 s old) dropped on drain. The reader thread was also
+  exercised live against a FIFO posing as an event device: the
+  scan picked it up, written hat + button records arrived as
+  `right` + `activate`, and closing the writer (a disconnect)
+  dropped the device cleanly. `GET /api/pad` returns
+  `{events, connected, devices}`; with no readable input devices
+  (this VM) it reports `connected: false, devices: 0`, and the
+  rest of the API (`/`, `/api/games`, `/api/status`,
+  `/play/<id>/`) is unaffected. The page JS passes
+  `node --check`.
 
 Console-reported (Dec 6, 2026, Ray's RTX 5060 console):
 
@@ -570,7 +616,19 @@ Console-reported (Dec 6, 2026, Ray's RTX 5060 console):
   org.chromium.Chromium --device=all` before launching Chromium
   (also applied by `install.sh` and after `--install-chromium`),
   and `gui.html` gained D-pad hold-to-repeat alongside the existing
-  stick repeat. **Pending Ray's re-test.**
+  stick repeat. **Round 2 (same evening):** Ray verified on the
+  console that the override IS set (`devices=all;`) and that
+  `/dev/input` inside the sandbox is fully populated
+  (event0–event22, js0, js1, by-id, by-path), yet the pad still
+  did nothing — devices reach the sandbox, but Chromium's Gamepad
+  API enumerates pads via udev, which does not exist in there.
+  **Fix:** stop depending on Chromium's gamepad stack — `gui.py`
+  now bridges the pad server-side over evdev and serves nav
+  events at `GET /api/pad` (see **Controllers**); the Gamepad API
+  remains the preferred source when a pad does report through it,
+  and the footer gained a permanent **Controller:** readout.
+  Sandbox-verified (unit + live-thread tests above). **Pending
+  Ray's re-test.**
 - **Ports artwork missing (Dec 6, 2026):** the Hartmann Apps entry
   showed no icon in EmulationStation. The gamelist `<image>` held
   an absolute path into `hartmann-apps/assets/`; ES artwork
@@ -606,8 +664,9 @@ Not yet verified — needs a real console run:
   HTTP-serving change (above) — Chromium now starts and the files
   are on disk, but no successful game render on the console yet.
 - Gamepad navigation of the GUI and gamepad input in the installed
-  games after the `--device=all` override fix (above) — the GUI's
-  launch from Ports is console-verified; controller input is not.
+  games after the `--device=all` override and the server-side
+  evdev bridge (above) — the GUI's launch from Ports is
+  console-verified; controller input is not.
 - Ports artwork for the Hartmann Apps and Black Knight entries
   after the relative-media fix (above).
 - CLI `flatpak install` of Chromium on Batocera (the console's

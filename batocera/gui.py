@@ -31,6 +31,15 @@ Hartmann Apps front-end on the console:
     (flatpak kill) so the launcher can act on the flag.
   * Self-update runs `hartmann-apps.sh --self-update` through the
     same background worker + status log as installs.
+  * Gamepad input comes from a server-side evdev bridge, not
+    Chromium's Gamepad API: with the --device=all flatpak override
+    set, /dev/input inside the sandbox is fully populated, yet the
+    pad does nothing in the GUI — Chromium enumerates pads via
+    udev, which does not exist inside the sandbox. This server
+    runs as root on the host, so a background thread reads
+    /dev/input/event* itself, translates gamepad signals (D-pad
+    hat, face buttons, left stick) into navigation events, and the
+    page drains them from GET /api/pad into its focus system.
 
 Nothing here serves files off disk except the GUI page itself, the
 store icon, the two optional backdrop images, and installed games'
@@ -43,9 +52,12 @@ Backdrops are looked up in $ROOT/hartmann-apps/assets/ first
 import json
 import os
 import re
+import select
+import struct
 import subprocess
 import sys
 import threading
+import time
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse
@@ -215,6 +227,185 @@ def worker(action, entry_id, argv):
         }
 
 
+# --- Gamepad bridge (server-side evdev reader) ---------------------------
+# Console evidence (Dec 6, 2026): with the --device=all flatpak
+# override in place, `flatpak override --user --show` reports
+# devices=all and /dev/input inside the Chromium sandbox is fully
+# populated (event0–event22, js0, js1, by-id, by-path) — yet the pad
+# does nothing in the GUI. Chromium's Gamepad API enumerates pads
+# via udev, and there is no udev inside the flatpak sandbox, so the
+# devices never reach the page. gui.py runs as root on the host,
+# OUTSIDE the sandbox, so it reads the pads itself: a background
+# thread parses evdev input_event records from every
+# /dev/input/event* device and translates gamepad signals into
+# navigation events, which the page polls from /api/pad and feeds
+# into the same focus system the keyboard uses. Only gamepad
+# signals are translated (D-pad hat, face buttons, left stick);
+# keyboard KEY_* and mouse BTN_* codes are ignored.
+
+EV_KEY = 0x01
+EV_ABS = 0x03
+ABS_X, ABS_Y = 0, 1
+ABS_HAT0X, ABS_HAT0Y = 16, 17
+BTN_SOUTH, BTN_EAST, BTN_NORTH, BTN_WEST = 304, 305, 307, 308
+STICK_DEADZONE = 20000  # of ±32767 — edge-triggered zone threshold
+PAD_EVENT_MAX_AGE_MS = 2000
+
+# struct input_event: (sec, usec, type, code, value). Native 'l' is
+# 8 bytes on 64-bit (24-byte records, "llHHI") and 4 bytes on
+# 32-bit (16-byte records, matching "iiHHI"), so one native Struct
+# fits both word sizes.
+INPUT_EVENT = struct.Struct("llHHI")
+
+# axis code -> (event for zone -1, event for zone +1)
+PAD_AXES = {
+    ABS_HAT0X: ("left", "right"),
+    ABS_HAT0Y: ("up", "down"),
+    ABS_X: ("left", "right"),
+    ABS_Y: ("up", "down"),
+}
+PAD_BUTTONS = {
+    BTN_SOUTH: "activate",
+    BTN_EAST: "back",
+    BTN_NORTH: "activate",  # activate-alt, treated as activate
+    BTN_WEST: "search",
+}
+
+
+class PadBridge:
+    """Reads /dev/input/event* and queues gamepad navigation events."""
+
+    def __init__(self, input_dir="/dev/input"):
+        self.input_dir = input_dir
+        self._queue = deque(maxlen=64)
+        self._lock = threading.Lock()
+        self._fds = {}      # path -> fd
+        self._buffers = {}  # path -> bytearray (partial records)
+        self._zones = {}    # (path, axis code) -> -1 | 0 | 1
+
+    # -- translation ------------------------------------------------------
+    def translate(self, path, ev_type, code, value):
+        """Translate one input_event into a nav event name, or None."""
+        if ev_type == EV_KEY:
+            if value != 1:  # presses only (0 = release, 2 = autorepeat)
+                return None
+            return PAD_BUTTONS.get(code)
+        if ev_type == EV_ABS and code in PAD_AXES:
+            if code in (ABS_X, ABS_Y):
+                if -STICK_DEADZONE <= value <= STICK_DEADZONE:
+                    zone = 0
+                else:
+                    zone = 1 if value > 0 else -1
+            else:  # hat switches report -1 / 0 / 1 directly
+                zone = max(-1, min(1, value))
+            key = (path, code)
+            prev = self._zones.get(key, 0)
+            self._zones[key] = zone
+            if zone != 0 and zone != prev:
+                return PAD_AXES[code][0 if zone < 0 else 1]
+        return None
+
+    def feed(self, path, data):
+        """Parse raw bytes read from a device; queue any nav events."""
+        buf = self._buffers.setdefault(path, bytearray())
+        buf += data
+        size = INPUT_EVENT.size
+        while len(buf) >= size:
+            _sec, _usec, ev_type, code, value = INPUT_EVENT.unpack(
+                bytes(buf[:size])
+            )
+            del buf[:size]
+            if value >= 0x80000000:  # value is __s32; "I" unpacks unsigned
+                value -= 0x100000000
+            name = self.translate(path, ev_type, code, value)
+            if name:
+                with self._lock:
+                    self._queue.append(
+                        {"type": name, "t": int(time.time() * 1000)}
+                    )
+
+    def drain(self):
+        """Pop all pending nav events (dropping stale ones) + pad state."""
+        now = int(time.time() * 1000)
+        with self._lock:
+            events = [
+                e for e in self._queue if now - e["t"] <= PAD_EVENT_MAX_AGE_MS
+            ]
+            self._queue.clear()
+        return {
+            "events": events,
+            "connected": len(self._fds) > 0,
+            "devices": len(self._fds),
+        }
+
+    # -- device thread ------------------------------------------------------
+    def _scan(self):
+        try:
+            names = sorted(os.listdir(self.input_dir))
+        except OSError:
+            return
+        for name in names:
+            if not re.match(r"^event\d+$", name):
+                continue
+            path = os.path.join(self.input_dir, name)
+            if path in self._fds:
+                continue
+            try:
+                self._fds[path] = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
+            except OSError:
+                continue  # busy / no permission — skip silently
+            self._buffers[path] = bytearray()
+
+    def _drop(self, path):
+        fd = self._fds.pop(path, None)
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        self._buffers.pop(path, None)
+        for key in [k for k in self._zones if k[0] == path]:
+            del self._zones[key]
+
+    def run(self):
+        last_scan = 0.0
+        while True:
+            try:
+                now = time.time()
+                if now - last_scan >= 5:
+                    self._scan()
+                    last_scan = now
+                if not self._fds:
+                    time.sleep(0.25)
+                    continue
+                try:
+                    readable, _, _ = select.select(
+                        list(self._fds.values()), [], [], 0.25
+                    )
+                except (OSError, ValueError):
+                    continue
+                by_fd = {fd: path for path, fd in self._fds.items()}
+                for fd in readable:
+                    path = by_fd.get(fd)
+                    if path is None:
+                        continue
+                    try:
+                        data = os.read(fd, 4096)
+                    except BlockingIOError:
+                        continue
+                    except OSError:
+                        data = b""
+                    if not data:
+                        self._drop(path)  # disconnected — never fatal
+                        continue
+                    self.feed(path, data)
+            except Exception:
+                time.sleep(0.25)  # the bridge must never kill the server
+
+
+pad_bridge = PadBridge()
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "HartmannAppsGUI/1.0"
 
@@ -292,6 +483,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, fetch_games())
             except Exception as exc:  # catalog offline etc.
                 return self.send_json(502, {"error": str(exc)})
+        if path == "/api/pad":
+            return self.send_json(200, pad_bridge.drain())
         if path == "/api/status":
             with state_lock:
                 return self.send_json(200, {
@@ -377,6 +570,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     os.makedirs(APPS_DIR, exist_ok=True)
+    threading.Thread(target=pad_bridge.run, daemon=True).start()
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     sys.stderr.write("Hartmann Apps GUI server on http://127.0.0.1:%d/\n" % PORT)
     try:

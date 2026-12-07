@@ -135,6 +135,8 @@
 
   footer.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 12px; align-items: center;
                padding: 16px 34px; background: rgba(2,6,23,.92); border-top: 1px solid rgba(165,243,252,.25); }
+  footer.bar .padstat { font-size: 13.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer.bar .padstat.on { color: #4ade80; }
   footer.bar .hint { margin-left: auto; font-size: 13.5px; }
 </style>
 </head>
@@ -204,6 +206,7 @@
   <button class="btn footbtn" id="btnStore" data-f data-fkey="foot:store">Open web store</button>
   <button class="btn footbtn" id="btnBackdrop" data-f data-fkey="foot:backdrop">Backdrop: Meadow</button>
   <button class="btn footbtn danger" id="btnQuit" data-f data-fkey="foot:quit">Quit</button>
+  <span id="padStatus" class="padstat">Controller: not detected &mdash; press any button</span>
   <div class="hint muted">D-pad / arrows to move &middot; A / Enter to choose &middot; B / Esc back &middot; X search</div>
 </footer>
 
@@ -679,6 +682,63 @@
       e.preventDefault(); moveFocus(map[e.key]);
     }
   });
+  /* Shared pad actions — used by the Gamepad API loop AND the evdev
+     bridge poller below, so both input paths behave identically. */
+  function activateFocused() {
+    var el = document.activeElement;
+    if (!el || el === document.body || !el.hasAttribute('data-f')) {
+      /* First input with nothing focused: land on the first tile. */
+      focusFirst();
+      if (document.activeElement === document.body) document.getElementById('search').focus();
+      return;
+    }
+    el.click();
+  }
+  function goBackAction() {
+    if (overlay.classList.contains('show') && !state.busy) { overlay.classList.remove('show'); return; }
+    if (state.view.type !== 'root') { goRoot(); return; }
+    quitGui();
+  }
+  function focusSearch() { document.getElementById('search').focus(); }
+  function padEvent(type) {
+    if (type === 'activate') activateFocused();
+    else if (type === 'back') goBackAction();
+    else if (type === 'search') focusSearch();
+    else moveFocus(type);
+  }
+
+  /* --- Controller status: two possible pad sources ---
+     The Gamepad API is preferred when a pad actually shows up there.
+     The server-side evdev bridge (/api/pad) exists because Chromium
+     inside the flatpak sandbox cannot enumerate pads (no udev),
+     even with device access granted — gui.py reads /dev/input on
+     the host and translates pad signals into nav events. */
+  var apiPadId = null;
+  var bridgePad = { connected: false, devices: 0 };
+  function updatePadStatus() {
+    var el = document.getElementById('padStatus');
+    if (!el) return;
+    if (apiPadId) {
+      var id = apiPadId.length > 44 ? apiPadId.slice(0, 44) + '\u2026' : apiPadId;
+      el.textContent = 'Controller: ' + id;
+      el.classList.add('on');
+    } else if (bridgePad.connected) {
+      el.textContent = 'Controller: connected (bridge \u00B7 ' + bridgePad.devices + ' devices)';
+      el.classList.add('on');
+    } else {
+      el.textContent = 'Controller: not detected \u2014 press any button';
+      el.classList.remove('on');
+    }
+  }
+  window.addEventListener('gamepadconnected', function (e) {
+    apiPadId = e.gamepad.id || 'gamepad';
+    updatePadStatus();
+  });
+  window.addEventListener('gamepaddisconnected', function (e) {
+    if (apiPadId === e.gamepad.id) apiPadId = null;
+    updatePadStatus();
+  });
+
   (function gamepadLoop() {
     var lastButtons = {}, lastMove = 0, heldAt = {}, heldRepeat = {};
     function poll() {
@@ -686,6 +746,7 @@
       var gp = null;
       for (var i = 0; i < pads.length; i++) if (pads[i]) { gp = pads[i]; break; }
       if (gp) {
+        if (!apiPadId) { apiPadId = gp.id || 'gamepad'; updatePadStatus(); }
         var now = Date.now();
         var dirs = { 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
         Object.keys(dirs).forEach(function (idx) {
@@ -705,25 +766,37 @@
           lastMove = now;
         }
         var a = gp.buttons[0] && gp.buttons[0].pressed;
-        if (a && !lastButtons.A) {
-          var el = document.activeElement;
-          if (el && el !== document.body) el.click();
-        }
+        if (a && !lastButtons.A) activateFocused();
         lastButtons.A = a;
         var b = gp.buttons[1] && gp.buttons[1].pressed;
-        if (b && !lastButtons.B) {
-          if (overlay.classList.contains('show') && !state.busy) overlay.classList.remove('show');
-          else if (state.view.type !== 'root') goRoot();
-          else quitGui();
-        }
+        if (b && !lastButtons.B) goBackAction();
         lastButtons.B = b;
         var x = gp.buttons[2] && gp.buttons[2].pressed;
-        if (x && !lastButtons.X) document.getElementById('search').focus();
+        if (x && !lastButtons.X) focusSearch();
         lastButtons.X = x;
       }
       requestAnimationFrame(poll);
     }
     requestAnimationFrame(poll);
+  })();
+
+  /* --- Evdev bridge poller: drain /api/pad nav events ---
+     60 ms polling keeps pad latency well under a frame of menu
+     animation. When a Gamepad-API pad has been seen, bridge events
+     are ignored (status still tracked) so the two sources never
+     double-drive the focus. */
+  (function bridgeLoop() {
+    function tick() {
+      fetch('/api/pad').then(function (r) { return r.json(); }).then(function (d) {
+        bridgePad = { connected: !!d.connected, devices: d.devices || 0 };
+        if (!apiPadId && d.events) {
+          d.events.forEach(function (ev) { padEvent(ev.type); });
+        }
+        updatePadStatus();
+      }).catch(function () { /* server restarting — next tick retries */ });
+    }
+    setInterval(tick, 60);
+    tick();
   })();
 
   applyBackdrop();
