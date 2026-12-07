@@ -62,7 +62,7 @@
 
   /* Focus ring — must be unmistakable from the couch */
   :focus { outline: none; }
-  .btn:focus, .cattile:focus, #search:focus, .footbtn:focus, .backbtn:focus {
+  .btn:focus, .cattile:focus, #search:focus, .footbtn:focus, .backbtn:focus, .oskkey:focus {
     outline: 3px solid #38bdf8; outline-offset: 2px;
     box-shadow: 0 0 0 5px rgba(56,189,248,.35), 0 0 22px rgba(56,189,248,.55); }
 
@@ -138,6 +138,22 @@
   footer.bar .padstat { font-size: 13.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   footer.bar .padstat.on { color: #4ade80; }
   footer.bar .hint { margin-left: auto; font-size: 13.5px; }
+
+  /* On-screen keyboard for search — kiosk Chromium on Batocera has
+     no system OSK, so the page brings its own. Hidden = display:none,
+     which also removes its keys from the focus system (offsetParent). */
+  #osk { position: fixed; left: 50%; transform: translateX(-50%); bottom: 90px; z-index: 45;
+         width: calc(100% - 48px); max-width: 880px; border-radius: 22px; padding: 16px 18px 18px; display: none; }
+  #osk.show { display: block; }
+  #oskQuery { font-size: 17px; margin: 0 2px 12px; min-height: 22px; color: #94a3b8; }
+  #oskQuery .q { color: #7dd3fc; font-weight: 800; }
+  .oskgrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 9px; }
+  .oskkey { padding: 13px 0; font-size: 21px; font-weight: 800; font-family: inherit; color: #f1f5f9;
+            background: rgba(30,41,59,.92); border: 1px solid rgba(165,243,252,.35); border-radius: 14px; cursor: pointer; }
+  .oskkey.func { font-size: 15.5px; letter-spacing: .02em; }
+  .oskkey.wide3 { grid-column: span 3; }
+  .oskkey.wide5 { grid-column: span 5; }
+  .oskkey.done { background: #38bdf8; color: #082f49; border-color: transparent; }
 </style>
 </head>
 <body>
@@ -209,6 +225,11 @@
   <span id="padStatus" class="padstat">Controller: not detected &mdash; press any button</span>
   <div class="hint muted">D-pad / arrows to move &middot; A / Enter to choose &middot; B / Esc back &middot; X search</div>
 </footer>
+
+<div id="osk" class="glass" aria-hidden="true">
+  <div id="oskQuery">Search: <span class="q"></span></div>
+  <div class="oskgrid" id="oskGrid"></div>
+</div>
 
 <div id="overlay">
   <div class="spinner" id="overlaySpinner"></div>
@@ -637,6 +658,93 @@
     state.view = state.query ? { type: 'search', name: '' } : { type: 'root', name: '' };
     render();
   });
+
+  /* --- On-screen keyboard for search ---
+     Kiosk Chromium on Batocera has no system on-screen keyboard, so
+     a controller user could focus Search but never type (console,
+     Dec 6, 2026). This panel is built into the page: its keys are
+     ordinary [data-f] buttons in the shared geometric focus system
+     (the panel toggles display, which is exactly how the focus
+     system includes/excludes elements), and every edit is applied
+     to the search input and pushed through the input's own 'input'
+     event — the single filter/render path physical typing uses. */
+  var searchInput = document.getElementById('search');
+  var oskEl = document.getElementById('osk');
+  var oskOpen = false;
+  (function buildOsk() {
+    var rows = [
+      ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
+      ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+      ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'back'],
+      ['Z', 'X', 'C', 'V', 'B', 'N', 'M', 'space'],
+      ['clear', 'done']
+    ];
+    var html = '';
+    rows.forEach(function (row) {
+      row.forEach(function (k) {
+        if (k === 'back') html += '<button class="oskkey func" data-f data-fkey="osk:back" data-osk="back" aria-label="Backspace">&#9003;</button>';
+        else if (k === 'space') html += '<button class="oskkey func wide3" data-f data-fkey="osk:space" data-osk=" ">Space</button>';
+        else if (k === 'clear') html += '<button class="oskkey func wide5" data-f data-fkey="osk:clear" data-osk="clear">Clear</button>';
+        else if (k === 'done') html += '<button class="oskkey func wide5 done" data-f data-fkey="osk:done" data-osk="done">Done</button>';
+        else html += '<button class="oskkey" data-f data-fkey="osk:' + k.toLowerCase() + '" data-osk="' + k.toLowerCase() + '">' + k + '</button>';
+      });
+    });
+    document.getElementById('oskGrid').innerHTML = html;
+  })();
+  function oskSyncQuery() {
+    document.querySelector('#oskQuery .q').textContent = searchInput.value;
+  }
+  function oskApply(action) {
+    if (action === 'done') { closeOsk(); return; }
+    if (action === 'clear') searchInput.value = '';
+    else if (action === 'back') searchInput.value = searchInput.value.slice(0, -1);
+    else searchInput.value += action;
+    /* Route through the input's own 'input' listener — the one
+       filter/render path, shared with physical typing. */
+    searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    oskSyncQuery();
+  }
+  document.getElementById('oskGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-osk]');
+    if (b) oskApply(b.getAttribute('data-osk'));
+  });
+  function openOsk() {
+    if (oskOpen) return;
+    oskOpen = true;
+    oskSyncQuery();
+    oskEl.classList.add('show');
+    oskEl.setAttribute('aria-hidden', 'false');
+    var key = document.querySelector('[data-fkey="osk:a"]') || oskEl.querySelector('.oskkey');
+    if (key) key.focus();
+  }
+  function closeOsk() {
+    if (!oskOpen) return;
+    oskOpen = false;
+    /* Move focus OUT of the panel before hiding it — hiding the
+       focused key first would drop focus to <body>. (The shared
+       focusFirst() can't be used here: its selector can match a
+       category tile in the hidden root view.) With a query, land
+       on the first result's button (Back if there are none);
+       without one, back to the search field. */
+    var restored = false;
+    if (state.query) {
+      var inDrill = focusables().filter(function (e) { return e.closest('#drillView'); });
+      var t = inDrill.filter(function (e) { return e.classList.contains('cardbtn'); })[0] || inDrill[0];
+      if (t) { t.focus(); restored = true; }
+    }
+    if (!restored) searchInput.focus();
+    oskEl.classList.remove('show');
+    oskEl.setAttribute('aria-hidden', 'true');
+  }
+  searchInput.addEventListener('click', openOsk);
+  searchInput.addEventListener('input', oskSyncQuery);
+  /* Hint for controller users: the field itself says how to type. */
+  searchInput.addEventListener('focus', function () {
+    searchInput.placeholder = 'Search all apps \u2014 press A for keyboard';
+  });
+  searchInput.addEventListener('blur', function () {
+    searchInput.placeholder = 'Search all apps';
+  });
   document.getElementById('btnRefresh').addEventListener('click', function () { loadGames(true); });
   document.getElementById('btnStore').addEventListener('click', function () { window.location.href = STORE_URL; });
   document.getElementById('btnQuit').addEventListener('click', quitGui);
@@ -671,9 +779,13 @@
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      if (oskOpen) { e.preventDefault(); closeOsk(); return; }
       if (overlay.classList.contains('show') && !state.busy) { overlay.classList.remove('show'); return; }
       if (state.view.type !== 'root') { e.preventDefault(); goRoot(); }
       return;
+    }
+    if (e.key === 'Enter' && document.activeElement === searchInput) {
+      e.preventDefault(); openOsk(); return;
     }
     var map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
     if (map[e.key]) {
@@ -692,14 +804,20 @@
       if (document.activeElement === document.body) document.getElementById('search').focus();
       return;
     }
+    if (el === searchInput) { openOsk(); return; }
     el.click();
   }
   function goBackAction() {
+    if (oskOpen) { closeOsk(); return; }
     if (overlay.classList.contains('show') && !state.busy) { overlay.classList.remove('show'); return; }
     if (state.view.type !== 'root') { goRoot(); return; }
     quitGui();
   }
-  function focusSearch() { document.getElementById('search').focus(); }
+  function focusSearch() {
+    if (oskOpen) return;
+    searchInput.focus();
+    openOsk();
+  }
   function padEvent(type) {
     if (type === 'activate') activateFocused();
     else if (type === 'back') goBackAction();

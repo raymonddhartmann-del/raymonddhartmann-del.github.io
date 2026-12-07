@@ -338,6 +338,28 @@ the root. Focus navigation works with arrow keys and the Gamepad
 API (D-pad/stick move, A activates, X focuses search), with a
 high-visibility focus ring.
 
+**Search keyboard.** Kiosk Chromium on Batocera has no system
+on-screen keyboard, so focusing Search with the controller left
+Ray nowhere to type (console, Dec 6, 2026). The page therefore
+builds its own: activating the search field — click, **A**/Enter
+while it is focused, or the **X** search shortcut (keyboard,
+Gamepad API, or the evdev bridge) — opens a glass keyboard panel
+(letters, digits, Space, Backspace, Clear, Done) whose keys are
+ordinary citizens of the same geometric focus system, so D-pad /
+stick / arrows move across them and **A** presses them. Each
+press edits the real search input and fires its `input` event,
+so results live-filter through the one filter path physical
+typing uses; the panel also mirrors the current query, so the
+text being typed stays visible. **B** / Esc / **Done** closes
+the panel and restores focus — to the first result when a query
+is present, to the search field otherwise — and focus is moved
+out of the panel *before* it hides, so it is never dropped to
+`<body>`. A physical keyboard is unaffected: typing with the
+panel closed works exactly as before, and typing while it is
+open still edits the query (Esc closes it). While the search
+field is focused, its placeholder advertises the shortcut
+("press A for keyboard").
+
 **Controllers.** The pad works in EmulationStation (which talks
 to it directly) but not, at first, in the GUI. Round one: every
 launcher applies `flatpak override --user org.chromium.Chromium
@@ -592,6 +614,28 @@ at a scratch folder, against the live site and live catalog):
   rest of the API (`/`, `/api/games`, `/api/status`,
   `/play/<id>/`) is unaffected. The page JS passes
   `node --check`.
+- On-screen search keyboard (Dec 6, 2026): driven headlessly
+  (Chrome headless shell over CDP, the real `gui.html` served
+  with a stub API; 28 checks, all passing). The panel's 40 keys
+  all carry `data-f`; while closed they are excluded from the
+  focus system (the panel is `display:none`), while open all 40
+  are included. Activating Search via the shared pad path opens
+  the panel and lands focus on the A key; pressing B/L/A through
+  the shared activate path types `bla` into the search input,
+  switches to the search view, and filters the grid (Black
+  Knight in, a non-matching game out); the panel's query readout
+  mirrors the text. Backspace → `bl`; Clear empties the input
+  and returns to the root view; Done closes the panel and
+  restores focus to the first result's button (an early version
+  lost focus to `<body>` here — `closeOsk` now moves focus out
+  of the panel before hiding it, and deliberately avoids the
+  shared `focusFirst()`, whose selector can match a category
+  tile in the hidden root view). The X/search shortcut and a
+  mouse click on the field also open the panel; Esc and the
+  B/back action close it (back closes the keyboard first,
+  without quitting or leaving the view). Physical typing with
+  the panel closed filters and clears exactly as before. The
+  page JS passes `node --check`.
 - Relaunch restarts the server (Dec 6, 2026): the generated
   `hartmann-gui.sh` was simulated end-to-end with a stub `flatpak`
   (run 1 writes `relaunch-flag`, run 2 writes `quit-flag`) and the
@@ -674,6 +718,17 @@ Console-reported (Dec 6, 2026, Ray's RTX 5060 console):
   `file://` launch remains only as a fallback for installs missing
   `gui.py`. Delivered via `--repair-launchers` on installer re-run
   / self-update. **Pending Ray's re-test.**
+- **No keyboard for search (Dec 6, 2026):** with the controller
+  working, Ray focused the store's search box and no virtual
+  keyboard appeared — kiosk Chromium on Batocera has no system
+  on-screen keyboard, so there was no way to type a query from
+  the couch. **Fix:** the page now builds its own keyboard panel
+  (see **Search keyboard** under The GUI): activating Search by
+  click, A/Enter, or the X shortcut opens it; its keys ride the
+  shared focus system; edits flow through the search input's own
+  `input` event so results live-filter as with a physical
+  keyboard. Headless-verified (28 checks, above). **Pending
+  Ray's re-test.**
 
 Not yet verified — needs a real console run:
 
