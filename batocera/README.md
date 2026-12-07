@@ -416,13 +416,15 @@ server bridges the page and the engine:
   | `POST /api/play/<id>` | Installed games only (else 409): writes `play-request`, then closes the GUI Chromium. |
   | `POST /api/quit` | Writes `quit-flag`, then closes the GUI Chromium. |
   | `POST /api/self-update` | Runs `--self-update` in the background worker (202); progress via `/api/status`. |
-  | `POST /api/relaunch` | Writes `relaunch-flag`, then closes the GUI Chromium so the launcher loop restarts the GUI. |
+  | `POST /api/relaunch` | Writes `relaunch-flag`, then closes the GUI Chromium so the launcher loop restarts the server and the GUI. |
 
 - **Play/Quit/Relaunch hand-off.** When Chromium exits,
   `hartmann-gui.sh` checks the flags: `quit-flag` → clean up and
-  return to EmulationStation; `relaunch-flag` → loop straight back
-  into the GUI (used after a self-update; `gui.py` keeps running
-  and serves the freshly installed `gui.html`); `play-request` →
+  return to EmulationStation; `relaunch-flag` → restart the
+  `gui.py` server (kill the old process, start a fresh one, wait
+  for `/api/status`), then loop back into the GUI — a relaunch
+  after a self-update therefore runs the newly installed server
+  code, not just a freshly loaded page; `play-request` →
   run that game's Ports launcher, then loop back into the GUI when
   the game exits (max 50 loops). Chromium closed with no flag set
   (crash) → the launcher exits.
@@ -485,9 +487,14 @@ on failure the GUI overlay keeps the installer log on screen.
 After a successful GUI update, the overlay offers **Relaunch
 store**: the running window still holds the old page, so the GUI
 writes `relaunch-flag` and closes Chromium, and the launcher loop
-starts a fresh GUI from the updated files. (Individual *games*
-update separately, from their cards — self-update updates the
-store itself.)
+restarts the whole store — the `gui.py` server process included —
+from the updated files. (The server restart matters: an update
+replaces `gui.py` on disk, but a still-running old process would
+keep serving the old code. The first pad-bridge test hit exactly
+this — the footer read "not detected" until a full quit and fresh
+start — so the relaunch now restarts the server too.) (Individual
+*games* update separately, from their cards — self-update updates
+the store itself.)
 
 The `curl … | bash` one-liner remains the bootstrap and recovery
 path: first install, or if the menu/GUI is too broken to update
@@ -585,6 +592,17 @@ at a scratch folder, against the live site and live catalog):
   rest of the API (`/`, `/api/games`, `/api/status`,
   `/play/<id>/`) is unaffected. The page JS passes
   `node --check`.
+- Relaunch restarts the server (Dec 6, 2026): the generated
+  `hartmann-gui.sh` was simulated end-to-end with a stub `flatpak`
+  (run 1 writes `relaunch-flag`, run 2 writes `quit-flag`) and the
+  real `gui.py`. The listener on port 8770 changed PID across the
+  relaunch (6858 → 6905), `/api/status` answered from the new
+  process during run 2, and the cleanup trap killed the second
+  server on exit (port free afterwards). This closes the stale-
+  server hole behind the pad bridge's first console test: a
+  self-update replaced `gui.py` on disk, but the relaunch loop
+  only restarted Chromium, so the old server kept serving until a
+  full quit.
 
 Console-reported (Dec 6, 2026, Ray's RTX 5060 console):
 
