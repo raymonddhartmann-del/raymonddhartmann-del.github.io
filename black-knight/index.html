@@ -103,6 +103,28 @@
   .unit svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
   .unit.boss svg { transform: scale(1.12); transform-origin: 50% 100%; }
   .unit.acted { opacity: .45; filter: grayscale(.75); animation: none; }
+  /* ============ v16: faction rings — "Classic swirl" ============ */
+  .ring16 { position: absolute; left: 7%; bottom: 3%; width: 86%; height: 27%; z-index: 2; pointer-events: none; animation: ringBreathe16 3.4s ease-in-out infinite; }
+  .ring16.boss { left: 3%; width: 94%; bottom: 2%; }
+  .ring16.acted { opacity: .32; filter: saturate(.35); animation: none; }
+  .ringGlow16 { position: absolute; left: 2%; right: 2%; top: 6%; bottom: 6%; border-radius: 50%; filter: blur(5px); }
+  .ringP .ringGlow16 { background: radial-gradient(ellipse at center, rgba(56,189,248,.55) 0%, rgba(56,189,248,0) 68%); }
+  .ringE .ringGlow16 { background: radial-gradient(ellipse at center, rgba(248,113,113,.55) 0%, rgba(248,113,113,0) 68%); }
+  .ringN .ringGlow16 { background: radial-gradient(ellipse at center, rgba(74,222,128,.55) 0%, rgba(74,222,128,0) 68%); }
+  .ringSvg16 { position: relative; width: 100%; height: 100%; display: block; overflow: visible; }
+  .ringArc16 { fill: none; stroke-linecap: round; }
+  .ringP .ringArc16 { stroke: #38bdf8; }
+  .ringE .ringArc16 { stroke: #f87171; }
+  .ringN .ringArc16 { stroke: #4ade80; }
+  .ringArc16.a1 { stroke-width: 5; stroke-dasharray: 64 30 20 42; opacity: .95; }
+  .ringArc16.a2 { stroke-width: 3.4; stroke-dasharray: 24 46 54 30; opacity: .55; }
+  .ringSpin16 { transform-box: fill-box; transform-origin: center; animation: ringSpin16 6s linear infinite; }
+  @keyframes ringSpin16 { to { transform: rotate(360deg); } }
+  @keyframes ringBreathe16 { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  .tile.sel .ring16 { filter: brightness(1.4); }
+  .tile.sel .ringArc16.a1 { stroke-width: 6.6; }
+  .tile.sel .ring16.acted { filter: brightness(1.4) saturate(.35); }
+  @media (prefers-reduced-motion: reduce) { .ringSpin16, .ring16 { animation: none; } }
   /* v8: slim HP micro-bar tucked at the unit's feet (was a full-width pill) */
   .hpbar { position: absolute; left: 27%; right: 27%; bottom: 1px; height: 3px; background: rgba(2,6,23,.55); border-radius: 2px; overflow: hidden; z-index: 3; box-shadow: 0 1px 2px rgba(0,0,0,.45); }
   .hpbar > div { height: 100%; background: linear-gradient(180deg, #d9f99d 0%, #4ade80 48%, #16a34a 100%); transition: width .45s ease; }
@@ -532,6 +554,9 @@
   .wmNode.cur .wmNum { animation: wmPulse 1.6s ease-in-out infinite; }
   @keyframes wmPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
   .wmNode .wmLbl { font-size: 10.5px; font-weight: 700; color: #eef4fb; text-shadow: 0 1px 3px rgba(4,20,10,.9), 0 0 6px rgba(4,20,10,.7); white-space: nowrap; }
+  .wmNode.bk2 .wmLbl { display: none; }
+  .wmNode.bk2.cur .wmLbl { display: block; font-size: 12px; }
+  .worldToggle16 { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; }
   #worldScr .mapWrap { max-width: 430px; }
   /* title screen pop: painted key visual, Ken Burns, embers, sway */
   #titleScr { overflow: hidden; }
@@ -722,6 +747,20 @@
   .lvlPlus { color: #4ade80; font-weight: 900; }
   @keyframes lvlRise { 0% { transform: translateY(7px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
   .lvlHint { margin-top: 9px; font-size: 11.5px; color: #94a3b8; }
+  /* ============ v16: EXP plate ============ */
+  #xpPlate16 { display: none; position: fixed; inset: 0; z-index: 57; align-items: center; justify-content: center; background: rgba(2,6,23,.38); }
+  #xpPlate16.on { display: flex; }
+  .xpCard16 { display: flex; align-items: center; gap: 16px; min-width: 320px; max-width: 88vw; background: linear-gradient(180deg, #1e293b, #0f172a); border: 1px solid #b45309; border-radius: 14px; padding: 14px 20px 12px; box-shadow: 0 18px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.15); }
+  .xpCard16.flash { animation: xpFlash16 .45s ease; }
+  @keyframes xpFlash16 { 0% { box-shadow: 0 0 0 rgba(251,191,36,0); } 35% { box-shadow: 0 0 42px rgba(251,191,36,.95); border-color: #fbbf24; } 100% { box-shadow: 0 18px 50px rgba(0,0,0,.6); } }
+  .xpFace16 { width: 74px; height: 92px; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)); }
+  .xpMain16 { flex: 1; min-width: 190px; }
+  .xpNameRow16 { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; }
+  #xpName16 { font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 700; color: #fde68a; letter-spacing: .03em; }
+  #xpLv16 { font-size: 16px; font-weight: 800; color: #e2e8f0; }
+  .xpBarWrap16 { margin-top: 8px; height: 14px; border-radius: 7px; background: rgba(2,6,23,.8); border: 1px solid rgba(251,191,36,.45); overflow: hidden; }
+  #xpFill16 { height: 100%; width: 0%; border-radius: 7px; background: linear-gradient(180deg, #fde68a, #f59e0b); box-shadow: 0 0 10px rgba(245,158,11,.8); }
+  #xpNum16 { margin-top: 5px; font-size: 12.5px; color: #94a3b8; letter-spacing: .06em; }
   /* preparations */
   #prepScr { justify-content: flex-start; overflow-y: auto; background: linear-gradient(180deg, rgba(2,6,23,.72), rgba(2,6,23,.92)), #020617; }
   #prepScr .prepBg { position: absolute; inset: 0; z-index: -1; }
@@ -798,7 +837,7 @@
       <div id="panel" style="display:none"></div>
     </div>
   </div>
-  <div class="vtag">v15 Released 12/6/26</div>
+  <div class="vtag">v16 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
@@ -898,6 +937,7 @@
   <div class="row"><button class="gold" id="btnToBattle" type="button">To Battle</button><button id="btnPrepTitle" type="button">Back to Title</button></div>
 </div>
 <div id="lvlScr"><div class="lvlCard"><div class="lvlTitle" id="lvlTitle">Level Up!</div><div id="lvlRows"></div><div class="lvlHint">Tap to continue</div></div></div>
+<div id="xpPlate16"><div class="xpCard16" id="xpCard16"><img class="xpFace16" id="xpFace16" alt=""><div class="xpMain16"><div class="xpNameRow16"><span id="xpName16"></span><span id="xpLv16"></span></div><div class="xpBarWrap16"><div id="xpFill16"></div></div><div id="xpNum16"></div><div class="lvlHint">Tap to continue</div></div></div></div>
 <div id="lvlpop"></div>
 
 <div id="battle" aria-hidden="true">
@@ -1664,6 +1704,25 @@ function spriteKey9(u) {
 }
 /* v9: units are painted raster cutouts (assets/units/<key>.webp), keyed from
    generated sprite sheets. Boss variants of the rank-and-file get a gold tint. */
+/* v16: faction rings — "Classic swirl": an animated swirling ring
+   flat on the ground under each unit's feet (azure = player, crimson =
+   enemy, green = NPC/other): dashed ellipse arcs rotating inside a
+   perspective-squashed wrapper over a blurred glow, pure CSS/SVG, no
+   per-frame JS. Z-order: the ring is a tile-level sibling emitted just
+   BEFORE the unit div — tile tints (::before, z-1) < ring (z-2) = unit
+   (z-2, later in DOM so the sprite paints over the ring) < HP bar
+   (z-3) < fog veil (z-4). pointer-events:none in CSS — a ring can
+   never swallow a tap (the pop-up occlusion lesson). Fog-hidden units
+   get no ring at all: render() checks the vision set. Map only — the
+   battle scene never calls this. */
+function ringSVG16(u) {
+  var f = u.side === 'player' ? 'ringP' : (u.side === 'npc' ? 'ringN' : 'ringE');
+  return '<div class="ring16 ' + f + (u.acted ? ' acted' : '') + (u.boss ? ' boss' : '') + '" aria-hidden="true"><div class="ringGlow16"></div>' +
+    '<svg class="ringSvg16" viewBox="0 0 100 44" preserveAspectRatio="none"><g class="ringSpin16">' +
+    '<ellipse class="ringArc16 a1" cx="50" cy="22" rx="46" ry="18"></ellipse>' +
+    '<ellipse class="ringArc16 a2" cx="50" cy="22" rx="37" ry="13.5"></ellipse>' +
+    '</g></svg></div>';
+}
 function spriteSVG(u) {
   var k = spriteKey9(u);
   var boss = u.boss && (k === 'soldier' || k === 'brigand' || k === 'merc');
@@ -2091,9 +2150,11 @@ function forecast(att, def, eclipse) {
   else {
     dmg = Math.max(0, att.atk + t - (att.wpn === 'tome' ? (def.res || 3) : def.def) - terrDef(def));
     if (bowEff15) dmg *= 3;
-    if (def.id === 'bors' && onDefTerrain15(def)) dmg = Math.max(0, dmg - 2);
+    if ((def.id === 'bors' || def.id === 'branna') && onDefTerrain15(def)) dmg = Math.max(0, dmg - 2);
     if (def.id === 'sella' && att.wpn !== 'bow' && def.hp >= def.maxhp) dmg = Math.max(0, dmg - 2);
     hit = 88 + t * 15 - terrAvo(def) + ((att.lck || 5) - 5) - ((def.spd || 5) - 5);
+    if (att.id === 'petra' && flies(def)) hit += 15;   /* v16 Second Sky */
+    if (def.id === 'petra' && flies(att)) hit -= 15;   /* v16 Second Sky */
     if (att.side === 'player' && att.id !== 'bk' && state && state.players) {
       var bkA15 = state.players.filter(function (p) { return p.bk; })[0];
       if (bkA15 && bkA15.hp > 0 && bkA15 !== att && dist(bkA15, att) === 1) hit += 5;
@@ -2114,9 +2175,10 @@ function forecast(att, def, eclipse) {
     var ct = tri(def.wpn, att.wpn);
     cdmg = Math.max(0, def.atk + ct - (def.wpn === 'tome' ? (att.res || 3) : att.def) - terrDef(att));
     if (def.wpn === 'bow' && flies(att)) cdmg *= 3;
-    if (att.id === 'bors' && onDefTerrain15(att)) cdmg = Math.max(0, cdmg - 2);
+    if ((att.id === 'bors' || att.id === 'branna') && onDefTerrain15(att)) cdmg = Math.max(0, cdmg - 2);
     if (att.id === 'sella' && def.wpn !== 'bow' && att.hp >= att.maxhp) cdmg = Math.max(0, cdmg - 2);
     chit = Math.max(40, Math.min(100, 88 + ct * 15 - terrAvo(att) + ((def.lck || 5) - 5) - ((att.spd || 5) - 5)));
+    if (att.id === 'petra' && flies(def)) chit = Math.max(0, chit - 15);   /* v16 Second Sky */
     ccrt = Math.max(0, Math.min(100, 5 + Math.max(0, Math.floor(((def.skl || 5) - 5) / 2)) - Math.max(0, (att.lck || 5) - 5)));
     if (def.id === 'wren' && !(state && state.struck15 && state.struck15.wren)) ccrt += 10;
     if (def.id === 'ash' && elevAt(def.x, def.y) > elevAt(att.x, att.y)) ccrt += 15;
@@ -2300,6 +2362,7 @@ async function weaponFx(attEl, defEl, att, tag, eclipse) {
   var W = (scene && scene.clientWidth) || 340;
   var attRight = attEl.classList.contains('right');
   var kind = fxKind(att);
+  var org16 = null;
   if (att.range > 1 && kind) {
     sceneLog.push(tag + ':projectile:' + kind);
     if (att.wpn === 'tome' || att.wpn === 'staff') {
@@ -2311,8 +2374,12 @@ async function weaponFx(attEl, defEl, att, tag, eclipse) {
       var gc = kind === 'fire' ? 'rgba(251,146,60,.85)' : (kind === 'light' ? 'rgba(253,224,71,.85)' : 'rgba(168,85,247,.85)');
       glow.style.background = 'radial-gradient(circle, ' + gc + ' 0%, rgba(0,0,0,0) 70%)';
       glow.style.width = '120px'; glow.style.height = '120px';
-      glow.style.top = '28%';
-      if (attRight) glow.style.right = '10%'; else glow.style.left = '10%';
+      /* v16: the charge glow gathers at the caster's raised tome /
+         orb — the same measured point the bolt leaves from (the old
+         flat 28%/10% sat at Mira's waist while her orb burns overhead) */
+      org16 = projOrigin16(attEl, att, kind);
+      if (org16) { glow.style.left = (org16.px - 60) + 'px'; glow.style.top = (org16.py - 60) + 'px'; }
+      else { glow.style.top = '28%'; if (attRight) glow.style.right = '10%'; else glow.style.left = '10%'; }
       fx.appendChild(glow);
       await animOf(glow, [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1.15)', offset: .55 }, { opacity: 0, transform: 'scale(1.3)' }], 330);
       if (glow.parentNode) glow.parentNode.removeChild(glow);
@@ -2321,10 +2388,27 @@ async function weaponFx(attEl, defEl, att, tag, eclipse) {
     /* v13: the bow arm snaps into the painted release pose as the
        arrow leaves (casters already hold their cast pose) */
     if (kind === 'arrow') setPose(attEl, att, 'strike');
-    p.style.top = '40%';
-    if (attRight) p.style.right = '15%'; else p.style.left = '15%';
+    /* v16: the projectile leaves from the weapon itself — the bow grip
+       on the hunter's drawn arrow line, the raised tome/orb/flame for
+       bolts — measured off the painted poses and tracked through the
+       attacker's real rendered geometry; it flies flat at that height
+       into the target's torso. The old flat top:40% / 15% spawn put
+       the arrow on a line of its own, visibly off the bow (Ray). */
+    if (!org16) org16 = projOrigin16(attEl, att, kind);
+    var tgt16 = org16 ? torsoPoint16(defEl) : null;
+    var pw16 = kind === 'arrow' ? 88 : 62;
+    if (org16) {
+      var ph16 = pw16 / FXA16[kind][0];
+      p.style.top = (org16.y - FXA16[kind][1] * ph16 / org16.sh * 100).toFixed(2) + '%';
+      var halfW16 = (kind === 'arrow' ? 0 : (pw16 / 2) / org16.sw * 100);
+      if (attRight) p.style.right = (100 - org16.x - halfW16) + '%';
+      else p.style.left = (org16.x - halfW16) + '%';
+    } else {
+      p.style.top = '40%';
+      if (attRight) p.style.right = '15%'; else p.style.left = '15%';
+    }
     fx.appendChild(p);
-    var dx = W * 0.52, flip = attRight ? 'scaleX(-1) ' : '';
+    var dx = (org16 && tgt16) ? Math.abs(tgt16.px - org16.px) : W * 0.52, flip = attRight ? 'scaleX(-1) ' : '';
     await animOf(p, [
       { transform: flip + 'translateX(0px)' },
       { transform: flip + 'translateX(' + dx + 'px)' }
@@ -2374,7 +2458,7 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
     attEl.classList.remove('running');
     /* v13: Eclipse lands in the painted strike pose, camera pushed in */
     setPose(attEl, att, 'strike');
-    cameraPush13(1.07);
+    cameraPush13(1.04); /* v16: was 1.07 — read as growth, not camera */
   } else if (!ranged) {
     /* v13 choreography (GBA-FE method): a shorter run-up, an
        anticipation pull-back, then a fast committed lunge — and AT
@@ -2401,7 +2485,7 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
     await sceneWait(130);
     attEl.classList.remove('running');
     setPose(attEl, att, 'strike');
-    cameraPush13(1.04);
+    cameraPush13(1.02); /* v16: was 1.04 */
   } else {
     sceneLog.push(tag + ':ranged');
     var dir0 = attEl.classList.contains('right') ? -14 : 14;
@@ -2480,8 +2564,25 @@ async function sceneStrike(attEl, defEl, att, def, o, eclipse, isCounter) {
    battle img is width-driven), so setPose compensates the img width by
    the pose/idle aspect ratio — the figure's height never changes, and
    the wider weapon poses overflow toward the enemy from the
-   feet-anchored left edge (mirrored for the right fighter). */
-var POSE_ASPECT13 = { bk: 0.57, 'bk-strike': 0.7737, 'bk-hurt': 0.6767, bors: 0.4579, 'bors-strike': 1.3845, 'bors-hurt': 0.8126, wren: 0.6198, 'wren-strike': 0.9053, 'wren-hurt': 0.4847, mira: 0.5175, 'mira-strike': 0.6803, 'mira-hurt': 0.6357, 'mira-cast': 0.8733, ash: 0.608, 'ash-strike': 0.9688, 'ash-hurt': 0.6349, 'ash-cast': 0.8636, soldier: 0.6254, 'soldier-strike': 1.252, 'soldier-hurt': 0.8316, brigand: 0.5908, 'brigand-strike': 0.6402, 'brigand-hurt': 0.8264, merc: 0.4947, 'merc-strike': 1.1193, 'merc-hurt': 0.7883, hunter: 0.7239, 'hunter-strike': 0.8989, 'hunter-hurt': 0.6698, mage: 0.4432, 'mage-strike': 0.7026, 'mage-hurt': 0.775, 'mage-cast': 0.8266, acolyte: 0.3651, 'acolyte-strike': 0.5291, 'acolyte-hurt': 0.607, 'acolyte-cast': 0.5465, sable: 0.4159, 'sable-strike': 0.6871, 'sable-hurt': 0.7156, 'shade-sword': 0.5669, 'shade-sword-strike': 2.1545, 'shade-sword-hurt': 0.5049, 'shade-tome': 0.5436, 'shade-tome-strike': 0.7048, 'shade-tome-hurt': 0.5588, 'shade-tome-cast': 0.451, rider: 0.4841, 'rider-strike': 1.5004, 'rider-hurt': 1.0973, 'rider-captain': 0.5041, 'rider-captain-strike': 1.1799, 'rider-captain-hurt': 0.8694, malachar: 0.5929, 'malachar-strike': 1.4677, 'malachar-hurt': 0.8947, 'malachar-cast': 0.5862 };
+   feet-anchored left edge (mirrored for the right fighter).
+   v16: the table now stores EFFECTIVE aspects (canvas width /
+   figure bbox height, measured from the shipped art) and setPose
+   also sets the img height from POSE_H16, so the rendered figure
+   height holds within ~2% in BOTH regimes — the raw canvas aspects
+   left acolyte-strike 14% short and shade-sword-strike 2.6% short,
+   part of the size pop Ray saw on hardware. */
+var POSE_ASPECT13 = { bk: 0.5725, 'bk-strike': 0.7737, 'bk-hurt': 0.6767, bors: 0.4594, 'bors-strike': 1.3874, 'bors-hurt': 0.8126, wren: 0.625, 'wren-strike': 0.9066, 'wren-hurt': 0.4847, mira: 0.5187, 'mira-strike': 0.6803, 'mira-hurt': 0.6357, 'mira-cast': 0.8733, ash: 0.6123, 'ash-strike': 0.9688, 'ash-hurt': 0.6349, 'ash-cast': 0.8661, soldier: 0.6269, 'soldier-strike': 1.265, 'soldier-hurt': 0.8326, brigand: 0.5922, 'brigand-strike': 0.641, 'brigand-hurt': 0.8283, merc: 0.4965, 'merc-strike': 1.1232, 'merc-hurt': 0.7902, hunter: 0.7264, 'hunter-strike': 0.9, 'hunter-hurt': 0.6706, mage: 0.4437, 'mage-strike': 0.7026, 'mage-hurt': 0.7759, 'mage-cast': 0.8266, acolyte: 0.366, 'acolyte-strike': 0.6174, 'acolyte-hurt': 0.607, 'acolyte-cast': 0.5478, sable: 0.4159, 'sable-strike': 0.6871, 'sable-hurt': 0.7156, 'shade-sword': 0.5694, 'shade-sword-strike': 2.2222, 'shade-sword-hurt': 0.5049, 'shade-tome': 0.5465, 'shade-tome-strike': 0.7048, 'shade-tome-hurt': 0.5588, 'shade-tome-cast': 0.4525, rider: 0.4845, 'rider-strike': 1.5135, 'rider-hurt': 1.0992, 'rider-captain': 0.5046, 'rider-captain-strike': 1.1842, 'rider-captain-hurt': 0.871, malachar: 0.5929, 'malachar-strike': 1.4738, 'malachar-hurt': 0.8954, 'malachar-cast': 0.5862 };
+/* v16: measured figure geometry (v16-src/audit16.py over the shipped
+   art). POSE_H16: img height pct that holds the figure's rendered
+   height in the height-driven regime. FIG16: [bboxX, bboxY, bboxW,
+   bboxH, canvasW, canvasH] per key. PROJ_HAND16: projectile source
+   point as fractions of the figure bbox (the bow grip / raised tome /
+   orb / flame read off the painted poses). FXA16: [aspect, shaft
+   centre fraction] of each projectile image. */
+var POSE_H16 = { 'acolyte-cast': 100, 'acolyte-hurt': 99.8, 'acolyte-strike': 116.4, 'ash-cast': 99.6, 'ash-hurt': 99.3, 'ash-p': 99.3, 'ash-p-hurt': 100, 'ash-p-strike': 100, 'ash-strike': 99.3, 'bk-hurt': 99.6, 'bk-p': 99.7, 'bk-p-hurt': 99.9, 'bk-p-strike': 99.9, 'bk-strike': 99.6, 'bors-hurt': 99.7, 'bors-p': 99.9, 'bors-p-hurt': 99.8, 'bors-p-strike': 99.8, 'bors-strike': 99.9, 'brigand-hurt': 100, 'brigand-strike': 99.9, 'dain-hurt': 100, 'dain-strike': 100, 'hawk-hurt': 100.2, 'hawk-strike': 100, 'hunter-hurt': 99.8, 'hunter-strike': 99.8, 'mage-cast': 99.9, 'mage-hurt': 100, 'mage-strike': 99.9, 'malachar-cast': 100, 'malachar-hurt': 100.1, 'malachar-strike': 100.4, 'merc-hurt': 99.9, 'merc-strike': 100, 'mira-cast': 99.8, 'mira-hurt': 99.8, 'mira-p': 99.8, 'mira-p-hurt': 100, 'mira-p-strike': 100, 'mira-strike': 99.8, 'rider-captain': 100, 'rider-captain-hurt': 100.1, 'rider-captain-strike': 100.3, 'rider-hurt': 100.1, 'rider-strike': 100.8, 'rookan-hurt': 100, 'rookan-strike': 100, 'sable-hurt': 100, 'sable-strike': 100, 'sella-hurt': 100, 'sella-strike': 100, 'shade-sword-hurt': 99.6, 'shade-sword-strike': 102.7, 'shade-tome-cast': 99.8, 'shade-tome-hurt': 99.5, 'shade-tome-strike': 99.5, 'soldier-hurt': 99.9, 'soldier-strike': 100.8, 'wolf-hurt': 100.2, 'wolf-strike': 100, 'wren-hurt': 99.2, 'wren-p': 99.3, 'wren-p-hurt': 99.9, 'wren-p-strike': 99.9, 'wren-strike': 99.3 };
+var FIG16 = { acolyte: [1, 2, 309, 858, 314, 860], 'acolyte-cast': [2, 0, 464, 858, 470, 860], ash: [6, 2, 420, 699, 428, 704], 'ash-cast': [0, 2, 606, 702, 608, 704], 'ash-p': [0, 0, 553, 823, 553, 823], bk: [1, 1, 527, 924, 529, 928], 'bk-p': [1, 0, 499, 881, 500, 882], bors: [2, 2, 427, 936, 430, 939], 'bors-p': [1, 1, 504, 889, 506, 891], brigand: [1, 1, 512, 868, 514, 870], dain: [0, 0, 374, 1031, 374, 1031], elder: [0, 0, 431, 842, 431, 842], hawk: [0, 0, 743, 1179, 743, 1179], hunter: [1, 1, 614, 848, 616, 851], 'hunter-strike': [5, 1, 759, 850, 765, 851], mage: [1, 1, 384, 870, 386, 871], 'mage-cast': [1, 0, 705, 871, 720, 871], malachar: [1, 0, 714, 1206, 715, 1206], 'malachar-cast': [6, 0, 701, 1206, 707, 1206], merc: [1, 1, 421, 852, 423, 855], mira: [1, 1, 426, 827, 429, 829], 'mira-cast': [1, 0, 722, 829, 724, 829], 'mira-p': [0, 0, 477, 884, 477, 884], 'mira-p-strike': [0, 0, 440, 884, 440, 884], 'ash-p-strike': [0, 0, 667, 823, 667, 823], 'wren-strike': [1, 1, 648, 717, 650, 718], rider: [0, 1, 561, 1160, 562, 1161], 'rider-captain': [0, 1, 552, 1094, 552, 1095], rookan: [0, 0, 388, 1114, 388, 1114], sable: [3, 0, 404, 981, 408, 981], sella: [0, 0, 640, 1134, 640, 1134], 'shade-sword': [5, 1, 515, 915, 521, 919], 'shade-tome': [1, 4, 492, 913, 499, 918], 'shade-tome-cast': [4, 1, 407, 915, 414, 918], soldier: [1, 0, 544, 871, 546, 873], wolf: [0, 0, 845, 1117, 845, 1117], wren: [1, 2, 442, 712, 445, 718], 'wren-p': [1, 0, 449, 752, 451, 753] };
+var PROJ_HAND16 = { acolyte: [0.36, 0.271], ash: [0.783, 0.398], 'ash-p': [0.76, 0.24], hunter: [0.87, 0.329], mage: [0.407, 0.15], malachar: [0.546, 0.19], mira: [0.5, 0.11], 'mira-p': [0.21, 0.13], 'shade-tome': [0.499, 0.21], wren: [0.861, 0.349] };
+var FXA16 = { arrow: [2.381, 0.498], dark: [1.1, 0.5], fire: [1.269, 0.487], light: [1.002, 0.501] };
 var CASTERS13 = { mira: 1, ash: 1, mage: 1, acolyte: 1, 'shade-tome': 1, malachar: 1 };
 function setPose(el, unit, pose) {
   if (!el || !unit) return;
@@ -2494,10 +2595,12 @@ function setPose(el, unit, pose) {
     var pa = POSE_ASPECT13[key + '-' + pose], ia = POSE_ASPECT13[key];
     img.src = assetUrl('assets/units/' + key + '-' + pose + '.webp');
     img.style.width = (pa && ia) ? (pa / ia * 100).toFixed(1) + '%' : '';
+    img.style.height = POSE_H16[key + '-' + pose] ? POSE_H16[key + '-' + pose] + '%' : '';
     sceneLog.push('pose:' + pose + ':' + key);
   } else {
     img.src = assetUrl('assets/units/' + key + '.webp');
     img.style.width = '';
+    img.style.height = '';
   }
 }
 function preloadPoses13(unit) {
@@ -2506,6 +2609,39 @@ function preloadPoses13(unit) {
   var list = ['strike', 'hurt'];
   if (CASTERS13[key]) list.push('cast');
   list.forEach(function (p) { var im = new Image(); im.src = assetUrl('assets/units/' + key + '-' + p + '.webp'); });
+}
+/* v16: a point on a fighter's rendered figure, as % of the battle
+   scene (plus px). Recomputed from the img's real rect + the measured
+   canvas bbox, so it tracks the figure at any viewport — the contain
+   fit and the right-side mirror are both accounted for. */
+function figPoint16(el, fig, hx, hy) {
+  var img = el && el.querySelector ? el.querySelector('.spr9') : null;
+  var scene = document.getElementById('bScene');
+  if (!fig || !img || !scene || !img.getBoundingClientRect || !scene.getBoundingClientRect) return null;
+  var sr = scene.getBoundingClientRect(), ir = img.getBoundingClientRect();
+  if (!sr.width || !sr.height || !ir.width || !ir.height) return null;
+  var right = !!(el.classList && el.classList.contains('right'));
+  var s = Math.min(ir.width / fig[4], ir.height / fig[5]);
+  var lx = fig[0] + hx * fig[2];
+  var sx = right ? (fig[4] - lx) : lx;
+  var offX = right ? (ir.width - fig[4] * s) : 0;
+  var px = (ir.left - sr.left) + offX + sx * s;
+  var py = (ir.top - sr.top) + (ir.height - fig[5] * s) + (fig[1] + hy * fig[3]) * s;
+  return { x: px / sr.width * 100, y: py / sr.height * 100, px: px, py: py, sw: sr.width, sh: sr.height };
+}
+function projOrigin16(attEl, att, kind) {
+  var key = spriteKey9(att);
+  var hand = PROJ_HAND16[key];
+  if (!hand) return null;
+  /* promoted casters have no cast cutout — setPose falls back to the
+     strike pose for them, so the origin reads off that pose instead */
+  var fig = FIG16[key + '-' + (kind === 'arrow' ? 'strike' : 'cast')] || FIG16[key + '-strike'];
+  return figPoint16(attEl, fig, hand[0], hand[1]);
+}
+function torsoPoint16(defEl) {
+  var def = defEl && defEl._u;
+  if (!def) return null;
+  return figPoint16(defEl, FIG16[spriteKey9(def)], 0.5, 0.38);
 }
 /* Hit-stop: freeze every animation inside the battle scene for a beat
    at the impact instant — the GBA-FE punch. Guarded for engines/stubs
@@ -2715,6 +2851,11 @@ function showLvlPop(u, gains) {
   el.style.display = 'block';
   setTimeout(function () { el.style.display = 'none'; }, 2600);
 }
+/* v16: EXP-plate deferral state — while XP_DEFER16 is set (combat and
+   heal call sites), gainXP queues level-up splashes in XP_PEND16 so the
+   plate can animate the real gain first; xpFlushSplash16 then plays
+   them in order. XP_EVENTS16 is the plate's audit trail for tests. */
+var XP_DEFER16 = false, XP_PEND16 = [], XP_EVENTS16 = [];
 function gainXP(u, amt) {
   if (!u || u.side !== 'player' || !u.id) return;
   if ((u.lv || 1) >= 20) { u.xp = 0; return; }
@@ -2724,13 +2865,92 @@ function gainXP(u, amt) {
     u.xp -= 100; u.lv = (u.lv || 1) + 1; leveled = true;
     var gains15 = rollGrowths15(u);
     log(u.name + ' grew to level ' + u.lv + '!');
-    if (typeof musJingle === 'function') musJingle('levelup');
-    showLvlSplash15(u, gains15);
+    if (XP_DEFER16) { XP_PEND16.push({ u: u, gains: gains15 }); }
+    else { if (typeof musJingle === 'function') musJingle('levelup'); showLvlSplash15(u, gains15); }
   }
   if ((u.lv || 1) >= 20) u.xp = 0;
   if (leveled) persistUnit(u);
 }
 function xpFor(att, killed) { gainXP(att, killed ? 60 : 20); }
+/* ============ v16: EXP plate — the genre's post-fight moment ============
+   gainXP above still does the one true lot of maths. The plate reads
+   the unit's before/after {lv, xp}, animates the bar across the real
+   gain (fill to 100 -> flash -> level ticks up -> refill the remainder;
+   multiple level-ups chain), with a rising WebAudio tick per step that
+   honours the music mute. Tap/click or pad confirm skips to the exact
+   final state — and the deferred level-up splash still follows. With
+   scenes off or skipped the plate lands instantly (speed over show). */
+var XP_PLATE16 = { open: false, skip: false };
+function xpTick16(fr) {
+  try {
+    if (typeof MUS === 'undefined' || !MUS.on || !MUS.ctx || typeof tone !== 'function') return;
+    if (MUS.ctx.state && MUS.ctx.state !== 'running') return;
+    tone({ type: 'square', f: 540 + Math.round(360 * fr), t: MUS.ctx.currentTime + 0.01, a: 0.005, d: 0.05, g: 0.04, dest: MUS.jingleGain });
+  } catch (e) {}
+}
+function xpFlushSplash16() {
+  var q = XP_PEND16; XP_PEND16 = [];
+  q.forEach(function (j) {
+    XP_EVENTS16.push('splash:' + (j.u.id || j.u.name));
+    if (typeof musJingle === 'function') musJingle('levelup');
+    showLvlSplash15(j.u, j.gains);
+  });
+}
+function xpPlateSkip16() {
+  if (XP_PLATE16.open) { XP_PLATE16.skip = true; return true; }
+  return false;
+}
+function xpPlateShow16(u, before) {
+  return new Promise(function (resolve) {
+    if (!u || u.side !== 'player' || !u.id || u.hp <= 0) return resolve();
+    var gain = ((u.lv || 1) - before.lv) * 100 + ((u.xp || 0) - before.xp);
+    var el = document.getElementById('xpPlate16');
+    if (gain <= 0 || !el) return resolve();
+    if (sceneSkip || !scenesOn()) { XP_EVENTS16.push('plate-instant:' + u.id); return resolve(); }
+    var fill = document.getElementById('xpFill16'), numEl = document.getElementById('xpNum16'),
+      lvEl = document.getElementById('xpLv16'), nameEl = document.getElementById('xpName16'),
+      face = document.getElementById('xpFace16'), card = document.getElementById('xpCard16');
+    nameEl.textContent = u.name;
+    face.src = assetUrl('assets/units/' + spriteKey9(u) + '.webp');
+    var shownLv = before.lv, shownXp = before.xp;
+    function paint() {
+      fill.style.width = shownXp + '%';
+      numEl.textContent = 'EXP ' + shownXp + ' / 100';
+      lvEl.textContent = 'Lv ' + shownLv;
+    }
+    paint();
+    el.classList.add('on');
+    XP_PLATE16.open = true; XP_PLATE16.skip = false;
+    XP_EVENTS16.push('plate-open:' + u.id);
+    var steps = 26, step = 0, per = gain / steps;
+    function finish() {
+      shownLv = u.lv || 1; shownXp = u.xp || 0; paint();
+      el.classList.remove('on');
+      XP_PLATE16.open = false;
+      XP_EVENTS16.push('plate-close:' + u.id);
+      resolve();
+    }
+    function tick() {
+      if (XP_PLATE16.skip) return finish();
+      step++;
+      var cur = before.xp + per * step, lvWalk = before.lv;
+      while (cur >= 100) { cur -= 100; lvWalk++; }
+      if (lvWalk > shownLv) {
+        XP_EVENTS16.push('level:' + u.id + ':' + lvWalk);
+        if (card) { card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
+      }
+      shownLv = lvWalk; shownXp = Math.round(cur);
+      if (step >= steps) { shownLv = u.lv || 1; shownXp = u.xp || 0; }
+      paint();
+      xpTick16(shownXp / 100);
+      if (step >= steps) return finish();
+      setTimeout(tick, 30);
+    }
+    setTimeout(tick, 30);
+  });
+}
+var xpPlateEl16 = document.getElementById('xpPlate16');
+if (xpPlateEl16) xpPlateEl16.addEventListener('click', function () { XP_PLATE16.skip = true; });
 function showHealFx(u, amt) {
   var el = document.querySelector('.tile[data-x="' + u.x + '"][data-y="' + u.y + '"]');
   if (!el) return;
@@ -2750,8 +2970,14 @@ async function resolveCombat(att, def, eclipse) {
       if (att.hp <= 0) log(att.name + ' falls!');
     }
   }
+  var bA16 = { lv: att.lv || 1, xp: att.xp || 0 }, bD16 = { lv: def.lv || 1, xp: def.xp || 0 };
+  XP_DEFER16 = true;
   if (plan.a.hit) xpFor(att, def.hp <= 0);
   if (plan.counter && plan.counter.hit) xpFor(def, att.hp <= 0);
+  XP_DEFER16 = false;
+  await xpPlateShow16(att, bA16);
+  await xpPlateShow16(def, bD16);
+  xpFlushSplash16();
 }
 function strike(att, def, eclipse) { return resolveCombat(att, def, eclipse); }
 
@@ -2814,7 +3040,7 @@ function persistUnit(u) {
 function buildPlayers(mapNum, mode2) {
   var m = MAPS[mapNum - 1];
   return m.players.filter(function (p) {
-    if (p.ifRecruited && !(mode2 === 'campaign' && campaign && campaign.recruited && campaign.recruited.dain === true)) return false;
+    if (p.ifRecruited && !(mode2 === 'campaign' && campaign && campaign.recruited && campaign.recruited[p.id] === true)) return false;
     if (mode2 === 'campaign' && prepApply15 && prepApply15.mapNum === mapNum && prepApply15.ids.indexOf(p.id) === -1) return false;
     return true;
   }).map(function (p) {
@@ -2831,7 +3057,7 @@ function buildPlayers(mapNum, mode2) {
       c.skl = st.skl; c.spd = st.spd; c.lck = st.lck; c.res = st.res;
       c.lv = cu.lv; c.xp = cu.xp;
     } else {
-      var lv = mapNum === 1 ? 1 : (mapNum === 2 ? 3 : (mapNum === 3 ? 5 : (mapNum === 4 ? 7 : 9)));
+      var lv = freeLv16(mapNum);
       var st2 = statsFor(p.id, lv);
       c.maxhp = st2.hp; c.hp = st2.hp; c.atk = st2.atk; c.def = st2.def;
       c.skl = st2.skl; c.spd = st2.spd; c.lck = st2.lck; c.res = st2.res;
@@ -2849,7 +3075,7 @@ function buildPlayers(mapNum, mode2) {
     c.atk += item ? (WEAPONS15[item].might || 0) : 0;
     c.item = item; c.uses = uses; c.promoted = promoted; c.gauge = gauge;
     c.form = 'human'; c.keys = 0; c.flies = !!ROSTER[p.id].flies;
-    c.unarmed = !item && p.id !== 'rookan';
+    c.unarmed = !item && p.id !== 'rookan' && p.id !== 'skree';
     if (promoted && PROMO15[p.id]) { c.cls = PROMO15[p.id].cls; c.move += (PROMO15[p.id].move || 0); }
     refreshArtKey15(c);
     return c;
@@ -3109,8 +3335,8 @@ function showTale() {
   var html = '';
   var taleClips = [];
   for (var n = 1; n <= MAPS.length; n++) {
-    var doneT = campaign && ((n <= 4 && (campaign.complete || n < campaign.ch)) || (n === 5 && !!campaign.vigil));
-    var curT = campaign && ((n <= 4 && !campaign.complete && n === campaign.ch) || (n === 5 && campaign.complete && !campaign.vigil));
+    var doneT = campaign && (n <= 5 ? ((n <= 4 && (campaign.complete || n < campaign.ch)) || (n === 5 && !!campaign.vigil)) : !!campaign.turns[n]);
+    var curT = campaign && !doneT && (n <= 5 ? ((n <= 4 && !campaign.complete && n === campaign.ch) || (n === 5 && campaign.complete && !campaign.vigil)) : (!campaign.ending16 && n === campaign.ch));
     if (doneT && n <= 4) taleClips.push('tale-' + n);
     html += '<div class="taleItem' + (doneT || curT ? '' : ' locked') + '"><b>Chapter ' + n + ' — ' + MAPS[n - 1].name + '</b>' +
       '<div class="ts">' + (doneT ? RECAP[n] : (curT ? 'In progress — the road is being written now.' : 'Not yet written.')) + '</div></div>';
@@ -3148,7 +3374,8 @@ async function startCampaignChapter(n) {
   campSnapshot = JSON.parse(JSON.stringify(campaign));
   showScreen(null);
   await chapterCard(n);
-  await playDialogue(STORY[n].intro, STORY[n].bg, 'ch' + n + '-intro');
+  if (n >= 6) narrPlay('ch' + n + '-intro-0');
+  await playDialogue(STORY[n].intro, STORY[n].bg, n >= 6 ? null : 'ch' + n + '-intro');
   openPrep15(n, 'campaign', function () { startMap(n, 'campaign'); });
 }
 function worldMapSVG() {
@@ -3158,7 +3385,7 @@ function worldMapSVG() {
   var nodes = [{ fx: 13, fy: 74 }, { fx: 29, fy: 50 }, { fx: 56, fy: 55 }, { fx: 76, fy: 15 }, { fx: 64, fy: 40 }];
   var cur = campaign ? campaign.ch : 1, done = campaign && campaign.complete;
   var s = '<div class="wmArt"><img class="wmImg" src="' + assetUrl('assets/screens/worldmap.webp') + '" alt="" draggable="false">';
-  for (var i = 0; i < MAPS.length; i++) {
+  for (var i = 0; i < nodes.length; i++) {
     var st;
     if (i === 4) st = campaign && campaign.vigil ? 'done' : (done ? 'cur' : 'lock');
     else st = done || (i + 1) < cur ? 'done' : ((i + 1) === cur ? 'cur' : 'lock');
@@ -3169,9 +3396,12 @@ function worldMapSVG() {
 function showWorld() {
   if (typeof musSetTrack === 'function') musSetTrack('world');
   if (typeof narrStop === 'function') narrStop();
-  document.getElementById('worldMap').innerHTML = worldMapSVG();
+  if (campaign && !worldBookTouched16) worldBook16 = (campaign.ch >= 6 || campaign.ending16) ? 2 : 1;
+  document.getElementById('worldMap').innerHTML = '<div class="worldToggle16"><button class="act dark" id="btnBook1" style="flex:1">Book One</button><button class="act dark" id="btnBook2" style="flex:1">Book Two</button></div>' + (worldBook16 === 2 ? worldMapSVG16() : worldMapSVG());
+  var bk1El = document.getElementById('btnBook1'); if (bk1El) bk1El.addEventListener('click', function () { worldBook16 = 1; worldBookTouched16 = true; showWorld(); });
+  var bk2El = document.getElementById('btnBook2'); if (bk2El) bk2El.addEventListener('click', function () { worldBook16 = 2; worldBookTouched16 = true; showWorld(); });
   var cur = campaign ? campaign.ch : 1;
-  document.getElementById('btnBeginChap').textContent = campaign && campaign.complete ? (campaign.vigil ? 'Replay Final Chapter' : 'Begin Chapter 5 — ' + MAPS[4].name) : 'Begin Chapter ' + cur + ' — ' + MAPS[cur - 1].name;
+  document.getElementById('btnBeginChap').textContent = campaign && campaign.ending16 ? 'Replay Final Chapter — Chapter 25' : 'Begin Chapter ' + cur + ' — ' + MAPS[cur - 1].name;
   showScreen('worldScr');
 }
 function showComplete() {
@@ -3186,7 +3416,7 @@ function showComplete() {
     var cu = campaign.units[id];
     if (cu) rows += ROSTER[id].name + ': <b>Lv ' + cu.lv + '</b><br>';
   });
-  document.getElementById('completeStats').innerHTML = rows;
+  document.getElementById('completeStats').innerHTML = (campaign && campaign.ending16) ? '<div style="font-size:17px;color:#fde68a;font-weight:900;margin-bottom:8px">THE ASHEN CROWN \u2014 REFUSED</div><div style="margin-bottom:10px">Twenty-five chapters. The claimant is refused, the Stones are quiet, and the road home is just a road.</div>' + rows : rows;
   var csEl = document.getElementById('completeScr');
   csEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.5), rgba(2,6,23,.88)), url(' + assetUrl('assets/battle/shrine.webp') + ') center/cover no-repeat, #020617';
   showScreen('completeScr');
@@ -3217,16 +3447,12 @@ async function onChapterVictory() {
     if (n === 3) { campaign.crests = (campaign.crests || 0) + 1; saveCampaign(); log('The shrine wardens press a Knight’s Crest into the Knight’s hand. (Promotions await at Preparations.)'); }
     if (n === 3 && state && (((state.npcs || []).some(function (u) { return u.hp > 0; })) || state.elderSafe15)) addGold15(200, 'Elder Maran protected');
   }
-  if (n === 5) {
-    campaign.vigil = true; saveCampaign();
-    await playDialogue(STORY[5].outro, STORY[5].bg);
-    showComplete();
-    return;
-  }
   state.players.forEach(function (u) { persistUnit(u); });
-  if (n >= 4) {
-    campaign.complete = true; campaign.ch = 4; saveCampaign();
-    await playDialogue(STORY[4].outro, STORY[4].bg);
+  if (n === 4) campaign.complete = true;   /* Book One finished (keeps its v15 meaning) */
+  if (n === 5) campaign.vigil = true;      /* the Vigil epilogue is done */
+  if (n === 25) {
+    campaign.ending16 = true; saveCampaign();   /* the true ending of the campaign */
+    await playDialogue(STORY[25].outro, STORY[25].bg);
     showComplete();
     return;
   }
@@ -3237,7 +3463,7 @@ async function onChapterVictory() {
 function onChapterDefeat() {
   if (typeof musJingle === 'function') musJingle('defeat');
   if (state.mode2 === 'campaign') {
-    showOverlay('Defeat\u2026', 'The Black Knight has fallen. The chapter is lost — but the campaign remembers where it began.', false, 'Retry Chapter');
+    showOverlay('Defeat\u2026', state.defeatWhy16 || 'The Black Knight has fallen. The chapter is lost — but the campaign remembers where it began.', false, 'Retry Chapter');
   } else {
     showOverlay('Defeat\u2026', 'The Black Knight has fallen. The battle is lost — but a knight rises again.', false, 'Try Again');
   }
@@ -3332,7 +3558,7 @@ function render() {
       var pct = Math.round(100 * u.hp / u.maxhp);
       var hc = pct <= 30 ? 'low' : (pct <= 60 ? 'mid' : '');
       var el5 = elevAt(x, y);
-      html += '<div class="unit ' + u.side + (u.boss ? ' boss' : '') + (u.acted ? ' acted' : '') + (el5 > 0 ? ' e' + el5 : '') + '" style="--d:-' + (((x * 7 + y * 13) % 24) / 10) + 's">' + spriteSVG(u) + '</div>' +
+      html += (state.fogSet15 && !state.fogSet15[key(x, y)] ? '' : ringSVG16(u)) + '<div class="unit ' + u.side + (u.boss ? ' boss' : '') + (u.acted ? ' acted' : '') + (el5 > 0 ? ' e' + el5 : '') + '" style="--d:-' + (((x * 7 + y * 13) % 24) / 10) + 's">' + spriteSVG(u) + '</div>' +
         '<div class="hpbar"><div class="' + hc + '" style="width:' + pct + '%"></div></div>';
     }
     html += chestHtml15(x, y);
@@ -3362,6 +3588,21 @@ function renderPanel() {
   pop.className = ''; pop.innerHTML = '';
   card.className = ''; card.innerHTML = '';
   var u = state.sel;
+  /* v16: while a target is being picked (attack 'target' / heal 'heal'),
+     NO overlay above the board may intercept input — Ray's couch report:
+     the prompt card sat on the enemy to his right and ate the tap. The
+     prompt card in those modes is informational only (its Back lives on
+     pad B / Esc / the forecast card's Back), the unit card is a readout,
+     and the terrain box + floating buttons are not needed mid-pick, so
+     all of them go pointer-transparent until the pick resolves. Menu and
+     forecast modes restore full pointer events (their buttons are live). */
+  var targeting16 = !!state && (state.mode === 'target' || state.mode === 'heal');
+  var pe16 = targeting16 ? 'none' : '';
+  pop.style.pointerEvents = pe16;
+  card.style.pointerEvents = pe16;
+  ['terrBox', 'endTurnBtn', 'menuBtn', 'dangerBtn'].forEach(function (oid) {
+    var oel = document.getElementById(oid); if (oel) oel.style.pointerEvents = pe16;
+  });
   /* v13: prompts are input-aware — with a pad (Gamepad API or the
      console bridge) connected, nothing on a TV can be "tapped", so the
      pick-a-tile prompts say Select; touch-only sessions keep Tap. */
@@ -3388,11 +3629,51 @@ function renderPanel() {
     var bd = document.getElementById('board');
     var bl = (bd && typeof bd.offsetLeft === 'number') ? bd.offsetLeft : 0;
     var bt = (bd && typeof bd.offsetTop === 'number') ? bd.offsetTop : 0;
-    var left = bl + g.left + g.w + 6;
-    if (left + 146 > bl + bw) left = bl + g.left - 146;
-    if (left < bl + 2) left = bl + 2;
-    var top = Math.max(bt + 2, Math.min(bt + g.top - 6, bt + bh - 190));
-    popPos(pop, left, top);
+    /* v16: the pop-up must never sit on a unit it would hide — Ray could
+       attack the foe ABOVE him but not the one to his RIGHT, because the
+       old anchor parked the pop-up on the right-hand tile by default and
+       flipped only at the board's edge. Score every candidate anchor by
+       what it would cover: a covered TARGET (a foe in weapon range, or a
+       wounded ally in heal range) costs 100, any other covered unit 1.
+       Candidates are tried in the legacy order (right first, so an
+       unobstructed board looks exactly as it always did), then flipped
+       and vertically shifted variants; the first zero-score anchor wins,
+       and if every side is crowded the least-covering one is used. */
+    var popW = (pop.offsetWidth > 0 ? pop.offsetWidth : 146);
+    var popH = (pop.offsetHeight > 0 ? pop.offsetHeight : 190);
+    var targets16 = (u.wpn === 'staff')
+      ? state.players.filter(function (a) { return a !== u && a.hp > 0 && a.hp < a.maxhp && dist(u, a) === 1; })
+      : state.enemies.filter(function (a) { return a.hp > 0 && dist(u, a) === u.range; });
+    var allUnits16 = state.players.concat(state.enemies).concat(state.npcs || []);
+    function coverScore16(l, t) {
+      var s = 0;
+      for (var i = 0; i < allUnits16.length; i++) {
+        var a = allUnits16[i];
+        if (a === u || a.hp <= 0) continue;
+        var ga = tileGeom(a.x, a.y);
+        if (l < ga.left + ga.w && l + popW > ga.left && t < ga.top + ga.h && t + popH > ga.top) {
+          s += (targets16.indexOf(a) !== -1) ? 100 : 1;
+        }
+      }
+      return s;
+    }
+    function clampL16(l) { return Math.max(2, Math.min(l, Math.max(2, bw - popW - 2))); }
+    function clampT16(t) { return Math.max(2, Math.min(t, Math.max(2, bh - popH))); }
+    var cands16 = [
+      { l: g.left + g.w + 6, t: g.top - 6 },              /* right, legacy default */
+      { l: g.left - popW - 6, t: g.top - 6 },             /* left */
+      { l: g.left + g.w + 6, t: g.top + g.h },            /* right, dropped below the unit */
+      { l: g.left - popW - 6, t: g.top + g.h },           /* left, dropped */
+      { l: g.left + g.w + 6, t: g.top + g.h - popH },     /* right, bottom-aligned */
+      { l: g.left - popW - 6, t: g.top + g.h - popH }     /* left, bottom-aligned */
+    ];
+    var best16 = null, bestScore16 = null;
+    for (var ci = 0; ci < cands16.length; ci++) {
+      var cl = clampL16(cands16[ci].l), ct = clampT16(cands16[ci].t);
+      var sc = coverScore16(cl, ct);
+      if (bestScore16 === null || sc < bestScore16) { bestScore16 = sc; best16 = { l: cl, t: ct }; if (sc === 0) break; }
+    }
+    popPos(pop, bl + best16.l, bt + best16.t);
   }
   if (state.mode === 'forecast' && state.target && u) {
     var f = forecast(u, state.target, state.eclipseArmed);
@@ -3432,8 +3713,9 @@ function renderPanel() {
     if (u.bk && !state.eclipseUsed && foes.length) h += '<button class="act gold" id="btnEclipse">Eclipse</button>';
     if (allies.length) h += '<button class="act" id="btnHeal" style="background:#22c55e;color:#052e16">Heal</button>';
     if (canSeize) h += '<button class="act gold" id="btnSeize">Seize</button>';
+    if (state.map.objective.type === 'escape' && state.map.escape && key(u.x, u.y) === state.map.escape) h += '<button class="act gold" id="btnEscape16">Escape</button>';
     if (canVisit) h += '<button class="act gold" id="btnVisit">Visit Village</button>';
-    var talkT15 = (u.id === 'mira') ? state.enemies.filter(function (e) { return e.hp > 0 && e.talkable && dist(u, e) <= 1; })[0] : null;
+    var talkT15 = state.enemies.filter(function (e) { return e.hp > 0 && e.talkable && dist(u, e) <= 1 && (e.talkWith ? e.talkWith === u.id : u.id === 'mira'); })[0] || null;
     if (talkT15) h += '<button class="act gold" id="btnTalk15">Talk to ' + talkT15.name + '</button>';
     var chestT15 = null;
     (state.chests || []).forEach(function (c) { if (!c.opened) { var cp = c.k.split(','); if (Math.abs(u.x - parseInt(cp[0], 10)) + Math.abs(u.y - parseInt(cp[1], 10)) <= 1) chestT15 = c; } });
@@ -3455,7 +3737,8 @@ function renderPanel() {
     if (sb) sb.addEventListener('click', doSeize);
     var vb = document.getElementById('btnVisit');
     if (vb) vb.addEventListener('click', doVisit);
-    var tb15 = document.getElementById('btnTalk15'); if (tb15) tb15.addEventListener('click', function () { doTalk15(u, talkT15); });
+    var tb15 = document.getElementById('btnTalk15'); if (tb15) tb15.addEventListener('click', function () { if (TALKS16[talkT15.id]) doTalk16(u, talkT15); else doTalk15(u, talkT15); });
+    var eb16 = document.getElementById('btnEscape16'); if (eb16) eb16.addEventListener('click', doEscape16);
     var cb15 = document.getElementById('btnChest15'); if (cb15) cb15.addEventListener('click', function () { doOpenChest15(u, chestT15); });
     var sh15 = document.getElementById('btnShift15'); if (sh15) sh15.addEventListener('click', function () { doShift15(u); });
     var rv15 = document.getElementById('btnRevert15'); if (rv15) rv15.addEventListener('click', function () { doRevert15(u); });
@@ -3524,8 +3807,9 @@ function doHeal(healer, ally) {
   render();
   showHealFx(ally, amt);
   if (durabOn15()) wearWeapon15(healer);
-  gainXP(healer, 25);
-  endUnit(healer);
+  var hb16 = { lv: healer.lv || 1, xp: healer.xp || 0 };
+  XP_DEFER16 = true; gainXP(healer, 25); XP_DEFER16 = false;
+  xpPlateShow16(healer, hb16).then(function () { xpFlushSplash16(); endUnit(healer); });
 }
 function doVisit() {
   var u = state.sel;
@@ -3589,6 +3873,16 @@ function checkEnd() {
   var obj = state.map.objective.type;
   var won = false;
   if (obj === 'rout' && state.enemies.length === 0) won = true;
+  if (obj === 'protect') {
+    var pNpc16 = (state.npcs || []).filter(function (x) { return x.protect; })[0];
+    if (pNpc16 && pNpc16.hp <= 0) {
+      state.over = true;
+      state.defeatWhy16 = 'The one you swore to protect has fallen.';
+      onChapterDefeat();
+      render(); return true;
+    }
+    if (state.enemies.length === 0) won = true;
+  }
   if (obj === 'boss' && !state.enemies.some(function (e) { return e.boss && e.hp > 0; })) won = true;
   if (won) {
     state.over = true;
@@ -3694,6 +3988,7 @@ function enemyPhase() {
   showPhaseBanner('enemy').then(function () { step(); });
 }
 async function enemyAct(en) {
+  if (en.hold) return;
   focusTile(en.x, en.y);
   /* Move toward nearest living player, then attack if in range. */
   var targets = state.players.filter(function (p) { return p.hp > 0; });
@@ -3783,7 +4078,8 @@ document.getElementById('btnTaleFw').addEventListener('click', function () { sho
 document.getElementById('btnContinue').addEventListener('click', function () {
   campaign = loadCampaign();
   if (!campaign) { newCampaign(); startCampaignChapter(1); return; }
-  if (campaign.complete) { showComplete(); return; }
+  migrateCampaign16();
+  if (campaign.ending16) { showComplete(); return; }
   showWorld();
 });
 document.getElementById('btnFree').addEventListener('click', function () {
@@ -3799,7 +4095,8 @@ document.getElementById('btnFree').addEventListener('click', function () {
 });
 document.getElementById('btnBeginChap').addEventListener('click', function () {
   if (!campaign) campaign = loadCampaign() || newCampaign();
-  startCampaignChapter(campaign.complete ? (campaign.vigil ? 4 : 5) : campaign.ch);
+  if (campaign) migrateCampaign16();
+  startCampaignChapter(campaign.ending16 ? 25 : campaign.ch);
 });
 document.getElementById('btnWorldTitle').addEventListener('click', showTitle);
 document.getElementById('btnCompNew').addEventListener('click', function () { newCampaign(); showScreen(null); playForeword(function () { startCampaignChapter(1); }); });
@@ -4323,7 +4620,7 @@ function padFocusables(ctx) {
     /* id-based adds keep the DOM-stub playtest able to see the pop-up
        buttons (they are created via innerHTML, like the old panel's) */
     var popEl = document.getElementById('actPop'), fcEl2 = document.getElementById('forecast');
-    ['btnAttack', 'btnEclipse', 'btnHeal', 'btnSeize', 'btnVisit', 'btnTalk15', 'btnChest15', 'btnShift15', 'btnRevert15', 'btnWait', 'btnCancel', 'btnBackM'].forEach(function (id) {
+    ['btnAttack', 'btnEclipse', 'btnHeal', 'btnSeize', 'btnEscape16', 'btnVisit', 'btnTalk15', 'btnChest15', 'btnShift15', 'btnRevert15', 'btnWait', 'btnCancel', 'btnBackM'].forEach(function (id) {
       if (popEl && popEl.innerHTML && popEl.innerHTML.indexOf('id="' + id + '"') !== -1) add(document.getElementById(id));
     });
     ['btnFight', 'btnBackT'].forEach(function (id) {
@@ -4388,6 +4685,8 @@ function padMove(dir) {
 }
 function padConfirm() {
   if (gameExited13) return;
+  /* v16: a pad confirm skips a showing EXP plate to its final state */
+  if (typeof xpPlateSkip16 === 'function' && xpPlateSkip16()) return;
   /* v13: a pad confirm skips a showing phase banner, like a tap does */
   if (phaseBannerState && phaseBannerSkip()) return;
   var ctx = padContext();
@@ -4937,6 +5236,14 @@ function equipItem15(u, itemId) {
 function refreshArtKey15(u) {
   if (!u) return;
   if (u.id === 'rookan') { u.artKey15 = u.form === 'beast' ? 'wolf' : 'rookan'; return; }
+  if (u.id === 'wolf') { u.artKey15 = 'shade-wolf'; return; }
+  if (u.id === 'skree') { u.artKey15 = 'skree'; return; }
+  if (u.id === 'petra') { u.artKey15 = 'petra'; return; }
+  if (u.id === 'branna') { u.artKey15 = 'branna'; return; }
+  if (u.id === 'maelis') { u.artKey15 = 'maelis'; return; }
+  if (u.id === 'vesper') { u.artKey15 = 'vesper'; return; }
+  if (u.id === 'ostran') { u.artKey15 = 'ostran'; return; }
+  if (u.id === 'severin') { u.artKey15 = 'severin'; return; }
   if (u.id === 'hawk') { u.artKey15 = 'hawk'; return; }
   if (u.id === 'elder') { u.artKey15 = 'elder'; return; }
   if (u.id === 'sella') { u.artKey15 = 'sella'; return; }
@@ -4994,7 +5301,7 @@ function onDefTerrain15(u) {
   return t === 'forest' || t === 'fort' || t === 'gate' || t === 'shrine';
 }
 function visionRadius15(u) {
-  if (u.id === 'rookan') return 5;         /* Keen Nose */
+  if (u.id === 'rookan' || u.id === 'skree') return 5;         /* Keen Nose */
   if (flies(u)) return 4;                  /* Sella's height advantage */
   if (u.side === 'npc') return 2;
   return 3;
@@ -5147,7 +5454,7 @@ function v15CombatHooks(att, def, plan) {
 }
 function buildNpcs15(map) {
   return (map.npcs || []).map(function (n) {
-    var u = { id: n.id, name: n.name, cls: 'Villager', wpn: 'staff', side: 'npc', x: n.x, y: n.y, maxhp: n.hp, hp: n.hp, atk: n.atk || 0, def: n.def || 0, move: n.move || 2, range: 0, lv: 1, xp: 0, acted: false, tx: n.tx, ty: n.ty, skl: 5, spd: 5, lck: 5, res: 3, item: null, uses: 0, keys: 0, form: 'human', gauge: 0, promoted: false, unarmed: true };
+    var u = { id: n.id, name: n.name, cls: 'Villager', wpn: 'staff', side: 'npc', x: n.x, y: n.y, maxhp: n.hp, hp: n.hp, atk: n.atk || 0, def: n.def || 0, move: n.move || 2, range: 0, lv: 1, xp: 0, acted: false, tx: n.tx, ty: n.ty, protect: !!n.protect, skl: 5, spd: 5, lck: 5, res: 3, item: null, uses: 0, keys: 0, form: 'human', gauge: 0, promoted: false, unarmed: true };
     refreshArtKey15(u);
     return u;
   });
@@ -5291,7 +5598,7 @@ var prepApply15 = null, prepSession15 = null;
 function prepRoster15(n) {
   var m = MAPS[n - 1];
   return m.players.filter(function (p) {
-    return !(p.ifRecruited && !(campaign && campaign.recruited && campaign.recruited.dain === true));
+    return !(p.ifRecruited && !(campaign && campaign.recruited && campaign.recruited[p.id] === true));
   });
 }
 function prepDispUnit15(p, n, mode2) {
@@ -5304,7 +5611,7 @@ function prepDispUnit15(p, n, mode2) {
     u.uses = (cu.uses !== undefined && cu.item === u.item) ? cu.uses : (u.item ? WEAPONS15[u.item].uses : 0);
     u.promoted = !!cu.promoted;
   } else {
-    lv = n === 1 ? 1 : (n === 2 ? 3 : (n === 3 ? 5 : (n === 4 ? 7 : 9)));
+    lv = freeLv16(n);
     st = statsFor(p.id, lv);
     u.item = DEFAULT_ITEM15[p.id];
     u.uses = u.item ? WEAPONS15[u.item].uses : 0;
@@ -5429,6 +5736,7 @@ function renderPrep15() {
   var s = prepSession15; if (!s) return;
   var n = s.n, m = MAPS[n - 1];
   if (campaign) migrateCampaign15();
+  if (campaign) migrateCampaign16();
   document.getElementById('prepTitle').textContent = 'Preparations \u2014 ' + (m.chapter || ('Chapter ' + n));
   document.getElementById('prepSub').textContent = m.name + ' \u00b7 Objective: ' + m.objective.text + ' \u00b7 Deploy up to ' + s.limit + ' (now ' + prepDeployedCount15() + ')' + (campaign ? ' \u00b7 Purse: ' + campaign.gold + 'g \u00b7 Knight\u2019s Crests: ' + (campaign.crests || 0) : '');
   var bgEl = document.getElementById('prepBg');
@@ -5557,7 +5865,7 @@ var dangerBtnEl15 = document.getElementById('dangerBtn');
 if (dangerBtnEl15) dangerBtnEl15.addEventListener('click', function () { toggleDanger15(); });
 
 /* ---------- story / speakers / maps: the new faces ---------- */
-Object.assign(POSE_ASPECT13, { sella: 0.5644, 'sella-strike': 1.1208, 'sella-hurt': 0.776, dain: 0.3628, 'dain-strike': 0.8778, 'dain-hurt': 0.6159, rookan: 0.3483, 'rookan-strike': 0.8842, 'rookan-hurt': 0.5781, elder: 0.5119, wolf: 0.7565, 'wolf-strike': 1.5246, 'wolf-hurt': 0.8979, hawk: 0.6302, 'hawk-strike': 0.9779, 'hawk-hurt': 0.8592, 'bk-p': 0.5669, 'bk-p-strike': 0.7449, 'bk-p-hurt': 0.7766, 'bors-p': 0.5679, 'bors-p-strike': 1.0521, 'bors-p-hurt': 0.8911, 'wren-p': 0.5989, 'wren-p-strike': 0.7992, 'wren-p-hurt': 0.7052, 'mira-p': 0.5396, 'mira-p-strike': 0.4977, 'mira-p-hurt': 0.6301, 'ash-p': 0.6719, 'ash-p-strike': 0.8104, 'ash-p-hurt': 0.7789 });
+Object.assign(POSE_ASPECT13, { sella: 0.5644, 'sella-strike': 1.1208, 'sella-hurt': 0.776, dain: 0.3628, 'dain-strike': 0.8778, 'dain-hurt': 0.6159, rookan: 0.3483, 'rookan-strike': 0.8842, 'rookan-hurt': 0.5781, elder: 0.5119, wolf: 0.7565, 'wolf-strike': 1.5246, 'wolf-hurt': 0.8996, hawk: 0.6302, 'hawk-strike': 0.9779, 'hawk-hurt': 0.8607, 'bk-p': 0.5675, 'bk-p-strike': 0.7449, 'bk-p-hurt': 0.7766, 'bors-p': 0.5692, 'bors-p-strike': 1.0521, 'bors-p-hurt': 0.8911, 'wren-p': 0.5997, 'wren-p-strike': 0.7992, 'wren-p-hurt': 0.7052, 'mira-p': 0.5396, 'mira-p-strike': 0.4977, 'mira-p-hurt': 0.6301, 'ash-p': 0.6719, 'ash-p-strike': 0.8104, 'ash-p-hurt': 0.7789 });
 SPEAKERS.sella = { name: 'Sella', unit: { id: 'sella', name: 'Sella', wpn: 'lance', side: 'player', artKey15: 'sella' } };
 SPEAKERS.dain = { name: 'Dain', unit: { id: 'dain', name: 'Dain', wpn: 'sword', side: 'player', artKey15: 'dain' } };
 SPEAKERS.rookan = { name: 'Rookan', unit: { id: 'rookan', name: 'Rookan', wpn: 'claw', side: 'player', artKey15: 'rookan' } };
@@ -5627,6 +5935,208 @@ STORY[5] = {
 };
 RECAP[5] = 'At the Vigil at Dawn, the party held the shrine through one fog-drowned night against shades and maddened hawk-kindred, and Rookan of the wolf-Therian hunted beside them. Dawn came. Vael keeps.';
 
+/* v16: Book Two party units join the ROSTER before the Book Two maps
+   (whose P16() start positions resolve through it). */
+Object.assign(ROSTER, {
+  petra: { name: 'Petra', cls: 'Falcon Knight', wpn: 'lance', base: { hp: 30, atk: 12, def: 6 }, move: 7, range: 1, joinCh: 9, joinLv: 12, flies: true },
+  skree: { name: 'Skree', cls: 'Hawk-Kindred', wpn: 'claw', base: { hp: 34, atk: 12, def: 5 }, move: 7, range: 1, joinCh: 12, joinLv: 13, flies: true },
+  branna: { name: 'Branna', cls: 'Axe Captain', wpn: 'axe', base: { hp: 36, atk: 14, def: 7 }, move: 5, range: 1, joinCh: 17, joinLv: 16 }
+});
+
+function P16(id, x, y, extra) { var u = P(id, x, y); if (extra) Object.assign(u, extra); return u; }
+MAPS.push(
+{ name: "The Ford of Banners", chapter: 'Chapter 6', objective: {"type": "rout", "text": "Defeat the vanguard — clear the ford"}, bg: "forest", mood: "morning", cols: 14, rows: 10, deploy: 7, forests: ["1,1", "2,0", "3,1", "5,0", "6,1", "8,0", "9,1", "4,2", "7,2", "10,2", "11,8", "12,9", "13,8", "10,9"], forts: ["12,0", "12,3", "12,6"], rivers: ["0,4", "1,4", "3,4", "4,4", "5,4", "7,4", "8,4", "9,4", "11,4", "12,4", "13,4"], bridges: ["2,4", "6,4", "10,4"], hills: ["11,1", "13,2", "11,5", "13,7"], roads: ["0,6", "1,6", "2,6", "3,6", "4,6", "5,6", "6,6", "7,6", "8,6", "9,6", "10,6", "11,6", "12,6", "13,6"], villages: [{k: "1,8", boon: "heal", line: "The ford hamlet’s folk wave the company through with full waterskins and fuller warnings. “The Duchess’s men tax the river now, sir. Tax it in spears.” (Fully healed.)"}], players: [P16("bk", 1, 7), P16("bors", 0, 7), P16("wren", 2, 8), P16("mira", 0, 8), P16("ash", 3, 7), P16("sella", 2, 6), P16("rookan", 1, 9), P16("dain", 3, 8, {"ifRecruited": true})], enemies: [{"name": "Soldier", "wpn": "lance", "hp": 32, "atk": 13, "def": 6, "move": 4, "range": 1, "x": 8, "y": 3}, {"name": "Soldier", "wpn": "lance", "hp": 32, "atk": 13, "def": 6, "move": 4, "range": 1, "x": 10, "y": 3}, {"name": "Hunter", "wpn": "bow", "hp": 28, "atk": 13, "def": 3, "move": 5, "range": 2, "x": 5, "y": 1}, {"name": "Hunter", "wpn": "bow", "hp": 28, "atk": 13, "def": 3, "move": 5, "range": 2, "x": 9, "y": 0}, {"name": "Mercenary", "wpn": "sword", "hp": 34, "atk": 14, "def": 5, "move": 5, "range": 1, "x": 7, "y": 2}, {"name": "Brigand", "wpn": "axe", "hp": 36, "atk": 15, "def": 4, "move": 4, "range": 1, "x": 11, "y": 2}, {"name": "Soldier", "wpn": "lance", "hp": 33, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 12, "y": 3}, {"name": "Rider", "wpn": "lance", "hp": 34, "atk": 14, "def": 5, "move": 6, "range": 1, "x": 13, "y": 5}, {"name": "Mercenary", "wpn": "sword", "hp": 34, "atk": 14, "def": 5, "move": 5, "range": 1, "x": 6, "y": 3}, {"name": "Soldier", "wpn": "lance", "hp": 32, "atk": 13, "def": 6, "move": 4, "range": 1, "x": 4, "y": 3}, {"name": "Brigand", "wpn": "axe", "hp": 36, "atk": 15, "def": 4, "move": 4, "range": 1, "x": 12, "y": 7}, {"name": "Captain Ysolde", "wpn": "lance", "hp": 38, "atk": 15, "def": 7, "move": 6, "range": 1, "x": 11, "y": 3}] },
+{ name: "The Tollgate", chapter: 'Chapter 7', objective: {"type": "seize", "text": "Seize the tollhouse", "seize": "9,3"}, seize: "9,3", bg: "fort", mood: "dusk", cols: 14, rows: 10, deploy: 7, forests: ["2,2", "3,4", "2,7", "4,8"], forts: ["9,3", "9,4"], hills: ["5,3", "5,6"], walls: ["7,0", "7,2", "7,4", "7,5", "7,6", "7,8", "7,9"], gates: ["7,1", "7,7"], roads: ["0,1", "1,1", "2,1", "3,1", "4,1", "5,1", "6,1", "7,1", "8,1", "9,1", "10,1", "11,1", "12,1", "13,1", "0,7", "1,7", "2,7", "3,7", "4,7", "5,7", "6,7", "7,7", "8,7", "9,7", "10,7", "11,7", "12,7", "13,7"], chests: [{k: "12,1", loot: "gold", gold: 400}], players: [P16("bk", 0, 1), P16("bors", 1, 1), P16("wren", 0, 7), P16("mira", 1, 2), P16("ash", 2, 1), P16("sella", 0, 6), P16("rookan", 2, 7), P16("dain", 1, 8, {"ifRecruited": true})], enemies: [{"name": "Soldier", "wpn": "lance", "hp": 33, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 6, "y": 1}, {"name": "Soldier", "wpn": "lance", "hp": 33, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 6, "y": 7}, {"name": "Warden Cato", "wpn": "lance", "hp": 40, "atk": 15, "def": 8, "move": 4, "range": 1, "x": 9, "y": 3, "boss": true}, {"name": "Hunter", "wpn": "bow", "hp": 29, "atk": 14, "def": 3, "move": 5, "range": 2, "x": 8, "y": 2}, {"name": "Hunter", "wpn": "bow", "hp": 29, "atk": 14, "def": 3, "move": 5, "range": 2, "x": 8, "y": 8}, {"name": "Mercenary", "wpn": "sword", "hp": 35, "atk": 14, "def": 5, "move": 5, "range": 1, "x": 10, "y": 4}, {"name": "Mercenary", "wpn": "sword", "hp": 35, "atk": 14, "def": 5, "move": 5, "range": 1, "x": 10, "y": 6}, {"name": "Soldier", "wpn": "lance", "hp": 34, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 11, "y": 5}, {"name": "Soldier", "wpn": "lance", "hp": 33, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 12, "y": 3, "dropKey": true}, {"name": "Soldier", "wpn": "lance", "hp": 33, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 12, "y": 7}, {"name": "Brigand", "wpn": "axe", "hp": 37, "atk": 15, "def": 4, "move": 4, "range": 1, "x": 13, "y": 5}, {"name": "Dark Mage", "wpn": "tome", "hp": 30, "atk": 16, "def": 3, "move": 4, "range": 2, "x": 11, "y": 1}, {"name": "Rider", "wpn": "lance", "hp": 35, "atk": 14, "def": 5, "move": 6, "range": 1, "x": 13, "y": 8}] },
+{ name: "Two Banners, One Field", chapter: 'Chapter 8', objective: {"type": "rout", "text": "Defeat all enemies — link up the two squads"}, split16: true, bg: "forest", mood: "morning", cols: 14, rows: 10, deploy: 8, forests: ["6,0", "6,1", "6,2", "6,3", "6,5", "6,6", "6,8", "6,9", "7,1", "7,3", "7,6", "7,8", "2,3", "3,5", "1,6"], forts: [], hills: ["11,1"], players: [P16("bk", 1, 8), P16("bors", 0, 8), P16("mira", 1, 9), P16("ash", 2, 9), P16("rookan", 0, 7), P16("dain", 2, 8, {"ifRecruited": true}), P16("wren", 12, 1), P16("sella", 13, 0)], enemies: [{"name": "Brigand", "wpn": "axe", "hp": 37, "atk": 15, "def": 4, "move": 4, "range": 1, "x": 11, "y": 3}, {"name": "Mercenary", "wpn": "sword", "hp": 35, "atk": 14, "def": 5, "move": 5, "range": 1, "x": 12, "y": 4}, {"name": "Hunter", "wpn": "bow", "hp": 29, "atk": 14, "def": 3, "move": 5, "range": 2, "x": 10, "y": 2}, {"name": "Soldier", "wpn": "lance", "hp": 33, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 5, "y": 4}, {"name": "Soldier", "wpn": "lance", "hp": 33, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 7, "y": 4}, {"name": "Mercenary", "wpn": "sword", "hp": 35, "atk": 14, "def": 5, "move": 5, "range": 1, "x": 5, "y": 7}, {"name": "Soldier", "wpn": "lance", "hp": 33, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 3, "y": 3}, {"name": "Hunter", "wpn": "bow", "hp": 29, "atk": 14, "def": 3, "move": 5, "range": 2, "x": 4, "y": 1}, {"name": "Rider", "wpn": "lance", "hp": 35, "atk": 14, "def": 5, "move": 6, "range": 1, "x": 9, "y": 6}, {"name": "Soldier", "wpn": "lance", "hp": 34, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 8, "y": 8}, {"name": "Brigand", "wpn": "axe", "hp": 37, "atk": 15, "def": 4, "move": 4, "range": 1, "x": 10, "y": 8}, {"name": "Dark Mage", "wpn": "tome", "hp": 30, "atk": 16, "def": 3, "move": 4, "range": 2, "x": 9, "y": 3}, {"name": "Banner-Captain Ilse", "wpn": "sword", "hp": 38, "atk": 15, "def": 6, "move": 5, "range": 1, "x": 8, "y": 5}] },
+{ name: "The Skyguard's Price", chapter: 'Chapter 9', objective: {"type": "seize", "text": "Seize the beacon shrine", "seize": "11,1"}, seize: "11,1", bg: "plain", mood: "morning", cols: 14, rows: 10, deploy: 8, forests: ["2,3", "3,5", "1,6", "4,7", "6,8"], forts: ["3,7"], shrines: ["11,1"], hills: ["10,1", "12,1", "11,3", "9,2"], peaks: ["10,0", "12,0"], chests: [{k: "13,9", loot: "item", item: "steel-bow"}], players: [P16("bk", 0, 9), P16("bors", 1, 9), P16("wren", 0, 8), P16("mira", 2, 9), P16("ash", 1, 8), P16("sella", 3, 9), P16("rookan", 2, 7), P16("dain", 3, 8, {"ifRecruited": true})], enemies: [{"name": "Petra", "wpn": "lance", "hp": 30, "atk": 14, "def": 5, "move": 7, "range": 1, "x": 9, "y": 2, "id": "petra", "cls": "Falcon Knight", "hold": true, "talkable": true, "talkWith": "sella"}, {"name": "Skyguard Rider", "wpn": "lance", "hp": 32, "atk": 14, "def": 5, "move": 7, "range": 1, "x": 10, "y": 3}, {"name": "Skyguard Rider", "wpn": "lance", "hp": 32, "atk": 14, "def": 5, "move": 7, "range": 1, "x": 8, "y": 1}, {"name": "Hunter", "wpn": "bow", "hp": 29, "atk": 14, "def": 3, "move": 5, "range": 2, "x": 7, "y": 4}, {"name": "Hunter", "wpn": "bow", "hp": 29, "atk": 14, "def": 3, "move": 5, "range": 2, "x": 12, "y": 5, "dropKey": true}, {"name": "Soldier", "wpn": "lance", "hp": 34, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 6, "y": 5}, {"name": "Soldier", "wpn": "lance", "hp": 34, "atk": 14, "def": 6, "move": 4, "range": 1, "x": 8, "y": 6}, {"name": "Mercenary", "wpn": "sword", "hp": 35, "atk": 15, "def": 5, "move": 5, "range": 1, "x": 5, "y": 3}, {"name": "Dark Mage", "wpn": "tome", "hp": 30, "atk": 16, "def": 3, "move": 4, "range": 2, "x": 11, "y": 5}, {"name": "Brigand", "wpn": "axe", "hp": 37, "atk": 15, "def": 4, "move": 4, "range": 1, "x": 4, "y": 6}, {"name": "Rider", "wpn": "lance", "hp": 35, "atk": 14, "def": 5, "move": 6, "range": 1, "x": 13, "y": 7}, {"name": "Acolyte", "wpn": "tome", "hp": 29, "atk": 15, "def": 3, "move": 4, "range": 2, "x": 10, "y": 7}, {"name": "Captain Veran", "wpn": "lance", "hp": 40, "atk": 16, "def": 7, "move": 7, "range": 1, "x": 12, "y": 2}] },
+{ name: "The Duchess's Garden", chapter: 'Chapter 10', objective: {"type": "boss", "text": "Defeat Duchess Maelis"}, bg: "fort", mood: "dusk", cols: 14, rows: 10, deploy: 8, forests: ["3,2", "5,2", "7,2", "9,2", "11,2", "3,7", "5,7", "7,7", "9,7", "11,7"], forts: ["12,4", "12,5", "12,6"], hills: ["10,3", "10,7"], walls: ["11,0", "11,1", "11,8", "11,9"], roads: ["0,5", "1,5", "2,5", "3,5", "4,5", "5,5", "6,5", "7,5", "8,5", "9,5", "10,5", "11,5"], villages: [{k: "1,2", boon: "xp", line: "The garden hamlet’s old keeper bows the party through the hedge gate. “The Duchess prunes everything, sir — roses, regiments, relatives. Mind she doesn’t prune you.” (+50 XP)"}], chests: [{k: "13,1", loot: "item", item: "silver-lance"}, {k: "13,9", loot: "gold", gold: 500}], players: [P16("bk", 0, 5), P16("bors", 1, 5), P16("wren", 0, 4), P16("mira", 0, 6), P16("ash", 1, 4), P16("sella", 2, 5), P16("rookan", 1, 6), P16("dain", 2, 4, {"ifRecruited": true}), P16("petra", 2, 6, {"ifRecruited": true})], enemies: [{"name": "Duchess Maelis", "wpn": "lance", "hp": 50, "atk": 17, "def": 9, "move": 6, "range": 1, "x": 12, "y": 5, "id": "maelis", "cls": "Grand Duchess", "boss": true}, {"name": "Garden Guard", "wpn": "lance", "hp": 38, "atk": 16, "def": 8, "move": 4, "range": 1, "x": 11, "y": 4}, {"name": "Garden Guard", "wpn": "lance", "hp": 38, "atk": 16, "def": 8, "move": 4, "range": 1, "x": 11, "y": 6}, {"name": "Hunter", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 9, "y": 2}, {"name": "Hunter", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 9, "y": 7}, {"name": "Dark Mage", "wpn": "tome", "hp": 31, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 10, "y": 4, "dropKey": true}, {"name": "Dark Mage", "wpn": "tome", "hp": 31, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 10, "y": 6, "dropKey": true}, {"name": "Mercenary", "wpn": "sword", "hp": 36, "atk": 15, "def": 5, "move": 5, "range": 1, "x": 8, "y": 3}, {"name": "Mercenary", "wpn": "sword", "hp": 36, "atk": 15, "def": 5, "move": 5, "range": 1, "x": 8, "y": 6}, {"name": "Rider", "wpn": "lance", "hp": 36, "atk": 15, "def": 6, "move": 6, "range": 1, "x": 13, "y": 3}, {"name": "Rider", "wpn": "lance", "hp": 36, "atk": 15, "def": 6, "move": 6, "range": 1, "x": 13, "y": 7}, {"name": "Brigand", "wpn": "axe", "hp": 38, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 6, "y": 2}, {"name": "Brigand", "wpn": "axe", "hp": 38, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 6, "y": 7}, {"name": "Soldier", "wpn": "lance", "hp": 35, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 5, "y": 5}, {"name": "Acolyte", "wpn": "tome", "hp": 30, "atk": 16, "def": 3, "move": 4, "range": 2, "x": 12, "y": 2}] },
+{ name: "The Village of Bells", chapter: 'Chapter 11', objective: {"type": "protect", "text": "Rout the hollow things — keep the Bell-Keeper alive"}, bg: "forest", mood: "dusk", cols: 14, rows: 10, deploy: 8, forests: ["1,1", "4,1", "6,2", "2,4", "12,3", "5,6", "11,8", "8,8", "13,6", "0,5"], forts: [], shrines: ["5,3"], hills: ["9,1", "3,8"], roads: ["0,7", "1,7", "2,7", "3,7", "4,7", "5,7", "6,7", "7,7", "8,7", "9,7", "10,7", "11,7", "12,7", "13,7"], villages: [{k: "3,3", boon: "gold", line: "The villagers press a coin-purse on the party with shaking hands. “For the bells, sir. For keeping them ringing.” (+300 gold)"}, {k: "10,6", boon: "heal", line: "A grandmother with a spine of iron ladles soup for the whole company. “Eat. The dead can’t abide a fed village, everyone knows that.” (Fully healed.)"}], players: [P16("bk", 0, 9), P16("bors", 1, 9), P16("wren", 0, 8), P16("mira", 2, 8), P16("ash", 1, 7), P16("sella", 3, 9), P16("rookan", 2, 9), P16("dain", 3, 7, {"ifRecruited": true}), P16("petra", 4, 9, {"ifRecruited": true})], npcs: [{"id": "elder", "name": "Bell-Keeper Ansa", "hp": 18, "atk": 0, "def": 3, "move": 2, "x": 3, "y": 2, "protect": true}], enemies: [{"name": "Shade Knight", "wpn": "sword", "hp": 36, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 7, "y": 3}, {"name": "Shade Knight", "wpn": "sword", "hp": 36, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 8, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 32, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 7, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 32, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 9, "y": 4}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 30, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 5, "y": 1, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 30, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 9, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 30, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 11, "y": 3, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 28, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 6, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 28, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 12, "y": 2, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Possessed Guard", "wpn": "lance", "hp": 36, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 4, "y": 5}, {"name": "Possessed Guard", "wpn": "lance", "hp": 36, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 10, "y": 7}, {"name": "Dark Mage", "wpn": "tome", "hp": 31, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 8, "y": 2}, {"name": "Grave Robber", "wpn": "axe", "hp": 38, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 2, "y": 6}] },
+{ name: "The Matriarch's Den", chapter: 'Chapter 12', objective: {"type": "protect", "text": "Rout the poachers — keep the Matriarch alive"}, bg: "forest", mood: "morning", cols: 14, rows: 10, deploy: 8, forests: ["2,1", "4,2", "6,1", "8,2", "3,4", "5,5", "7,6", "9,5", "12,6", "6,8", "10,8", "2,7", "13,3", "1,4", "11,0", "8,7"], forts: ["11,2"], hills: ["12,1", "10,3"], chests: [{k: "1,9", loot: "gold", gold: 450}], players: [P16("bk", 0, 9), P16("bors", 0, 8), P16("wren", 1, 9), P16("mira", 1, 7), P16("ash", 2, 8), P16("sella", 3, 9), P16("rookan", 2, 6), P16("dain", 3, 8, {"ifRecruited": true}), P16("petra", 4, 9, {"ifRecruited": true})], npcs: [{"id": "elder", "name": "The Matriarch", "hp": 26, "atk": 0, "def": 4, "move": 2, "x": 11, "y": 2, "protect": true}], enemies: [{"name": "Skree", "wpn": "claw", "hp": 32, "atk": 15, "def": 4, "move": 7, "range": 1, "x": 8, "y": 3, "id": "skree", "cls": "Hawk-Kindred", "form": "beast", "beastKind": "hawk", "flies": true, "hold": true, "talkable": true, "talkWith": "rookan"}, {"name": "Poacher", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 5, "y": 2}, {"name": "Poacher", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 7, "y": 5}, {"name": "Poacher", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 10, "y": 5, "dropKey": true}, {"name": "Poacher", "wpn": "bow", "hp": 31, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 12, "y": 4}, {"name": "Brigand", "wpn": "axe", "hp": 39, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 6, "y": 7}, {"name": "Brigand", "wpn": "axe", "hp": 39, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 9, "y": 7}, {"name": "Mercenary", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 4, "y": 4}, {"name": "Mercenary", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 11, "y": 7}, {"name": "Poacher Guard", "wpn": "lance", "hp": 37, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 8, "y": 8}, {"name": "Rider", "wpn": "lance", "hp": 37, "atk": 15, "def": 5, "move": 6, "range": 1, "x": 13, "y": 6}, {"name": "Poacher Hexer", "wpn": "tome", "hp": 32, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 10, "y": 1}, {"name": "Poacher King Brant", "wpn": "axe", "hp": 42, "atk": 16, "def": 6, "move": 4, "range": 1, "x": 12, "y": 3}] },
+{ name: "The Sunken Road", chapter: 'Chapter 13', objective: {"type": "rout", "text": "Defeat all enemies"}, bg: "river", mood: "dusk", cols: 14, rows: 10, deploy: 8, forests: ["2,2", "3,7", "7,1", "11,8", "1,4", "13,3", "7,8", "4,6"], forts: [], rivers: ["4,0", "4,1", "3,2", "3,3", "5,4", "4,4", "3,5", "5,6", "4,7", "3,8", "4,9", "5,9", "9,0", "10,1", "9,2", "10,3", "10,4", "10,5", "9,6", "10,7", "9,8", "10,9"], bridges: ["4,5", "9,4", "3,6"], hills: ["2,1", "12,7"], roads: ["0,5", "1,5", "2,5", "3,5", "4,5", "6,5", "7,5", "8,5", "10,5", "11,5", "12,5", "13,5"], players: [P16("bk", 0, 5), P16("bors", 1, 5), P16("wren", 0, 4), P16("mira", 1, 6), P16("ash", 0, 6), P16("sella", 2, 5), P16("rookan", 1, 4), P16("dain", 2, 6, {"ifRecruited": true}), P16("petra", 3, 5, {"ifRecruited": true}), P16("skree", 4, 4, {"ifRecruited": true})], enemies: [{"name": "Shade Shepherd", "wpn": "tome", "hp": 44, "atk": 17, "def": 6, "move": 4, "range": 2, "x": 11, "y": 4, "boss": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 31, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 5, "y": 1, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 31, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 7, "y": 7, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 32, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 12, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 6, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 10, "y": 2, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Shade Knight", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 7, "y": 3}, {"name": "Shade Knight", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 8, "y": 6}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 33, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 6, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 33, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 11, "y": 6}, {"name": "Possessed Soldier", "wpn": "lance", "hp": 37, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 2, "y": 4}, {"name": "Possessed Soldier", "wpn": "lance", "hp": 37, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 12, "y": 4}, {"name": "Dark Mage", "wpn": "tome", "hp": 32, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 8, "y": 1}, {"name": "Brigand", "wpn": "axe", "hp": 39, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 2, "y": 7}] },
+{ name: "Hold the Roost", chapter: 'Chapter 14', objective: {"type": "defend", "text": "Defend the roost shrine — survive 8 turns"}, defendTurns: 8, bg: "shrine", mood: "dusk", cols: 14, rows: 10, deploy: 9, forests: ["2,2", "3,6", "12,8", "1,7"], forts: ["9,3", "9,5"], shrines: ["10,4"], hills: ["8,3", "8,5", "10,3"], peaks: ["9,2", "11,2", "9,6", "11,6", "12,4"], chests: [{k: "0,9", loot: "item", item: "mend"}], reinforcements: [{turn: 3, note: "Hollow wings on the wind — more of the flock!", units: [{"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 0, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 13, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 32, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 6, "y": 9, "id": "wolf", "form": "beast", "beastKind": "wolf"}]}, {turn: 5, note: "The flock presses harder!", units: [{"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 0, "y": 9, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 13, "y": 9, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 34, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 7, "y": 0}]}, {turn: 7, note: "The last wave — hold the roost!", units: [{"name": "Hollow Hawk", "wpn": "claw", "hp": 31, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 7, "y": 9, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Shade Knight", "wpn": "sword", "hp": 39, "atk": 17, "def": 5, "move": 5, "range": 1, "x": 0, "y": 4}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 13, "y": 5, "id": "wolf", "form": "beast", "beastKind": "wolf"}]}], players: [P16("bk", 8, 4), P16("bors", 7, 4), P16("wren", 8, 6), P16("mira", 10, 6), P16("ash", 7, 5), P16("sella", 10, 3), P16("rookan", 8, 3), P16("dain", 7, 3, {"ifRecruited": true}), P16("petra", 11, 5, {"ifRecruited": true}), P16("skree", 11, 3, {"ifRecruited": true})], enemies: [{"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 2, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 12, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 1, "y": 9, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 32, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 0, "y": 5, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 32, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 13, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Shade Knight", "wpn": "sword", "hp": 38, "atk": 17, "def": 5, "move": 5, "range": 1, "x": 6, "y": 0, "dropKey": true}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 33, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 7, "y": 9}, {"name": "Alpha Hollow Wolf", "wpn": "claw", "hp": 40, "atk": 17, "def": 5, "move": 7, "range": 1, "x": 13, "y": 4, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 5, "y": 9, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 3, "y": 3, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}] },
+{ name: "The Spymaster", chapter: 'Chapter 15', objective: {"type": "boss", "text": "Defeat Vesper, the spymaster"}, bg: "shrine", mood: "dusk", cols: 14, rows: 10, deploy: 9, forests: ["3,3", "4,6", "7,2", "8,8"], forts: ["10,3", "10,6"], shrines: ["12,4"], peaks: ["13,0", "13,9", "0,0"], walls: ["11,2", "11,3", "11,5", "11,6"], chests: [{k: "13,8", loot: "item", item: "silver-bow"}, {k: "0,9", loot: "gold", gold: 600}], players: [P16("bk", 0, 5), P16("bors", 1, 5), P16("wren", 0, 4), P16("mira", 1, 6), P16("ash", 2, 5), P16("sella", 1, 3), P16("rookan", 2, 6), P16("dain", 3, 5, {"ifRecruited": true}), P16("petra", 2, 3, {"ifRecruited": true}), P16("skree", 3, 6, {"ifRecruited": true})], enemies: [{"name": "Vesper", "wpn": "tome", "hp": 56, "atk": 19, "def": 7, "move": 5, "range": 2, "x": 12, "y": 4, "id": "vesper", "cls": "Spymaster", "boss": true}, {"name": "Veil Agent", "wpn": "sword", "hp": 39, "atk": 17, "def": 5, "move": 5, "range": 1, "x": 9, "y": 3, "dropKey": true}, {"name": "Veil Agent", "wpn": "sword", "hp": 39, "atk": 17, "def": 5, "move": 5, "range": 1, "x": 9, "y": 6}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 7, "y": 1, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 13, "y": 7, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 6, "y": 5, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 11, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 34, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 10, "y": 5}, {"name": "Hunter", "wpn": "bow", "hp": 31, "atk": 16, "def": 3, "move": 5, "range": 2, "x": 6, "y": 2}, {"name": "Hunter", "wpn": "bow", "hp": 31, "atk": 16, "def": 3, "move": 5, "range": 2, "x": 8, "y": 7, "dropKey": true}, {"name": "Roost Guard", "wpn": "lance", "hp": 38, "atk": 16, "def": 7, "move": 4, "range": 1, "x": 11, "y": 4}, {"name": "Dark Mage", "wpn": "tome", "hp": 33, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 7, "y": 6}, {"name": "Brigand", "wpn": "axe", "hp": 40, "atk": 17, "def": 4, "move": 4, "range": 1, "x": 4, "y": 4}, {"name": "Rider", "wpn": "lance", "hp": 38, "atk": 16, "def": 6, "move": 6, "range": 1, "x": 13, "y": 2}] },
+{ name: "The Night Post", chapter: 'Chapter 16', objective: {"type": "defend", "text": "Hold the night post — survive 6 turns"}, defendTurns: 6, fog: true, bg: "forest", mood: "hollow", cols: 14, rows: 10, deploy: 9, forests: ["1,1", "2,3", "12,2", "11,7", "3,8", "13,5", "0,6", "5,1", "9,8", "4,5"], forts: ["6,4", "7,4"], walls: ["5,3", "6,7", "8,3", "8,7"], roads: ["7,0", "7,1", "7,2", "7,3", "7,4", "7,5", "7,6", "7,7", "7,8", "7,9", "0,4", "1,4", "2,4", "3,4", "4,4", "5,4", "6,4", "8,4", "9,4", "10,4", "11,4", "12,4", "13,4"], reinforcements: [{turn: 4, note: "Shapes in the fog — the night is not done with you!", units: [{"name": "Shade Knight", "wpn": "sword", "hp": 42, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 0, "y": 0}, {"name": "Shade Knight", "wpn": "sword", "hp": 42, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 13, "y": 9}]}], players: [P16("bk", 6, 4), P16("bors", 7, 4), P16("wren", 6, 5), P16("mira", 7, 5), P16("ash", 8, 4), P16("sella", 8, 5), P16("rookan", 6, 6), P16("dain", 8, 6, {"ifRecruited": true}), P16("petra", 5, 4, {"ifRecruited": true}), P16("skree", 9, 5, {"ifRecruited": true})], enemies: [{"name": "Shade Knight", "wpn": "sword", "hp": 41, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 1, "y": 1}, {"name": "Shade Knight", "wpn": "sword", "hp": 41, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 12, "y": 1}, {"name": "Shade Knight", "wpn": "sword", "hp": 41, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 1, "y": 8}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 35, "atk": 19, "def": 4, "move": 4, "range": 2, "x": 2, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 35, "atk": 19, "def": 4, "move": 4, "range": 2, "x": 11, "y": 5}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 34, "atk": 17, "def": 4, "move": 7, "range": 1, "x": 0, "y": 4, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 34, "atk": 17, "def": 4, "move": 7, "range": 1, "x": 13, "y": 5, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Night Guard", "wpn": "lance", "hp": 40, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 5, "y": 1}, {"name": "Night Guard", "wpn": "lance", "hp": 40, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 8, "y": 8}, {"name": "Hunter", "wpn": "bow", "hp": 33, "atk": 17, "def": 4, "move": 5, "range": 2, "x": 4, "y": 8}, {"name": "Dark Mage", "wpn": "tome", "hp": 34, "atk": 19, "def": 4, "move": 4, "range": 2, "x": 9, "y": 1}] },
+{ name: "The Oathbreaker's Court", chapter: 'Chapter 17', objective: {"type": "seize", "text": "Seize the courtyard gate", "seize": "7,3"}, seize: "7,3", bg: "fort", mood: "morning", cols: 14, rows: 10, deploy: 9, forests: ["2,6", "12,8"], forts: ["4,2", "10,2"], hills: ["1,9", "13,6"], walls: ["0,3", "1,3", "2,3", "3,3", "4,3", "5,3", "6,3", "8,3", "9,3", "10,3", "11,3", "12,3", "13,3"], gates: ["7,3"], chests: [{k: "13,0", loot: "item", item: "steel-axe"}], players: [P16("bk", 7, 8), P16("bors", 6, 8), P16("wren", 8, 8), P16("mira", 7, 9), P16("ash", 6, 9), P16("sella", 5, 8), P16("rookan", 8, 9), P16("dain", 5, 9, {"ifRecruited": true}), P16("petra", 9, 8, {"ifRecruited": true}), P16("skree", 9, 9, {"ifRecruited": true})], enemies: [{"name": "Branna", "wpn": "axe", "hp": 40, "atk": 17, "def": 7, "move": 5, "range": 1, "x": 3, "y": 2, "id": "branna", "cls": "Axe Captain", "hold": true, "talkable": true, "talkWith": "bors"}, {"name": "Castellan Rho", "wpn": "sword", "hp": 48, "atk": 18, "def": 8, "move": 6, "range": 1, "x": 7, "y": 1}, {"name": "Soldier", "wpn": "lance", "hp": 41, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 5, "y": 2}, {"name": "Soldier", "wpn": "lance", "hp": 41, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 9, "y": 2}, {"name": "Soldier", "wpn": "lance", "hp": 41, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 7, "y": 2}, {"name": "Hunter", "wpn": "bow", "hp": 33, "atk": 17, "def": 4, "move": 5, "range": 2, "x": 4, "y": 1}, {"name": "Hunter", "wpn": "bow", "hp": 33, "atk": 17, "def": 4, "move": 5, "range": 2, "x": 10, "y": 1}, {"name": "Mercenary", "wpn": "sword", "hp": 42, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 6, "y": 2}, {"name": "Mercenary", "wpn": "sword", "hp": 42, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 8, "y": 2, "dropKey": true}, {"name": "Brigand", "wpn": "axe", "hp": 43, "atk": 18, "def": 5, "move": 4, "range": 1, "x": 3, "y": 7}, {"name": "Brigand", "wpn": "axe", "hp": 43, "atk": 18, "def": 5, "move": 4, "range": 1, "x": 11, "y": 7}, {"name": "Soldier", "wpn": "lance", "hp": 41, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 7, "y": 7}, {"name": "Dark Mage", "wpn": "tome", "hp": 35, "atk": 19, "def": 4, "move": 4, "range": 2, "x": 12, "y": 6}] },
+{ name: "The Pass of Knives", chapter: 'Chapter 18', objective: {"type": "escape", "text": "Escape — reach the pass mouth", "escape": "2,0"}, escape: "2,0", split16: true, bg: "plain", mood: "dusk", cols: 14, rows: 10, deploy: 9, forests: ["1,5", "4,6", "12,3"], forts: [], hills: ["7,4", "8,7", "3,2"], peaks: ["7,0", "7,1", "7,2", "7,3", "8,4", "8,5", "8,6", "7,8", "7,9"], players: [P16("bk", 1, 8), P16("bors", 0, 8), P16("mira", 1, 9), P16("ash", 2, 9), P16("wren", 12, 8), P16("sella", 13, 8), P16("rookan", 12, 9), P16("dain", 11, 9, {"ifRecruited": true}), P16("petra", 13, 7, {"ifRecruited": true}), P16("skree", 11, 8, {"ifRecruited": true}), P16("branna", 2, 8, {"ifRecruited": true})], enemies: [{"name": "Knife-Master Sorn", "wpn": "sword", "hp": 46, "atk": 18, "def": 7, "move": 5, "range": 1, "x": 7, "y": 4}, {"name": "Hunter", "wpn": "bow", "hp": 34, "atk": 18, "def": 4, "move": 5, "range": 2, "x": 6, "y": 3}, {"name": "Hunter", "wpn": "bow", "hp": 34, "atk": 18, "def": 4, "move": 5, "range": 2, "x": 9, "y": 4}, {"name": "Pass Knife", "wpn": "sword", "hp": 42, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 5, "y": 2}, {"name": "Pass Knife", "wpn": "sword", "hp": 42, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 10, "y": 6}, {"name": "Soldier", "wpn": "lance", "hp": 42, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 3, "y": 1}, {"name": "Soldier", "wpn": "lance", "hp": 42, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 12, "y": 2}, {"name": "Brigand", "wpn": "axe", "hp": 44, "atk": 18, "def": 5, "move": 4, "range": 1, "x": 11, "y": 5}, {"name": "Dark Mage", "wpn": "tome", "hp": 36, "atk": 20, "def": 4, "move": 4, "range": 2, "x": 4, "y": 0}, {"name": "Rider", "wpn": "lance", "hp": 43, "atk": 18, "def": 7, "move": 6, "range": 1, "x": 13, "y": 6}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 35, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 2, "y": 4, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 35, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 6, "y": 7, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Soldier", "wpn": "lance", "hp": 42, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 9, "y": 8}] },
+{ name: "The Betrayal", chapter: 'Chapter 19', objective: {"type": "escape", "text": "Escape — flee south, out of the trap", "escape": "7,9"}, escape: "7,9", fog: true, bg: "forest", mood: "hollow", cols: 14, rows: 10, deploy: 9, forests: ["2,2", "4,4", "10,3", "3,6", "9,7", "5,8", "1,4", "13,2", "7,6"], forts: [], rivers: ["12,2", "12,3", "12,4", "12,6", "12,7", "12,8"], bridges: ["12,5"], roads: ["7,0", "7,1", "7,2", "7,3", "7,4", "7,5", "7,6", "7,7", "7,8", "7,9"], reinforcements: [{turn: 2, note: "Hooves in the fog — the trap is still closing!", units: [{"name": "Rider", "wpn": "lance", "hp": 44, "atk": 19, "def": 7, "move": 6, "range": 1, "x": 0, "y": 0}, {"name": "Rider", "wpn": "lance", "hp": 44, "atk": 19, "def": 7, "move": 6, "range": 1, "x": 13, "y": 0}]}, {turn: 4, note: "More hunters — run, wardens, run!", units: [{"name": "Hunter", "wpn": "bow", "hp": 35, "atk": 18, "def": 4, "move": 5, "range": 2, "x": 1, "y": 0}, {"name": "Hunter", "wpn": "bow", "hp": 35, "atk": 18, "def": 4, "move": 5, "range": 2, "x": 13, "y": 1}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 36, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 7, "y": 0, "id": "wolf", "form": "beast", "beastKind": "wolf"}]}], players: [P16("bk", 7, 2), P16("bors", 6, 2), P16("wren", 8, 2), P16("mira", 7, 3), P16("ash", 6, 3), P16("sella", 8, 3), P16("rookan", 5, 3), P16("dain", 9, 3, {"ifRecruited": true}), P16("petra", 5, 2, {"ifRecruited": true}), P16("skree", 9, 2, {"ifRecruited": true}), P16("branna", 6, 4, {"ifRecruited": true})], enemies: [{"name": "Hunter", "wpn": "bow", "hp": 35, "atk": 18, "def": 4, "move": 5, "range": 2, "x": 2, "y": 1}, {"name": "Hunter", "wpn": "bow", "hp": 35, "atk": 18, "def": 4, "move": 5, "range": 2, "x": 11, "y": 1}, {"name": "Hunter", "wpn": "bow", "hp": 35, "atk": 18, "def": 4, "move": 5, "range": 2, "x": 7, "y": 0}, {"name": "Marshal's Hound", "wpn": "claw", "hp": 36, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 3, "y": 4, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Marshal's Hound", "wpn": "claw", "hp": 36, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 10, "y": 4, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Soldier", "wpn": "lance", "hp": 43, "atk": 18, "def": 8, "move": 4, "range": 1, "x": 1, "y": 5}, {"name": "Soldier", "wpn": "lance", "hp": 43, "atk": 18, "def": 8, "move": 4, "range": 1, "x": 13, "y": 6}, {"name": "Mercenary", "wpn": "sword", "hp": 44, "atk": 19, "def": 6, "move": 5, "range": 1, "x": 5, "y": 7}, {"name": "Mercenary", "wpn": "sword", "hp": 44, "atk": 19, "def": 6, "move": 5, "range": 1, "x": 9, "y": 7}, {"name": "Rider", "wpn": "lance", "hp": 44, "atk": 19, "def": 7, "move": 6, "range": 1, "x": 0, "y": 2}, {"name": "Rider", "wpn": "lance", "hp": 44, "atk": 19, "def": 7, "move": 6, "range": 1, "x": 13, "y": 3}, {"name": "Dark Mage", "wpn": "tome", "hp": 37, "atk": 20, "def": 4, "move": 4, "range": 2, "x": 7, "y": 6}] },
+{ name: "Marshal Ostran", chapter: 'Chapter 20', objective: {"type": "boss", "text": "Defeat Marshal Ostran"}, bg: "fort", mood: "dusk", cols: 14, rows: 10, deploy: 9, forests: ["3,2", "4,8"], forts: ["9,3", "10,4", "9,5"], hills: ["5,4", "5,6"], walls: ["8,2", "9,2", "10,2", "11,2", "12,2", "13,2", "8,3", "8,4", "8,6", "8,7", "9,7", "10,7", "11,7", "12,7", "13,7"], gates: ["8,5"], chests: [{k: "13,0", loot: "item", item: "silver-sword"}, {k: "0,9", loot: "gold", gold: 700}], players: [P16("bk", 0, 5), P16("bors", 1, 5), P16("wren", 0, 4), P16("mira", 1, 6), P16("ash", 2, 5), P16("sella", 0, 3), P16("rookan", 2, 6), P16("dain", 1, 4, {"ifRecruited": true}), P16("petra", 3, 5, {"ifRecruited": true}), P16("skree", 3, 4, {"ifRecruited": true}), P16("branna", 2, 4, {"ifRecruited": true})], enemies: [{"name": "Marshal Ostran", "wpn": "lance", "hp": 64, "atk": 21, "def": 11, "move": 5, "range": 1, "x": 10, "y": 4, "id": "ostran", "cls": "Marshal of Korvath", "boss": true}, {"name": "Paladin", "wpn": "lance", "hp": 48, "atk": 19, "def": 9, "move": 6, "range": 1, "x": 9, "y": 4}, {"name": "Paladin", "wpn": "lance", "hp": 48, "atk": 19, "def": 9, "move": 6, "range": 1, "x": 9, "y": 6}, {"name": "Great Knight", "wpn": "axe", "hp": 52, "atk": 20, "def": 10, "move": 4, "range": 1, "x": 11, "y": 5}, {"name": "Sniper", "wpn": "bow", "hp": 38, "atk": 19, "def": 5, "move": 5, "range": 2, "x": 13, "y": 3}, {"name": "Sniper", "wpn": "bow", "hp": 38, "atk": 19, "def": 5, "move": 5, "range": 2, "x": 13, "y": 6}, {"name": "Sage", "wpn": "tome", "hp": 40, "atk": 21, "def": 6, "move": 4, "range": 2, "x": 12, "y": 6}, {"name": "Swordmaster", "wpn": "sword", "hp": 46, "atk": 20, "def": 6, "move": 6, "range": 1, "x": 9, "y": 5, "dropKey": true}, {"name": "Marshal's Own", "wpn": "lance", "hp": 46, "atk": 18, "def": 9, "move": 4, "range": 1, "x": 9, "y": 3}, {"name": "Marshal's Own", "wpn": "lance", "hp": 46, "atk": 18, "def": 9, "move": 4, "range": 1, "x": 10, "y": 6}, {"name": "Rider", "wpn": "lance", "hp": 44, "atk": 18, "def": 7, "move": 6, "range": 1, "x": 6, "y": 2, "dropKey": true}, {"name": "Rider", "wpn": "lance", "hp": 44, "atk": 18, "def": 7, "move": 6, "range": 1, "x": 6, "y": 8}, {"name": "Mercenary", "wpn": "sword", "hp": 44, "atk": 19, "def": 6, "move": 5, "range": 1, "x": 5, "y": 5}, {"name": "Mercenary", "wpn": "sword", "hp": 44, "atk": 19, "def": 6, "move": 5, "range": 1, "x": 7, "y": 6}, {"name": "Dark Mage", "wpn": "tome", "hp": 38, "atk": 20, "def": 5, "move": 4, "range": 2, "x": 4, "y": 3}, {"name": "Siege Ram", "wpn": "axe", "hp": 50, "atk": 19, "def": 6, "move": 4, "range": 1, "x": 5, "y": 7}] },
+{ name: "The Ashen Field", chapter: 'Chapter 21', objective: {"type": "defend", "text": "Hold the camp shrine — survive 7 turns"}, defendTurns: 7, bg: "plain", mood: "hollow", cols: 14, rows: 10, deploy: 9, forests: ["2,3", "11,3", "4,8", "9,8", "1,6", "13,6"], forts: ["6,4", "8,4"], shrines: ["7,4"], hills: ["3,5", "10,5", "6,1", "8,1"], peaks: ["0,0", "13,0", "6,8"], reinforcements: [{turn: 3, note: "The ash stirs — more of them!", units: [{"name": "Hollow Wolf", "wpn": "claw", "hp": 36, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 0, "y": 9, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 36, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 13, "y": 9, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Shade Knight", "wpn": "sword", "hp": 45, "atk": 19, "def": 7, "move": 5, "range": 1, "x": 7, "y": 9}]}, {turn: 5, note: "Wings over the ash field!", units: [{"name": "Hollow Hawk", "wpn": "claw", "hp": 33, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 0, "y": 2, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 33, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 13, "y": 2, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Ashen Loyalist", "wpn": "lance", "hp": 46, "atk": 19, "def": 9, "move": 4, "range": 1, "x": 7, "y": 0}]}], players: [P16("bk", 7, 5), P16("bors", 6, 5), P16("wren", 8, 5), P16("mira", 7, 6), P16("ash", 6, 3), P16("sella", 9, 4), P16("rookan", 5, 4), P16("dain", 8, 6, {"ifRecruited": true}), P16("petra", 9, 3, {"ifRecruited": true}), P16("skree", 5, 3, {"ifRecruited": true}), P16("branna", 6, 6, {"ifRecruited": true})], enemies: [{"name": "Ashen Loyalist", "wpn": "lance", "hp": 46, "atk": 19, "def": 9, "move": 4, "range": 1, "x": 2, "y": 2}, {"name": "Ashen Loyalist", "wpn": "lance", "hp": 46, "atk": 19, "def": 9, "move": 4, "range": 1, "x": 11, "y": 2}, {"name": "Shade Knight", "wpn": "sword", "hp": 45, "atk": 19, "def": 7, "move": 5, "range": 1, "x": 4, "y": 0}, {"name": "Shade Knight", "wpn": "sword", "hp": 45, "atk": 19, "def": 7, "move": 5, "range": 1, "x": 9, "y": 0}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 35, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 1, "y": 6, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 35, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 12, "y": 6, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 32, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 3, "y": 9, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 32, "atk": 18, "def": 4, "move": 7, "range": 1, "x": 10, "y": 9, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Cinder Mage", "wpn": "tome", "hp": 38, "atk": 21, "def": 5, "move": 4, "range": 2, "x": 7, "y": 1}, {"name": "Ash Reaver", "wpn": "axe", "hp": 48, "atk": 20, "def": 6, "move": 4, "range": 1, "x": 5, "y": 8}, {"name": "Pale Rider", "wpn": "lance", "hp": 46, "atk": 19, "def": 8, "move": 6, "range": 1, "x": 8, "y": 8}] },
+{ name: "The Last Ward", chapter: 'Chapter 22', objective: {"type": "defend", "text": "Defend the ward-shrine — survive 9 turns"}, defendTurns: 9, bg: "shrine", mood: "hollow", cols: 14, rows: 10, deploy: 9, forests: ["2,3", "5,8", "12,6", "1,7"], forts: ["10,3", "10,5"], rivers: ["8,0", "8,1", "8,2", "8,4", "8,5", "8,6", "8,8", "8,9"], bridges: ["8,3", "8,7"], shrines: ["11,4"], hills: ["9,2", "9,6", "13,4"], chests: [{k: "0,9", loot: "crest"}], reinforcements: [{turn: 3, note: "Shades on the river road!", units: [{"name": "Shade Knight", "wpn": "sword", "hp": 46, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 0, "y": 2}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 38, "atk": 21, "def": 5, "move": 4, "range": 2, "x": 0, "y": 7}]}, {turn: 5, note: "The pack comes with the dark!", units: [{"name": "Hollow Wolf", "wpn": "claw", "hp": 37, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 2, "y": 0, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 37, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 5, "y": 9, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 34, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 13, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}]}, {turn: 7, note: "The ward is tested!", units: [{"name": "Shade Knight", "wpn": "sword", "hp": 47, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 13, "y": 9}, {"name": "Shade Knight", "wpn": "sword", "hp": 47, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 1, "y": 9}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 34, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 0, "y": 5, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}]}, {turn: 8, note: "The Wardbreaker comes himself!", units: [{"name": "Wardbreaker", "wpn": "sword", "hp": 52, "atk": 20, "def": 8, "move": 5, "range": 1, "x": 0, "y": 0, "boss": true}]}], players: [P16("bk", 9, 5), P16("bors", 10, 5), P16("wren", 9, 3), P16("mira", 10, 4), P16("ash", 9, 4), P16("sella", 11, 3), P16("rookan", 9, 6), P16("dain", 10, 6, {"ifRecruited": true}), P16("petra", 12, 5, {"ifRecruited": true}), P16("skree", 12, 3, {"ifRecruited": true}), P16("branna", 10, 7, {"ifRecruited": true})], enemies: [{"name": "Shade Knight", "wpn": "sword", "hp": 46, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 5, "y": 2}, {"name": "Shade Knight", "wpn": "sword", "hp": 46, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 9, "y": 2}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 38, "atk": 21, "def": 5, "move": 4, "range": 2, "x": 6, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 38, "atk": 21, "def": 5, "move": 4, "range": 2, "x": 9, "y": 7, "dropKey": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 36, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 3, "y": 1, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 36, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 11, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 33, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 4, "y": 8, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 33, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 12, "y": 1, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Herald", "wpn": "tome", "hp": 40, "atk": 22, "def": 5, "move": 4, "range": 2, "x": 6, "y": 1}, {"name": "Fallen Warden", "wpn": "lance", "hp": 47, "atk": 19, "def": 9, "move": 4, "range": 1, "x": 2, "y": 5}] },
+{ name: "The Crown Road", chapter: 'Chapter 23', objective: {"type": "seize", "text": "Seize the gatehouse", "seize": "7,2"}, seize: "7,2", bg: "fort", mood: "dusk", cols: 14, rows: 10, deploy: 9, forests: ["2,5", "11,4", "10,1"], forts: ["7,1"], hills: ["3,8", "12,7"], walls: ["0,2", "1,2", "2,2", "3,2", "4,2", "5,2", "8,2", "9,2", "10,2", "11,2", "12,2", "13,2"], gates: ["6,2", "7,2"], roads: ["6,0", "6,1", "6,2", "6,3", "6,4", "6,5", "6,6", "6,7", "6,8", "6,9", "7,4", "7,5", "7,6", "7,7", "7,8", "7,9"], players: [P16("bk", 7, 9), P16("bors", 6, 9), P16("wren", 8, 9), P16("mira", 7, 8), P16("ash", 6, 8), P16("sella", 5, 9), P16("rookan", 8, 8), P16("dain", 5, 8, {"ifRecruited": true}), P16("petra", 9, 9, {"ifRecruited": true}), P16("skree", 9, 8, {"ifRecruited": true}), P16("branna", 6, 7, {"ifRecruited": true})], enemies: [{"name": "The Ashen Herald", "wpn": "tome", "hp": 50, "atk": 20, "def": 8, "move": 4, "range": 2, "x": 7, "y": 0}, {"name": "Crown Guard", "wpn": "lance", "hp": 48, "atk": 19, "def": 10, "move": 4, "range": 1, "x": 6, "y": 2}, {"name": "Crown Guard", "wpn": "lance", "hp": 48, "atk": 19, "def": 10, "move": 4, "range": 1, "x": 8, "y": 1}, {"name": "Sniper", "wpn": "bow", "hp": 40, "atk": 20, "def": 5, "move": 5, "range": 2, "x": 7, "y": 1}, {"name": "Rider", "wpn": "lance", "hp": 46, "atk": 19, "def": 8, "move": 6, "range": 1, "x": 3, "y": 5}, {"name": "Rider", "wpn": "lance", "hp": 46, "atk": 19, "def": 8, "move": 6, "range": 1, "x": 10, "y": 5}, {"name": "Mercenary", "wpn": "sword", "hp": 46, "atk": 20, "def": 6, "move": 5, "range": 1, "x": 5, "y": 6}, {"name": "Mercenary", "wpn": "sword", "hp": 46, "atk": 20, "def": 6, "move": 5, "range": 1, "x": 9, "y": 6}, {"name": "Hunter", "wpn": "bow", "hp": 38, "atk": 19, "def": 5, "move": 5, "range": 2, "x": 2, "y": 1}, {"name": "Hunter", "wpn": "bow", "hp": 38, "atk": 19, "def": 5, "move": 5, "range": 2, "x": 11, "y": 1}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 37, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 4, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 37, "atk": 19, "def": 4, "move": 7, "range": 1, "x": 10, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Shade Knight", "wpn": "sword", "hp": 47, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 5, "y": 7}, {"name": "Dark Mage", "wpn": "tome", "hp": 40, "atk": 21, "def": 5, "move": 4, "range": 2, "x": 11, "y": 6}, {"name": "Brigand", "wpn": "axe", "hp": 49, "atk": 20, "def": 6, "move": 4, "range": 1, "x": 2, "y": 7}] },
+{ name: "The Hollow Court", chapter: 'Chapter 24', objective: {"type": "rout", "text": "Defeat the Hollow Court"}, bg: "shrine", mood: "hollow", cols: 14, rows: 10, deploy: 9, forests: [], forts: ["5,4", "9,4"], shrines: ["7,4"], walls: ["3,3", "3,6", "10,3", "10,6", "6,1", "7,0"], players: [P16("bk", 7, 9), P16("bors", 6, 9), P16("wren", 8, 9), P16("mira", 6, 8), P16("ash", 8, 8), P16("sella", 5, 9), P16("rookan", 9, 9), P16("dain", 5, 8, {"ifRecruited": true}), P16("petra", 4, 9, {"ifRecruited": true}), P16("skree", 10, 9, {"ifRecruited": true}), P16("branna", 7, 8, {"ifRecruited": true})], enemies: [{"name": "The Pale Regent", "wpn": "tome", "hp": 58, "atk": 21, "def": 8, "move": 4, "range": 2, "x": 7, "y": 2, "boss": true}, {"name": "Hollow Knight", "wpn": "sword", "hp": 48, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 5, "y": 3}, {"name": "Hollow Knight", "wpn": "sword", "hp": 48, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 9, "y": 3}, {"name": "Hollow Knight", "wpn": "sword", "hp": 48, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 5, "y": 6}, {"name": "Hollow Knight", "wpn": "sword", "hp": 48, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 9, "y": 6}, {"name": "Hollow Cantor", "wpn": "tome", "hp": 40, "atk": 22, "def": 5, "move": 4, "range": 2, "x": 4, "y": 4}, {"name": "Hollow Cantor", "wpn": "tome", "hp": 40, "atk": 22, "def": 5, "move": 4, "range": 2, "x": 10, "y": 4}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 38, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 2, "y": 2, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 38, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 11, "y": 7, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 35, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 1, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 35, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 12, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Courtier of Ash", "wpn": "tome", "hp": 40, "atk": 22, "def": 5, "move": 4, "range": 2, "x": 6, "y": 6}, {"name": "Courtier of Ash", "wpn": "tome", "hp": 40, "atk": 22, "def": 5, "move": 4, "range": 2, "x": 8, "y": 6}, {"name": "Pale Sellsword", "wpn": "sword", "hp": 47, "atk": 20, "def": 6, "move": 5, "range": 1, "x": 3, "y": 8}, {"name": "Pale Sellsword", "wpn": "sword", "hp": 47, "atk": 20, "def": 6, "move": 5, "range": 1, "x": 10, "y": 8}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 39, "atk": 21, "def": 5, "move": 4, "range": 2, "x": 7, "y": 7}] },
+{ name: "The Ashen Crown", chapter: 'Chapter 25', objective: {"type": "boss", "text": "Defeat Severin, the Ashen Crown"}, bg: "shrine", mood: "hollow", cols: 14, rows: 10, deploy: 9, forests: [], forts: ["5,7", "9,7"], shrines: ["7,1"], hills: ["6,2", "8,2", "5,3", "9,3"], peaks: ["5,0", "6,0", "8,0", "9,0"], walls: ["4,4", "4,5", "10,4", "10,5"], chests: [{k: "1,3", loot: "gold", gold: 1000}], reinforcements: [{turn: 4, note: "The Altar feeds its court!", units: [{"name": "Shade Knight", "wpn": "sword", "hp": 48, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 0, "y": 9}, {"name": "Shade Knight", "wpn": "sword", "hp": 48, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 13, "y": 9}]}, {turn: 6, note: "The Hollow will not yield its king!", units: [{"name": "Shade Acolyte", "wpn": "tome", "hp": 40, "atk": 22, "def": 5, "move": 4, "range": 2, "x": 0, "y": 8}, {"name": "Shade Knight", "wpn": "sword", "hp": 48, "atk": 20, "def": 7, "move": 5, "range": 1, "x": 13, "y": 8}]}, {turn: 8, note: "The last of the flock!", units: [{"name": "Hollow Hawk", "wpn": "claw", "hp": 36, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 1, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 36, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 12, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}]}], players: [P16("bk", 7, 9), P16("bors", 6, 9), P16("wren", 8, 9), P16("mira", 6, 8), P16("ash", 9, 9), P16("sella", 5, 9), P16("rookan", 10, 9), P16("dain", 5, 8, {"ifRecruited": true}), P16("petra", 11, 9, {"ifRecruited": true}), P16("skree", 4, 9, {"ifRecruited": true}), P16("branna", 7, 8, {"ifRecruited": true})], enemies: [{"name": "Severin, the Ashen Crown", "wpn": "tome", "hp": 78, "atk": 24, "def": 12, "move": 5, "range": 2, "x": 7, "y": 1, "id": "severin", "cls": "Hollow King Claimant", "boss": true}, {"name": "Crown Revenant", "wpn": "sword", "hp": 49, "atk": 21, "def": 7, "move": 5, "range": 1, "x": 5, "y": 4}, {"name": "Crown Revenant", "wpn": "sword", "hp": 49, "atk": 21, "def": 7, "move": 5, "range": 1, "x": 9, "y": 4}, {"name": "Ashen Cantor", "wpn": "tome", "hp": 41, "atk": 22, "def": 5, "move": 4, "range": 2, "x": 4, "y": 2}, {"name": "Ashen Cantor", "wpn": "tome", "hp": 41, "atk": 22, "def": 5, "move": 4, "range": 2, "x": 10, "y": 2}, {"name": "Pale Paladin", "wpn": "lance", "hp": 50, "atk": 20, "def": 10, "move": 6, "range": 1, "x": 6, "y": 5}, {"name": "Pale Paladin", "wpn": "lance", "hp": 50, "atk": 20, "def": 10, "move": 6, "range": 1, "x": 8, "y": 5}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 36, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 2, "y": 2, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 36, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 11, "y": 2, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 39, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 3, "y": 6, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 39, "atk": 20, "def": 4, "move": 7, "range": 1, "x": 10, "y": 6, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Imperial Ghost", "wpn": "sword", "hp": 48, "atk": 20, "def": 6, "move": 5, "range": 1, "x": 2, "y": 5}, {"name": "Imperial Ghost", "wpn": "sword", "hp": 48, "atk": 20, "def": 6, "move": 5, "range": 1, "x": 11, "y": 5}, {"name": "Voice of the Hollow", "wpn": "tome", "hp": 42, "atk": 23, "def": 5, "move": 4, "range": 2, "x": 7, "y": 3, "dropKey": true}, {"name": "Sniper", "wpn": "bow", "hp": 40, "atk": 20, "def": 5, "move": 5, "range": 2, "x": 12, "y": 7}] }
+);
+Object.assign(STORY, {"6": {"bg": "forest", "intro": [{"sp": null, "text": "Book Two — The Ashen Crown. A season has turned since the Vigil. The Emperor Severin has vanished into the north, and Korvath, headless, is eating itself: three banners reach for one empty throne."}, {"sp": "mira", "text": "The queen’s writ is plain, at least. We are wardens of the Stones now — sworn to no banner, answerable to the seal. Every claimant hates us equally. It has a certain fairness."}, {"sp": "rookan", "text": "This ford smells of spear-oil and toll money. The Duchess Maelis has put her vanguard across the shrine road and calls the river hers."}, {"sp": "bk", "text": "The river belongs to whoever can hold it, Captain Ysolde believes. She is about to learn the difference between a toll and a wall."}, {"sp": "wren", "text": "Three crossings — left, middle, right. Their hunters are watching all of them from the north woods. Rude, honestly."}, {"sp": "sella", "text": "From above, the north bank is all spears and patience. Shall I make them look up, Knight?"}, {"sp": "bk", "text": "Do it. Company — we clear the ford. Not for a crown. For the road, and everyone who walks it after us."}], "outro": [{"sp": "wren", "text": "That’s the last of them running. Captain Ysolde left her banner in the mud. Should we send it back? Postage due, obviously."}, {"sp": "bors", "text": "The ford is open, and the hamlet fed. Small work, as wars go. It will not stay small."}, {"sp": "bk", "text": "No. Maelis taxed this river because her war-chest is empty, and empty chests make desperate duchesses. She will answer this herself, soon."}, {"sp": "mira", "text": "Then we’d best be worth answering. North, when you’re ready, Knight."}]}, "7": {"bg": "fort", "intro": [{"sp": null, "text": "The old tollgate on the north road, where Maelis’s toll-wardens have turned a customs house into a fortress and a road into a throat."}, {"sp": "bors", "text": "Two gates, one wall, and a warden who has taxed this road so long he thinks it is his. Cato. I knew him when he collected for the crown and kept the change."}, {"sp": "ash", "text": "The tollhouse sits behind the wall, fat with other people’s money. If we take the house, the gates are just doors with no one to close them."}, {"sp": "bk", "text": "Then we go through the gates and take the house. Cato can keep the change. He cannot keep the road."}, {"sp": "wren", "text": "Their hunters have the wall-walk angles covered from inside. Sella, dear — the sky is rude today, I hope."}, {"sp": "sella", "text": "The sky is always rude, Wren. It is why I like it."}, {"sp": "bk", "text": "Seize the tollhouse. Break the toll. Move."}], "outro": [{"sp": "bors", "text": "Cato’s strongbox, and every toll-ledger since spring. The queen’s auditors will weep with joy. The road’s folk will just weep."}, {"sp": "dain", "text": "There’s coin here the Duchess was counting on for spears. Was. I do enjoy this kind of arithmetic."}, {"sp": "bk", "text": "Burn the ledgers’ copies, send the originals to Aveline, and open the gates. Wide. Let the road see them open."}, {"sp": "mira", "text": "Word travels faster than we do, Knight. By the next town, we’ll be heroes or bandits, depending on who tells it."}, {"sp": "bk", "text": "Then we’d best keep being heroes. It saves explaining."}]}, "8": {"bg": "forest", "intro": [{"sp": null, "text": "A forest belt like a green sea, and the company cut in two by it — the main body west, Wren and Sella east, with a claimant’s ambush laid in the trees between."}, {"sp": "wren", "text": "Before anyone asks: yes, we can see them. No, we cannot reach you. There is a whole forest and half an army in the way, which I believe was the idea."}, {"sp": "sella", "text": "Their captain split us on purpose. Clever. I almost respect it. Almost."}, {"sp": "bk", "text": "Two banners, one field. We cut through the gaps — north and south — and we meet in the middle. No one fights alone today."}, {"sp": "bors", "text": "The gaps are watched, Knight. Both of them."}, {"sp": "bk", "text": "Then we unwatched them. Wren — hold your hill. Sella — own the sky over it. The rest of you, with me. We go through."}], "outro": [{"sp": "wren", "text": "Took you long enough. We counted their arrows for entertainment. Forty-one. I won a bet with a pegasus."}, {"sp": "sella", "text": "She did not. But the hill held, and so did we. Your captain Ilse was good, Knight. Not good enough, but good."}, {"sp": "bk", "text": "Two squads walked in. One company walks out. Remember the feeling, all of you — the war will try this trick again, with better trees."}, {"sp": "rookan", "text": "Next time, I choose which half I am in. The half with fewer arrows."}]}, "9": {"bg": "plain", "intro": [{"sp": null, "text": "The beacon hill, where the old Skyguard kept a shrine-fire to call the pegasus wings home. Maelis’s coin has bought the hill, the fire — and, it seems, a Falcon Knight to guard them."}, {"sp": "sella", "text": "I know that wing-pattern. Petra. She and I were fledglings together, before the guard was disbanded and sold off like furniture. She flies for Maelis now. For coin. Petra never did anything for coin."}, {"sp": "bk", "text": "Then something is wrong, and she is too proud to say it at spear-length. Can you reach her?"}, {"sp": "sella", "text": "If I fly to her — alone, unhurried — she will talk. Falcon Knights keep the old courtesies even in a bought war. What she does after talking is her own sky."}, {"sp": "wren", "text": "Meanwhile the beacon. Their captain holds the shrine ring with hunters under it. Groundlings like us get the long way up."}, {"sp": "bk", "text": "Take the hill, claim the beacon — and Sella, bring your friend home if she’ll come. The skyguard’s price was never gold. It was being needed."}], "outro": [{"sp": "sella", "text": "The beacon is lit, and its keeper has a new allegiance. Knight — the company has two wings now. Vael just got smaller."}, {"sp": "bors", "text": "Veran’s guard broke when the fire lit. There’s something about a beacon, sir. Men fight worse under a light that isn’t theirs."}, {"sp": "bk", "text": "Then we keep lighting them. Maelis has lost a ford, a tollgate, and now the sky itself. She will stop sending pieces of her army soon."}, {"sp": "mira", "text": "You think she’ll come herself."}, {"sp": "bk", "text": "I think she already is."}]}, "10": {"bg": "fort", "intro": [{"sp": null, "text": "The Duchess’s garden-fortress, where Maelis of the West makes war the way she makes everything: formally, beautifully, and without the slightest intention of losing."}, {"sp": "maelis", "text": "The famous wardens. Come to prune me, Knight? I warn you — everything in this garden is exactly where I put it. Including you, presently."}, {"sp": "bk", "text": "Duchess. Your vanguard taxed a shrine road, your tolls strangled it, and your coin bought a sky that wasn’t yours. The queen’s writ ends all three. Withdraw, and this stays a conversation."}, {"sp": "maelis", "text": "Withdraw? Darling man, I am the only claimant who has never once dug toward a Stone. My claim is law, lineage, and competence — three things this continent is starving for. But you will not be moved by a manifesto, so — Guards. Mind the roses."}, {"sp": "wren", "text": "She’s put her guard in lanes between the hedges. It’s a killing garden. It’s also — I hate to say it — really quite pretty."}, {"sp": "bors", "text": "Pretty things break the same, little archer. Form up. We go down the promenade and we do not stop."}, {"sp": "bk", "text": "Maelis holds the east forts. Take her down, and the West goes home. Move!"}], "outro": [{"sp": "maelis", "text": "Enough — enough. My guard is spent and my garden is a shambles, and I find I am not willing to spend the West’s sons on my pride. Knight. A word, before your queen’s men arrive to be graceless about it."}, {"sp": "maelis", "text": "I never dug. Remember that I said it, and remember who did. When the Marshal’s turn comes — and it will — ask yourself why the man who made you is so eager to finish another man’s digging."}, {"sp": "bk", "text": "I will remember. Yield your claim to the queen’s arbitration, Duchess, and the West keeps its sons."}, {"sp": "maelis", "text": "Done. And Knight — when you face Ostran, do not let him talk first. It is his oldest weapon, and it has killed more men than his lance."}, {"sp": null, "text": "Act I ends. The West withdraws from the succession war — and in the east, where the minor Stones sleep thin, the bells of a little village begin to ring for no reason anyone can see."}]}, "11": {"bg": "forest", "intro": [{"sp": null, "text": "A village that rings its bells all night now — not for prayer, but because the ringing is the only thing the hollow things will not cross. In the square, a minor Stone stands cracked like an egg."}, {"sp": "elder", "text": "Wardens! Thank the seal you’ve come. I am Ansa, keeper of the bells these forty years. The Stone cracked a week past, quiet as you please, and since then the dead come down the lanes at dusk wearing the shapes of wolves and worse."}, {"sp": "mira", "text": "A minor Stone, unsealed by no hand we know of. The breaking is spreading on its own now. What Severin started, the world is finishing."}, {"sp": "rookan", "text": "Wolves that are not wolves. My kind know the smell. There is nothing inside them but the dark, wearing fur."}, {"sp": "bk", "text": "Ansa — stay by your bells and keep ringing. Whatever comes down those lanes meets us first."}, {"sp": "elder", "text": "Ring, aye. It’s the living they can’t abide, boy — a bell is just a village refusing to be quiet. I’ll not be quiet."}, {"sp": "bk", "text": "Rout them all, and keep the keeper standing. Company — to the lanes!"}], "outro": [{"sp": "elder", "text": "Listen to that. Bells, and nothing answering them. Forty years I’ve rung this village to sleep, and tonight, at last, it can actually sleep."}, {"sp": "mira", "text": "The crack in the Stone is quiet, but it is not mended. It will want watching, Ansa. Ring if it so much as sighs."}, {"sp": "rookan", "text": "The false wolves ran east, toward the high forest. Toward my mother’s country. Knight — the hollow things are going to the Therian roosts, and I do not think they go as guests."}, {"sp": "bk", "text": "Then we go as guards. East, at first light. Rookan — lead us home."}]}, "12": {"bg": "forest", "intro": [{"sp": null, "text": "The high forest of the Therians, where the wolf-kind and hawk-kind keep their dens — and where poachers have come with cages, nets, and a price list, hunting beast-shifters for the claimants’ menageries and worse."}, {"sp": "rookan", "text": "This is my mother’s wood. That den is my mother’s den. And those are cages, Knight. CAGES. For cubs. For anything with a pelt the Hollow priests will pay to study."}, {"sp": "bk", "text": "Then the hunt ends today, and the hunters learn what the wood thinks of them. Your mother holds the den?"}, {"sp": "rookan", "text": "The Matriarch holds. She is old and she is done being polite, and the poachers have a hawk-scout of ours pinned to their service — Skree, my mother’s own eyes. He flies their signals because they hold his sister’s egg-season over him. Free him, and the sky turns."}, {"sp": "sella", "text": "A hawk who hates his masters. Rookan, get to him. Hawks listen to wolves about as well as anyone listens to anyone — which is to say, if the wolf is family, completely."}, {"sp": "bk", "text": "Protect the Matriarch. Rout the poachers. Rookan — bring your brother home."}], "outro": [{"sp": "rookan", "text": "Mother is safe, the cages are kindling, and Brant is learning the forest floor at close range. It is a good day in the high wood."}, {"sp": "mira", "text": "The poachers’ price list names a buyer, Knight. Not a claimant — a priesthood. “Specimens, living, for the study of the vessel.” The Hollow clergy are studying how Therians shift. I do not enjoy wondering why."}, {"sp": "ash", "text": "Vessels. They want to know how a body holds two shapes, so something else can hold one shape better. That’s not scholarship. That’s upholstery."}, {"sp": "bk", "text": "Then the next Stone that stirs, we reach first. The roosts owe us a guide to the high places — and I suspect we’re about to need one."}]}, "13": {"bg": "river", "intro": [{"sp": null, "text": "The Sunken Road, drowned causeway between two black rivers, where a thing in a shepherd’s shape has taken to gathering the hollow dead the way other men gather sheep."}, {"sp": "skree", "text": "From above, it herds them. Wolves, hawks, men who were men — it walks the causeway and they follow like a flock. My feathers hate this place, little knight. All of them, at once."}, {"sp": "mira", "text": "A shepherd of shades. The Hollow is learning to organize. That frightens me more than the cracking Stones — chaos breaks things, but a shepherd builds."}, {"sp": "ash", "text": "Three bridges, two rivers, and a flock of horrors on the only dry road east. Poetry. Terrible, wet poetry."}, {"sp": "bk", "text": "We cross bridge by bridge and we thin the flock until the shepherd stands alone. Watch the water — the wolves won’t, they’ll come straight through the shallows at the banks."}, {"sp": "rookan", "text": "False wolves again. My teeth remember them fondly. To the bridges, then."}], "outro": [{"sp": "mira", "text": "When the Shepherd fell, the flock simply… stopped. Like candles whose wick was elsewhere. The Hollow is not a place anymore, Knight. It is becoming an army with a quartermaster."}, {"sp": "bk", "text": "Then somewhere there is a muster-ground. The roosts, Rookan said the false wolves fled toward — what if they weren’t fleeing? What if they were reporting?"}, {"sp": "skree", "text": "The high roosts hold a Stone of the old world, grandfather-stone, big as a house. If the flock means to take it—"}, {"sp": "sella", "text": "Then we’re not marching anymore. We’re racing. Knight — the roosts. Now."}]}, "14": {"bg": "shrine", "intro": [{"sp": null, "text": "The high roosts of the hawk-kindred, cliffs above the clouds — and at their heart the grandfather-stone, a Sacred Stone the size of a house, humming in its sleep while the flock comes for it in waves."}, {"sp": "skree", "text": "My home, little knight. Every cliff a cradle, every updraft a road. The flock wants the grandfather-stone because a stone that big could hold a sky full of hollow things. We hold the platform. Eight turns of dark, and the dawn wind comes — hawks fight better at dawn, and the hollow things know it."}, {"sp": "rookan", "text": "Wolves on the ground, hawks in the air, and nowhere to retreat that isn’t a very long fall. I approve of this plan’s honesty."}, {"sp": "bk", "text": "Forts on the platform, wings on the peaks, and nobody — nobody — lets the flock touch that stone. Survive the night, company. Dawn is coming."}, {"sp": "mira", "text": "Eight turns. I have counted my prayers and my bandages, and I have enough of both. Barely. Begin."}, {"sp": "rookan", "text": "And I have counted the ways down from these cliffs. There are two, and both are full of wolves. We hold the top, then. It is the only direction that is ours."}], "outro": [{"sp": null, "text": "Dawn comes up gold over the roosts, and the flock breaks like a wave on stone — all but one figure, who does not flee at all, but descends, unhurried, into the stronghold above the cliffs."}, {"sp": "skree", "text": "That one did not fight like the flock. That one directed it. Hawk-shape worn like a cloak over a person’s patience."}, {"sp": "sella", "text": "The spymaster. Every army in this war has one, and the Hollow’s just showed us her face."}, {"sp": "bk", "text": "Then we go up and ask her name. Carefully. Spymasters are just generals who fight with other people’s secrets — and she has clearly been collecting ours."}]}, "15": {"bg": "shrine", "intro": [{"sp": null, "text": "The stronghold above the roosts, where the flock’s director waits — a hawk-kindred spymaster in human shape, with a person’s patience and a priesthood’s secrets."}, {"sp": "vesper", "text": "Corin Vale. The Black Knight. Wardens of the Stones, nine strong, carrying two crests, one wolf, two hawks, and a conscience you cannot afford. Shall I go on? I have your whole company by heart. It is my profession."}, {"sp": "bk", "text": "You directed the flock at the roost. You work for the Hollow priesthood."}, {"sp": "vesper", "text": "I work for whoever is going to win, darling. It is the only honest trade left in Vael. The priesthood pays in secrets, the Marshal pays in gold, and you — you pay in nothing at all, which makes you either saints or fools. Fight me, then, and let us discover which."}, {"sp": "skree", "text": "She wears the hawk like a cloak and the person like a knife. I knew her voice before I knew her face — she bought the poachers’ price lists. She KNEW about the cages."}, {"sp": "bk", "text": "Then she answers for the cages too. Company — take the spymaster. Alive if she’s wise."}], "outro": [{"sp": "vesper", "text": "Enough — enough! Blades down. You fight like a siege engine with a hymn book, all of you. Very well. I yield, and I will tell you why I am worth more breathing."}, {"sp": "vesper", "text": "The priesthood is finished with me — my last report displeased them, and displeased priests send very quiet knives. But the Marshal… the Marshal still believes I am his creature. Every route he plans crosses my desk before it crosses a map. I can be your eyes inside Ostran’s war, wardens. For a price you can afford: survival."}, {"sp": "bk", "text": "You sold the poachers their price lists. You herded hollow things at a stone full of children."}, {"sp": "vesper", "text": "I did. And I will spend the rest of this war unselling worse things, or you may hang me from my own stronghold and lose the Marshal’s war in the dark. Choose like a commander, Corin Vale. Not like a priest."}, {"sp": "mira", "text": "Knight… she is a knife. But she is a knife that knows where all the other knives are kept."}, {"sp": "bk", "text": "Then she works for us, watched every hour, and the first lie ends it. Welcome to the company’s shadow, Vesper. Do try to deserve it."}, {"sp": null, "text": "Act II ends. The company gains a spymaster — and every secret she sells them, from this day forward, they will have to weigh against the price of the hand that sells it."}]}, "16": {"bg": "forest", "intro": [{"sp": null, "text": "Act III — The Long Night. On Vesper’s word, the company rides to relieve a border post on the imperial road — a post that has gone silent. The fog comes down like a curtain being drawn by a careful hand."}, {"sp": "vesper", "text": "(by letter, read aloud) “The night post on the Cail road. Ostran’s border men rotate at dusk; the relief is genuine, the silence is not. Something walks that road in the fog, wardens, and it walks in both directions. Hold the post until the sixth bell. — V.”"}, {"sp": "mira", "text": "Six turns of night, then. She does have a gift for the precise amount of dread."}, {"sp": "skree", "text": "Fog thick as wool. Even my ears are guessing. Stay close to the forts, little knight — the dark out here has teeth in rows."}, {"sp": "bk", "text": "The post is ours by right of arrival. Whatever comes out of the fog — guards who think us smugglers, or shades who think us prey — it meets the wall first. Hold until the sixth bell."}, {"sp": "bors", "text": "Walls, forts, and friends at your shoulder. I’ve held worse posts in worse weather, sir. Light the lanterns. Let them find us ready."}], "outro": [{"sp": null, "text": "The sixth bell — a real bell, rung by real relief riders — rolls through the thinning fog, and the night lets go of the post like a hand unclenching."}, {"sp": "wren", "text": "The relief captain says the road south is worse. Whole patrols walking into the fog and walking out wrong. His word. “Wrong.”"}, {"sp": "bk", "text": "Vesper’s letter bought us this post and this warning. So far, the spymaster’s coin spends true."}, {"sp": "mira", "text": "So far. Knight, the castellan of the toll-castle ahead has declared for Ostran, and his court is full of soldiers who once wore Aveline’s colors. Branna’s company among them — Bors, your old shield-sister holds his west fort."}, {"sp": "bors", "text": "Branna. She’d never kneel to Ostran willingly. If she’s in that court, she’s a prisoner wearing a captain’s sash. I’ll talk her out of it or carry her out of it."}, {"sp": "bk", "text": "Then the court is next. Rest while the fog lifts, all of you. The Long Night is only beginning."}]}, "17": {"bg": "fort", "intro": [{"sp": null, "text": "The toll-castle of Castellan Rho, who broke his oath to the queen and sold his gate to the Marshal — and whose west fort is held by a captain who once swore a different oath entirely."}, {"sp": "bors", "text": "There. West fort, red axe, stance like a doorframe. That’s Branna. We carried shields together for Aveline ten years, Knight. She is in that court because Rho holds her company’s families in his toll-cells, and she is buying their lives a week at a time with her service."}, {"sp": "bk", "text": "Can she be talked out of the fort, Bors?"}, {"sp": "bors", "text": "By me? She’ll have to be. Anyone else she’ll take for a trick, and Branna answers tricks with the axe. Get me to her, sir. I’ll do the rest."}, {"sp": "wren", "text": "One gate in the whole wall, and Rho’s court beyond it. We take the gate, we take the court. Simple as a song. A song where everyone is trying to kill the singers."}, {"sp": "bk", "text": "Through the gate, then. Bors — your shield-sister. Everyone else — the gate is the prize. Seize it."}], "outro": [{"sp": "bors", "text": "The gate is ours, the toll-cells are open, and Rho’s court is a court no longer. Branna’s families are already on the road south, singing, the mad wonderful people."}, {"sp": "mira", "text": "Rho’s papers, Knight. Ostran is gathering everything — every toll, every garrison, every bought court — for one push. And here, in Rho’s own hand: the pass of Knives is to be held “against the wardens, at all costs, until the Altar is ready.”"}, {"sp": "ash", "text": "“Until the Altar is ready.” I have decided I hate every word in that sentence individually."}, {"sp": "bk", "text": "Then we go through the pass before it’s ready to hold us. Vesper’s last letter named the same pass as our road east — she’d best be right about it twice."}, {"sp": "sella", "text": "And if she isn’t?"}, {"sp": "bk", "text": "Then we’ll learn it the loud way. We usually do."}]}, "18": {"bg": "plain", "intro": [{"sp": null, "text": "The Pass of Knives, where the imperial road threads a ridge of black peaks — and where Ostran’s knife-men wait in the gaps, while the company comes up the pass in two halves, as the ridge demands."}, {"sp": "branna", "text": "I know this pass, Knight. Rho made me walk it with a toll-cart twice a year. Two gaps in the ridge — the high pass and the low — and both will be watched. Everything else is peak and falling off."}, {"sp": "bk", "text": "We don’t need to hold it. We need to be through it. The pass mouth, north-west — any one of us through it raises the alarm in the valley beyond and ends the ambush’s purpose."}, {"sp": "wren", "text": "Splitting up again. In a pass. Called “Knives.” I just want the record to show I noticed."}, {"sp": "sella", "text": "Petra and I will keep the gaps honest from above. Groundlings — run like you mean it."}, {"sp": "bk", "text": "East squad crosses at the low gap, west squad at the high. First one through the mouth wins us all. Move!"}], "outro": [{"sp": "branna", "text": "Through. Through, and Sorn’s knives left holding an empty pass and a very annoyed report to write. The valley’s ours, Knight — and the road east is open all the way to the Marshal’s own country."}, {"sp": "mira", "text": "Knight. A letter, delivered to the valley inn an hour before we arrived — Vesper’s hand, Vesper’s seal. She names our route from here, day by day, “for the Marshal’s convenience, should he wish to verify my loyalty.”"}, {"sp": "bk", "text": "…She’s selling our road to Ostran. As proof of loyalty. To him."}, {"sp": "vesper", "text": "(the letter, final line) “Trust the road I gave him, wardens. It is the only one I could sell that he would believe. — V.”"}, {"sp": "ash", "text": "That is either the cleverest thing I’ve ever read, or the exact shape of a trap closing. And I cannot tell which, and I hate it."}, {"sp": "bk", "text": "Neither can I. We take her road — watched, weapons ready, and no one sleeps unwatched. If it’s a trap, we’ll be the worst meal it ever tried to eat."}]}, "19": {"bg": "forest", "intro": [{"sp": null, "text": "The road Vesper sold. Fog like a held breath, a valley like a cupped hand — and from every side at once, the Marshal’s hunters, arriving precisely where she told them the company would be."}, {"sp": "bk", "text": "Ambush. All sides. She sold us exactly, down to the hour. SOUTH — the road runs south out of the valley, and we are going down it faster than they can close their hands."}, {"sp": "mira", "text": "Corin, if we run, we run scattered through fog with hunters on the ridges—"}, {"sp": "bk", "text": "If we stand, we die in a bowl. RUN. Every one of you — the first to the south edge raises the valley watch and breaks the trap. Do not stop for me. That is an order, and it is the only one that matters today."}, {"sp": "vesper", "text": "(from the ridge, amplified by some priestly trick of the fog) Wardens! You wound me. I sold the Marshal a road — I never promised him you’d be SLOW on it. Do run along. I have a reputation to protect, and it requires you alive and him embarrassed."}, {"sp": "ash", "text": "I take it back. That IS the cleverest thing I’ve ever heard, and I still hate it, and if we live I am buying her a drink and then throwing it at her."}, {"sp": "rookan", "text": "Less talking. More running. The hounds are Marshal-bred and they do not tire. SOUTH!"}], "outro": [{"sp": null, "text": "The south edge of the valley, the valley watch’s horns answering at last — and the trap closes on empty fog behind the company, every warden through."}, {"sp": "vesper", "text": "(a final letter, left pinned to the milestone with a knife) “The Marshal now believes three things: that I am loyal, that you are lucky, and that his hunters are slow. All three are useful. His fortress stores, his gate roster, and his grief are on the next page. You’re welcome. — V.”"}, {"sp": "bk", "text": "…She played him. She played us, she played him, and she left the receipt pinned to a milestone like a shopping list."}, {"sp": "bors", "text": "Do we trust her now, sir?"}, {"sp": "bk", "text": "We trust the gate roster — because we can check it. And that is the only kind of trust she’s ever actually asked for. To the Marshal’s fortress, company. Let’s go collect what his grief is worth."}, {"sp": "mira", "text": "“His grief.” She means Corin, doesn’t she. Ostran’s grief is Corin."}, {"sp": "bk", "text": "Then let’s go and grieve him properly."}]}, "20": {"bg": "fort", "intro": [{"sp": null, "text": "The Marshal’s fortress at the heart of his country — and on the keep fort, in armor Corin has known since he was fourteen years old and it was the safest sight in the world, Marshal Ostran waits."}, {"sp": "ostran", "text": "Corin. Look at you. I had that armor made for a boy who saluted too hard and apologized to training dummies. You have grown into it the way I always said you would — and then you grew out of my orders, which I also said, though I hoped to be wrong."}, {"sp": "bk", "text": "Marshal. You taught me the lance, the law, and the difference. Then you spent a year finishing Severin’s digging and calling it order. Maelis warned me not to let you talk first. She said it’s your oldest weapon."}, {"sp": "ostran", "text": "Maelis always did underrate conversation. Boy — the throne is empty, the Stones are waking, and the thing under the world is shopping for a king. I mean to be standing between it and the crown when it chooses. Not as its servant. As its JAILER. A strong hand on the Altar, forever, holding the door. That was always the plan. Severin was merely the first draft of it."}, {"sp": "bk", "text": "A jailer who has to dig up the prison to sit in it. You taught me better arithmetic than that, sir. No man holds that door. The door holds him."}, {"sp": "ostran", "text": "Then come and relieve me of the duty, Black Knight. That, too, would be a kind of order. GUARDS — the gate. Let my boy come home."}, {"sp": "bk", "text": "Company — through the gate. And whatever he says next: remember he taught me to talk, too."}], "outro": [{"sp": "ostran", "text": "Ah. Ah, well struck. Well struck indeed… I had forgotten what it costs, being proud of you. Listen, Corin — listen, because the fog in my head is clearing with the blood, and I would rather spend the clarity on you than on dignity."}, {"sp": "ostran", "text": "Severin is at the Altar already. He went north a year gone, and the Hollow has been… rehearsing him. When you face him, he will know your name, your stance, your soft heart. He has been practicing being a king in a room full of your memories. Whatever he offers you — it will be exactly what you want to hear. That is how you will know."}, {"sp": "bk", "text": "Sir. Hold on. Mira—"}, {"sp": "ostran", "text": "No. Let an old soldier choose his last post: on my feet, watching my best work walk north to finish it. Go, boy. Refuse him for both of us."}, {"sp": null, "text": "Act III ends. The Marshal of Korvath falls facing the right direction at last — and the road to the Hollow Altar stands open, with the claimant already waiting on it."}]}, "21": {"bg": "plain", "intro": [{"sp": null, "text": "Act IV — The Ashen Crown. North of the Marshal’s country the land itself gives up: a field of grey ash where Severin’s diggers camped, worked, and were left. The company makes its own camp on the field’s one living shrine — and the ash begins to move."}, {"sp": "ash", "text": "I want it noted that even the ash here is the wrong color. Ash should be honest grey. This stuff is… attentive. It leans. Things should not lean without legs."}, {"sp": "mira", "text": "Severin’s loyalists and the Hollow’s flock, marching together under one grey banner. The claimant and the thing have stopped pretending to be separate armies. Seven turns, Knight — the valley watch is coming up behind us with the siege train, if we can hold the shrine until they arrive."}, {"sp": "bk", "text": "Then we hold. Forts out, wings up, and nobody chases anything into the ash. It leans because it is listening. Let it listen to us hold."}, {"sp": "branna", "text": "Seven turns. I’ve held a toll-gate against a tax riot with a broom. This is just that, with worse weather and better company."}, {"sp": "bk", "text": "Hold the shrine, company. The last war starts here, and it starts with us still standing when the horns arrive."}], "outro": [{"sp": null, "text": "The valley watch’s horns roll over the ash field at the seventh turn, and the grey banner breaks — loyalist and hollow together, running north toward the one place left to run to."}, {"sp": "wren", "text": "They’re not retreating. They’re reporting. Everything in this war reports to the Altar in the end."}, {"sp": "bk", "text": "Then the Altar is where it ends. But first the last ward-shrine on the Crown Road — if the Hollow takes it, the road north belongs to the dark and the Altar gets a moat of ghosts."}, {"sp": "sella", "text": "One more shrine to hold, then. We’re getting good at holding shrines. It’s practically the family trade."}, {"sp": "bk", "text": "Hold the ward, take the gate-road, and then the Altar. In that order, at full strength, together. North."}]}, "22": {"bg": "shrine", "intro": [{"sp": null, "text": "The last ward-shrine on the Crown Road — the Vigil of Chapter Five grown into a siege. If it falls, the road to the Altar belongs to the dark, and the dark knows it. Nine turns. That is the whole assignment, and the whole war, in two words: hold on."}, {"sp": "mira", "text": "I have stood a vigil on a shrine like this one, with this company, when we were fewer and greener. We held one turn of true dark then. Tonight it asks nine."}, {"sp": "rookan", "text": "The river guards our west, the forts our east, and the stone hums like a hive. The flock will come in kinds, Knight — knights, wolves, wings — and at the end, whatever leads them."}, {"sp": "bk", "text": "Then we are the wall the river wishes it was. Positions. Wards lit. No heroics past the forts — the shrine survives, or nothing does."}, {"sp": "wren", "text": "Nine turns. I’ve counted my arrows twice and my jokes once. I have more jokes than arrows. Priorities."}, {"sp": "bk", "text": "Spend both wisely. Hold the ward!"}], "outro": [{"sp": "mira", "text": "It holds. The ward holds, the road holds, and the dark is going home empty-handed with its Wardbreaker in pieces. Knight — do you feel it? The stones are quiet. All of them. Like a held breath."}, {"sp": "bk", "text": "It’s saving its strength. So do we. One road left: the Crown Road’s gate, and then the Altar itself."}, {"sp": "bors", "text": "The company’s come a long way from a flooded shrine and a stolen stone, sir. Whatever’s waiting at the end of that road — it’s waiting for all of us."}, {"sp": "bk", "text": "Then it had best be well-rested. We will be."}]}, "23": {"bg": "fort", "intro": [{"sp": null, "text": "The Crown Road, the empire’s great north highway, ending at a gatehouse wall — the last door between the company and the Altar grounds. Severin’s herald waits above the gate with the claimant’s whole remaining household."}, {"sp": "vesper", "text": "(by letter) “The gatehouse garrison is the last of his household troops, wardens — the rest is clergy and ghosts. Take the gate and the road is yours; the Altar has no more doors after this one. Spend my information well. — V.”"}, {"sp": "bk", "text": "Her information has been good since the day it tried to kill us. Through the gates, up the road, and seize the gatehouse. Once it’s ours, nothing stands between us and the Altar but weather."}, {"sp": "dain", "text": "A herald, a sniper, and a wall. I’ve charged worse for less, but rarely for more. Let’s be about it."}, {"sp": "bors", "text": "Two gates, both watched, and the gatehouse looking down on all of it like a judge. We take the judge’s seat, sir, and the road changes its verdict."}, {"sp": "bk", "text": "Gatehouse is the prize. Everything else is scenery. Move!"}], "outro": [{"sp": "wren", "text": "The gatehouse is ours, and the road — the whole Crown Road — is open behind us. An army could march up it now. Ours, presumably. I’d hate to have done all this decorating for the other side."}, {"sp": "mira", "text": "Beyond the gate the land stops pretending. The Altar grounds, Knight. I can see the terrace from here, and something on it is… arranging itself. Like a court taking its seats."}, {"sp": "bk", "text": "Then we don’t keep the court waiting. Rest, eat, mend. Tomorrow we attend the Hollow Court — uninvited, armed, and extremely rude."}]}, "24": {"bg": "shrine", "intro": [{"sp": null, "text": "The outer hall of the Altar grounds, where the Hollow keeps its court: hollow nobles in ruined finery, seated in order of precedence, waiting for a king. The Pale Regent presides — the claimant’s chamberlain, and the last voice between the company and the throne."}, {"sp": "vesper", "text": "(whispered, from the shadows by the door — she has come in person, which she never does) The court is a rehearsal, wardens. Every seat filled, every bow practiced, for a coronation that happens tomorrow at dawn. Break the court tonight, and tomorrow’s ceremony has no witnesses. Break it loudly. He hates loud."}, {"sp": "bk", "text": "You came yourself. That’s new."}, {"sp": "vesper", "text": "It is the last performance, darling. Even spymasters buy a ticket. Do try to survive the evening — I have money on you, and I never bet on sentiment."}, {"sp": "mira", "text": "The Regent is the voice of the place. Silence the court, and the Altar stands alone with its claimant."}, {"sp": "bk", "text": "Rout the court. Every seat, every candle. Then we knock on the last door."}], "outro": [{"sp": "vesper", "text": "Magnificent. The court is broken, the candles are out, and somewhere above us a claimant is learning that his coronation has been… postponed by vandals. He will be furious. He will also be exactly as ready as he was — remember that. Fury is not a crack in him. It is his mortar."}, {"sp": "bk", "text": "Noted. Anything else, before the last door?"}, {"sp": "vesper", "text": "Only this: he rehearsed you for a year, Corin Vale. Every kindness you ever showed, he has practiced answering. So do not be kind to him tomorrow. Be true. It is the one rehearsal he cannot have had — he has never once been it."}, {"sp": "mira", "text": "Dawn, then. The company rests in a broken court, and tomorrow we refuse a king."}]}, "25": {"bg": "shrine", "intro": [{"sp": null, "text": "The Hollow Altar, remade. Where the company once sealed a crown of broken stone, a throne now stands on the terrace — and on the steps, in imperial grey worn like a shroud worn like a robe, the Emperor Severin, who ordered the Stones broken, come at last to collect what the breaking bought."}, {"sp": "severin", "text": "Corin Vale. My Black Knight. I had a speech for this — a year of speeches, rehearsed in a very quiet room. But you have your mother’s trick of arriving honestly, and it ruins rhetoric. So, plainly: I did not flee the Hollow, boy. I went to MEET it. Every king before me sealed the door and died anyway. I chose to open it and negotiate."}, {"sp": "bk", "text": "Negotiate. You broke five Sacred Stones and fed a continent’s dead into a bargaining position."}, {"sp": "severin", "text": "And it bargained! Look — it wears my shape, it speaks my words, it will reign a thousand years and never sicken, never heir, never fall. An empire that cannot die, Corin. I have ended history’s worst habit: endings. All it asks is a king who wanted it enough. I wanted it enough for everyone. That is what emperors are FOR."}, {"sp": "bk", "text": "Ostran wanted it too, at the end. He died facing the right direction, which is more than the thing wearing you will ever do. You are not its king, Severin. You are its door — and doors get held, or they get shut."}, {"sp": "severin", "text": "Then shut me, Black Knight. It has practiced your voice too, you know. It will be… educational, hearing which of us you believe."}, {"sp": "mira", "text": "He is on the Altar, and the Altar is feeding him. Whatever we do, we do it together, and we do not listen longer than we must."}, {"sp": "bk", "text": "Company. The last door. Shut it."}], "outro": [{"sp": "severin", "text": "Ah… ah, there it is. Do you know, it never once rehearsed THIS part. Losing. It simply… did not have the material. A year of your memories, boy, and not one of them taught it how a thing ends. You might have warned me."}, {"sp": "bk", "text": "You knew. You knew the day you picked up the spade. That’s why it had to be you on the steps, and why it had to be us on the road. Rest now, Emperor. The empire’s ended. The people haven’t."}, {"sp": "severin", "text": "Then… let the people… keep the road…"}, {"sp": null, "text": "The Ashen Crown breaks on the Altar steps — not with a scream, but with a silence, as twenty-five chapters of noise simply stop. The Stones, all of them, everywhere, go dark and quiet and ordinary, like hearths after the fire is out."}, {"sp": "mira", "text": "It’s over. Corin — it’s actually over. The seal holds because there is nothing left pushing on it."}, {"sp": "bk", "text": "Then we go home, and we tell the queen the throne is empty and should stay that way a while. And if the world ever needs wardens again — it knows where the road is. Company. Home."}]}});
+Object.assign(RECAP, {"6": "At the Ford of Banners, the company — now sworn wardens of the Stones — broke Duchess Maelis’s vanguard and reopened the shrine road. The succession war had begun in earnest.", "7": "At the Tollgate, the company stormed Cato’s wall through both gates and seized the tollhouse, breaking Maelis’s toll and returning her strongbox to the queen’s auditors.", "8": "Cut in two by Banner-Captain Ilse’s forest ambush, the company fought through both gaps of the green belt and reunited on one field. Two squads walked in; one company walked out.", "9": "On the beacon hill, Sella won back her old wing-sister Petra from Maelis’s coin, and the company seized the Skyguard shrine-fire. The Duchess had lost a ford, a tollgate, and the sky.", "10": "In her garden-fortress, Duchess Maelis was defeated and yielded her claim to the queen’s arbitration — warning Corin, as she went, that Marshal Ostran’s oldest weapon is his voice.", "11": "At the Village of Bells, the company kept Bell-Keeper Ansa standing and routed the hollow wolves and shades pouring from a self-cracked minor Stone. The false wolves fled east — toward the Therian homeland.", "12": "In the high forest, the company saved the Therian Matriarch from poachers, freed the hawk-scout Skree, and found the buyers’ price list: the Hollow priesthood is collecting living Therians to study “the vessel.”", "13": "On the Sunken Road the company destroyed the Shade Shepherd and its flock — and realized the hollow things were not fleeing toward the Therian roosts. They were reporting. The race for the roosts’ grandfather-stone began.", "14": "The company held the roost platform through eight turns of hollow waves and saved the grandfather-stone — then watched the flock’s director, a hawk-cloaked spymaster, descend calmly into the stronghold above.", "15": "The company stormed the spymaster Vesper’s stronghold and beat her — whereupon she defected, offering Ostran’s war-plans in exchange for survival. The company gained a spymaster, and a reason to sleep lightly.", "16": "In fog thick as wool, the company held the silent night post for six turns against shades and mistaken guards alike — and learned that Vesper’s information, so far, spends true.", "17": "At the Oathbreaker’s Court, Bors talked his old shield-sister Branna out of Castellan Rho’s service, the company seized the courtyard gate, and Rho’s papers named Ostran’s design: hold the Pass of Knives “until the Altar is ready.”", "18": "Split by the ridge, the company forced the Pass of Knives and reached the pass mouth — and found Vesper’s newest letter: she had sold their exact route to Ostran “for the Marshal’s convenience.” Cleverness, or a closing trap.", "19": "Vesper’s sold road was a trap — and the trap was hers, baited for Ostran: the company escaped south through the fog while the Marshal’s hunters closed on empty air, and her parting gift was his fortress’s gate roster.", "20": "At his fortress, Marshal Ostran — who meant to jail the Hollow by crowning himself its warden — fell to the knight he made, and spent his last clarity warning Corin: Severin is at the Altar, rehearsed in Corin’s own memories, and will offer exactly what he wants to hear.", "21": "On the Ashen Field, loyalist and hollow marched under one grey banner, and the company held its camp shrine for seven turns until the valley watch arrived. Everything in this war reports to the Altar in the end.", "22": "The company held the Last Ward through nine turns of escalating hollow waves and broke the Wardbreaker himself — and in the sudden quiet of every Stone at once, understood the Hollow was saving its strength for the Altar.", "23": "The company stormed the Crown Road’s gatehouse, broke the Ashen Herald’s household guard, and opened the last road. Beyond the gate, on the Altar terrace, something was arranging itself — like a court taking its seats.", "24": "The company routed the Hollow Court and silenced the Pale Regent, leaving the claimant witnessless on his coronation eve. Vesper’s counsel for the morrow: do not be kind to Severin — be true. It is the one rehearsal he cannot have had.", "25": "At the Hollow Altar remade, the company refused the Hollow King claimant — Severin, who had gone to negotiate with the dark and been worn by it — and shut the last door. The Stones went quiet. The road home was just a road."});
+
+/* ================= v16: Book Two — "The Ashen Crown" (Ch.6-25) =================
+   Engine generalization + new-unit tables + generalized talk recruitment +
+   escape objective + Book Two world map. Book One data and flow above are
+   untouched except for the surgical patches in apply16b.py. campaign.complete
+   keeps its Book One meaning ("Book One finished"); the true ending of the
+   whole campaign is campaign.ending16, set only by the Ch.25 victory. */
+
+/* ---------- new party units ---------- */
+Object.assign(GROWTHS15, {
+  petra: { hp: 70, atk: 55, def: 40, skl: 65, spd: 70, lck: 45, res: 40 },
+  skree: { hp: 75, atk: 60, def: 40, skl: 60, spd: 65, lck: 40, res: 30 },
+  branna: { hp: 85, atk: 65, def: 55, skl: 45, spd: 40, lck: 35, res: 25 }
+});
+Object.assign(RES15, { petra: 5, skree: 4, branna: 3 });
+Object.assign(SKILLS15, {
+  petra: { name: 'Second Sky', desc: 'A skyguard\u2019s eye: +15 Hit against flying foes, and flying foes strike her at \u221215 Hit.' },
+  skree: { name: 'Keen Ears', desc: 'Hawk-keen hearing: vision radius 5 in fog, like his wolf-brother.' },
+  branna: { name: 'Iron Oath', desc: 'Takes \u22122 damage while standing on defensive terrain (fort, forest, gate, village, shrine).' }
+});
+Object.assign(PROMO15, {
+  petra: { cls: 'Storm Wing', pkg: { hp: 3, atk: 2, def: 2, skl: 2, spd: 3, lck: 2, res: 1 }, move: 0 },
+  skree: { cls: 'Great Hawk', pkg: { hp: 3, atk: 2, def: 1, skl: 2, spd: 3, lck: 1, res: 1 }, move: 0 },
+  branna: { cls: 'Oathkeeper', pkg: { hp: 4, atk: 2, def: 3, skl: 1, spd: 1, lck: 1, res: 2 }, move: 1 }
+});
+Object.assign(DEFAULT_ITEM15, { petra: 'iron-lance', skree: null, branna: 'iron-axe' });
+Object.assign(SPEAKERS, {
+  petra: { name: 'Petra', unit: { id: 'petra', name: 'Petra', wpn: 'lance', side: 'player', artKey15: 'petra' } },
+  skree: { name: 'Skree', unit: { id: 'skree', name: 'Skree', wpn: 'claw', side: 'player', artKey15: 'skree-human' } },
+  branna: { name: 'Branna', unit: { id: 'branna', name: 'Branna', wpn: 'axe', side: 'player', artKey15: 'branna' } },
+  maelis: { name: 'Duchess Maelis', unit: { id: 'maelis', name: 'Duchess Maelis', wpn: 'lance', side: 'enemy', artKey15: 'maelis' } },
+  vesper: { name: 'Vesper', unit: { id: 'vesper', name: 'Vesper', wpn: 'tome', side: 'enemy', artKey15: 'vesper' } },
+  ostran: { name: 'Marshal Ostran', unit: { id: 'ostran', name: 'Marshal Ostran', wpn: 'lance', side: 'enemy', artKey15: 'ostran' } },
+  severin: { name: 'Severin', unit: { id: 'severin', name: 'Severin', wpn: 'tome', side: 'enemy', artKey15: 'severin' } }
+});
+
+/* ---------- new support pairs (Corin<->Sella, Mira<->Rookan) ---------- */
+SUPPORT_PAIRS15.push(['bk', 'sella'], ['mira', 'rookan']);
+Object.assign(SUPPORT_CONVOS15, {
+  'bk|sella': {
+    C: [
+      { sp: 'sella', text: 'You watch the sky a lot for a man who fights on the ground, Knight.' },
+      { sp: 'bk', text: 'I watch where my friends are. Lately, one of them is usually up there.' },
+      { sp: 'sella', text: 'Flattery from the Black Knight. Careful — I fly higher when I\u2019m pleased, and the air gets thin.' },
+      { sp: 'bk', text: 'Then I\u2019ll keep my compliments rationed. The company needs you conscious.' }
+    ],
+    B: [
+      { sp: 'bk', text: 'When this war ends — if it ends — what does a pegasus knight do with a quiet sky?' },
+      { sp: 'sella', text: 'Teaches, maybe. There are girls in the hill villages who look up the way I did. Someone should be there when they\u2019re ready to come up.' },
+      { sp: 'bk', text: 'The Skyguard, rebuilt as a school. Petra would approve.' },
+      { sp: 'sella', text: 'Petra would insist on teaching the rude parts. \u2014 Fly with me sometime, Corin. Not to fight. Just to see how small the war is from up there. It helps. I promise it helps.' }
+    ]
+  },
+  'mira|rookan': {
+    C: [
+      { sp: 'mira', text: 'You sit with the wounded after battles, Rookan. Even the enemy wounded. I\u2019ve seen you.' },
+      { sp: 'rookan', text: 'A hurt thing smells the same in any colors, Sister. My mother taught us: the pack that leaves its hurt behind gets smaller every winter.' },
+      { sp: 'mira', text: 'Your mother sounds like a theologian.' },
+      { sp: 'rookan', text: 'She sounds like a mother. It is the same job, I think. You would like her. She also argues with gods at breakfast.' }
+    ],
+    B: [
+      { sp: 'rookan', text: 'The false wolves, Sister. When we kill them, there is a moment — the shape goes, and something small and lost looks out. Do your prayers reach that?' },
+      { sp: 'mira', text: 'I don\u2019t know. I say them anyway. A prayer said into the dark is still a light carried into it, even if I can\u2019t see where it lands.' },
+      { sp: 'rookan', text: 'Then say one for the lost things when we meet them. And I will make their ending quick. Between us, that is a whole mercy.' },
+      { sp: 'mira', text: 'Between us, Rookan, it is. Walk with me at the next vigil. The bells sound better with company.' }
+    ]
+  }
+});
+
+/* ---------- generalized talk recruitment (Book Two) ---------- */
+var TALKS16 = {
+  petra: {
+    by: 'sella', joinLv: 12,
+    lines: [
+      { sp: 'sella', text: 'Petra. Look at you — the Duchess\u2019s coin on your wing, and your face like a locked door. Since when does a Skyguard fly for money?' },
+      { sp: 'petra', text: 'Since the guard was disbanded, Sella. Maelis holds the charter to our roosts. No charter, no roosts — the cliffs get quarried, the cradles get sold. I fly her toll-road so the young ones have somewhere to come back to. That is the whole shameful story.' },
+      { sp: 'sella', text: 'Then hear a better one. The queen is chartering wardens of the sky — our cliffs, our cradles, under Aveline\u2019s seal, with a warden\u2019s writ no duchess can quarry. I\u2019m asking you to fly home, Petra. The long way. Through this war.' },
+      { sp: 'petra', text: '\u2026You always did land like that. No warning, all weight. \u2014 Very well. The Duchess can keep her coin and count it in the dark. Petra of the Skyguard flies with the wardens. Try to keep up, little sister.' }
+    ]
+  },
+  skree: {
+    by: 'rookan', joinLv: 13,
+    lines: [
+      { sp: 'rookan', text: 'Skree. Mother\u2019s own eyes, flying signals for cage-men. I can smell the shame on you from here, brother, so say it plainly and be done.' },
+      { sp: 'skree', text: 'They took the spring eggs, wolf. A whole cradle of them, in a warm box, with a knife laid beside it like punctuation. I fly their signals, the box stays closed and warm. That is the arithmetic they taught me.' },
+      { sp: 'rookan', text: 'Then learn new arithmetic. The den is defended — the company holds it, and the Matriarch is free and furious and has already counted every egg twice. The box is ours, Skree. Your wings are your own again.' },
+      { sp: 'skree', text: '\u2026Free. Say it again on the way down, wolf — I want the poachers to hear it from the sky. Skree flies for the den now. And for whoever the den calls family.' }
+    ]
+  },
+  branna: {
+    by: 'bors', joinLv: 16,
+    lines: [
+      { sp: 'bors', text: 'Branna. Red axe, doorframe stance, and a castellan\u2019s sash that doesn\u2019t suit you. Ten years since the Aveline guard, and this is the post you take?' },
+      { sp: 'branna', text: 'Bors. Still leading with the verdict. \u2014 Rho holds my company\u2019s families in his toll-cells, old shield-brother. Forty souls. I captain his west fort, the cells stay fed and unharmed. That is the post I take. Would you have chosen different?' },
+      { sp: 'bors', text: 'I\u2019d have chosen what you\u2019re about to. The company\u2019s taking this court today, Branna — gate, cells, and all. When the gate falls, your families walk out free, and nobody\u2019s service is owed for it. Come and hold the door with us. Like the old oath says.' },
+      { sp: 'branna', text: '\u201CNo door held alone.\u201D I wondered if you still remembered. \u2014 Rho! You\u2019ll have my resignation at spear-length, you toll-counting coward. Branna fights for the wardens now!' }
+    ]
+  }
+};
+function recruitUnit16(src, rosterId) {
+  var rd = ROSTER[rosterId];
+  var spec = TALKS16[rosterId] || {};
+  var lv = spec.joinLv || rd.joinLv || 10;
+  var st = statsFor(rosterId, lv);
+  var item = DEFAULT_ITEM15[rosterId] || null;
+  var u = { id: rosterId, name: rd.name, cls: rd.cls, wpn: rd.wpn, hp: st.hp, maxhp: st.hp, atk: st.atk + (item ? (WEAPONS15[item].might || 0) : 0), def: st.def, skl: st.skl, spd: st.spd, lck: st.lck, res: st.res, move: rd.move, range: rd.range, x: src.x, y: src.y, side: 'player', acted: false, lv: lv, xp: 0, item: item, uses: item ? WEAPONS15[item].uses : 0, keys: 0, form: rosterId === 'skree' ? 'beast' : 'human', gauge: 0, promoted: false, unarmed: !item && rosterId !== 'skree', artKey15: null };
+  if (rd.flies) u.flies = true;
+  refreshArtKey15(u);
+  return u;
+}
+async function doTalk16(talker, target) {
+  var spec = TALKS16[target.id];
+  if (!spec || talker.id !== spec.by) return;
+  state.mode = 'idle'; state.sel = null; state.target = null;
+  state.enemies = state.enemies.filter(function (e) { return e !== target; });
+  var u = recruitUnit16(target, target.id);
+  state.players.push(u);
+  if (state.mode2 === 'campaign' && campaign) {
+    campaign.recruited = campaign.recruited || {};
+    campaign.recruited[target.id] = true;
+    var cu = ensureCampUnit(target.id); cu.lv = spec.joinLv; cu.xp = 0;
+    saveCampaign();
+  }
+  await playDialogue(spec.lines, state.map.bg);
+  log(u.name + ' joins the party!');
+  render();
+  endUnit(talker);
+}
+
+/* ---------- escape objective (Ch.18, Ch.19) ---------- */
+function doEscape16() {
+  if (!state || state.over || !state.sel) return;
+  if (state.map.objective.type !== 'escape' || !state.map.escape) return;
+  if (key(state.sel.x, state.sel.y) !== state.map.escape) return;
+  state.over = true;
+  victoryFlow();
+}
+
+/* ---------- campaign flow helpers ---------- */
+function freeLv16(n) { return Math.min(20, 2 * n - 1); }
+function migrateCampaign16() {
+  if (!campaign || campaign.book2) return;
+  campaign.book2 = true;
+  if (typeof campaign.ending16 !== 'boolean') campaign.ending16 = false;
+  /* a v15 save that finished Book One sat at ch=4 (complete/vigil flags);
+     point it at the chapter it had actually earned. */
+  if (campaign.complete && campaign.ch <= 4) campaign.ch = campaign.vigil ? 6 : 5;
+  saveCampaign();
+}
+
+/* ---------- Book Two world map ---------- */
+var worldBook16 = 1, worldBookTouched16 = false;
+var WORLD_NODES16 = { 6: [58, 52], 7: [48, 44], 8: [38, 52], 9: [30, 36], 10: [20, 30], 11: [26, 58], 12: [16, 66], 13: [30, 70], 14: [40, 64], 15: [48, 72], 16: [58, 66], 17: [66, 58], 18: [74, 48], 19: [82, 56], 20: [86, 40], 21: [78, 28], 22: [68, 22], 23: [58, 16], 24: [70, 12], 25: [82, 10] };
+function worldMapSVG16() {
+  var cur = campaign ? (campaign.ending16 ? 25 : campaign.ch) : 6;
+  var s = '<div class="wmArt"><img class="wmImg" src="' + assetUrl('assets/screens/worldmap.webp') + '" alt="" draggable="false">';
+  for (var m = 6; m <= 25; m++) {
+    var done = campaign && !!campaign.turns[m];
+    var st = done ? 'done' : (m === cur ? 'cur' : 'lock');
+    s += '<div class="wmNode bk2 ' + st + '" style="left:' + WORLD_NODES16[m][0] + '%;top:' + WORLD_NODES16[m][1] + '%"><span class="wmNum">' + (done ? '\u2713' : m) + '</span><span class="wmLbl">' + MAPS[m - 1].name + '</span></div>';
+  }
+  return s + '</div>';
+}
+
+
+/* v16: measured geometry for the Book Two cutouts (v16-src/key16.py). */
+Object.assign(POSE_ASPECT13, {"petra": 0.5348, "branna": 0.5155, "skree-human": 0.4438, "maelis": 0.439, "vesper": 0.8052, "ostran": 0.4388, "severin": 0.4886, "skree": 0.9444, "petra-strike": 1.013, "branna-strike": 0.6085, "maelis-strike": 1.143, "vesper-strike": 0.62, "ostran-strike": 0.6311, "severin-strike": 0.8102, "skree-strike": 0.6806, "petra-hurt": 0.7183, "branna-hurt": 0.53, "maelis-hurt": 0.592, "vesper-hurt": 0.7215, "ostran-hurt": 0.6369, "severin-hurt": 0.6955, "skree-hurt": 0.8431});
+Object.assign(POSE_H16, {"skree-human": 100, "petra-strike": 100, "branna-strike": 100, "maelis-strike": 100, "vesper-strike": 100, "ostran-strike": 100, "severin-strike": 100, "skree-strike": 100, "petra-hurt": 100, "branna-hurt": 100, "maelis-hurt": 100, "vesper-hurt": 100, "ostran-hurt": 100, "severin-hurt": 100, "skree-hurt": 100});
+Object.assign(FIG16, {"petra": [0, 0, 577, 1079, 577, 1079], "branna": [0, 0, 532, 1032, 532, 1032], "skree-human": [0, 0, 438, 987, 438, 987], "maelis": [0, 0, 482, 1098, 482, 1098], "vesper": [0, 0, 587, 729, 587, 729], "ostran": [0, 0, 452, 1030, 452, 1030], "severin": [0, 0, 430, 880, 430, 880], "skree": [0, 0, 680, 720, 680, 720], "petra-strike": [0, 0, 1093, 1079, 1093, 1079], "branna-strike": [0, 0, 628, 1032, 628, 1032], "maelis-strike": [0, 0, 1255, 1098, 1255, 1098], "vesper-strike": [0, 0, 452, 729, 452, 729], "ostran-strike": [0, 0, 650, 1030, 650, 1030], "severin-strike": [0, 0, 713, 880, 713, 880], "skree-strike": [0, 0, 490, 720, 490, 720], "petra-hurt": [0, 0, 775, 1079, 775, 1079], "branna-hurt": [0, 0, 547, 1032, 547, 1032], "maelis-hurt": [0, 0, 650, 1098, 650, 1098], "vesper-hurt": [0, 0, 526, 729, 526, 729], "ostran-hurt": [0, 0, 656, 1030, 656, 1030], "severin-hurt": [0, 0, 612, 880, 612, 880], "skree-hurt": [0, 0, 607, 720, 607, 720]});
 window.BKT = {
   get state() { return state; },
   get campaign() { return campaign; },
@@ -5656,6 +6166,8 @@ window.BKT = {
     context: padContext, focusables: padFocusables, adopt: padAdopt, drop: padDrop,
     get cursor() { return padCursor; }, get connected() { return padConnected(); }
   },
+  doTalk16: doTalk16, doEscape16: doEscape16, migrateCampaign16: migrateCampaign16, freeLv16: freeLv16, worldMapSVG16: worldMapSVG16, recruitUnit16: recruitUnit16,
+  get TALKS16() { return TALKS16; },
   mus: {
     ensure: musEnsure, setTrack: musSetTrack, setMood: musSetMood, jingle: musJingle, toggle: musToggle,
     tick: musTick, vis: musVis, state: musState, tracks: MUS_TRACKS
@@ -5698,6 +6210,14 @@ window.BKT = {
     prep: { open: openPrep15, toggleDeploy: prepToggleDeploy15, swap: prepSwap15, buy: prepBuy15, equipFromStock: prepEquip15, promote: prepPromote15, toBattle: prepToBattle15, get session() { return prepSession15; }, get apply() { return prepApply15; } },
     get prepApply() { return prepApply15; },
     lvl: { get queue() { return lvlQueue15; }, show: showLvlSplash15 }
+  },
+  /* v16 */
+  v16: {
+    poseH: POSE_H16, fig: FIG16, hand: PROJ_HAND16, fx: FXA16,
+    projOrigin: projOrigin16, torsoPoint: torsoPoint16, ring: ringSVG16,
+    xpPlate: xpPlateShow16, xpSkip: xpPlateSkip16, xpFlush: xpFlushSplash16,
+    get xpEvents() { return XP_EVENTS16; },
+    get xpPlateState() { return XP_PLATE16; }
   }
 };
 if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
