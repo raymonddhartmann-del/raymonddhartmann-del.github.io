@@ -1,5 +1,5 @@
 {
-  "background_color": "#0f1722",
+  "background_color": "#0a1220",
   "display": "standalone",
   "icons": [
     {
@@ -25,5 +25,5 @@
   "scope": ".",
   "short_name": "Agent Text",
   "start_url": ".",
-  "theme_color": "#0f1722"
+  "theme_color": "#0a1220"
 }
