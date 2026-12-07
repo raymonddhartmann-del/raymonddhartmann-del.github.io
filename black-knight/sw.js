@@ -1,4 +1,4 @@
-const CACHE = 'black-knight-v14';
+const CACHE = 'black-knight-v15';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
 const ASSETS = [
   './assets/maps/ch1.webp',
@@ -78,7 +78,41 @@ const ASSETS = [
   './assets/units/rider-captain-hurt.webp',
   './assets/units/malachar-strike.webp',
   './assets/units/malachar-hurt.webp',
-  './assets/units/malachar-cast.webp'];
+  './assets/units/malachar-cast.webp',
+  /* v15: the new faces, the Therian forms, promoted art, chest props */
+  './assets/props/chest.webp',
+  './assets/props/chest-open.webp',
+  './assets/units/sella.webp',
+  './assets/units/sella-strike.webp',
+  './assets/units/sella-hurt.webp',
+  './assets/units/dain.webp',
+  './assets/units/dain-strike.webp',
+  './assets/units/dain-hurt.webp',
+  './assets/units/rookan.webp',
+  './assets/units/rookan-strike.webp',
+  './assets/units/rookan-hurt.webp',
+  './assets/units/elder.webp',
+  './assets/units/wolf.webp',
+  './assets/units/wolf-strike.webp',
+  './assets/units/wolf-hurt.webp',
+  './assets/units/hawk.webp',
+  './assets/units/hawk-strike.webp',
+  './assets/units/hawk-hurt.webp',
+  './assets/units/bk-p.webp',
+  './assets/units/bk-p-strike.webp',
+  './assets/units/bk-p-hurt.webp',
+  './assets/units/bors-p.webp',
+  './assets/units/bors-p-strike.webp',
+  './assets/units/bors-p-hurt.webp',
+  './assets/units/wren-p.webp',
+  './assets/units/wren-p-strike.webp',
+  './assets/units/wren-p-hurt.webp',
+  './assets/units/mira-p.webp',
+  './assets/units/mira-p-strike.webp',
+  './assets/units/mira-p-hurt.webp',
+  './assets/units/ash-p.webp',
+  './assets/units/ash-p-strike.webp',
+  './assets/units/ash-p-hurt.webp'];
 self.addEventListener('install', e => {
   /* v11: the core shell MUST install even where the painted assets are
      absent (the Batocera store install has no assets/ folder — a single

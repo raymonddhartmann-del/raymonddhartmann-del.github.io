@@ -698,6 +698,65 @@
     #dlg .dlgName { color: #33240f; font-size: 32px; }
     #dlg .dlgText, #dlg.narr .dlgText { color: #2e2115; font-size: 27px; text-shadow: none; }
   }
+  /* ============ v15: danger zone / inspect / fog / chests / prep / level splash ============ */
+  .tile.danger::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(220,38,38,.20); box-shadow: inset 0 0 0 1px rgba(252,165,165,.30); }
+  .tile.insp::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(167,139,250,.22); box-shadow: inset 0 0 0 1px rgba(196,181,253,.45); }
+  .tile.danger.insp::before { background: rgba(217,70,239,.22); }
+  .fogV { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: rgba(2,6,23,.80); }
+  .chestProp { position: absolute; left: 8%; right: 8%; bottom: 2%; height: 62%; z-index: 1; pointer-events: none; display: flex; align-items: flex-end; justify-content: center; }
+  .chestProp img { max-width: 100%; max-height: 100%; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+  .chestProp.open { opacity: .85; }
+  .unit.npc { filter: drop-shadow(0 0 6px rgba(74,222,128,.85)); }
+  .bondpop { position: absolute; z-index: 5; top: 2px; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 16px; color: #fbcfe8; text-shadow: 0 1px 2px #000, 0 0 9px #db2777; animation: dmgUp 1.1s ease forwards; pointer-events: none; }
+  #dangerBtn { left: 12px; bottom: 12px; width: 42px; height: 42px; border-radius: 50%; font-size: 18px; line-height: 1; background: linear-gradient(180deg, #5b6b82, #334155 60%, #1e293b); }
+  #dangerBtn.on { background: linear-gradient(180deg, #f87171, #dc2626 55%, #7f1d1d); border-color: rgba(254,202,202,.8); }
+  /* level-up splash */
+  #lvlScr { display: none; position: fixed; inset: 0; z-index: 58; align-items: center; justify-content: center; background: rgba(2,6,23,.45); }
+  #lvlScr.on { display: flex; }
+  .lvlCard { min-width: 240px; max-width: 86vw; background: linear-gradient(180deg, #1e293b, #0f172a); border: 1px solid #b45309; border-radius: 14px; padding: 16px 20px 12px; box-shadow: 0 18px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.15); text-align: center; }
+  .lvlTitle { font-family: Georgia, 'Times New Roman', serif; font-size: 21px; font-weight: 700; color: #fbbf24; letter-spacing: .04em; margin-bottom: 10px; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  .lvlRow { display: flex; justify-content: space-between; gap: 26px; padding: 3px 4px; font-size: 15.5px; color: #e2e8f0; border-bottom: 1px solid rgba(148,163,184,.14); }
+  .lvlRow.dim { opacity: .42; }
+  .lvlRow.up { animation: lvlRise .5s ease both; }
+  .lvlRow.up .lvlVal { color: #fde68a; font-weight: 800; }
+  .lvlPlus { color: #4ade80; font-weight: 900; }
+  @keyframes lvlRise { 0% { transform: translateY(7px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  .lvlHint { margin-top: 9px; font-size: 11.5px; color: #94a3b8; }
+  /* preparations */
+  #prepScr { justify-content: flex-start; overflow-y: auto; background: linear-gradient(180deg, rgba(2,6,23,.72), rgba(2,6,23,.92)), #020617; }
+  #prepScr .prepBg { position: absolute; inset: 0; z-index: -1; }
+  #prepScr .prepBg img { width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+  #prepBody { display: flex; gap: 14px; width: min(1180px, 96vw); align-items: flex-start; margin-top: 6px; }
+  #prepRoster { flex: 1 1 430px; display: flex; flex-direction: column; gap: 8px; }
+  #prepSide { flex: 1 1 430px; display: flex; flex-direction: column; gap: 12px; }
+  .prepPanel { background: rgba(15,23,42,.88); border: 1px solid rgba(148,163,184,.35); border-radius: 12px; padding: 10px 12px; text-align: left; }
+  .prepHead { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: #fbbf24; margin-bottom: 8px; }
+  .prepRow { display: flex; gap: 10px; align-items: center; background: rgba(15,23,42,.88); border: 1px solid rgba(148,163,184,.3); border-radius: 12px; padding: 7px 10px; text-align: left; cursor: pointer; }
+  .prepRow.sel { border-color: #fbbf24; box-shadow: 0 0 0 1px #fbbf24; }
+  .prepRow.off { opacity: .48; }
+  .prepRow .pport { width: 44px; height: 56px; flex: 0 0 auto; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  .prepRow .pport img { height: 56px; }
+  .prepRow .pinfo { flex: 1 1 auto; min-width: 0; }
+  .prepRow .pname { font-weight: 800; color: #f1f5f9; font-size: 14.5px; }
+  .prepRow .pstats { font-size: 12px; color: #9db2cc; line-height: 1.45; }
+  .prepRow .pbtns { display: flex; flex-direction: column; gap: 5px; }
+  .prepBtn { border: 1px solid rgba(148,163,184,.55); background: linear-gradient(180deg, #475569, #1e293b); color: #f1f5f9; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .prepBtn.gold { background: linear-gradient(180deg, #f59e0b, #b45309); border-color: #fde68a; color: #fff7ed; }
+  .prepBtn.on { background: linear-gradient(180deg, #22c55e, #15803d); border-color: #bbf7d0; color: #052e16; }
+  #prepMap { display: grid; gap: 1px; }
+  .pmTile { position: relative; aspect-ratio: 1; border-radius: 2px; background: #33513a; }
+  .pmTile.forest { background: #1d4023; } .pmTile.river { background: #1e4a6b; } .pmTile.bridge { background: #6b5836; }
+  .pmTile.wall { background: #3f4756; } .pmTile.fort, .pmTile.gate, .pmTile.shrine { background: #6d5a2e; }
+  .pmTile.hill, .pmTile.peak { background: #5d5340; } .pmTile.road { background: #7a6a4d; } .pmTile.village { background: #77603a; }
+  .pmUnit { position: absolute; inset: 8%; border-radius: 50%; background: #2563eb; color: #fff; font-size: 9.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 1.5px solid #bfdbfe; cursor: pointer; padding: 0; font-family: inherit; line-height: 1; }
+  .pmUnit.swapPick { border-color: #fbbf24; box-shadow: 0 0 0 2px #fbbf24; }
+  .invLine { font-size: 13px; color: #cbd5e1; padding: 3px 0; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .invLine .prepBtn { flex: 0 0 auto; }
+  .goldLine { font-size: 14px; color: #fde68a; font-weight: 800; margin-bottom: 6px; }
+  .supLine { font-size: 13px; color: #cbd5e1; padding: 4px 0; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .supRank { color: #f9a8d4; font-weight: 900; }
+  @media (max-width: 760px) { #prepBody { flex-direction: column; } #prepRoster, #prepSide { flex: 1 1 auto; width: 100%; } }
+
 </style>
 </head>
 <body>
@@ -717,6 +776,7 @@
   <div id="battleLayout">
     <div id="boardPane">
       <div id="boardFrame"><div id="boardView"><div id="board"></div><div id="actPop"></div><div id="unitCard"></div><div id="forecast"></div></div><div id="moodTint" class="mood-morning"></div><div id="boardVig"></div><div id="boardMist" class="mist-morning"></div><div id="terrBox"></div>
+        <button type="button" class="floatBtn" id="dangerBtn" title="Show the danger zone">&#9876;</button>
         <button type="button" class="floatBtn" id="endTurnBtn">End Turn</button>
         <button type="button" class="floatBtn" id="menuBtn" aria-label="Menu">☰</button>
         <div id="sysMenu">
@@ -724,6 +784,8 @@
           <button type="button" class="sysItem" id="btnToTitle">Title Screen</button>
           <button type="button" class="sysItem" id="restartBtn">Restart Map</button>
           <button type="button" class="sysItem" id="narrBtn">Narration: On 🎙</button>
+          <button type="button" class="sysItem" id="btnDurab">Durability: On</button>
+          <button type="button" class="sysItem" id="btnDangerMenu">Danger Zone</button>
           <button type="button" class="sysItem" id="logBtn">Battle Log</button>
           <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
           <div class="zoomRow"><span class="zLbl">ZOOM</span><button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button><button type="button" id="zoomIn" aria-label="Zoom in">+</button><span class="zVal" id="zoomVal">46px tiles</span></div>
@@ -736,7 +798,7 @@
       <div id="panel" style="display:none"></div>
     </div>
   </div>
-  <div class="vtag">v14 Released 12/6/26</div>
+  <div class="vtag">v15 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
@@ -821,6 +883,21 @@
   </div>
 </div>
 
+<div class="fscreen" id="prepScr">
+  <div class="prepBg" id="prepBg"></div>
+  <h1 id="prepTitle">Preparations</h1>
+  <div class="sub" id="prepSub"></div>
+  <div id="prepBody">
+    <div id="prepRoster"></div>
+    <div id="prepSide">
+      <div class="prepPanel"><div class="prepHead">STARTING POSITIONS — tap two units to swap</div><div id="prepMap"></div></div>
+      <div class="prepPanel"><div class="prepHead">STORES &amp; ARMORY</div><div id="prepInv"></div></div>
+      <div class="prepPanel"><div class="prepHead">SUPPORTS</div><div id="prepSup"></div></div>
+    </div>
+  </div>
+  <div class="row"><button class="gold" id="btnToBattle" type="button">To Battle</button><button id="btnPrepTitle" type="button">Back to Title</button></div>
+</div>
+<div id="lvlScr"><div class="lvlCard"><div class="lvlTitle" id="lvlTitle">Level Up!</div><div id="lvlRows"></div><div class="lvlHint">Tap to continue</div></div></div>
 <div id="lvlpop"></div>
 
 <div id="battle" aria-hidden="true">
@@ -954,6 +1031,7 @@ function wpnName(u) {
     case 'bow': return 'Iron Bow';
     case 'tome': return 'Flux';
     case 'staff': return 'Heal Staff';
+    case 'claw': return 'Claws';
   }
   return '—';
 }
@@ -1567,6 +1645,7 @@ function sprMalachar8() {
 
 /* ---- dispatcher (same routing as v7) ---- */
 function spriteKey9(u) {
+  if (u.artKey15) return u.artKey15;
   if (u.bk) return 'bk';
   if (u.id === 'bors') return 'bors';
   if (u.id === 'wren') return 'wren';
@@ -1634,7 +1713,7 @@ var groundCache = {};
    (verified with grid overlays in v9-sample/align-chN.png). */
 var groundCache9 = {};
 function groundSVG() {
-  var mk = state ? state.mapNum : 1;
+  var mk = state ? ((state.map && state.map.art) || state.mapNum) : 1;
   if (!groundCache9[mk]) groundCache9[mk] = '<img class="mapBg" src="' + assetUrl('assets/maps/ch' + mk + '.webp') + '" alt="" draggable="false">';
   return groundCache9[mk];
 }
@@ -1814,7 +1893,10 @@ var ROSTER = {
   bors:   { id: 'bors', name: 'Bors the Steady', cls: 'Lance Knight', wpn: 'lance', base: { hp: 30, atk: 10, def: 7 }, move: 4, range: 1, joinCh: 1, joinLv: 1 },
   wren:   { id: 'wren', name: 'Wren', cls: 'Archer', wpn: 'bow', base: { hp: 24, atk: 10, def: 4 }, move: 5, range: 2, joinCh: 1, joinLv: 1 },
   mira:   { id: 'mira', name: 'Sister Mira', cls: 'Cleric', wpn: 'staff', base: { hp: 20, atk: 8, def: 4 }, move: 5, range: 1, joinCh: 2, joinLv: 2 },
-  ash:    { id: 'ash', name: 'Ash', cls: 'Fire Mage', wpn: 'tome', base: { hp: 22, atk: 12, def: 3 }, move: 5, range: 2, joinCh: 3, joinLv: 4 }
+  ash:    { id: 'ash', name: 'Ash', cls: 'Fire Mage', wpn: 'tome', base: { hp: 22, atk: 12, def: 3 }, move: 5, range: 2, joinCh: 3, joinLv: 4 },
+  sella:  { id: 'sella', name: 'Sella', cls: 'Skyrider', wpn: 'lance', base: { hp: 26, atk: 11, def: 6 }, move: 7, range: 1, joinCh: 3, joinLv: 5, flies: true },
+  dain:   { id: 'dain', name: 'Dain', cls: 'Sellsword', wpn: 'sword', base: { hp: 29, atk: 12, def: 6 }, move: 5, range: 1, joinCh: 2, joinLv: 4 },
+  rookan: { id: 'rookan', name: 'Rookan', cls: 'Wolf-Kindred', wpn: 'claw', base: { hp: 32, atk: 9, def: 6 }, move: 6, range: 1, joinCh: 5, joinLv: 9 }
 };
 function P(id, x, y) { var r = ROSTER[id]; return { id: id, name: r.name, cls: r.cls, wpn: r.wpn, hp: r.base.hp, atk: r.base.atk, def: r.base.def, move: r.move, range: r.range, x: x, y: y, bk: !!r.bk }; }
 var MAPS = [
@@ -1935,7 +2017,7 @@ function key(x, y) { return x + ',' + y; }
 function inB(x, y) { return x >= 0 && x < COLS && y >= 0 && y < ROWS; }
 function dist(a, b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); }
 function unitAt(x, y) {
-  var all = state.players.concat(state.enemies);
+  var all = state.players.concat(state.enemies).concat(state.npcs || []);
   for (var i = 0; i < all.length; i++) if (all[i].hp > 0 && all[i].x === x && all[i].y === y) return all[i];
   return null;
 }
@@ -1983,34 +2065,63 @@ function battleBgHTML(t, eclipse) {
 function preloadArt9(n) {
   try {
     ['plain', 'forest', 'fort', 'shrine', 'river'].forEach(function (b) { var i = new Image(); i.src = assetUrl('assets/battle/' + b + '.webp'); });
-    var m = new Image(); m.src = assetUrl('assets/maps/ch' + n + '.webp');
+    var m = new Image(); m.src = assetUrl('assets/maps/ch' + ((MAPS[n - 1] && MAPS[n - 1].art) || n) + '.webp');
+    ['chest', 'chest-open'].forEach(function (nm) { var ci = new Image(); ci.src = assetUrl('assets/props/' + nm + '.webp'); });
     ['worldmap', 'fw-war', 'fw-heroes', 'fw-stones', 'fw-knight'].forEach(function (s) { var j = new Image(); j.src = assetUrl('assets/screens/' + s + '.webp'); });
     ['slash', 'fireball', 'lightbolt', 'darkbolt', 'impact', 'arrow'].forEach(function (s) { var k2 = new Image(); k2.src = assetUrl('assets/fx/' + s + '.webp'); });
   } catch (e) {}
 }
-function terrDef(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 2 : 0); }
-function terrAvo(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 20 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 20 : (t === 'hill' ? 15 : 0)); }
-function reachable(u) { return dijkstra(u).cost; }
+function terrDef(u) { if (flies(u)) return 0; var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 2 : 0); }
+function terrAvo(u) { if (flies(u)) return 0; var t = terrainAt(u.x, u.y); return t === 'forest' ? 20 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 20 : (t === 'hill' ? 15 : 0)); }
+function reachable(u) {
+  var c = dijkstra(u).cost;
+  if (flies(u)) {
+    var out = {};
+    Object.keys(c).forEach(function (k) { var pp = k.split(','); if (terrainAt(parseInt(pp[0], 10), parseInt(pp[1], 10)) !== 'wall') out[k] = c[k]; });
+    return out;
+  }
+  return c;
+}
 function forecast(att, def, eclipse) {
-  if (att.wpn === 'staff') return { dmg: 0, hit: 0, tri: 0, canCounter: false, cdmg: 0, chit: 0 };
+  if (att.wpn === 'staff') return { dmg: 0, hit: 0, tri: 0, canCounter: false, cdmg: 0, chit: 0, crt: 0, ccrt: 0, bowEff: false };
   var t = tri(att.wpn, def.wpn);
-  var dmg, hit;
+  var dmg, hit, crt = 5;
+  var bowEff15 = !eclipse && att.wpn === 'bow' && flies(def);
   if (eclipse) { dmg = Math.max(1, att.atk * 2 - def.def - terrDef(def)); hit = 90; }
   else {
-    dmg = Math.max(0, att.atk + t - def.def - terrDef(def));
-    hit = 88 + t * 15 - terrAvo(def);
+    dmg = Math.max(0, att.atk + t - (att.wpn === 'tome' ? (def.res || 3) : def.def) - terrDef(def));
+    if (bowEff15) dmg *= 3;
+    if (def.id === 'bors' && onDefTerrain15(def)) dmg = Math.max(0, dmg - 2);
+    if (def.id === 'sella' && att.wpn !== 'bow' && def.hp >= def.maxhp) dmg = Math.max(0, dmg - 2);
+    hit = 88 + t * 15 - terrAvo(def) + ((att.lck || 5) - 5) - ((def.spd || 5) - 5);
+    if (att.side === 'player' && att.id !== 'bk' && state && state.players) {
+      var bkA15 = state.players.filter(function (p) { return p.bk; })[0];
+      if (bkA15 && bkA15.hp > 0 && bkA15 !== att && dist(bkA15, att) === 1) hit += 5;
+    }
+    var supA15 = supportAdj15(att);
+    hit += supA15.hit;
+    crt = 5 + Math.max(0, Math.floor(((att.skl || 5) - 5) / 2)) - Math.max(0, (def.lck || 5) - 5) + supA15.crt;
+    if (att.id === 'wren' && !(state && state.struck15 && state.struck15.wren)) crt += 10;
+    if (att.id === 'ash' && elevAt(att.x, att.y) > elevAt(def.x, def.y)) crt += 15;
   }
   var hg = elevAt(att.x, att.y) > elevAt(def.x, def.y);
   if (hg) { dmg += 1; hit += 10; }
   hit = Math.max(40, Math.min(100, hit));
+  crt = Math.max(0, Math.min(100, crt));
   var canCounter = def.wpn !== 'staff' && def.hp > dmg && dist(att, def) === def.range;
-  var cdmg = 0, chit = 0;
+  var cdmg = 0, chit = 0, ccrt = 0;
   if (canCounter) {
     var ct = tri(def.wpn, att.wpn);
-    cdmg = Math.max(0, def.atk + ct - att.def - terrDef(att));
-    chit = Math.max(40, Math.min(100, 88 + ct * 15 - terrAvo(att)));
+    cdmg = Math.max(0, def.atk + ct - (def.wpn === 'tome' ? (att.res || 3) : att.def) - terrDef(att));
+    if (def.wpn === 'bow' && flies(att)) cdmg *= 3;
+    if (att.id === 'bors' && onDefTerrain15(att)) cdmg = Math.max(0, cdmg - 2);
+    if (att.id === 'sella' && def.wpn !== 'bow' && att.hp >= att.maxhp) cdmg = Math.max(0, cdmg - 2);
+    chit = Math.max(40, Math.min(100, 88 + ct * 15 - terrAvo(att) + ((def.lck || 5) - 5) - ((att.spd || 5) - 5)));
+    ccrt = Math.max(0, Math.min(100, 5 + Math.max(0, Math.floor(((def.skl || 5) - 5) / 2)) - Math.max(0, (att.lck || 5) - 5)));
+    if (def.id === 'wren' && !(state && state.struck15 && state.struck15.wren)) ccrt += 10;
+    if (def.id === 'ash' && elevAt(def.x, def.y) > elevAt(att.x, att.y)) ccrt += 15;
   }
-  return { dmg: dmg, hit: hit, tri: t, canCounter: canCounter, cdmg: cdmg, chit: chit, highGround: hg };
+  return { dmg: dmg, hit: hit, tri: t, canCounter: canCounter, cdmg: cdmg, chit: chit, highGround: hg, crt: crt, ccrt: ccrt, bowEff: bowEff15 };
 }
 /* ============ v2: combat — roll first, then scene or instant ============ */
 var sceneOn = true;
@@ -2043,7 +2154,7 @@ function animOf(el, frames, dur) {
 }
 function rollStrike(att, def, eclipse) {
   var f = forecast(att, def, eclipse);
-  var crit = Math.random() < 0.05;
+  var crit = Math.random() < (f.crt !== undefined ? f.crt / 100 : 0.05);
   var hit = Math.random() * 100 < f.hit;
   return { hit: hit, crit: crit, dmg: hit ? (crit ? f.dmg * 3 : f.dmg) : 0, f: f };
 }
@@ -2052,7 +2163,9 @@ function planCombat(att, def, eclipse) {
   var defAfter = def.hp - a.dmg;
   var counter = null;
   if (defAfter > 0 && def.wpn !== 'staff' && dist(att, def) === def.range) counter = rollStrike(def, att, false);
-  return { a: a, counter: counter };
+  var plan = { a: a, counter: counter };
+  v15CombatHooks(att, def, plan);
+  return plan;
 }
 function logHit(att, def, o, eclipse, isCounter) {
   if (o.hit) log(att.name + (isCounter ? ' counters for ' : ' hits ' + def.name + ' for ') + o.dmg + (o.crit ? ' — CRITICAL!' : '') + (eclipse ? ' (Eclipse!)' : ''));
@@ -2372,6 +2485,8 @@ var POSE_ASPECT13 = { bk: 0.57, 'bk-strike': 0.7737, 'bk-hurt': 0.6767, bors: 0.
 var CASTERS13 = { mira: 1, ash: 1, mage: 1, acolyte: 1, 'shade-tome': 1, malachar: 1 };
 function setPose(el, unit, pose) {
   if (!el || !unit) return;
+  if (unit.id === 'elder') pose = null;
+  if (pose === 'cast' && !CASTERS13[spriteKey9(unit)]) pose = 'strike';
   var img = el.querySelector ? el.querySelector('.spr9') : null;
   if (!img) return;
   var key = spriteKey9(unit);
@@ -2556,9 +2671,9 @@ async function playScene(att, def, plan, eclipse) {
   if (typeof musSetTrack === 'function') musSetTrack(bossFight ? 'boss' : 'battle');
   sceneSkip = false; skipWaiters = [];
   sceneLog.length = 0;
-  sceneStats.L = plan.a && plan.a.f ? { hit: plan.a.f.hit, dmg: plan.a.f.dmg, crt: 5 } : null;
-  if (plan.counter && plan.counter.f) sceneStats.R = { hit: plan.counter.f.hit, dmg: plan.counter.f.dmg, crt: 5 };
-  else if (def.wpn !== 'staff' && dist(att, def) === def.range) { var cf0 = forecast(def, att, false); sceneStats.R = { hit: cf0.hit, dmg: cf0.dmg, crt: 5 }; }
+  sceneStats.L = plan.a && plan.a.f ? { hit: plan.a.f.hit, dmg: plan.a.f.dmg, crt: (plan.a.f.crt !== undefined ? plan.a.f.crt : 5) } : null;
+  if (plan.counter && plan.counter.f) sceneStats.R = { hit: plan.counter.f.hit, dmg: plan.counter.f.dmg, crt: (plan.counter.f.crt !== undefined ? plan.counter.f.crt : 5) };
+  else if (def.wpn !== 'staff' && dist(att, def) === def.range) { var cf0 = forecast(def, att, false); sceneStats.R = { hit: cf0.hit, dmg: cf0.dmg, crt: (cf0.crt !== undefined ? cf0.crt : 5) }; }
   else sceneStats.R = null;
   var B = document.getElementById('battle');
   var L = document.getElementById('bLeft'), R = document.getElementById('bRight');
@@ -2602,17 +2717,17 @@ function showLvlPop(u, gains) {
 }
 function gainXP(u, amt) {
   if (!u || u.side !== 'player' || !u.id) return;
+  if ((u.lv || 1) >= 20) { u.xp = 0; return; }
   u.xp = (u.xp || 0) + amt;
   var leveled = false;
-  while (u.xp >= 100) {
+  while (u.xp >= 100 && (u.lv || 1) < 20) {
     u.xp -= 100; u.lv = (u.lv || 1) + 1; leveled = true;
-    u.maxhp += 1; u.hp = Math.min(u.maxhp, u.hp + 1);
-    var gains = '+1 HP';
-    if (u.lv % 2 === 0) { u.atk += 1; gains += ', +1 Atk'; } else { u.def += 1; gains += ', +1 Def'; }
-    log(u.name + ' grew to level ' + u.lv + '! (' + gains + ')');
+    var gains15 = rollGrowths15(u);
+    log(u.name + ' grew to level ' + u.lv + '!');
     if (typeof musJingle === 'function') musJingle('levelup');
-    showLvlPop(u, gains);
+    showLvlSplash15(u, gains15);
   }
+  if ((u.lv || 1) >= 20) u.xp = 0;
   if (leveled) persistUnit(u);
 }
 function xpFor(att, killed) { gainXP(att, killed ? 60 : 20); }
@@ -2666,17 +2781,18 @@ function loadCampaign() {
   try { var v = localStorage.getItem(CAMP_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; }
 }
 function saveCampaign() {
+  migrateCampaign15();
   try { if (campaign) localStorage.setItem(CAMP_KEY, JSON.stringify(campaign)); } catch (e) {}
 }
 function newCampaign() {
-  campaign = { ch: 1, units: {}, turns: {}, complete: false };
+  campaign = { ch: 1, units: {}, turns: {}, complete: false, gold: 200, stock: [], crests: 0, supports: {}, recruited: {}, vigil: false };
   saveCampaign();
   return campaign;
 }
 function statsFor(id, lv) {
   var r = ROSTER[id], hp = r.base.hp + (lv - 1), atk = r.base.atk, def = r.base.def;
   for (var L = 2; L <= lv; L++) { if (L % 2 === 0) atk += 1; else def += 1; }
-  return { hp: hp, atk: atk, def: def };
+  return { hp: hp, atk: atk, def: def, skl: 5 + Math.floor((lv - 1) / 3), spd: 5 + Math.floor((lv - 1) / 3), lck: 5 + Math.floor((lv - 1) / 4), res: (RES15[id] || 4) + Math.floor((lv - 1) / 2) };
 }
 function ensureCampUnit(id) {
   if (!campaign.units[id]) {
@@ -2689,24 +2805,53 @@ function persistUnit(u) {
   if (!state || state.mode2 !== 'campaign' || !u.id || !campaign) return;
   var cu = ensureCampUnit(u.id);
   cu.lv = u.lv; cu.xp = u.xp;
+  if (u.maxhp !== undefined) cu.stats = { hp: u.maxhp, atk: u.atk - (u.item ? (WEAPONS15[u.item].might || 0) : 0), def: u.def, skl: u.skl || 5, spd: u.spd || 5, lck: u.lck || 5, res: u.res || 3 };
+  if (u.item !== undefined) { cu.item = u.item; cu.uses = u.uses; }
+  cu.promoted = !!u.promoted;
+  if (u.id === 'rookan') cu.gauge = u.gauge || 0;
   saveCampaign();
 }
 function buildPlayers(mapNum, mode2) {
   var m = MAPS[mapNum - 1];
-  return m.players.map(function (p) {
+  return m.players.filter(function (p) {
+    if (p.ifRecruited && !(mode2 === 'campaign' && campaign && campaign.recruited && campaign.recruited.dain === true)) return false;
+    if (mode2 === 'campaign' && prepApply15 && prepApply15.mapNum === mapNum && prepApply15.ids.indexOf(p.id) === -1) return false;
+    return true;
+  }).map(function (p) {
     var c = Object.assign({}, p);
     c.side = 'player'; c.acted = false;
+    if (prepApply15 && prepApply15.mapNum === mapNum && prepApply15.pos[p.id]) { c.x = prepApply15.pos[p.id].x; c.y = prepApply15.pos[p.id].y; }
+    var cu = null, cst = null;
     if (mode2 === 'campaign' && campaign) {
-      var cu = ensureCampUnit(p.id);
-      var st = statsFor(p.id, cu.lv);
+      migrateCampaign15();
+      cu = ensureCampUnit(p.id);
+      cst = cu.stats ? Object.assign({}, cu.stats) : null;
+      var st = cst || statsFor(p.id, cu.lv);
       c.maxhp = st.hp; c.hp = st.hp; c.atk = st.atk; c.def = st.def;
+      c.skl = st.skl; c.spd = st.spd; c.lck = st.lck; c.res = st.res;
       c.lv = cu.lv; c.xp = cu.xp;
     } else {
-      var lv = mapNum === 1 ? 1 : (mapNum === 2 ? 3 : (mapNum === 3 ? 5 : 7));
+      var lv = mapNum === 1 ? 1 : (mapNum === 2 ? 3 : (mapNum === 3 ? 5 : (mapNum === 4 ? 7 : 9)));
       var st2 = statsFor(p.id, lv);
       c.maxhp = st2.hp; c.hp = st2.hp; c.atk = st2.atk; c.def = st2.def;
+      c.skl = st2.skl; c.spd = st2.spd; c.lck = st2.lck; c.res = st2.res;
       c.lv = lv; c.xp = 0;
     }
+    var item = DEFAULT_ITEM15[p.id];
+    var uses = item ? WEAPONS15[item].uses : 0;
+    var promoted = false, gauge = 0;
+    if (cu) {
+      if (cu.item !== undefined) item = cu.item;
+      uses = (cu.uses !== undefined && cu.item === item) ? cu.uses : (item ? WEAPONS15[item].uses : 0);
+      promoted = !!cu.promoted;
+      if (p.id === 'rookan') gauge = cu.gauge || 0;
+    }
+    c.atk += item ? (WEAPONS15[item].might || 0) : 0;
+    c.item = item; c.uses = uses; c.promoted = promoted; c.gauge = gauge;
+    c.form = 'human'; c.keys = 0; c.flies = !!ROSTER[p.id].flies;
+    c.unarmed = !item && p.id !== 'rookan';
+    if (promoted && PROMO15[p.id]) { c.cls = PROMO15[p.id].cls; c.move += (PROMO15[p.id].move || 0); }
+    refreshArtKey15(c);
     return c;
   });
 }
@@ -2963,10 +3108,10 @@ function skipForeword() { fwFinish(); }
 function showTale() {
   var html = '';
   var taleClips = [];
-  for (var n = 1; n <= 4; n++) {
-    var doneT = campaign && (campaign.complete || n < campaign.ch);
-    var curT = campaign && !campaign.complete && n === campaign.ch;
-    if (doneT) taleClips.push('tale-' + n);
+  for (var n = 1; n <= MAPS.length; n++) {
+    var doneT = campaign && ((n <= 4 && (campaign.complete || n < campaign.ch)) || (n === 5 && !!campaign.vigil));
+    var curT = campaign && ((n <= 4 && !campaign.complete && n === campaign.ch) || (n === 5 && campaign.complete && !campaign.vigil));
+    if (doneT && n <= 4) taleClips.push('tale-' + n);
     html += '<div class="taleItem' + (doneT || curT ? '' : ' locked') + '"><b>Chapter ' + n + ' — ' + MAPS[n - 1].name + '</b>' +
       '<div class="ts">' + (doneT ? RECAP[n] : (curT ? 'In progress — the road is being written now.' : 'Not yet written.')) + '</div></div>';
   }
@@ -2979,7 +3124,7 @@ function showTale() {
 
 /* ============ v3: chapter flow + screens ============ */
 function showScreen(id) {
-  ['titleScr', 'chapCard', 'worldScr', 'completeScr', 'taleScr'].forEach(function (s) {
+  ['titleScr', 'chapCard', 'worldScr', 'completeScr', 'taleScr', 'prepScr'].forEach(function (s) {
     var el = document.getElementById(s); if (el) el.classList.toggle('on', s === id);
   });
 }
@@ -2990,7 +3135,7 @@ function chapterCard(n) {
     document.getElementById('chapName').textContent = m.name;
     document.getElementById('chapObj').textContent = 'Objective: ' + m.objective.text;
     var ccEl = document.getElementById('chapCard');
-    ccEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.22), rgba(2,6,23,.8)), url(' + assetUrl('assets/maps/ch' + n + '.webp') + ') center/cover no-repeat, #020617';
+    ccEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.22), rgba(2,6,23,.8)), url(' + assetUrl('assets/maps/ch' + (m.art || n) + '.webp') + ') center/cover no-repeat, #020617';
     showScreen('chapCard');
     var card = document.getElementById('chapCard');
     function done() { card.removeEventListener('click', done); showScreen(null); res(); }
@@ -3004,17 +3149,19 @@ async function startCampaignChapter(n) {
   showScreen(null);
   await chapterCard(n);
   await playDialogue(STORY[n].intro, STORY[n].bg, 'ch' + n + '-intro');
-  startMap(n, 'campaign');
+  openPrep15(n, 'campaign', function () { startMap(n, 'campaign'); });
 }
 function worldMapSVG() {
   /* v10: the painted continent of Vael; numbered nodes + labels ride over
      it as HTML. Node fractions match the painting's landmarks: the forest
      road (SW), the fort (centre), the shrine bridge (E), the altar (NE). */
-  var nodes = [{ fx: 13, fy: 74 }, { fx: 29, fy: 50 }, { fx: 56, fy: 55 }, { fx: 76, fy: 15 }];
+  var nodes = [{ fx: 13, fy: 74 }, { fx: 29, fy: 50 }, { fx: 56, fy: 55 }, { fx: 76, fy: 15 }, { fx: 64, fy: 40 }];
   var cur = campaign ? campaign.ch : 1, done = campaign && campaign.complete;
   var s = '<div class="wmArt"><img class="wmImg" src="' + assetUrl('assets/screens/worldmap.webp') + '" alt="" draggable="false">';
-  for (var i = 0; i < 4; i++) {
-    var st = done || (i + 1) < cur ? 'done' : ((i + 1) === cur ? 'cur' : 'lock');
+  for (var i = 0; i < MAPS.length; i++) {
+    var st;
+    if (i === 4) st = campaign && campaign.vigil ? 'done' : (done ? 'cur' : 'lock');
+    else st = done || (i + 1) < cur ? 'done' : ((i + 1) === cur ? 'cur' : 'lock');
     s += '<div class="wmNode ' + st + '" style="left:' + nodes[i].fx + '%;top:' + nodes[i].fy + '%"><span class="wmNum">' + (st === 'done' ? '\u2713' : (i + 1)) + '</span><span class="wmLbl">' + MAPS[i].name + '</span></div>';
   }
   return s + '</div>';
@@ -3024,13 +3171,13 @@ function showWorld() {
   if (typeof narrStop === 'function') narrStop();
   document.getElementById('worldMap').innerHTML = worldMapSVG();
   var cur = campaign ? campaign.ch : 1;
-  document.getElementById('btnBeginChap').textContent = campaign && campaign.complete ? 'Replay Final Chapter' : 'Begin Chapter ' + cur + ' — ' + MAPS[cur - 1].name;
+  document.getElementById('btnBeginChap').textContent = campaign && campaign.complete ? (campaign.vigil ? 'Replay Final Chapter' : 'Begin Chapter 5 — ' + MAPS[4].name) : 'Begin Chapter ' + cur + ' — ' + MAPS[cur - 1].name;
   showScreen('worldScr');
 }
 function showComplete() {
   var rows = '';
   var total = 0;
-  for (var n = 1; n <= 4; n++) {
+  for (var n = 1; n <= MAPS.length; n++) {
     var t = campaign.turns[n];
     if (t) { total += t; rows += 'Chapter ' + n + ' — ' + MAPS[n - 1].name + ': <b>' + t + ' turns</b><br>'; }
   }
@@ -3065,6 +3212,17 @@ function showTitle() {
 async function onChapterVictory() {
   var n = state.mapNum;
   campaign.turns[n] = state.turn;
+  if (state.mode2 === 'campaign') {
+    addGold15(150 + 50 * n, 'Chapter ' + n + ' cleared');
+    if (n === 3) { campaign.crests = (campaign.crests || 0) + 1; saveCampaign(); log('The shrine wardens press a Knight’s Crest into the Knight’s hand. (Promotions await at Preparations.)'); }
+    if (n === 3 && state && (((state.npcs || []).some(function (u) { return u.hp > 0; })) || state.elderSafe15)) addGold15(200, 'Elder Maran protected');
+  }
+  if (n === 5) {
+    campaign.vigil = true; saveCampaign();
+    await playDialogue(STORY[5].outro, STORY[5].bg);
+    showComplete();
+    return;
+  }
   state.players.forEach(function (u) { persistUnit(u); });
   if (n >= 4) {
     campaign.complete = true; campaign.ch = 4; saveCampaign();
@@ -3094,10 +3252,10 @@ function startMap(n, mode2) {
   state = {
     mapNum: n, map: m, turn: 1, phase: 'player', mode2: mode2 || 'free',
     players: buildPlayers(n, mode2 || 'free'),
-    enemies: m.enemies.map(function (u) { var c = Object.assign({}, u); c.maxhp = c.hp; c.side = 'enemy'; c.lv = 0; return c; }),
+    enemies: m.enemies.map(function (u) { var c = Object.assign({}, u); c.maxhp = c.hp; c.side = 'enemy'; c.lv = 0; return initEnemy15(c); }),
     sel: null, moves: null, mode: 'idle', from: null, eclipseUsed: false, eclipseArmed: false, target: null,
     feed: [], over: false, busy: false, walkingUnit: null, walking: false, terrTile: null, walkPath: null,
-    visited: {}, reinfDone: {}, justSpawned: []
+    visited: {}, reinfDone: {}, justSpawned: [], npcs: buildNpcs15(m), chests: (m.chests || []).map(function (c) { return { k: c.k, loot: c.loot, opened: false }; }), danger: false, inspect: null, supports15: (mode2 === 'campaign' && campaign && campaign.supports) ? campaign.supports : {}, struck15: {}, elderSafe15: false
   };
   document.getElementById('overlay').style.display = 'none';
   showScreen(null);
@@ -3136,13 +3294,18 @@ function render() {
   document.getElementById('hudFoes').textContent = state.enemies.filter(function (e) { return e.hp > 0; }).length;
   var b = getBest(state.mapNum);
   document.getElementById('hudBest').textContent = state.mode2 === 'campaign' ? '—' : (b ? b + ' turns' : '—');
-  document.getElementById('objLine').textContent = 'Objective: ' + state.map.objective.text;
+  document.getElementById('objLine').textContent = 'Objective: ' + state.map.objective.text + (state.map.objective.type === 'defend' ? ' — Turn ' + state.turn + '/' + (state.map.defendTurns || 8) : '');
   var mtEl = document.getElementById('moodTint'); if (mtEl) mtEl.className = 'mood-' + (state.map.mood || 'morning');
   var msEl = document.getElementById('boardMist'); if (msEl) msEl.className = 'mist-' + (state.map.mood || 'morning');
   var pb = document.getElementById('phaseBar');
   pb.textContent = state.phase === 'player' ? 'PLAYER PHASE' : 'ENEMY PHASE';
   pb.className = 'phase ' + state.phase;
+  state.dangerSet15 = state.danger ? computeDangerSet15() : null;
+  state.inspSet15 = state.inspect ? enemyRangeSet15(state.inspect) : null;
+  state.fogSet15 = (state.map && state.map.fog) ? visionSet15() : null;
+  var dbEl15 = document.getElementById('dangerBtn'); if (dbEl15) dbEl15.classList.toggle('on', !!state.danger);
   var board = document.getElementById('board');
+  if (board) board.style.filter = (state.map && state.map.fog) ? 'brightness(.62) saturate(.85)' : '';
   board.style.gridTemplateColumns = 'repeat(' + COLS + ', 1fr)';
   if (board.style.setProperty) { board.style.setProperty('--cols', COLS); board.style.setProperty('--rows', ROWS); }
   var html = '';
@@ -3160,6 +3323,8 @@ function render() {
     if (state.sel && state.sel.x === x && state.sel.y === y) cls += ' sel';
     if (typeof padCursor !== 'undefined' && padCursor && padCursor.x === x && padCursor.y === y && padConnected()) cls += ' padcur';
     if (t === 'village' && state.visited && state.visited[key(x, y)]) cls += ' vis';
+    if (state.dangerSet15 && state.dangerSet15[key(x, y)]) cls += ' danger';
+    if (state.inspSet15 && state.inspSet15[key(x, y)]) cls += ' insp';
     html += '<div class="' + cls + '" data-x="' + x + '" data-y="' + y + '"><div class="terr">' + terrainSVG(x, y, t) + '</div>';
     var u = unitAt(x, y);
     if (u && state.walkingUnit === u) u = null;
@@ -3170,6 +3335,8 @@ function render() {
       html += '<div class="unit ' + u.side + (u.boss ? ' boss' : '') + (u.acted ? ' acted' : '') + (el5 > 0 ? ' e' + el5 : '') + '" style="--d:-' + (((x * 7 + y * 13) % 24) / 10) + 's">' + spriteSVG(u) + '</div>' +
         '<div class="hpbar"><div class="' + hc + '" style="width:' + pct + '%"></div></div>';
     }
+    html += chestHtml15(x, y);
+    if (state.fogSet15 && !state.fogSet15[key(x, y)]) html += '<div class="fogV"></div>';
     html += '</div>';
   }
   board.innerHTML = '<div id="groundLayer">' + groundSVG() + '</div>' + html + '<div id="pathLayer"></div>';
@@ -3206,7 +3373,7 @@ function renderPanel() {
     card.innerHTML = '<div class="uhead"><div class="uport">' + spriteSVG(u) + '</div><div class="uinfo"><div class="uname">' + u.name + (u.cls ? ' — ' + u.cls : '') + '</div>' +
       '<div class="ustats">' + (u.lv ? 'Lv ' + u.lv + ' &middot; ' : '') + hpText(u) + ' &middot; ' + wpnName(u) + '<br>Atk ' + u.atk + ' &middot; Def ' + u.def + ' &middot; Move ' + u.move + ' &middot; Range ' + u.range + (u.side === 'player' && u.xp !== undefined ? ' &middot; XP ' + u.xp + '/100' : '') + '</div></div></div>' +
       '<button type="button" class="cardX" id="cardClose" aria-label="Close">×</button>' +
-      (hint ? '<div class="ucHint">' + hint + '</div>' : '');
+      (hint ? '<div class="ucHint">' + hint + '</div>' : '') + unitExtra15(u);
     card.className = 'on';
     popPos(card, sl + 8, st + 8);
     var cx = document.getElementById('cardClose');
@@ -3232,13 +3399,25 @@ function renderPanel() {
     var triHtml = f.tri > 0 ? ' <span class="tri-up">\u25B2 weapon advantage</span>' : (f.tri < 0 ? ' <span class="tri-dn">\u25BC weapon disadvantage</span>' : '');
     fc.innerHTML = '<b>' + u.name + ' vs ' + state.target.name + '</b>' + triHtml + (f.highGround ? ' <span class="tri-up">\u2197 High ground +1 dmg / +10 hit</span>' : '') + '<br>' +
       '<span style="color:#9db2cc">' + hpText(state.target) + ' &middot; ' + wpnName(state.target) + ' &middot; Def ' + state.target.def + (state.eclipseArmed ? ' &middot; <span class="tri-up">ECLIPSE armed</span>' : '') + '</span><br>' +
-      u.name + ': ' + f.dmg + ' dmg &middot; ' + f.hit + '% hit &middot; 5% crit<br>' +
+      u.name + ': ' + f.dmg + ' dmg &middot; ' + f.hit + '% hit &middot; ' + (f.crt !== undefined ? f.crt : 5) + '% crit' + (f.bowEff ? '<br><span style="color:#f87171">&#9888; BOWS BANE — triple damage against fliers!</span>' : '') + (u.item && durabOn15() && isFinite(WEAPONS15[u.item].uses) ? '<br><span style="color:#9db2cc">' + WEAPONS15[u.item].name + ': ' + u.uses + ' uses left</span>' : '') + '<br>' +
       (f.canCounter ? state.target.name + ' counters: ' + f.cdmg + ' dmg &middot; ' + f.chit + '% hit' : state.target.name + ' cannot counter.') +
       '<div class="btnrow"><button class="act red" id="btnFight">Fight!</button><button class="act dark" id="btnBackT">Back</button></div>';
     fc.style.display = 'block';
     popPos(fc, sl + Math.max(8, viewW - 316), st + 8);
     document.getElementById('btnFight').addEventListener('click', doFight);
     document.getElementById('btnBackT').addEventListener('click', function () { state.mode = 'target'; state.target = null; render(); });
+    return;
+  }
+  if (!u && state.inspect && state.mode === 'idle') {
+    var iu = state.inspect;
+    card.innerHTML = '<div class="uhead"><div class="uport">' + spriteSVG(iu) + '</div><div class="uinfo"><div class="uname">' + iu.name + (iu.cls ? ' — ' + iu.cls : '') + '</div>' +
+      '<div class="ustats">' + hpText(iu) + ' &middot; ' + wpnName(iu) + '<br>Atk ' + iu.atk + ' &middot; Def ' + iu.def + ' &middot; Move ' + iu.move + ' &middot; Range ' + iu.range + '</div></div></div>' +
+      '<button type="button" class="cardX" id="cardClose" aria-label="Close">×</button>' + unitExtra15(iu) +
+      '<div class="ucHint">Showing this foe’s range. Tap the map to clear.</div>';
+    card.className = 'on';
+    popPos(card, sl + 8, st + 8);
+    var cx2 = document.getElementById('cardClose');
+    if (cx2) cx2.addEventListener('click', function () { state.inspect = null; render(); });
     return;
   }
   if (!u) return;
@@ -3254,6 +3433,14 @@ function renderPanel() {
     if (allies.length) h += '<button class="act" id="btnHeal" style="background:#22c55e;color:#052e16">Heal</button>';
     if (canSeize) h += '<button class="act gold" id="btnSeize">Seize</button>';
     if (canVisit) h += '<button class="act gold" id="btnVisit">Visit Village</button>';
+    var talkT15 = (u.id === 'mira') ? state.enemies.filter(function (e) { return e.hp > 0 && e.talkable && dist(u, e) <= 1; })[0] : null;
+    if (talkT15) h += '<button class="act gold" id="btnTalk15">Talk to ' + talkT15.name + '</button>';
+    var chestT15 = null;
+    (state.chests || []).forEach(function (c) { if (!c.opened) { var cp = c.k.split(','); if (Math.abs(u.x - parseInt(cp[0], 10)) + Math.abs(u.y - parseInt(cp[1], 10)) <= 1) chestT15 = c; } });
+    if (chestT15 && (u.keys || 0) > 0) h += '<button class="act gold" id="btnChest15">Open Chest (key)</button>';
+    if (chestT15 && (u.keys || 0) <= 0) h += '<div class="popHint">A locked chest. A Chest Key is needed.</div>';
+    if (u.id === 'rookan' && u.form !== 'beast' && (u.gauge || 0) >= 30) h += '<button class="act gold" id="btnShift15">SHIFT — Wolf Form</button>';
+    if (u.id === 'rookan' && u.form === 'beast') h += '<button class="act" id="btnRevert15">Revert to Human</button>';
     h += '<button class="act" id="btnWait">Wait</button><button class="act dark" id="btnCancel">Cancel</button>';
     pop.innerHTML = h;
     pop.className = 'on';
@@ -3268,6 +3455,10 @@ function renderPanel() {
     if (sb) sb.addEventListener('click', doSeize);
     var vb = document.getElementById('btnVisit');
     if (vb) vb.addEventListener('click', doVisit);
+    var tb15 = document.getElementById('btnTalk15'); if (tb15) tb15.addEventListener('click', function () { doTalk15(u, talkT15); });
+    var cb15 = document.getElementById('btnChest15'); if (cb15) cb15.addEventListener('click', function () { doOpenChest15(u, chestT15); });
+    var sh15 = document.getElementById('btnShift15'); if (sh15) sh15.addEventListener('click', function () { doShift15(u); });
+    var rv15 = document.getElementById('btnRevert15'); if (rv15) rv15.addEventListener('click', function () { doRevert15(u); });
     document.getElementById('btnWait').addEventListener('click', function () { endUnit(u); });
     document.getElementById('btnCancel').addEventListener('click', cancelMove);
     return;
@@ -3316,20 +3507,23 @@ function onTile(e) {
     state.target = u; state.mode = 'forecast'; render(); return;
   }
   if ((state.mode === 'idle') && u && u.side === 'player' && !u.acted) { selectUnit(u); return; }
+  if (state.mode === 'idle' && u && u.side === 'enemy' && u.hp > 0) { state.inspect = u; state.terrTile = null; render(); return; }
+  if (state.mode === 'idle' && !u && state.inspect) { state.inspect = null; render(); return; }
   if (state.mode === 'idle' || state.mode === 'move') { state.terrTile = { x: x, y: y }; renderTerrBox(); }
 }
-function selectUnit(u) { state.sel = u; state.cardHidden = false; state.moves = reachable(u); state.mode = 'move'; if (typeof padCursor !== 'undefined') padCursor = { x: u.x, y: u.y }; render(); focusTile(u.x, u.y); }
+function selectUnit(u) { state.sel = u; state.inspect = null; state.cardHidden = false; state.moves = reachable(u); state.mode = 'move'; if (typeof padCursor !== 'undefined') padCursor = { x: u.x, y: u.y }; render(); focusTile(u.x, u.y); }
 function cancelMove() {
   if (state.from && state.sel) { state.sel.x = state.from.x; state.sel.y = state.from.y; }
   state.from = null; state.sel = null; state.moves = null; state.mode = 'idle'; state.eclipseArmed = false; render();
 }
 function doHeal(healer, ally) {
-  var amt = Math.min(10 + healer.atk, ally.maxhp - ally.hp);
+  var amt = Math.min(10 + healer.atk + (healer.item && WEAPONS15[healer.item] && WEAPONS15[healer.item].healBonus ? WEAPONS15[healer.item].healBonus : 0) + (ally.hp * 2 < ally.maxhp ? 3 : 0), ally.maxhp - ally.hp);
   ally.hp += amt;
   log(healer.name + ' heals ' + ally.name + ' for ' + amt + ' HP.');
   state.mode = 'idle';
   render();
   showHealFx(ally, amt);
+  if (durabOn15()) wearWeapon15(healer);
   gainXP(healer, 25);
   endUnit(healer);
 }
@@ -3339,6 +3533,7 @@ function doVisit() {
   var vil = villageAt(u.x, u.y);
   if (!vil || (state.visited && state.visited[vil.k])) return;
   state.visited[vil.k] = true;
+  if (state.mode2 === 'campaign') addGold15(u.id === 'dain' ? 55 : 50, 'village gift');
   log('Village: ' + vil.line);
   if (vil.boon === 'heal') {
     var amt = u.maxhp - u.hp;
@@ -3439,7 +3634,7 @@ function spawnReinf() {
         if (unitAt(x, y)) return;
       }
       var c = Object.assign({}, def); c.x = x; c.y = y; c.maxhp = c.hp; c.side = 'enemy'; c.lv = 0;
-      state.enemies.push(c);
+      state.enemies.push(initEnemy15(c));
       state.justSpawned.push(c);
       spawned.push(c);
     });
@@ -3450,6 +3645,16 @@ function spawnReinf() {
 function enemyPhase() {
   if (state.over) return;
   state.phase = 'enemy'; state.sel = null; state.mode = 'idle'; state.busy = true;
+  accrueSupports15();
+  moveElder15();
+  state.players.forEach(function (p) {
+    if (p.id === 'rookan') {
+      if (p.form === 'beast') { p.gauge = Math.max(0, (p.gauge || 0) - 5); if (p.gauge <= 0) revertBeast15(p, true); }
+      else p.gauge = Math.min(30, (p.gauge || 0) + 4);
+    }
+  });
+  state.struck15 = {};
+  state.inspect = null;
   var spawnedNow = spawnReinf();
   render();
   spawnedNow.forEach(function (u) { showSpawnFx(u); });
@@ -3462,6 +3667,7 @@ function enemyPhase() {
       state.enemies = state.enemies.filter(function (en) { return en.hp > 0; });
       state.players = state.players.filter(function (pl) { return pl.hp > 0; });
       if (checkEnd()) { state.busy = false; return; }
+      if (state.map.objective.type === 'defend' && state.turn >= (state.map.defendTurns || 8) && !state.over) { state.over = true; state.busy = false; victoryFlow(); return; }
       state.phase = 'player'; state.turn++;
       state.justSpawned = [];
       state.players.forEach(function (pl) { pl.acted = false; });
@@ -3507,7 +3713,7 @@ async function enemyAct(en) {
     if (epath && epath.length > 1) await walkUnit(en, epath, { capMs: 1200 });
     else { en.x = best.x; en.y = best.y; }
   }
-  var inRange = targets.filter(function (p) { return p.hp > 0 && dist(en, p) === en.range; });
+  var inRange = targets.concat(state.npcs || []).filter(function (p) { return p.hp > 0 && dist(en, p) === en.range; });
   if (inRange.length) {
     inRange.sort(function (a, b) {
       var fa = forecast(en, a, false), fb = forecast(en, b, false);
@@ -3593,7 +3799,7 @@ document.getElementById('btnFree').addEventListener('click', function () {
 });
 document.getElementById('btnBeginChap').addEventListener('click', function () {
   if (!campaign) campaign = loadCampaign() || newCampaign();
-  startCampaignChapter(campaign.complete ? 4 : campaign.ch);
+  startCampaignChapter(campaign.complete ? (campaign.vigil ? 4 : 5) : campaign.ch);
 });
 document.getElementById('btnWorldTitle').addEventListener('click', showTitle);
 document.getElementById('btnCompNew').addEventListener('click', function () { newCampaign(); showScreen(null); playForeword(function () { startCampaignChapter(1); }); });
@@ -4064,7 +4270,7 @@ if (typeof window !== 'undefined' && window.addEventListener) {
   window.addEventListener('gamepaddisconnected', function () { padDrop(); });
 }
 function padScreenEl() {
-  var ids = ['titleScr', 'chapCard', 'worldScr', 'completeScr', 'taleScr'];
+  var ids = ['titleScr', 'chapCard', 'worldScr', 'completeScr', 'taleScr', 'prepScr'];
   for (var i = 0; i < ids.length; i++) {
     var el = document.getElementById(ids[i]);
     if (el && el.classList.contains('on')) return el;
@@ -4109,7 +4315,7 @@ function padFocusables(ctx) {
   else if (ctx === 'overlay') addAll(document.getElementById('overlay'));
   else if (ctx === 'screen') addAll(padScreenEl());
   else if (ctx === 'sysmenu') {
-    ['btnToTitle', 'restartBtn', 'narrBtn', 'logBtn', 'zoomOut', 'zoomIn', 'musicBtn', 'btnExitGame'].forEach(function (id) { add(document.getElementById(id)); });
+    ['btnToTitle', 'restartBtn', 'narrBtn', 'btnDurab', 'btnDangerMenu', 'logBtn', 'zoomOut', 'zoomIn', 'musicBtn', 'btnExitGame'].forEach(function (id) { add(document.getElementById(id)); });
   }
   else if (ctx === 'menu') {
     addAll(document.getElementById('actPop'));
@@ -4117,7 +4323,7 @@ function padFocusables(ctx) {
     /* id-based adds keep the DOM-stub playtest able to see the pop-up
        buttons (they are created via innerHTML, like the old panel's) */
     var popEl = document.getElementById('actPop'), fcEl2 = document.getElementById('forecast');
-    ['btnAttack', 'btnEclipse', 'btnHeal', 'btnSeize', 'btnVisit', 'btnWait', 'btnCancel', 'btnBackM'].forEach(function (id) {
+    ['btnAttack', 'btnEclipse', 'btnHeal', 'btnSeize', 'btnVisit', 'btnTalk15', 'btnChest15', 'btnShift15', 'btnRevert15', 'btnWait', 'btnCancel', 'btnBackM'].forEach(function (id) {
       if (popEl && popEl.innerHTML && popEl.innerHTML.indexOf('id="' + id + '"') !== -1) add(document.getElementById(id));
     });
     ['btnFight', 'btnBackT'].forEach(function (id) {
@@ -4390,7 +4596,7 @@ function dijkstra(u) {
     for (var i = 0; i < 4; i++) {
       var nx = cur.x + dirs[i][0], ny = cur.y + dirs[i][1];
       if (!inB(nx, ny)) continue;
-      var cost = moveCostAt(nx, ny);
+      var cost = moveCostFor15(u, nx, ny);
       if (!isFinite(cost)) continue;
       var nc = cur.c + cost;
       if (nc > u.move) continue;
@@ -4549,6 +4755,878 @@ function updatePathPreview() {
   layer.innerHTML = svg;
 }
 
+/* ============ v15: THE FIRE EMBLEM SYSTEMS RELEASE ============
+   Danger zone, growth-rate level-ups, preparations + armory, a flier,
+   the Therian beast-kindred, supports, promotions, weapon durability,
+   talk recruitment + an NPC, chests & keys, a fog-of-war defend
+   epilogue, and personal skills. All content original. */
+
+/* ---------- data ---------- */
+WPN.claw = { name: 'Claws', glyph: '\u2726', beats: null };
+var WEAPONS15 = {
+  'alondite':     { name: 'Alondite', cls: 'sword', might: 0, uses: Infinity, price: 0 },
+  'iron-sword':   { name: 'Iron Sword', cls: 'sword', might: 0, uses: 40, price: 300 },
+  'steel-sword':  { name: 'Steel Sword', cls: 'sword', might: 2, uses: 30, price: 620 },
+  'silver-sword': { name: 'Silver Sword', cls: 'sword', might: 4, uses: 20, price: 1150 },
+  'iron-lance':   { name: 'Iron Lance', cls: 'lance', might: 0, uses: 40, price: 320 },
+  'steel-lance':  { name: 'Steel Lance', cls: 'lance', might: 2, uses: 30, price: 640 },
+  'silver-lance': { name: 'Silver Lance', cls: 'lance', might: 4, uses: 20, price: 1200 },
+  'iron-axe':     { name: 'Iron Axe', cls: 'axe', might: 0, uses: 40, price: 300 },
+  'steel-axe':    { name: 'Steel Axe', cls: 'axe', might: 2, uses: 30, price: 620 },
+  'iron-bow':     { name: 'Iron Bow', cls: 'bow', might: 0, uses: 40, price: 340 },
+  'steel-bow':    { name: 'Steel Bow', cls: 'bow', might: 2, uses: 30, price: 660 },
+  'silver-bow':   { name: 'Silver Bow', cls: 'bow', might: 4, uses: 20, price: 1250 },
+  'fire':         { name: 'Fire', cls: 'tome', might: 0, uses: 30, price: 350 },
+  'bolganone':    { name: 'Bolganone', cls: 'tome', might: 3, uses: 25, price: 950 },
+  'heal':         { name: 'Heal Staff', cls: 'staff', might: 0, uses: 20, price: 400 },
+  'mend':         { name: 'Mend Staff', cls: 'staff', might: 0, uses: 15, price: 850, healBonus: 12 }
+};
+var DEFAULT_ITEM15 = { bk: 'alondite', bors: 'iron-lance', wren: 'iron-bow', mira: 'heal', ash: 'fire', sella: 'iron-lance', dain: 'iron-sword', rookan: null };
+var GROWTHS15 = {
+  bk:     { hp: 85, atk: 60, def: 50, skl: 45, spd: 40, lck: 35, res: 30 },
+  bors:   { hp: 90, atk: 55, def: 65, skl: 35, spd: 25, lck: 30, res: 25 },
+  wren:   { hp: 65, atk: 40, def: 30, skl: 70, spd: 65, lck: 45, res: 30 },
+  mira:   { hp: 60, atk: 55, def: 30, skl: 50, spd: 45, lck: 50, res: 70 },
+  ash:    { hp: 60, atk: 70, def: 25, skl: 55, spd: 55, lck: 35, res: 45 },
+  sella:  { hp: 70, atk: 55, def: 40, skl: 60, spd: 70, lck: 50, res: 35 },
+  dain:   { hp: 80, atk: 55, def: 45, skl: 55, spd: 50, lck: 60, res: 20 },
+  rookan: { hp: 90, atk: 60, def: 50, skl: 45, spd: 55, lck: 40, res: 25 }
+};
+var RES15 = { bk: 6, bors: 4, wren: 3, mira: 9, ash: 6, sella: 4, dain: 2, rookan: 3 };
+var SKILLS15 = {
+  bk:     { name: 'Oathbound', desc: 'Adjacent allies gain +5 Hit.' },
+  bors:   { name: 'Bulwark', desc: 'Takes -2 damage while standing on defensive terrain.' },
+  wren:   { name: 'Deadeye', desc: '+10 Crit on the first attack each turn.' },
+  mira:   { name: 'Gentle Light', desc: 'Heals +3 more when the ally is below half HP.' },
+  ash:    { name: 'High Ground', desc: '+15 Crit when striking from higher elevation.' },
+  sella:  { name: 'Skyshield', desc: '-2 damage from non-bow attacks while at full HP.' },
+  dain:   { name: 'Fortune', desc: '+10% gold from villages and chests he opens.' },
+  rookan: { name: 'Keen Nose', desc: 'Vision radius +2 in fog.' }
+};
+var PROMO15 = {
+  bk:     { cls: 'Knight Lord', pkg: { hp: 3, atk: 2, def: 2, skl: 2, spd: 2, lck: 1, res: 2 }, move: 1 },
+  bors:   { cls: 'Sentinel', pkg: { hp: 4, atk: 2, def: 3, skl: 1, spd: 1, lck: 1, res: 2 }, move: 1 },
+  wren:   { cls: 'Pathfinder', pkg: { hp: 2, atk: 2, def: 1, skl: 3, spd: 3, lck: 2, res: 1 }, move: 1 },
+  mira:   { cls: 'High Cleric', pkg: { hp: 2, atk: 3, def: 1, skl: 2, spd: 2, lck: 2, res: 3 }, move: 1 },
+  ash:    { cls: 'Pyromancer', pkg: { hp: 2, atk: 3, def: 1, skl: 2, spd: 2, lck: 1, res: 2 }, move: 1 },
+  sella:  { cls: 'Storm Rider', pkg: { hp: 3, atk: 2, def: 2, skl: 2, spd: 3, lck: 2, res: 1 }, move: 0 },
+  dain:   { cls: 'Oathsworn Blade', pkg: { hp: 3, atk: 2, def: 2, skl: 3, spd: 2, lck: 2, res: 1 }, move: 1 },
+  rookan: { cls: 'Great Wolf', pkg: { hp: 4, atk: 2, def: 2, skl: 1, spd: 2, lck: 1, res: 1 }, move: 0 }
+};
+var SUPPORT_PAIRS15 = [['bk', 'mira'], ['bors', 'wren'], ['ash', 'sella']];
+var SUPPORT_CONVOS15 = {
+  'bk|mira': {
+    C: [
+      { sp: 'mira', text: 'You never let me look at that shoulder, you know. The one you favor when you think no one is watching.' },
+      { sp: 'bk', text: 'It is an old wound, Sister. It has earned its privacy.' },
+      { sp: 'mira', text: 'Wounds do not earn anything, Corin. They only wait. Sit — the light is good, and my hands are already warm.' },
+      { sp: 'bk', text: '...Very well. But if I wince, it is the light in my eyes.' },
+      { sp: 'mira', text: 'Of course it is. Hold still.' }
+    ],
+    B: [
+      { sp: 'bk', text: 'At the abbey, before all this — you could have stayed behind the walls. No one would have named it cowardice.' },
+      { sp: 'mira', text: 'And let you walk into the dark with no one to mend you? I made my vows to a gentler god than fear, Corin.' },
+      { sp: 'bk', text: 'I dug the first grave of this war with my own hands. Everyone who follows me should know that.' },
+      { sp: 'mira', text: 'I know. I follow anyway. That is what a vow means — it is not given to the sinless. It is given to the trying.' },
+      { sp: 'bk', text: 'Then I will try to be worth it, Sister Mira.' }
+    ]
+  },
+  'bors|wren': {
+    C: [
+      { sp: 'wren', text: 'You polished your shield again. It is a shield, Bors. Its whole job is getting hit.' },
+      { sp: 'bors', text: 'A clean shield shows the men where to stand, little archer. Morale, that is.' },
+      { sp: 'wren', text: 'Morale. Right. And the little sun you painted on it — also morale?' },
+      { sp: 'bors', text: 'That is so the enemy knows what is about to hit them. Dawn, coming early.' },
+      { sp: 'wren', text: '...That is annoyingly good. Fine. Polish away.' }
+    ],
+    B: [
+      { sp: 'bors', text: 'You were quiet at supper. The new bowstring still troubling you?' },
+      { sp: 'wren', text: 'It is not the string. It is the fort. My brother was a gate guard, did I ever say? Not this fort. One like it.' },
+      { sp: 'bors', text: 'You did not say. Is he—' },
+      { sp: 'wren', text: 'Gone, the year the empire took the north road. So when I joke about your shield, Bors — it is because the alternative is remembering whose shield was not there.' },
+      { sp: 'bors', text: 'Then hear this from a man of the Aveline guard: while I stand, no gate of ours goes unheld. Joke all you like, Wren. I will be here for every one.' }
+    ]
+  },
+  'ash|sella': {
+    C: [
+      { sp: 'sella', text: 'Your tome is smoking again. Is it supposed to smoke?' },
+      { sp: 'ash', text: 'It is a fire tome, sky-rider. Smoking is the polite end of its range. You should see it enthusiastic.' },
+      { sp: 'sella', text: 'From above, I mostly see the top of your head and a great deal of confidence.' },
+      { sp: 'ash', text: 'And from below, I see a woman who talks to her horse. Does the pegasus answer?' },
+      { sp: 'sella', text: 'Often. She says your aim drifts left. I did not believe her until the shrine.' }
+    ],
+    B: [
+      { sp: 'ash', text: 'You flew the river twice today. The far bank is held, Sella. Even I know what a third crossing costs if the wind turns.' },
+      { sp: 'sella', text: 'And yet someone must look. The ground only tells you what it wants you to know. The sky is ruder, and honester.' },
+      { sp: 'ash', text: 'Then take this. A charm of banked ash — shrine-made. It will not stop an arrow. But its smoke rises straight, even in wind. You will always know which way is home.' },
+      { sp: 'sella', text: '...You made this? For a woman who mocks your aim?' },
+      { sp: 'ash', text: 'My aim is perfect. My heart, apparently, is under new management. Fly safe, sky-rider.' }
+    ]
+  }
+};
+var TALK_DAIN15 = [
+  { sp: 'dain', text: 'Hold there, Sister. I know that staff — you are the fort\u2019s healer. Tell me plain: is it true the Black Knight pays his debts and buries his dead himself?' },
+  { sp: 'mira', text: 'It is true. I have watched him dig. Why does a Korvath blade ask?' },
+  { sp: 'dain', text: 'Because Korvath owes me three months\u2019 coin and a brother, and pays in neither. My sword arm is my own again, as of this breath.' },
+  { sp: 'dain', text: 'Name\u2019s Dain. If the Knight will have a sellsword who has stopped selling, I am his — for soup, a blanket, and a fair share of whatever that chest holds.' },
+  { sp: 'mira', text: 'He will have you. We all will. Come — the soup is Bors\u2019, so lower your standards and raise your bowl.' }
+];
+
+/* ---------- campaign migration / gold ---------- */
+function migrateCampaign15() {
+  if (!campaign) return;
+  if (campaign.gold === undefined) campaign.gold = 200;
+  if (!campaign.stock) campaign.stock = [];
+  if (campaign.crests === undefined) campaign.crests = 0;
+  if (!campaign.supports) campaign.supports = {};
+  if (!campaign.recruited) campaign.recruited = {};
+  if (campaign.durab === undefined) campaign.durab = DURAB15;
+}
+function addGold15(n, why) {
+  if (!campaign) return;
+  migrateCampaign15();
+  campaign.gold += n;
+  saveCampaign();
+  log('Party funds +' + n + ' gold (' + why + '). Purse: ' + campaign.gold + 'g.');
+}
+
+/* ---------- durability ---------- */
+var DURAB15 = true;
+try { var dv0 = localStorage.getItem('bk_durab'); if (dv0 !== null) DURAB15 = dv0 === '1'; } catch (e) {}
+function durabOn15() { return DURAB15; }
+function syncDurabBtn15() {
+  var db = document.getElementById('btnDurab');
+  if (db) db.textContent = 'Durability: ' + (DURAB15 ? 'On' : 'Off');
+}
+function toggleDurab15() {
+  DURAB15 = !DURAB15;
+  try { localStorage.setItem('bk_durab', DURAB15 ? '1' : '0'); } catch (e) {}
+  if (campaign) { campaign.durab = DURAB15; saveCampaign(); }
+  syncDurabBtn15();
+  if (state) render();
+}
+function wearWeapon15(u) {
+  if (!u || u.side !== 'player' || !u.item) return;
+  var w = WEAPONS15[u.item];
+  if (!w || !isFinite(w.uses)) return;
+  u.uses = (u.uses === undefined ? w.uses : u.uses) - 1;
+  if (u.uses <= 0) {
+    var wname = w.name;
+    u.atk = Math.max(1, u.atk - (w.might || 0) - 2);
+    u.item = null; u.uses = 0; u.unarmed = true;
+    log(u.name + '\u2019s ' + wname + ' BREAKS! ' + u.name + ' fights on bare-handed until re-equipped at Preparations.');
+    if (state && state.sel === u) render();
+  }
+}
+function durabLine15(u) {
+  if (!u || u.side !== 'player') return '';
+  if (u.unarmed) return '<br><span style="color:#f87171">Unarmed \u2014 re-equip at Preparations.</span>';
+  if (u.item && durabOn15() && isFinite(WEAPONS15[u.item].uses)) return '<br><span style="color:#9db2cc">' + WEAPONS15[u.item].name + ': ' + u.uses + ' uses left</span>';
+  return '';
+}
+function equipItem15(u, itemId) {
+  var w = WEAPONS15[itemId];
+  if (!w || !u) return false;
+  if (u.item) u.atk -= (WEAPONS15[u.item].might || 0);
+  u.item = itemId; u.uses = w.uses; u.unarmed = false;
+  u.atk += (w.might || 0);
+  return true;
+}
+
+/* ---------- art keys ---------- */
+function refreshArtKey15(u) {
+  if (!u) return;
+  if (u.id === 'rookan') { u.artKey15 = u.form === 'beast' ? 'wolf' : 'rookan'; return; }
+  if (u.id === 'hawk') { u.artKey15 = 'hawk'; return; }
+  if (u.id === 'elder') { u.artKey15 = 'elder'; return; }
+  if (u.id === 'sella') { u.artKey15 = 'sella'; return; }
+  if (u.id === 'dain') { u.artKey15 = 'dain'; return; }
+  if (u.promoted && (u.id === 'bk' || u.id === 'bors' || u.id === 'wren' || u.id === 'mira' || u.id === 'ash')) { u.artKey15 = u.id + '-p'; return; }
+  if (u.artKey15 && /-p$/.test(u.artKey15)) delete u.artKey15;
+}
+
+/* ---------- movement: fliers & beasts ---------- */
+function flies(u) { return !!(u && u.flies); }
+function moveCostFor15(u, x, y) {
+  if (flies(u)) return 1;
+  return moveCostAt(x, y);
+}
+function canStand15(u, x, y) {
+  if (flies(u)) return terrainAt(x, y) !== 'wall';
+  return isFinite(moveCostAt(x, y));
+}
+
+/* ---------- ranges: danger zone, inspect, fog ---------- */
+function enemyRangeSet15(e) {
+  var set = {};
+  if (!e || e.hp <= 0) return set;
+  var reach = dijkstra(e).cost;
+  Object.keys(reach).forEach(function (rk) {
+    var pp = rk.split(','), rx = parseInt(pp[0], 10), ry = parseInt(pp[1], 10);
+    if (!canStand15(e, rx, ry)) return;
+    for (var x = 0; x < COLS; x++) for (var y = 0; y < ROWS; y++) {
+      if (Math.abs(x - rx) + Math.abs(y - ry) === e.range) set[key(x, y)] = true;
+    }
+  });
+  return set;
+}
+function initEnemy15(c) {
+  c.skl = 5; c.spd = 5; c.lck = 5; c.res = 3;
+  c.item = null; c.uses = 0; c.keys = 0; c.gauge = 0;
+  c.form = c.form || 'human';
+  c.promoted = false; c.unarmed = false;
+  refreshArtKey15(c);
+  return c;
+}
+function computeDangerSet15() {
+  var set = {};
+  if (!state) return set;
+  state.enemies.forEach(function (e) {
+    if (e.hp <= 0) return;
+    var s = enemyRangeSet15(e);
+    Object.keys(s).forEach(function (k) { set[k] = true; });
+  });
+  return set;
+}
+function toggleDanger15() { if (!state) return; state.danger = !state.danger; render(); }
+function onDefTerrain15(u) {
+  var t = terrainAt(u.x, u.y);
+  return t === 'forest' || t === 'fort' || t === 'gate' || t === 'shrine';
+}
+function visionRadius15(u) {
+  if (u.id === 'rookan') return 5;         /* Keen Nose */
+  if (flies(u)) return 4;                  /* Sella's height advantage */
+  if (u.side === 'npc') return 2;
+  return 3;
+}
+function visionSet15() {
+  var set = {};
+  if (!state) return set;
+  var all = state.players.concat(state.npcs || []);
+  all.forEach(function (u) {
+    if (u.hp <= 0) return;
+    var r = visionRadius15(u);
+    for (var x = Math.max(0, u.x - r); x <= Math.min(COLS - 1, u.x + r); x++)
+      for (var y = Math.max(0, u.y - r); y <= Math.min(ROWS - 1, u.y + r); y++)
+        if (Math.abs(x - u.x) + Math.abs(y - u.y) <= r) set[key(x, y)] = true;
+  });
+  return set;
+}
+
+/* ---------- supports ---------- */
+function pairKey15(a, b) { return [a, b].sort().join('|'); }
+function supportRank15(k) {
+  if (!state || !state.supports15) return null;
+  var pts = state.supports15[k] || 0;
+  return pts >= 50 ? 'B' : (pts >= 20 ? 'C' : null);
+}
+function partnerOf15(id) {
+  for (var i = 0; i < SUPPORT_PAIRS15.length; i++) {
+    if (SUPPORT_PAIRS15[i][0] === id) return SUPPORT_PAIRS15[i][1];
+    if (SUPPORT_PAIRS15[i][1] === id) return SUPPORT_PAIRS15[i][0];
+  }
+  return null;
+}
+function supportAdj15(att) {
+  var none = { hit: 0, crt: 0 };
+  if (!att || att.side !== 'player' || !state || !state.players) return none;
+  var pid = partnerOf15(att.id);
+  if (!pid) return none;
+  var p = state.players.filter(function (x) { return x.id === pid && x.hp > 0; })[0];
+  if (!p || dist(att, p) !== 1) return none;
+  var rank = supportRank15(pairKey15(att.id, pid));
+  if (rank === 'B') return { hit: 5, crt: 5 };
+  if (rank === 'C') return { hit: 3, crt: 0 };
+  return none;
+}
+function showBondFx15(u) {
+  var el = document.querySelector('.tile[data-x="' + u.x + '"][data-y="' + u.y + '"]');
+  if (!el) return;
+  var s = document.createElement('div'); s.className = 'bondpop';
+  s.textContent = '\u2665';
+  el.appendChild(s);
+  setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1100);
+}
+function accrueSupports15() {
+  if (!state) return;
+  SUPPORT_PAIRS15.forEach(function (pr) {
+    var a = state.players.filter(function (p) { return p.id === pr[0] && p.hp > 0; })[0];
+    var b = state.players.filter(function (p) { return p.id === pr[1] && p.hp > 0; })[0];
+    if (!a || !b || dist(a, b) !== 1) return;
+    var k = pairKey15(pr[0], pr[1]);
+    var before = supportRank15(k);
+    state.supports15[k] = (state.supports15[k] || 0) + 10;
+    var after = supportRank15(k);
+    if (state.mode2 === 'campaign' && campaign) {
+      campaign.supports = state.supports15;
+      if (after && after !== before) {
+        campaign.supportNew = campaign.supportNew || {};
+        campaign.supportNew[k + ':' + after] = true;
+        log(a.name + ' and ' + b.name + ' reach support rank ' + after + '! (View it at Preparations.)');
+      }
+      saveCampaign();
+    }
+    showBondFx15(a); showBondFx15(b);
+  });
+}
+
+/* ---------- growth-rate level-ups ---------- */
+function rollGrowths15(u) {
+  var g = GROWTHS15[u.id] || { hp: 60, atk: 50, def: 40, skl: 40, spd: 40, lck: 40, res: 30 };
+  var order = [['hp', 'HP'], ['atk', 'Atk'], ['def', 'Def'], ['skl', 'Skl'], ['spd', 'Spd'], ['lck', 'Lck'], ['res', 'Res']];
+  var gains = [];
+  order.forEach(function (pr) {
+    var hit = Math.random() * 100 < (g[pr[0]] || 0);
+    if (hit) {
+      if (pr[0] === 'hp') { u.maxhp += 1; u.hp = Math.min(u.maxhp, u.hp + 1); }
+      else if (pr[0] === 'atk') { u.atk += 1; }
+      else if (pr[0] === 'def') { u.def += 1; }
+      else { u[pr[0]] = (u[pr[0]] || 5) + 1; }
+    }
+    gains.push({ stat: pr[0], label: pr[1], n: hit ? 1 : 0 });
+  });
+  return gains;
+}
+var lvlQueue15 = [], lvlBusy15 = false, lvlTimer15 = null;
+function showLvlSplash15(u, gains) {
+  lvlQueue15.push({ u: u, gains: gains });
+  if (!lvlBusy15) nextLvlSplash15();
+}
+function nextLvlSplash15() {
+  var job = lvlQueue15.shift();
+  var el = document.getElementById('lvlScr');
+  if (!job) { lvlBusy15 = false; if (el) el.classList.remove('on'); return; }
+  lvlBusy15 = true;
+  var u = job.u;
+  document.getElementById('lvlTitle').textContent = u.name + ' \u2014 LEVEL ' + u.lv + '!';
+  var rows = '';
+  job.gains.forEach(function (g, i) {
+    var val = g.stat === 'hp' ? u.maxhp : (g.stat === 'atk' ? u.atk : (g.stat === 'def' ? u.def : (u[g.stat] || 0)));
+    rows += '<div class="lvlRow ' + (g.n ? 'up' : 'dim') + '" style="animation-delay:' + (i * 110) + 'ms"><span class="lvlStat">' + g.label + '</span><span class="lvlVal">' + val + '</span>' + (g.n ? '<span class="lvlPlus">+1</span>' : '<span></span>') + '</div>';
+  });
+  document.getElementById('lvlRows').innerHTML = rows;
+  if (el) el.classList.add('on');
+  if (lvlTimer15) clearTimeout(lvlTimer15);
+  lvlTimer15 = setTimeout(function () { if (el) el.classList.remove('on'); lvlTimer15 = setTimeout(nextLvlSplash15, 130); }, 2500);
+}
+var lvlScrEl15 = document.getElementById('lvlScr');
+if (lvlScrEl15) lvlScrEl15.addEventListener('click', function () {
+  if (lvlTimer15) clearTimeout(lvlTimer15);
+  lvlScrEl15.classList.remove('on');
+  lvlTimer15 = setTimeout(nextLvlSplash15, 60);
+});
+
+/* ---------- combat hooks (durability, gauge, drops, deaths) ----------
+   Called from planCombat: rolls are final but HP is NOT yet applied
+   (the scene/instant paths apply it), so deaths are computed here. */
+function v15CombatHooks(att, def, plan) {
+  if (!state) return;
+  state.struck15 = state.struck15 || {};
+  if (att.id === 'wren' || (plan.counter && def.id === 'wren')) state.struck15.wren = true;
+  if (durabOn15()) {
+    wearWeapon15(att);
+    if (plan.counter) wearWeapon15(def);
+  }
+  [att, def].forEach(function (u) {
+    if (u.id === 'rookan' && u.form === 'beast') {
+      u.gauge = Math.max(0, (u.gauge || 0) - 4);
+      if (u.gauge <= 0) revertBeast15(u, true);
+    }
+  });
+  if (def.id === 'rookan' && plan.a.hit) def.gauge = Math.min(30, (def.gauge || 0) + 6);
+  if (att.id === 'rookan' && plan.counter && plan.counter.hit) att.gauge = Math.min(30, (att.gauge || 0) + 6);
+  var defDead = def.hp - plan.a.dmg <= 0;
+  var attDead = plan.counter ? (att.hp - plan.counter.dmg <= 0) : false;
+  if (defDead && def.dropKey && att.side === 'player' && !attDead) { att.keys = (att.keys || 0) + 1; log(att.name + ' takes a Chest Key from the fallen ' + def.name + '.'); }
+  if (attDead && att.dropKey && def.side === 'player' && !defDead) { def.keys = (def.keys || 0) + 1; log(def.name + ' takes a Chest Key from the fallen ' + att.name + '.'); }
+  if (((defDead && def.id === 'dain') || (attDead && att.id === 'dain')) && (def.side === 'enemy' || att.side === 'enemy')) log('Dain has fallen \u2014 a sellsword\u2019s tale, ended unwritten.');
+  [att, def].forEach(function (u, i) {
+    var dead = i === 0 ? attDead : defDead;
+    if (u.side === 'npc' && dead && !u.deadLogged15) { u.deadLogged15 = true; log(u.name + ' has fallen! The shrine mourns \u2014 and its gratitude is lost.'); }
+  });
+}
+function buildNpcs15(map) {
+  return (map.npcs || []).map(function (n) {
+    var u = { id: n.id, name: n.name, cls: 'Villager', wpn: 'staff', side: 'npc', x: n.x, y: n.y, maxhp: n.hp, hp: n.hp, atk: n.atk || 0, def: n.def || 0, move: n.move || 2, range: 0, lv: 1, xp: 0, acted: false, tx: n.tx, ty: n.ty, skl: 5, spd: 5, lck: 5, res: 3, item: null, uses: 0, keys: 0, form: 'human', gauge: 0, promoted: false, unarmed: true };
+    refreshArtKey15(u);
+    return u;
+  });
+}
+
+/* ---------- the Therian: shift & revert ---------- */
+function doShift15(u) {
+  if (!u || u.id !== 'rookan' || u.form === 'beast' || (u.gauge || 0) < 30) return false;
+  u.humanStats15 = { atk: u.atk, def: u.def, move: u.move };
+  var gw = !!u.promoted;
+  u.atk += gw ? 8 : 6;
+  u.def += gw ? 4 : 3;
+  u.move = gw ? 8 : 7;
+  u.form = 'beast';
+  refreshArtKey15(u);
+  log(gw ? 'Rookan shifts \u2014 and the GREAT WOLF rises, vast and terrible!' : 'Rookan shifts \u2014 fur, fang and fury where the man stood!');
+  if (typeof showSpawnFx === 'function') showSpawnFx(u);
+  render();
+  return true;
+}
+function revertBeast15(u, forced) {
+  if (!u || u.form !== 'beast') return false;
+  if (u.humanStats15) { u.atk = u.humanStats15.atk; u.def = u.humanStats15.def; u.move = u.humanStats15.move; }
+  u.form = 'human';
+  refreshArtKey15(u);
+  log(forced ? 'The beast fades \u2014 Rookan stands panting, himself again.' : 'Rookan lets the beast go, and is a man again.');
+  if (state) render();
+  return true;
+}
+function doRevert15(u) {
+  if (!u || u.form !== 'beast') return false;
+  return revertBeast15(u, false);
+}
+
+/* ---------- recruitment & chests & the elder ---------- */
+function recruitUnit15(src) {
+  var lv = state.mode2 === 'campaign' ? 4 : state.mapNum + 2;
+  var st = statsFor('dain', lv);
+  var u = {
+    id: 'dain', name: 'Dain', cls: 'Sellsword', wpn: 'sword', side: 'player',
+    x: src.x, y: src.y, maxhp: st.hp, hp: Math.max(1, Math.min(src.hp, st.hp)),
+    atk: st.atk, def: st.def, skl: st.skl, spd: st.spd, lck: st.lck, res: st.res,
+    move: ROSTER.dain.move, range: 1, lv: lv, xp: 0, acted: true,
+    item: 'iron-sword', uses: WEAPONS15['iron-sword'].uses, form: 'human', keys: 0, promoted: false
+  };
+  refreshArtKey15(u);
+  return u;
+}
+async function doTalk15(mira, dain) {
+  if (!mira || mira.id !== 'mira' || !dain || dain.side !== 'enemy' || !dain.talkable || dain.hp <= 0) return false;
+  state.mode = 'idle'; state.sel = null; state.target = null;
+  render();
+  await playDialogue(TALK_DAIN15, 'fort');
+  if (dain.hp <= 0) return false;
+  state.enemies = state.enemies.filter(function (e) { return e !== dain; });
+  var nu = recruitUnit15(dain);
+  state.players.push(nu);
+  if (state.mode2 === 'campaign' && campaign) {
+    migrateCampaign15();
+    campaign.recruited.dain = true;
+    var cu = ensureCampUnit('dain');
+    cu.lv = nu.lv; cu.xp = nu.xp;
+    saveCampaign();
+  }
+  log('Dain joins the party!');
+  render();
+  if (mira.hp > 0 && !state.over) endUnit(mira);
+  return true;
+}
+function doOpenChest15(u, chest) {
+  if (!u || !chest || chest.opened || (u.keys || 0) <= 0) return false;
+  u.keys--; chest.opened = true;
+  var loot = chest.loot || {};
+  if (loot.gold) {
+    var g = u.id === 'dain' ? Math.round(loot.gold * 1.1) : loot.gold;
+    log(u.name + ' opens the chest: ' + g + ' gold!');
+    if (state.mode2 === 'campaign') addGold15(g, 'chest');
+  }
+  if (loot.item) {
+    if (state.mode2 === 'campaign' && campaign) {
+      migrateCampaign15();
+      campaign.stock.push({ item: loot.item, uses: WEAPONS15[loot.item].uses });
+      saveCampaign();
+      log(u.name + ' opens the chest: a ' + WEAPONS15[loot.item].name + ' \u2014 added to the party stores.');
+    } else {
+      equipItem15(u, loot.item);
+      log(u.name + ' opens the chest: a ' + WEAPONS15[loot.item].name + '!');
+    }
+  }
+  if (loot.crest) {
+    if (state.mode2 === 'campaign' && campaign) { campaign.crests = (campaign.crests || 0) + 1; saveCampaign(); }
+    log(u.name + ' opens the chest: a Knight\u2019s Crest!');
+  }
+  render();
+  endUnit(u);
+  return true;
+}
+function chestHtml15(x, y) {
+  if (!state || !state.chests) return '';
+  var k = key(x, y), ch = null;
+  state.chests.forEach(function (c) { if (c.k === k) ch = c; });
+  if (!ch) return '';
+  return '<div class="chestProp' + (ch.opened ? ' open' : '') + '"><img src="' + assetUrl('assets/props/' + (ch.opened ? 'chest-open' : 'chest') + '.webp') + '" alt="" draggable="false"></div>';
+}
+function moveElder15() {
+  if (!state || !state.npcs || state.elderSafe15) return;
+  state.npcs.forEach(function (npc) {
+    if (npc.hp <= 0 || npc.tx === undefined) return;
+    if (npc.x === npc.tx && npc.y === npc.ty) return;
+    var reach = dijkstra(npc).cost;
+    var best = null, bd = 1e9;
+    Object.keys(reach).forEach(function (k) {
+      var pp = k.split(','), px = parseInt(pp[0], 10), py = parseInt(pp[1], 10);
+      var d = Math.abs(px - npc.tx) + Math.abs(py - npc.ty);
+      if (d < bd) { bd = d; best = { x: px, y: py }; }
+    });
+    if (best) { npc.x = best.x; npc.y = best.y; }
+    if (npc.x === npc.tx && npc.y === npc.ty) {
+      state.elderSafe15 = true;
+      log('Elder Maran reaches the village \u2014 he is safe, and grateful.');
+    }
+  });
+  if (state.elderSafe15) state.npcs = state.npcs.filter(function (n2) { return n2.tx === undefined || !(n2.x === n2.tx && n2.y === n2.ty); });
+}
+
+/* ---------- unit card extras ---------- */
+function unitExtra15(u) {
+  if (!u) return '';
+  var h = '';
+  var sk = SKILLS15[u.id];
+  if (sk) h += '<div class="ucHint">\u2726 <b>' + sk.name + '</b> \u2014 ' + sk.desc + '</div>';
+  if (u.side === 'player' && u.item && durabOn15() && isFinite(WEAPONS15[u.item].uses)) h += '<div class="ucHint">' + WEAPONS15[u.item].name + ': ' + u.uses + ' uses left</div>';
+  if (u.side === 'player' && u.unarmed) h += '<div class="ucHint" style="color:#f87171">Unarmed \u2014 re-equip at Preparations.</div>';
+  if (u.id === 'rookan') h += '<div class="ucHint">Therian gauge: <b>' + (u.gauge || 0) + '/30</b>' + (u.form === 'beast' ? ' \u2014 BEAST FORM' : ((u.gauge || 0) >= 30 ? ' \u2014 ready to SHIFT!' : '')) + '</div>';
+  if ((u.keys || 0) > 0) h += '<div class="ucHint">\uD83D\uDD11 Chest Keys: ' + u.keys + '</div>';
+  return h;
+}
+
+/* ---------- preparations ---------- */
+var prepApply15 = null, prepSession15 = null;
+function prepRoster15(n) {
+  var m = MAPS[n - 1];
+  return m.players.filter(function (p) {
+    return !(p.ifRecruited && !(campaign && campaign.recruited && campaign.recruited.dain === true));
+  });
+}
+function prepDispUnit15(p, n, mode2) {
+  var u = { id: p.id, name: ROSTER[p.id].name, cls: ROSTER[p.id].cls, wpn: ROSTER[p.id].wpn, side: 'player', x: p.x, y: p.y, flies: !!ROSTER[p.id].flies, form: 'human' };
+  var lv, st;
+  if (mode2 === 'campaign' && campaign) {
+    var cu = ensureCampUnit(p.id);
+    lv = cu.lv; st = cu.stats ? Object.assign({}, cu.stats) : statsFor(p.id, cu.lv);
+    u.item = cu.item !== undefined ? cu.item : DEFAULT_ITEM15[p.id];
+    u.uses = (cu.uses !== undefined && cu.item === u.item) ? cu.uses : (u.item ? WEAPONS15[u.item].uses : 0);
+    u.promoted = !!cu.promoted;
+  } else {
+    lv = n === 1 ? 1 : (n === 2 ? 3 : (n === 3 ? 5 : (n === 4 ? 7 : 9)));
+    st = statsFor(p.id, lv);
+    u.item = DEFAULT_ITEM15[p.id];
+    u.uses = u.item ? WEAPONS15[u.item].uses : 0;
+    u.promoted = false;
+  }
+  u.lv = lv; u.maxhp = st.hp; u.hp = st.hp; u.def = st.def; u.skl = st.skl; u.spd = st.spd; u.lck = st.lck; u.res = st.res;
+  u.atk = st.atk + (u.item ? (WEAPONS15[u.item].might || 0) : 0);
+  u.move = ROSTER[p.id].move + (u.promoted && PROMO15[p.id] ? (PROMO15[p.id].move || 0) : 0);
+  u.range = ROSTER[p.id].range;
+  if (u.promoted && PROMO15[p.id]) u.cls = PROMO15[p.id].cls;
+  u.unarmed = !u.item && p.id !== 'rookan';
+  refreshArtKey15(u);
+  return u;
+}
+function openPrep15(n, mode2, cb) {
+  var roster = prepRoster15(n);
+  var limit = MAPS[n - 1].deploy || roster.length;
+  var sess = { n: n, mode2: mode2 || 'campaign', cb: cb, limit: limit, deploy: {}, pos: {}, sel: roster.length ? roster[0].id : null, swapFirst: null };
+  roster.forEach(function (p, i) {
+    sess.deploy[p.id] = p.id === 'bk' ? true : (i < limit);
+    sess.pos[p.id] = { x: p.x, y: p.y };
+  });
+  prepSession15 = sess;
+  renderPrep15();
+  showScreen('prepScr');
+  if (typeof musSetTrack === 'function') musSetTrack('world');
+  return sess;
+}
+function prepDeployedCount15() {
+  if (!prepSession15) return 0;
+  return Object.keys(prepSession15.deploy).filter(function (id) { return prepSession15.deploy[id]; }).length;
+}
+function prepToggleDeploy15(id) {
+  var s = prepSession15; if (!s || id === 'bk') return false;
+  if (s.deploy[id]) { s.deploy[id] = false; }
+  else {
+    if (prepDeployedCount15() >= s.limit) return false;
+    s.deploy[id] = true;
+  }
+  renderPrep15();
+  return true;
+}
+function prepSwap15(idA, idB) {
+  var s = prepSession15; if (!s || idA === idB) return false;
+  var t = s.pos[idA]; s.pos[idA] = s.pos[idB]; s.pos[idB] = t;
+  s.swapFirst = null;
+  renderPrep15();
+  return true;
+}
+function prepBuy15(itemId) {
+  var s = prepSession15; if (!s || !campaign) return false;
+  migrateCampaign15();
+  var w = WEAPONS15[itemId];
+  if (!w || !w.price || campaign.gold < w.price) return false;
+  campaign.gold -= w.price;
+  campaign.stock.push({ item: itemId, uses: w.uses });
+  saveCampaign();
+  renderPrep15();
+  return true;
+}
+function prepEquip15(unitId, stockIdx) {
+  var s = prepSession15; if (!s || !campaign) return false;
+  migrateCampaign15();
+  var entry = campaign.stock[stockIdx];
+  if (!entry) return false;
+  var cu = ensureCampUnit(unitId);
+  var curItem = cu.item !== undefined ? cu.item : DEFAULT_ITEM15[unitId];
+  var curUses = cu.uses !== undefined ? cu.uses : (curItem ? WEAPONS15[curItem].uses : 0);
+  campaign.stock.splice(stockIdx, 1);
+  if (curItem) campaign.stock.push({ item: curItem, uses: curUses });
+  cu.item = entry.item; cu.uses = entry.uses;
+  saveCampaign();
+  renderPrep15();
+  return true;
+}
+function prepPromote15(id) {
+  var s = prepSession15; if (!s || !campaign) return false;
+  migrateCampaign15();
+  var cu = ensureCampUnit(id);
+  if (cu.promoted || (cu.lv || 1) < 10 || (campaign.crests || 0) <= 0 || !PROMO15[id]) return false;
+  var st = cu.stats ? Object.assign({}, cu.stats) : statsFor(id, cu.lv);
+  var pkg = PROMO15[id].pkg;
+  Object.keys(pkg).forEach(function (k) {
+    if (k === 'hp') st.hp += pkg[k];
+    else st[k] = (st[k] || 5) + pkg[k];
+  });
+  cu.stats = st;
+  cu.promoted = true;
+  campaign.crests -= 1;
+  saveCampaign();
+  renderPrep15();
+  return true;
+}
+function prepToBattle15() {
+  var s = prepSession15; if (!s) return false;
+  if (!s.deploy.bk) return false;
+  if (prepDeployedCount15() > s.limit) return false;
+  var ids = [], pos = {};
+  Object.keys(s.deploy).forEach(function (id) {
+    if (s.deploy[id]) { ids.push(id); pos[id] = s.pos[id]; }
+  });
+  prepApply15 = { mapNum: s.n, ids: ids, pos: pos };
+  var cb = s.cb;
+  prepSession15 = null;
+  showScreen(null);
+  if (cb) cb();
+  return true;
+}
+async function playSupportConvo15(k, rank) {
+  var convo = SUPPORT_CONVOS15[k] && SUPPORT_CONVOS15[k][rank];
+  if (!convo) return false;
+  showScreen(null);
+  await playDialogue(convo, 'plain');
+  if (campaign) {
+    if (campaign.supportNew) delete campaign.supportNew[k + ':' + rank];
+    saveCampaign();
+  }
+  if (prepSession15) { renderPrep15(); showScreen('prepScr'); }
+  return true;
+}
+function renderPrep15() {
+  var s = prepSession15; if (!s) return;
+  var n = s.n, m = MAPS[n - 1];
+  if (campaign) migrateCampaign15();
+  document.getElementById('prepTitle').textContent = 'Preparations \u2014 ' + (m.chapter || ('Chapter ' + n));
+  document.getElementById('prepSub').textContent = m.name + ' \u00b7 Objective: ' + m.objective.text + ' \u00b7 Deploy up to ' + s.limit + ' (now ' + prepDeployedCount15() + ')' + (campaign ? ' \u00b7 Purse: ' + campaign.gold + 'g \u00b7 Knight\u2019s Crests: ' + (campaign.crests || 0) : '');
+  var bgEl = document.getElementById('prepBg');
+  if (bgEl) bgEl.innerHTML = '<img src="' + assetUrl('assets/maps/ch' + (m.art || n) + '.webp') + '" alt="" draggable="false">';
+  /* roster */
+  var roster = prepRoster15(n);
+  var rh = '';
+  roster.forEach(function (p) {
+    var u = prepDispUnit15(p, n, s.mode2);
+    var dep = !!s.deploy[p.id];
+    var canPromote = s.mode2 === 'campaign' && campaign && !u.promoted && (u.lv || 1) >= 10 && (campaign.crests || 0) > 0 && PROMO15[p.id];
+    rh += '<div class="prepRow' + (dep ? '' : ' off') + (s.sel === p.id ? ' sel' : '') + '" data-act="sel" data-id="' + p.id + '">' +
+      '<div class="pport">' + spriteSVG(u) + '</div>' +
+      '<div class="pinfo"><div class="pname">' + u.name + ' \u2014 ' + u.cls + (u.promoted ? ' \u2726' : '') + '</div>' +
+      '<div class="pstats">Lv ' + u.lv + ' \u00b7 HP ' + u.maxhp + ' \u00b7 Atk ' + u.atk + ' \u00b7 Def ' + u.def + ' \u00b7 Skl ' + u.skl + ' \u00b7 Spd ' + u.spd + ' \u00b7 Lck ' + u.lck + ' \u00b7 Res ' + u.res + '<br>' +
+      (u.item ? WEAPONS15[u.item].name + ' (' + (isFinite(u.uses) ? u.uses + ' uses' : '\u221e') + ')' : (p.id === 'rookan' ? 'Claws (Therian)' : 'Unarmed')) + ' \u00b7 Move ' + u.move + (SKILLS15[p.id] ? ' \u00b7 \u2726 ' + SKILLS15[p.id].name : '') + '</div></div>' +
+      '<div class="pbtns">' +
+      '<button type="button" class="prepBtn" data-act="sel" data-id="' + p.id + '">Select</button>' +
+      (p.id === 'bk' ? '<span class="prepBtn on">Deployed</span>' : '<button type="button" class="prepBtn' + (dep ? ' on' : '') + '" data-act="deploy" data-id="' + p.id + '">' + (dep ? 'Deployed' : 'Deploy') + '</button>') +
+      (canPromote ? '<button type="button" class="prepBtn gold" data-act="promote" data-id="' + p.id + '">Promote (Crest)</button>' : '') +
+      '</div></div>';
+  });
+  document.getElementById('prepRoster').innerHTML = rh;
+  /* mini-map */
+  var mm = document.getElementById('prepMap');
+  mm.style.gridTemplateColumns = 'repeat(' + m.cols + ', 1fr)';
+  var mh = '';
+  for (var y = 0; y < m.rows; y++) for (var x = 0; x < m.cols; x++) {
+    var t = terrainAtPrep15(m, x, y);
+    var unitHere = null;
+    roster.forEach(function (p) { if (s.deploy[p.id] && s.pos[p.id].x === x && s.pos[p.id].y === y) unitHere = p; });
+    mh += '<div class="pmTile ' + t + '" data-x="' + x + '" data-y="' + y + '">' + (unitHere ? '<button type="button" class="pmUnit' + (s.swapFirst === unitHere.id ? ' swapPick' : '') + '" data-act="swap" data-id="' + unitHere.id + '">' + unitHere.name.replace(/^(The )/, '').slice(0, 2).toUpperCase() + '</button>' : '') + '</div>';
+  }
+  mm.innerHTML = mh;
+  /* armory + stores */
+  var ih = '';
+  if (campaign) {
+    ih += '<div class="goldLine">Purse: ' + campaign.gold + 'g</div>';
+    var selP = roster.filter(function (p) { return p.id === s.sel; })[0];
+    if (selP) {
+      var su = prepDispUnit15(selP, n, s.mode2);
+      ih += '<div class="invLine"><span>' + su.name + ' holds: <b>' + (su.item ? WEAPONS15[su.item].name + ' (' + (isFinite(su.uses) ? su.uses : '\u221e') + ')' : 'nothing') + '</b></span></div>';
+    }
+    if (campaign.stock.length) {
+      ih += '<div class="prepHead" style="margin-top:6px">Party Stores</div>';
+      campaign.stock.forEach(function (entry, idx) {
+        ih += '<div class="invLine"><span>' + WEAPONS15[entry.item].name + ' (' + (isFinite(entry.uses) ? entry.uses + ' uses' : '\u221e') + ')</span><button type="button" class="prepBtn" data-act="equip" data-idx="' + idx + '">Give to ' + (selP ? selP.name.split(' ')[0] : 'unit') + '</button></div>';
+      });
+    }
+    ih += '<div class="prepHead" style="margin-top:6px">Armory</div>';
+    var classesSeen = {};
+    roster.forEach(function (p) { classesSeen[ROSTER[p.id].wpn] = true; });
+    Object.keys(WEAPONS15).forEach(function (wid) {
+      var w = WEAPONS15[wid];
+      if (!w.price || !classesSeen[w.cls]) return;
+      ih += '<div class="invLine"><span>' + w.name + ' \u2014 ' + w.uses + ' uses, +' + w.might + ' Atk</span><button type="button" class="prepBtn" data-act="buy" data-id="' + wid + '"' + (campaign.gold < w.price ? ' disabled' : '') + '>' + w.price + 'g</button></div>';
+    });
+  } else {
+    ih = '<div class="invLine"><span>The armory opens during the campaign.</span></div>';
+  }
+  document.getElementById('prepInv').innerHTML = ih;
+  /* supports */
+  var sh = '';
+  SUPPORT_PAIRS15.forEach(function (pr) {
+    var k = pairKey15(pr[0], pr[1]);
+    var pts = (campaign && campaign.supports && campaign.supports[k]) || (state && state.supports15 && state.supports15[k]) || 0;
+    var rank = pts >= 50 ? 'B' : (pts >= 20 ? 'C' : null);
+    var a = ROSTER[pr[0]].name, b = ROSTER[pr[1]].name;
+    sh += '<div class="supLine"><span>' + a + ' \u2194 ' + b + '</span><span class="supRank">' + (rank || '\u2014') + '</span></div>';
+    ['C', 'B'].forEach(function (r) {
+      var unlocked = (r === 'C' && pts >= 20) || (r === 'B' && pts >= 50);
+      var isNew = campaign && campaign.supportNew && campaign.supportNew[k + ':' + r];
+      if (unlocked) sh += '<div class="supLine"><span style="font-size:12px;color:#9db2cc">' + r + '-rank conversation' + (isNew ? ' \u2014 NEW!' : '') + '</span><button type="button" class="prepBtn" data-act="convo" data-pair="' + k + '" data-rank="' + r + '">View</button></div>';
+    });
+  });
+  document.getElementById('prepSup').innerHTML = sh;
+  wirePrep15();
+}
+function terrainAtPrep15(m, x, y) {
+  var k = key(x, y);
+  if (m.villages && m.villages.some(function (v) { return v.k === k; })) return 'village';
+  if (m.gates && m.gates.indexOf(k) !== -1) return 'gate';
+  if (m.walls && m.walls.indexOf(k) !== -1) return 'wall';
+  if (m.peaks && m.peaks.indexOf(k) !== -1) return 'peak';
+  if (m.hills && m.hills.indexOf(k) !== -1) return 'hill';
+  if (m.bridges && m.bridges.indexOf(k) !== -1) return 'bridge';
+  if (m.rivers && m.rivers.indexOf(k) !== -1) return 'river';
+  if (m.shrines && m.shrines.indexOf(k) !== -1) return 'shrine';
+  if (m.forts && m.forts.indexOf(k) !== -1) return 'fort';
+  if (m.forests && m.forests.indexOf(k) !== -1) return 'forest';
+  if (m.roads && m.roads.indexOf(k) !== -1) return 'road';
+  return 'plain';
+}
+function prepClick15(e) {
+  var t = e.target;
+  while (t && !(t.getAttribute && t.getAttribute('data-act'))) t = t.parentNode;
+  if (!t || !prepSession15) return;
+  var act = t.getAttribute('data-act'), id = t.getAttribute('data-id');
+  if (act === 'sel') { prepSession15.sel = id; renderPrep15(); }
+  else if (act === 'deploy') { prepSession15.sel = id; prepToggleDeploy15(id); }
+  else if (act === 'promote') { prepPromote15(id); }
+  else if (act === 'buy') { prepBuy15(id); }
+  else if (act === 'equip') { if (prepSession15.sel) prepEquip15(prepSession15.sel, parseInt(t.getAttribute('data-idx'), 10)); }
+  else if (act === 'convo') { playSupportConvo15(t.getAttribute('data-pair'), t.getAttribute('data-rank')); }
+  else if (act === 'swap') {
+    if (!prepSession15.swapFirst) { prepSession15.swapFirst = id; renderPrep15(); }
+    else { var a = prepSession15.swapFirst; prepSwap15(a, id); }
+  }
+}
+function wirePrep15() {
+  ['prepRoster', 'prepMap', 'prepInv', 'prepSup'].forEach(function (cid) {
+    var c = document.getElementById(cid);
+    if (c && !c.__prepWired15) { c.__prepWired15 = true; c.addEventListener('click', prepClick15); }
+  });
+}
+var btnToBattleEl15 = document.getElementById('btnToBattle');
+if (btnToBattleEl15) btnToBattleEl15.addEventListener('click', function () { prepToBattle15(); });
+var btnPrepTitleEl15 = document.getElementById('btnPrepTitle');
+if (btnPrepTitleEl15) btnPrepTitleEl15.addEventListener('click', function () { prepSession15 = null; showTitle(); });
+var btnDurabEl15 = document.getElementById('btnDurab');
+if (btnDurabEl15) btnDurabEl15.addEventListener('click', function () { toggleDurab15(); sysMenuToggle(false); });
+syncDurabBtn15();
+var btnDangerMenuEl15 = document.getElementById('btnDangerMenu');
+if (btnDangerMenuEl15) btnDangerMenuEl15.addEventListener('click', function () { toggleDanger15(); sysMenuToggle(false); });
+var dangerBtnEl15 = document.getElementById('dangerBtn');
+if (dangerBtnEl15) dangerBtnEl15.addEventListener('click', function () { toggleDanger15(); });
+
+/* ---------- story / speakers / maps: the new faces ---------- */
+Object.assign(POSE_ASPECT13, { sella: 0.5644, 'sella-strike': 1.1208, 'sella-hurt': 0.776, dain: 0.3628, 'dain-strike': 0.8778, 'dain-hurt': 0.6159, rookan: 0.3483, 'rookan-strike': 0.8842, 'rookan-hurt': 0.5781, elder: 0.5119, wolf: 0.7565, 'wolf-strike': 1.5246, 'wolf-hurt': 0.8979, hawk: 0.6302, 'hawk-strike': 0.9779, 'hawk-hurt': 0.8592, 'bk-p': 0.5669, 'bk-p-strike': 0.7449, 'bk-p-hurt': 0.7766, 'bors-p': 0.5679, 'bors-p-strike': 1.0521, 'bors-p-hurt': 0.8911, 'wren-p': 0.5989, 'wren-p-strike': 0.7992, 'wren-p-hurt': 0.7052, 'mira-p': 0.5396, 'mira-p-strike': 0.4977, 'mira-p-hurt': 0.6301, 'ash-p': 0.6719, 'ash-p-strike': 0.8104, 'ash-p-hurt': 0.7789 });
+SPEAKERS.sella = { name: 'Sella', unit: { id: 'sella', name: 'Sella', wpn: 'lance', side: 'player', artKey15: 'sella' } };
+SPEAKERS.dain = { name: 'Dain', unit: { id: 'dain', name: 'Dain', wpn: 'sword', side: 'player', artKey15: 'dain' } };
+SPEAKERS.rookan = { name: 'Rookan', unit: { id: 'rookan', name: 'Rookan', wpn: 'claw', side: 'player', artKey15: 'rookan' } };
+SPEAKERS.elder = { name: 'Elder Maran', unit: { id: 'elder', name: 'Elder Maran', wpn: 'staff', side: 'player', artKey15: 'elder' } };
+/* Ch.2: Dain stands apart; two foes carry chest keys; the fort holds two chests */
+MAPS[1].enemies.push({ id: 'dain', name: 'Dain', cls: 'Sellsword', wpn: 'sword', hp: 26, atk: 11, def: 5, move: 5, range: 1, x: 10, y: 4, hold: true, talkable: true });
+MAPS[1].enemies.forEach(function (e) { if ((e.x === 10 && e.y === 5) || (e.x === 12 && e.y === 6)) e.dropKey = true; });
+MAPS[1].chests = [{ k: '12,1', loot: { gold: 300 } }, { k: '12,8', loot: { item: 'steel-lance' } }];
+/* Ch.3: Sella joins; Elder Maran must be protected */
+MAPS[2].players.push(P('sella', 2, 9));
+MAPS[2].npcs = [{ id: 'elder', name: 'Elder Maran', hp: 16, atk: 0, def: 2, move: 2, x: 3, y: 4, tx: 0, ty: 4 }];
+MAPS[2].deploy = 6;
+STORY[3].intro.push(
+  { sp: 'sella', text: 'Ho, shrine-wardens! Sella of the Aveline skyguard \u2014 my wing saw Korvath banners on the river road, so I came down to see the famous Black Knight with my own eyes.' },
+  { sp: 'sella', text: 'He is shorter than the songs say. No matter \u2014 from above, that river of yours is no wall at all. My lance is yours, Knight, for as long as the sky holds.' },
+  { sp: 'bk', text: 'Then watch the far bank for us, Sella \u2014 and mind the hunters. Their bows were made for wings. (Sella flies: she crosses any terrain, but takes triple damage from bows.)' }
+);
+/* Ch.4: Sella rides on; Dain, if recruited, marches too */
+MAPS[3].players.push(P('sella', 5, 9));
+MAPS[3].players.push(Object.assign(P('dain', 4, 9), { ifRecruited: true }));
+MAPS[3].deploy = 6;
+/* Ch.5: the epilogue \u2014 the Vigil at Dawn */
+MAPS.push({
+  name: 'The Vigil at Dawn', chapter: 'Chapter 5', objective: { type: 'defend', text: 'Survive the night \u2014 8 turns' }, defendTurns: 8, fog: true, art: 3, bg: 'shrine', mood: 'hollow', cols: 14, rows: 10,
+  forests: MAPS[2].forests, forts: [], rivers: MAPS[2].rivers, bridges: MAPS[2].bridges, shrines: MAPS[2].shrines, hills: MAPS[2].hills, peaks: MAPS[2].peaks, walls: [], gates: [], roads: [], villages: [],
+  deploy: 7,
+  chests: [{ k: '11,3', loot: { crest: true } }],
+  reinforcements: [
+    { turn: 3, note: 'Reinforcements! Shapes drop out of the fog \u2014 hawk-kindred of the Therian, hunting by ear!', units: [
+      { id: 'hawk', name: 'Hawk Therian', wpn: 'claw', hp: 24, atk: 11, def: 3, move: 7, range: 1, flies: true, form: 'beast', beastKind: 'hawk', x: 0, y: 0 },
+      { id: 'hawk', name: 'Hawk Therian', wpn: 'claw', hp: 24, atk: 11, def: 3, move: 7, range: 1, flies: true, form: 'beast', beastKind: 'hawk', x: 13, y: 9 }
+    ] },
+    { turn: 5, note: 'Reinforcements! The fog gives up more of its dead!', units: [
+      { name: 'Shade Knight', wpn: 'sword', hp: 30, atk: 13, def: 6, move: 5, range: 1, x: 1, y: 0 },
+      { id: 'hawk', name: 'Hawk Therian', wpn: 'claw', hp: 26, atk: 12, def: 3, move: 7, range: 1, flies: true, form: 'beast', beastKind: 'hawk', x: 13, y: 0 }
+    ] }
+  ],
+  players: [P('bk', 0, 9), P('bors', 1, 9), P('wren', 0, 8), P('mira', 1, 7), P('ash', 9, 6), P('sella', 2, 9), P('rookan', 3, 8)],
+  enemies: [
+    { id: 'hawk', name: 'Hawk Therian', wpn: 'claw', hp: 24, atk: 11, def: 3, move: 7, range: 1, flies: true, form: 'beast', beastKind: 'hawk', x: 12, y: 2 },
+    { id: 'hawk', name: 'Hawk Therian', wpn: 'claw', hp: 24, atk: 11, def: 3, move: 7, range: 1, flies: true, form: 'beast', beastKind: 'hawk', x: 5, y: 1 },
+    { id: 'hawk', name: 'Hawk Therian', wpn: 'claw', hp: 24, atk: 11, def: 3, move: 7, range: 1, flies: true, form: 'beast', beastKind: 'hawk', x: 11, y: 8 },
+    { name: 'Shade Knight', wpn: 'sword', hp: 28, atk: 12, def: 5, move: 5, range: 1, x: 8, y: 5 },
+    { name: 'Shade Knight', wpn: 'sword', hp: 28, atk: 12, def: 5, move: 5, range: 1, x: 6, y: 3 },
+    { name: 'Shade Acolyte', wpn: 'tome', hp: 24, atk: 13, def: 3, move: 4, range: 2, x: 10, y: 6 },
+    { name: 'Shade Captain', wpn: 'sword', hp: 36, atk: 14, def: 6, move: 5, range: 1, x: 11, y: 4, boss: true, dropKey: true }
+  ]
+});
+MAPS[4].players.push(Object.assign(P('dain', 2, 8), { ifRecruited: true }));
+STORY[5] = {
+  bg: 'shrine',
+  intro: [
+    { sp: null, text: 'Epilogue \u2014 The Vigil at Dawn. One night after the seal mended, the shrine wardens lit the dawn-fires early, for the dark below the shrine was restless, and things with wings were hunting the fog.' },
+    { sp: 'rookan', text: 'You smell it too, Knight. The fog has teeth tonight. My kindred of the high roosts have gone strange and silent \u2014 the Hollow King\u2019s leavings, wearing Therian shape.' },
+    { sp: 'bk', text: 'And you are?' },
+    { sp: 'rookan', text: 'Rookan, of the wolf-kindred, keeper of this shrine\u2019s outer dark. I do not kneel, and I do not beg. But tonight I ask: let me hunt beside you. When the change takes me, keep your archers\u2019 eyes kindly \u2014 the wolf is mine, and it remembers its friends.' },
+    { sp: 'mira', text: 'Eight turns until true dawn. Hold the shrine ground, keep the fires lit, and no one \u2014 no one \u2014 wanders into that fog alone.' },
+    { sp: 'bk', text: 'You heard the Sister. We hold until dawn. (Defend: survive 8 turns. Fog limits sight to a few tiles \u2014 Rookan\u2019s nose and Sella\u2019s height see further.)' }
+  ],
+  outro: [
+    { sp: null, text: 'Dawn comes up grey and gold over the shrine, and the fog \u2014 cheated of its meal \u2014 lets go of the world one tendril at a time.' },
+    { sp: 'rookan', text: 'The high roosts will answer for their strangeness in their own season. For tonight: the wolf ran with your pack, and the pack held. That is a debt the Therian do not forget.' },
+    { sp: 'sella', text: 'From above, you all looked very small and very stubborn. It was beautiful. Do not tell Bors I said so.' },
+    { sp: 'bk', text: 'Vael keeps, then. One more dawn earned. Breakfast, Rookan \u2014 and this time, nobody digs.' },
+    { sp: null, text: 'THE VIGIL IS KEPT \u2014 thanks for playing.' }
+  ]
+};
+RECAP[5] = 'At the Vigil at Dawn, the party held the shrine through one fog-drowned night against shades and maddened hawk-kindred, and Rookan of the wolf-Therian hunted beside them. Dawn came. Vael keeps.';
+
 window.BKT = {
   get state() { return state; },
   get campaign() { return campaign; },
@@ -4607,6 +5685,19 @@ window.BKT = {
   v14: {
     fitBanner: fitPhaseBanner14,
     get bannerFit() { return bannerFit14; }
+  },
+  /* v15 */
+  v15: {
+    WEAPONS15: WEAPONS15, GROWTHS15: GROWTHS15, PROMO15: PROMO15, SKILLS15: SKILLS15,
+    migrate: migrateCampaign15, addGold: addGold15,
+    durabOn: durabOn15, toggleDurab: toggleDurab15, wear: wearWeapon15, equip: equipItem15,
+    computeDanger: computeDangerSet15, enemyRange: enemyRangeSet15, vision: visionSet15, toggleDanger: toggleDanger15,
+    rollGrowths: rollGrowths15, shift: doShift15, revert: doRevert15,
+    talk: doTalk15, openChest: doOpenChest15, moveElder: moveElder15,
+    supports: { rank: supportRank15, adj: supportAdj15, accrue: accrueSupports15, pairs: SUPPORT_PAIRS15, convos: SUPPORT_CONVOS15 },
+    prep: { open: openPrep15, toggleDeploy: prepToggleDeploy15, swap: prepSwap15, buy: prepBuy15, equipFromStock: prepEquip15, promote: prepPromote15, toBattle: prepToBattle15, get session() { return prepSession15; }, get apply() { return prepApply15; } },
+    get prepApply() { return prepApply15; },
+    lvl: { get queue() { return lvlQueue15; }, show: showLvlSplash15 }
   }
 };
 if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
