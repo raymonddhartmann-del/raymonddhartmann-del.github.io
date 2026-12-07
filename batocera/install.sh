@@ -197,6 +197,11 @@ fi
   printf '%s\n' '  sleep 0.5'
   printf '%s\n' 'done'
   printf '%s\n' ''
+  printf '%s\n' '# The flatpak sandbox hides game controllers from Chromium (the pad'
+  printf '%s\n' '# works in EmulationStation but is invisible to the Gamepad API) —'
+  printf '%s\n' '# grant device access before launching. Idempotent, never fatal.'
+  printf '%s\n' 'flatpak override --user "$CHROMIUM_ID" --device=all >/dev/null 2>&1 || true'
+  printf '%s\n' ''
   printf '%s\n' 'i=0'
   printf '%s\n' 'while [ "$i" -lt 50 ]; do'
   printf '%s\n' '  i=$((i+1))'
@@ -247,9 +252,15 @@ echo "Ports launcher created: $LAUNCHER"
 # --- Gamelist entry for the Ports icon ----------------------------------------------
 # Same embedded-python pattern as hartmann-apps.sh's gamelist helper:
 # add/replace the entry for ./Hartmann Apps.sh, preserving other entries.
+# ES resolves gamelist artwork relative to the roms folder, so the icon is
+# copied into ports/media/ and the entry references ./media/hartmann-apps.png
+# (an absolute path into hartmann-apps/assets/ showed no artwork in ES).
+SELF_IMAGE="./media/hartmann-apps.png"
 gamelist_add_self() {
+  mkdir -p "$PORTS_DIR/media"
+  cp "$STORE_ICON" "$PORTS_DIR/media/hartmann-apps.png" || return 1
   python3 - "$GAMELIST" "./Hartmann Apps.sh" "Hartmann Apps" \
-    "Install and play games from the Hartmann Apps store" "$STORE_ICON" <<'PYEOF'
+    "Install and play games from the Hartmann Apps store" "$SELF_IMAGE" <<'PYEOF'
 import os, sys
 import xml.etree.ElementTree as ET
 
@@ -316,6 +327,15 @@ else
       echo "and games will remind you when launched."
       ;;
   esac
+fi
+
+# The flatpak sandbox hides game controllers from Chromium: the pad works in
+# EmulationStation but is invisible to the browser's Gamepad API without a
+# device override. Grant it once here (idempotent; every launcher also
+# re-applies it before launching Chromium, so this can never break a run).
+if command -v flatpak >/dev/null 2>&1 && flatpak info "$CHROMIUM_ID" >/dev/null 2>&1; then
+  flatpak override --user "$CHROMIUM_ID" --device=all >/dev/null 2>&1 || true
+  echo "Controller access granted to Chromium (flatpak device override)."
 fi
 
 # --- Done -------------------------------------------------------------------------

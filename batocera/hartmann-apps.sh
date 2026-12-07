@@ -217,6 +217,9 @@ write_game_launcher() {
     printf '%s\n' 'if command -v unclutter-remote >/dev/null 2>&1; then unclutter-remote -s; fi'
     printf '%s\n' 'if command -v flatpak >/dev/null 2>&1 && flatpak info org.chromium.Chromium >/dev/null 2>&1; then'
     printf '%s\n' '  mkdir -p "$PROFILE"'
+    printf '%s\n' '  # The flatpak sandbox hides game controllers from Chromium — grant'
+    printf '%s\n' '  # device access so the Gamepad API can see the pad. Idempotent.'
+    printf '%s\n' '  flatpak override --user org.chromium.Chromium --device=all >/dev/null 2>&1 || true'
     printf '%s\n' '  flatpak run org.chromium.Chromium --no-sandbox --disable-gpu --disable-dev-shm-usage --user-data-dir="$PROFILE" --kiosk --app="file://$GAME_FILE"'
     printf '%s\n' 'else'
     printf '%s\n' '  echo "Chromium is not installed yet, so this game cannot start."'
@@ -272,6 +275,21 @@ except Exception:
     pass
 tree.write(gamelist, encoding="utf-8", xml_declaration=True)
 PYEOF
+}
+
+stage_media_icon() {
+  # $1 = filename in the Ports media folder, $2 = source icon path.
+  # EmulationStation resolves gamelist artwork relative to the roms
+  # folder, so icons are staged into $PORTS_DIR/media/ and entries
+  # reference ./media/<file> (absolute paths showed no artwork in ES).
+  # Echoes the relative path, or nothing when there is no icon to stage.
+  local dest="$PORTS_DIR/media/$1"
+  if [ -f "$2" ]; then
+    mkdir -p "$PORTS_DIR/media"
+    cp "$2" "$dest" 2>/dev/null || true
+  fi
+  [ -f "$dest" ] && printf '%s\n' "./media/$1"
+  return 0
 }
 
 # --- Chromium ------------------------------------------------------------------
@@ -350,7 +368,7 @@ cmd_install() {
     echo "$name is already installed at v$ver — nothing to do."
     # Still repair the launcher/gamelist in case they were deleted by hand.
     write_game_launcher "$id" "$name"
-    gamelist_op add "./$name.sh" "$name" "$tag" "$GAMES_DIR/$id/icon-512-v2.png" || true
+    gamelist_op add "./$name.sh" "$name" "$tag" "$(stage_media_icon "$id.png" "$GAMES_DIR/$id/icon-512-v2.png")" || true
     return 0
   fi
 
@@ -373,7 +391,7 @@ cmd_install() {
   printf '%s\n' "$name" > "$STAMPS_DIR/$id.name"
 
   write_game_launcher "$id" "$name"
-  gamelist_op add "./$name.sh" "$name" "$tag" "$dest/icon-512-v2.png" || \
+  gamelist_op add "./$name.sh" "$name" "$tag" "$(stage_media_icon "$id.png" "$dest/icon-512-v2.png")" || \
     echo "WARNING: could not update gamelist.xml (the game is still in Ports after a refresh)." >&2
 
   echo "$name v$ver installed."
@@ -413,6 +431,8 @@ cmd_install_chromium() {
     return 1
   fi
   if chromium_ready; then
+    # Still (re-)apply the gamepad device override — it is idempotent.
+    flatpak override --user "$CHROMIUM_ID" --device=all >/dev/null 2>&1 || true
     echo "Chromium is already installed — nothing to do."
     return 0
   fi
@@ -422,6 +442,10 @@ cmd_install_chromium() {
   echo "download and can take a few minutes ..."
   if flatpak install -y flathub "$CHROMIUM_ID"; then
     echo "Chromium installed."
+    # The flatpak sandbox hides game controllers from Chromium — grant
+    # device access so the GUI and the games can see the pad.
+    flatpak override --user "$CHROMIUM_ID" --device=all >/dev/null 2>&1 || true
+    echo "Controller access granted to Chromium (flatpak device override)."
     return 0
   fi
   echo "ERROR: Flatpak could not install Chromium (see the messages above)." >&2
@@ -539,12 +563,22 @@ cmd_repair_launchers() {
       row="$(game_row "$id" 2>/dev/null || true)"
       if [ -n "$row" ]; then
         IFS=$'\t' read -r _ _ _ _ tag <<< "$row"
-        gamelist_op add "./$name.sh" "$name" "$tag" "$GAMES_DIR/$id/icon-512-v2.png" || true
+        gamelist_op add "./$name.sh" "$name" "$tag" "$(stage_media_icon "$id.png" "$GAMES_DIR/$id/icon-512-v2.png")" || true
       fi
     fi
     repaired=$((repaired + 1))
     echo "Launcher refreshed: $name"
   done
+  # Re-assert the store's own Ports entry as well: EmulationStation keeps
+  # gamelist.xml in memory while it runs and can overwrite external edits
+  # when it exits, so a repair run always restores the store's artwork.
+  local self_img
+  self_img="$(stage_media_icon "hartmann-apps.png" "$APPS_DIR/assets/store-icon.png")"
+  if [ -n "$self_img" ]; then
+    gamelist_op add "./Hartmann Apps.sh" "Hartmann Apps" \
+      "Install and play games from the Hartmann Apps store" "$self_img" || true
+    echo "Ports entry refreshed: Hartmann Apps"
+  fi
   echo "Refreshed $repaired installed game launcher(s)."
 }
 
@@ -583,6 +617,9 @@ cmd_store() {
     [ -z "${DISPLAY:-}" ] && export DISPLAY=:0
     mkdir -p "$PROFILE_DIR"
     echo "Opening the Hartmann Apps store ..."
+    # The flatpak sandbox hides game controllers from Chromium — grant
+    # device access so the Gamepad API can see the pad. Idempotent.
+    flatpak override --user "$CHROMIUM_ID" --device=all >/dev/null 2>&1 || true
     # --no-sandbox: Batocera runs as root; Chromium refuses to start as root without it.
     flatpak run "$CHROMIUM_ID" --no-sandbox --disable-gpu --disable-dev-shm-usage --user-data-dir="$PROFILE_DIR" --kiosk "$STORE_URL" &
   else

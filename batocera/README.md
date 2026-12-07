@@ -83,6 +83,7 @@ the latest version of a game is the first entry in its catalog
 | `/userdata/roms/ports/Hartmann Apps.sh` | Ports launcher for the menu itself | `install.sh` |
 | `/userdata/roms/ports/<Game Name>.sh` | Per-game Ports launcher | `hartmann-apps.sh --install` |
 | `/userdata/roms/ports/gamelist.xml` | EmulationStation metadata (name, tagline as desc, icon as image) for installed games | `hartmann-apps.sh` (embedded python3 helper) |
+| `/userdata/roms/ports/media/<name>.png` | Staged artwork ES actually displays — gamelist `<image>` paths are relative (`./media/…`), resolved from the roms folder | `install.sh` + `hartmann-apps.sh` |
 
 ## `install.sh`
 
@@ -117,8 +118,11 @@ touched.
   launcher loop the Ports entry points at
 - `/userdata/roms/ports/Hartmann Apps.sh` (chmod +x) — a thin
   launcher that execs `hartmann-gui.sh`
-- A gamelist entry for `./Hartmann Apps.sh` with the store icon as
-  its artwork
+- A gamelist entry for `./Hartmann Apps.sh` whose artwork is the
+  store icon copied to `/userdata/roms/ports/media/hartmann-apps.png`
+  and referenced as `./media/hartmann-apps.png` (ES resolves gamelist
+  artwork relative to the roms folder; the downloaded icon stays in
+  `assets/` as the source)
 - **Launcher repair:** after refreshing the menu program, it runs
   `hartmann-apps.sh --repair-launchers`, regenerating the Ports
   launchers of any already-installed games (see `--repair-launchers`
@@ -225,8 +229,10 @@ normally ships both; the catalog cannot be parsed without python3).
 - `/userdata/roms/ports/gamelist.xml` — maintained by an embedded
   python3 (ElementTree) helper, never by text editing: installing adds
   or replaces the entry for `./<Game Name>.sh` (path, name, catalog
-  tagline as `<desc>`, the game's downloaded `icon-512-v2.png` absolute
-  path as `<image>`); uninstalling removes it. Unrelated existing
+  tagline as `<desc>`, and the game's icon staged into
+  `ports/media/<id>.png` and referenced as `./media/<id>.png` —
+  ES resolves artwork relative to the roms folder, and absolute paths
+  showed no artwork); uninstalling removes it. Unrelated existing
   entries are preserved; the file is created if absent.
 - `/userdata/hartmann-apps/chromium-profile/` — created at launch.
   The dedicated `--user-data-dir` is deliberate: the games save their
@@ -248,7 +254,12 @@ Uninstalling a game that isn't installed is a clean no-op.
 
 **`--repair-launchers`.** Regenerates the Ports launcher (and, when
 the catalog is reachable, the gamelist entry) for every installed
-game, driven by the stamp files. `install.sh` runs it on every
+game, driven by the stamp files. It also re-asserts the store's own
+`./Hartmann Apps.sh` gamelist entry (icon staged to
+`ports/media/hartmann-apps.png`): EmulationStation keeps
+`gamelist.xml` in memory while it runs and can overwrite external
+edits when it exits, so a repair run is the reliable way to restore
+the store's artwork. `install.sh` runs it on every
 re-run, so launcher-template fixes reach already-installed games
 without an uninstall/reinstall cycle.
 
@@ -265,9 +276,10 @@ bool, `version` parsed from `flatpak info` or null).
 
 **`--install-chromium`.** Adds the Flathub remote if needed and runs
 `flatpak install -y flathub org.chromium.Chromium`, streaming
-progress to stdout. Exits non-zero with the flatpak error text (and
-a pointer to Batocera's Flatpak Config) on failure. This backs the
-GUI's Chromium card.
+progress to stdout. On success it also applies the gamepad device
+override (see "Controllers" under The GUI). Exits non-zero with the
+flatpak error text (and a pointer to Batocera's Flatpak Config) on
+failure. This backs the GUI's Chromium card.
 
 **Failure behavior**
 
@@ -305,6 +317,23 @@ apps across categories into a results grid; clearing it returns to
 the root. Focus navigation works with arrow keys and the Gamepad
 API (D-pad/stick move, A activates, X focuses search), with a
 high-visibility focus ring.
+
+**Controllers.** The flatpak sandbox hides game controllers from
+Chromium: the pad works in EmulationStation (which talks to it
+directly) but is invisible to the browser's Gamepad API, so at
+first the GUI could only be driven by keyboard. Every launcher now
+applies `flatpak override --user org.chromium.Chromium
+--device=all` before launching Chromium — `install.sh` (once,
+after the Chromium check), the generated `hartmann-gui.sh`, each
+per-game Ports launcher, `--store`, and `--install-chromium` after
+a successful install. The override is idempotent and guarded
+(`|| true`), so it can never break a launch. Two browser rules
+still apply: Chromium only exposes a pad **after a button press**
+on it (press any button once if the pad seems dead), and the
+override must be in place before Chromium starts — which is why
+the launchers re-apply it on every launch. In `gui.html`, D-pad
+and stick share the keyboard's geometric focus system; holding the
+D-pad auto-repeats after a short delay, like the stick.
 
 **Architecture.** HTML can't run shell commands, so a tiny local
 server bridges the page and the engine:
@@ -450,6 +479,15 @@ at a scratch folder, against the live site and live catalog):
   --disable-dev-shm-usage`) in place, stamp and game files untouched.
   A fresh install's generated `hartmann-gui.sh` likewise carries
   `--no-sandbox` on its Chromium launch.
+- Controller + artwork fixes (Dec 6, 2026): a fresh sandbox install
+  generates `hartmann-gui.sh` and the Black Knight Ports launcher
+  with the `flatpak override --user … --device=all` line ahead of
+  the Chromium launch, and `--repair-launchers` (with a planted
+  stamp + store icon) rewrites `gamelist.xml` so **both** entries —
+  `./Hartmann Apps.sh` and `./Black Knight Tactics.sh` — carry
+  relative `<image>` paths (`./media/hartmann-apps.png`,
+  `./media/black-knight.png`), with the referenced files present in
+  `ports/media/` and the XML parsing cleanly.
 
 Console-reported (Dec 6, 2026, Ray's RTX 5060 console):
 
@@ -472,17 +510,38 @@ Console-reported (Dec 6, 2026, Ray's RTX 5060 console):
   `--repair-launchers` on installer re-run / self-update. **Pending
   Ray's re-test** — gameplay after the `--no-sandbox` fix is not yet
   confirmed.
+- **Controller dead in the GUI (Dec 6, 2026):** the GUI launches
+  from Ports, but Ray's game controller cannot navigate it
+  (keyboard works). Cause: the Chromium flatpak's sandbox does not
+  pass gamepad devices through, so the Gamepad API sees nothing —
+  EmulationStation talks to the pad directly and is unaffected.
+  **Fix:** every launcher applies `flatpak override --user
+  org.chromium.Chromium --device=all` before launching Chromium
+  (also applied by `install.sh` and after `--install-chromium`),
+  and `gui.html` gained D-pad hold-to-repeat alongside the existing
+  stick repeat. **Pending Ray's re-test.**
+- **Ports artwork missing (Dec 6, 2026):** the Hartmann Apps entry
+  showed no icon in EmulationStation. The gamelist `<image>` held
+  an absolute path into `hartmann-apps/assets/`; ES artwork
+  convention is a path relative to the roms folder. **Fix:** icons
+  are staged into `ports/media/` (`hartmann-apps.png` for the
+  store, `<id>.png` per game) and entries reference
+  `./media/<file>`; `--repair-launchers` re-asserts the store's own
+  entry on every run, since ES can clobber `gamelist.xml` edits
+  made while it is running. **Pending Ray's re-test.**
 
 Not yet verified — needs a real console run:
 
 - XTerm interaction and `/dev/tty` prompting on the console itself.
 - Gameplay in Black Knight after the `--no-sandbox` fix (above).
-- The GUI itself on the console (navigation, gamepad focus,
-  backdrop toggle) — sandbox-verified only.
+- Gamepad navigation of the GUI and gamepad input in the installed
+  games after the `--device=all` override fix (above) — the GUI's
+  launch from Ports is console-verified; controller input is not.
+- Ports artwork for the Hartmann Apps and Black Knight entries
+  after the relative-media fix (above).
 - CLI `flatpak install` of Chromium on Batocera (the console's
   working install came through Flatpak Config; the GUI's Install
   Chromium button exercises the CLI path).
-- Gamepad input in the installed games (via Chromium's Gamepad API).
 
 ## Uninstall a single game
 

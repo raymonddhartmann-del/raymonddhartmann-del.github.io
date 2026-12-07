@@ -211,7 +211,7 @@
   <div class="spinner" id="overlaySpinner"></div>
   <div class="title" id="overlayTitle">Working&hellip;</div>
   <pre id="overlayLog"></pre>
-  <button class="btn" id="overlayClose">Close</button>
+  <button class="btn" id="overlayClose" data-f data-fkey="overlay:close">Close</button>
 </div>
 <div id="toast" class="glass"></div>
 
@@ -680,7 +680,7 @@
     }
   });
   (function gamepadLoop() {
-    var lastButtons = {}, lastMove = 0;
+    var lastButtons = {}, lastMove = 0, heldAt = {}, heldRepeat = {};
     function poll() {
       var pads = navigator.getGamepads ? navigator.getGamepads() : [];
       var gp = null;
@@ -690,7 +690,13 @@
         var dirs = { 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
         Object.keys(dirs).forEach(function (idx) {
           var pressed = gp.buttons[idx] && gp.buttons[idx].pressed;
-          if (pressed && !lastButtons[idx]) moveFocus(dirs[idx]);
+          if (pressed && !lastButtons[idx]) {
+            /* Fresh press: move once, start the hold clock. */
+            moveFocus(dirs[idx]); heldAt[idx] = now; heldRepeat[idx] = now;
+          } else if (pressed && now - heldAt[idx] > 400 && now - heldRepeat[idx] > 170) {
+            /* Held down: auto-repeat, like the stick. */
+            moveFocus(dirs[idx]); heldRepeat[idx] = now;
+          }
           lastButtons[idx] = pressed;
         });
         var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
