@@ -443,6 +443,9 @@
   #statusStrip b { color: #f8fafc; }
   #statusStrip .ssDot { color: #64748b; }
   #statusStrip .ssObj { flex: 1; text-align: right; color: #fde68a; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+  /* v12: console pad-bridge indicator (status strip, map screen only) */
+  #bridgeInd { display: none; color: #bbf7d0; font-weight: 800; font-size: 10.5px; letter-spacing: .02em; }
+  #bridgeInd.on { display: inline; }
   #statusStrip .phase { margin: 0; padding: 3px 8px; font-size: 10px; border-radius: 7px; letter-spacing: .1em; box-shadow: none; }
   .floatBtn { position: absolute; z-index: 8; border: 1px solid rgba(148,163,184,.5); cursor: pointer; font-weight: 800; color: #f1f5f9; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 6px 14px rgba(0,0,0,.45); }
   #endTurnBtn { right: 12px; bottom: 12px; border-radius: 999px; padding: 10px 18px; font-size: 13.5px; background: linear-gradient(180deg, #fda4af, #ef4444 48%, #991b1b); }
@@ -532,6 +535,85 @@
     .fscreen .tagline { max-width: 620px; font-size: 16.5px; }
     .fscreen .menuBtns { max-width: 400px; }
     .fscreen .foot { max-width: 560px; font-size: 13px; }
+    /* v12: TV title menu — a HORIZONTAL ROW anchored to the bottom of
+       the screen (Ray's TV photo of v11: the stacked menu sat in the
+       upper-middle of the key visual). margin-top:auto absorbs the free
+       space in the flex column, pushing the menu (and the foot note
+       beneath it) to the bottom while the hero, title and tagline stay
+       in the upper portion; the foot keeps a ~7vh cushion under the
+       row. Buttons sit side-by-side, TV-sized, and wrap to two rows if
+       the width runs out; the Free Battle chapter picker takes a full
+       row when open. Pad/keyboard focus order is DOM order, which is
+       the visual left-to-right order. Title screen only. */
+    #titleScr .menuBtns { max-width: 1240px; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 12px; margin-top: auto; }
+    #titleScr .menuBtns button.act { flex: 1 1 220px; max-width: 300px; padding: 14px 18px; font-size: 16.5px; }
+    #titleScr .menuBtns #freePick { flex: 1 1 100%; }
+    #titleScr .foot { margin-bottom: 7vh; }
+    /* v12: TV foreword — full-bleed painting + parchment strip (Ray's
+       TV photo of v11: the landscape split put the painting on the left
+       half and a flat bright-blue panel with the text on the right,
+       which also defeated the v11 dark-fallback work). At ≥1100px the
+       split is undone for the FOREWORD ONLY: the painting covers the
+       whole screen and the text box becomes a horizontal aged-paper
+       strip anchored to the bottom — warm cream paper with worn darker
+       edges (layered gradients + inset shadow; no image asset), dark
+       ink text, the screen title as a manuscript heading, Next/Skip at
+       the strip's right end and the page counter at its left. (The
+       Tale So Far screen has its own component and is not restyled;
+       dialogue originally kept the split too, but Addendum 3 below
+       lifted that limit — it is a separate component with the same
+       architecture, so its parchment styling mirrors this one exactly.)
+       Phone portrait/landscape foreword is untouched. */
+    #fwScr { flex-direction: column; }
+    #fwScr .fwBgWrap { position: absolute; inset: 0; flex: none; }
+    #fwScr .fwBox { flex: none; margin: auto 4vw 4vh; padding: 20px 30px 18px; min-height: 0; text-align: left; color: #2e2115;
+      background:
+        radial-gradient(120% 150% at 50% 0%, rgba(122, 84, 40, .20), rgba(122, 84, 40, 0) 55%),
+        radial-gradient(140% 120% at 50% 115%, rgba(96, 62, 26, .28), rgba(96, 62, 26, 0) 55%),
+        linear-gradient(180deg, #f6ead0 0%, #efdfba 55%, #e7d3a8 100%);
+      border: 1px solid #a97f46; border-radius: 6px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.6), inset 0 0 0 4px rgba(122, 84, 40, .14), inset 0 0 34px rgba(122, 84, 40, .28);
+      backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #fwScr .fwKick { color: #8a5a24; text-align: left; font-size: 13px; }
+    #fwScr .fwTitle { color: #33240f; text-align: left; font-size: 33px; margin-top: 2px; text-shadow: none; }
+    #fwScr .fwText { color: #2e2115; max-width: none; margin: 8px 0 0; font-size: 27px; line-height: 1.6; min-height: 86px; text-shadow: none; }
+    #fwScr .fwText.typing::after { background: #8a5a24; box-shadow: none; }
+    #fwScr .fwBtns { max-width: none; margin: 14px 0 0; justify-content: flex-end; }
+    #fwScr .fwBtns button.act { font-size: 18px; padding: 14px 22px; }
+    #fwScr .fwBtns #fwNext { flex: 0 0 auto !important; min-width: 190px; }
+    #fwScr .fwBtns #fwSkip { min-width: 130px !important; }
+    #fwScr .fwCount { position: absolute; left: 30px; bottom: 18px; margin-top: 0; color: #7c5a2e; font-size: 12.5px; }
+    /* v12 (Addendum 3): TV dialogue — Ray's TV photo of a Ch.1 intro
+       scene showed the identical flaw (forest painting left, flat blue
+       panel right, small text), and his direction was explicit: "Make
+       the image the whole screen and move the dialogue text to the
+       bottom on old looking paper" — plus "Scale the text" for BOTH
+       strips. #dlg is a separate component from #fwScr with the same
+       architecture, so the treatment mirrors the foreword exactly:
+       backdrop full-bleed, dialogue box becomes the bottom parchment
+       strip, the speaker name becomes an ink manuscript heading (the
+       gold pill is dropped in the strip), body text at couch scale
+       (27px, titles/names 32-33px), TV-sized Next/Skip in-strip. The
+       speaker figure stays standing on the full-bleed painting, lifted
+       so its feet clear the strip. Phone dialogue is untouched. */
+    #dlg { flex-direction: column; }
+    #dlg .dlgBg { position: absolute; inset: 0; flex: none; }
+    #dlg .dlgSprite { bottom: 31%; width: 320px; max-width: 320px; }
+    #dlg .dlgBox { flex: none; margin: auto 4vw 4vh; padding: 20px 30px 18px; min-height: 0; color: #2e2115;
+      background:
+        radial-gradient(120% 150% at 50% 0%, rgba(122, 84, 40, .20), rgba(122, 84, 40, 0) 55%),
+        radial-gradient(140% 120% at 50% 115%, rgba(96, 62, 26, .28), rgba(96, 62, 26, 0) 55%),
+        linear-gradient(180deg, #f6ead0 0%, #efdfba 55%, #e7d3a8 100%);
+      border: 1px solid #a97f46; border-radius: 6px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.6), inset 0 0 0 4px rgba(122, 84, 40, .14), inset 0 0 34px rgba(122, 84, 40, .28);
+      backdrop-filter: none; -webkit-backdrop-filter: none; }
+    #dlg .dlgName { background: none; box-shadow: none; border-radius: 0; padding: 0; color: #33240f; font-size: 32px; letter-spacing: .04em; }
+    #dlg .dlgText { color: #2e2115; font-size: 27px; line-height: 1.6; margin-top: 8px; min-height: 86px; text-shadow: none; }
+    #dlg .dlgText.typing::after { background: #8a5a24; box-shadow: none; }
+    #dlg .dlgBtns { margin-top: 14px; justify-content: flex-end; }
+    #dlg .dlgBtns button.act { font-size: 18px; padding: 14px 22px; }
+    #dlg .dlgBtns #dlgNext { flex: 0 0 auto !important; min-width: 190px; }
+    #dlg .dlgBtns #dlgSkip { min-width: 130px !important; }
     .fscreen h1.gameTitle { font-size: 46px; }
     #titleScr h1.gameTitle { font-size: 56px; }
     #worldScr .mapWrap { max-width: 900px; }
@@ -583,12 +665,12 @@
         </div>
         <div id="feedPop"><div class="sysTitle">BATTLE LOG</div><div id="feed"></div></div>
       </div>
-      <div id="statusStrip"><span class="phase player" id="phaseBar">PLAYER PHASE</span><span id="hudMap">1</span><span class="ssDot">·</span><span>Turn <b id="hudTurn">1</b></span><span class="ssDot">·</span><span>Foes <b id="hudFoes">5</b></span><span class="ssDot">·</span><span>Best <b id="hudBest">—</b></span><span class="ssObj" id="objLine">Objective: Defeat all enemies</span></div>
+      <div id="statusStrip"><span class="phase player" id="phaseBar">PLAYER PHASE</span><span id="hudMap">1</span><span class="ssDot">·</span><span>Turn <b id="hudTurn">1</b></span><span class="ssDot">·</span><span>Foes <b id="hudFoes">5</b></span><span class="ssDot">·</span><span>Best <b id="hudBest">—</b></span><span id="bridgeInd" title="Console controller bridge connected">🎮 bridge</span><span class="ssObj" id="objLine">Objective: Defeat all enemies</span></div>
       <div id="padHint">D-pad / stick: move cursor &middot; A: confirm &middot; B: cancel &middot; LB/RB: switch unit &middot; Start: end turn &middot; Y: zoom &middot; Select: menu</div>
       <div id="panel" style="display:none"></div>
     </div>
   </div>
-  <div class="vtag">v11 Released 12/6/26</div>
+  <div class="vtag">v12 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
@@ -3618,7 +3700,13 @@ narrSyncBtn();
    menus and on full screens it drives a button-focus model. */
 var padCursor = null, padId = null, padPrev = [], padDirState = { dir: null, next: 0 };
 var padFocusList = [], padFocusIdx = 0, padFocusKey = '', padFocusEl = null;
-function padConnected() { return !!padId; }
+function padConnected() {
+  /* v12: the console pad bridge counts as a connected pad too — the
+     board renderer gates the visible cursor on this, and the bridge is
+     the only pad the console will ever report (bridgeState is declared
+     by the v12 section below; the typeof guard covers early calls). */
+  return !!padId || (typeof bridgeState !== 'undefined' && !!bridgeState && bridgeState.connected);
+}
 function padShortId(id) {
   var s = String(id || 'Controller').replace(/\s*\(.*?\)\s*/g, '').trim();
   return s.length > 26 ? s.slice(0, 26) + '…' : s;
@@ -3856,6 +3944,98 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   });
 }
 
+/* ============ v12: CONSOLE PAD BRIDGE — Hartmann store /api/pad adapter ====
+   On Ray's Batocera console the game runs inside Chromium Flatpak, whose
+   Gamepad API enumerates pads via udev — and there is no udev inside the
+   Flatpak sandbox, so the Gamepad API above NEVER sees the controller
+   there (proven on hardware Dec 6, 2026; the same pad works fine in a
+   normal browser). The Hartmann store's gui.py serves this page on the
+   console and reads the pads host-side via evdev, exposing a draining
+   event queue at the SAME-ORIGIN relative URL /api/pad:
+     GET /api/pad -> {events: [{type, t}], connected: bool, devices: n}
+   Event types are presses only: up/down/left/right (D-pad + stick),
+   activate (A / Y), back (B), search (X). This adapter polls the queue
+   and feeds the SAME padMove / padConfirm / padCancel layer the Gamepad
+   API and the keyboard use, so every existing behavior (cursor, pop-up
+   navigation, cancel-restores-move) applies unchanged. Bumpers and Start
+   are not in the bridge vocabulary and are NOT faked — End Turn stays
+   reachable via its floating button with cursor + activate.
+   On any other host (GitHub Pages on the phone) /api/pad 404s: the boot
+   probe fails once, the adapter marks itself dead and never retries this
+   session — zero ongoing cost off-console. A mid-session poll failure
+   (server restart) also stops the adapter rather than spinning. */
+var bridgeState = { alive: false, dead: false, connected: false, timer: null, fetching: false };
+function bridgeShapeOk(j) {
+  return !!j && Object.prototype.toString.call(j.events) === '[object Array]' && typeof j.connected === 'boolean';
+}
+function bridgeSetInd(on) {
+  var el = document.getElementById('bridgeInd');
+  if (el) el.classList.toggle('on', !!on);
+}
+function bridgeDispatch(type) {
+  /* mirror padPoll exactly: button actions first satisfy the gesture
+     needs (musEnsure — music unlock) just as a physical pad press does;
+     directions go straight to the shared cursor/focus mover. Events are
+     one-per-press, so a tapped direction moves one tile — no synthetic
+     hold-repeat (deliberate, v12). */
+  if (type === 'up' || type === 'down' || type === 'left' || type === 'right') { padMove(type); return; }
+  if (type === 'activate') { musEnsure(); padConfirm(); return; }
+  if (type === 'back') { musEnsure(); padCancel(); return; }
+  if (type === 'search') { musEnsure(); sysMenuToggle(true); return; }
+}
+function bridgeApply(j) {
+  bridgeState.connected = !!j.connected;
+  bridgeSetInd(bridgeState.connected);
+  /* like padAdopt: home the cursor on the Black Knight when a pad is
+     present and no cursor exists yet */
+  if (bridgeState.connected && !padCursor && state) {
+    var bk = state.players.filter(function (p) { return p.bk; })[0];
+    if (bk) padCursor = { x: bk.x, y: bk.y };
+  }
+  var evs = j.events || [];
+  for (var i = 0; i < evs.length; i++) if (evs[i] && evs[i].type) bridgeDispatch(evs[i].type);
+}
+function bridgeKill() {
+  bridgeState.alive = false; bridgeState.dead = true; bridgeState.connected = false;
+  if (bridgeState.timer) { clearInterval(bridgeState.timer); bridgeState.timer = null; }
+  bridgeSetInd(false);
+}
+function bridgeFetchPad() {
+  return fetch('/api/pad').then(function (r) {
+    if (!r || !r.ok) throw new Error('pad http ' + (r && r.status));
+    return r.json();
+  }).then(function (j) {
+    if (!bridgeShapeOk(j)) throw new Error('pad shape');
+    return j;
+  });
+}
+function bridgePollNow() {
+  if (!bridgeState.alive || bridgeState.fetching) return Promise.resolve(false);
+  bridgeState.fetching = true;
+  return bridgeFetchPad().then(function (j) {
+    bridgeState.fetching = false;
+    bridgeApply(j);
+    return true;
+  }).catch(function () {
+    bridgeState.fetching = false;
+    bridgeKill();
+    return false;
+  });
+}
+function bridgeProbe() {
+  /* Boot calls this exactly once. Success: apply the drained snapshot
+     and start the ~120ms poll. ANY failure (404 on Pages, network,
+     bad JSON): dead for the session, no interval, no retry. */
+  if (typeof fetch !== 'function') { bridgeState.dead = true; return Promise.resolve(false); }
+  return bridgeFetchPad().then(function (j) {
+    bridgeState.alive = true; bridgeState.dead = false;
+    bridgeApply(j);
+    if (!bridgeState.timer && typeof setInterval === 'function') bridgeState.timer = setInterval(bridgePollNow, 120);
+    return true;
+  }).catch(function () { bridgeKill(); return false; });
+}
+bridgeProbe();
+
 /* ============ v7: Dijkstra paths, walking, zoom, terrain info, scene staging ====
    Inserted before the BKT export. Function declarations hoist, so the v6
    code above (reachable is re-pointed at dijkstra by the build splice) can
@@ -4075,6 +4255,11 @@ window.BKT = {
     assetUrl: assetUrl, probe: probeAssets, fallback: applyAssetFallback, errHandler: assetErrHandler,
     bigScreen: bigScreen, fitTilePx: fitTilePx, PAGES_BASE: PAGES_BASE,
     get base() { return ASSET_BASE; }, get remote() { return ASSET_REMOTE; }
+  },
+  /* v12 */
+  bridge: {
+    probe: bridgeProbe, pollNow: bridgePollNow, dispatch: bridgeDispatch, kill: bridgeKill,
+    get state() { return { alive: bridgeState.alive, dead: bridgeState.dead, connected: bridgeState.connected }; }
   }
 };
 if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
