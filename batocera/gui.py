@@ -5,7 +5,19 @@ A tiny python3 (stdlib-only) local web server that powers the graphical
 Hartmann Apps front-end on the console:
 
   * Serves the GUI page (gui.html, kept next to this file) on
-    http://127.0.0.1:8770/ — bound to localhost only.
+    http://127.0.0.1:8770/ — bound to localhost only. The listen port
+    comes from the HARTMANN_GUI_PORT environment variable (default
+    8770, which is what the store GUI in hartmann-gui.sh uses).
+  * Serves installed games over HTTP at /play/<id>/ (files from
+    hartmann-apps/games/<id>/, index.html at the bare route). The
+    Chromium flatpak sandbox cannot see /userdata file paths — on
+    the console, file:// launches failed with ERR_FILE_NOT_FOUND
+    even though the game files were on disk — but Chromium can
+    reach this server, so the per-game Ports launchers start their
+    own gui.py instance on a deterministic per-game port and open
+    http://127.0.0.1:<port>/play/<id>/ instead. The per-game port
+    also partitions localStorage: all games share one Chromium
+    profile, but origins include the port, so saves cannot collide.
   * Relays game state from hartmann-apps.sh --json (catalog games in
     "games", built-in system apps like Chromium in "systemApps").
   * Runs installs/uninstalls by calling hartmann-apps.sh in a worker
@@ -21,8 +33,10 @@ Hartmann Apps front-end on the console:
     same background worker + status log as installs.
 
 Nothing here serves files off disk except the GUI page itself, the
-store icon, and the two optional backdrop images — every other path
-is 404. Backdrops are looked up in $ROOT/hartmann-apps/assets/ first
+store icon, the two optional backdrop images, and installed games'
+own files under /play/<id>/ (strictly confined to that game's
+folder — traversal attempts are refused). Every other path is 404.
+Backdrops are looked up in $ROOT/hartmann-apps/assets/ first
 (where install.sh puts them), then next to this script (local testing).
 """
 
@@ -36,7 +50,10 @@ from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse
 
-PORT = 8770
+try:
+    PORT = int(os.environ.get("HARTMANN_GUI_PORT", "8770"))
+except ValueError:
+    PORT = 8770
 CHROMIUM_ID = "org.chromium.Chromium"
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
@@ -52,11 +69,33 @@ else:
     sys.exit(1)
 
 APPS_DIR = os.path.join(ROOT, "hartmann-apps")
+GAMES_DIR = os.path.join(APPS_DIR, "games")
 MENU = os.path.join(APPS_DIR, "bin", "hartmann-apps.sh")
 STORE_ICON = os.path.join(APPS_DIR, "assets", "store-icon.png")
 BACKDROPS = {
     "/asset/backdrop-meadow.jpg": "backdrop-meadow.jpg",
     "/asset/backdrop-kingdom.jpg": "backdrop-kingdom.jpg",
+}
+GAME_CONTENT_TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".json": "application/json",
+    ".webmanifest": "application/manifest+json",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".ico": "image/x-icon",
+    ".woff2": "font/woff2",
+    ".woff": "font/woff",
+    ".ttf": "font/ttf",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+    ".mp3": "audio/mpeg",
+    ".ogg": "audio/ogg",
+    ".wav": "audio/wav",
+    ".txt": "text/plain; charset=utf-8",
 }
 PLAY_REQUEST = os.path.join(APPS_DIR, "play-request")
 QUIT_FLAG = os.path.join(APPS_DIR, "quit-flag")
@@ -203,6 +242,35 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def serve_game(self, raw_id, raw_rel):
+        """Serve one installed game's files under /play/<id>/.
+
+        The id must be a plain slug and the game folder must exist;
+        the requested path is URL-decoded and fully resolved, and is
+        only served if it stays inside that game's folder (so `..`,
+        absolute paths, and encoded traversal all end at 404). The
+        bare route serves the game's index.html.
+        """
+        game_id = unquote(raw_id)
+        if not ID_RE.match(game_id):
+            return self.send_json(404, {"error": "not found"})
+        game_dir = os.path.realpath(os.path.join(GAMES_DIR, game_id))
+        if not os.path.isdir(game_dir):
+            return self.send_json(404, {"error": "not found"})
+        rel = unquote(raw_rel or "")
+        if rel in ("", "/"):
+            rel = "index.html"
+        target = os.path.realpath(os.path.join(game_dir, rel))
+        if target != game_dir and not target.startswith(game_dir + os.sep):
+            return self.send_json(404, {"error": "not found"})
+        if os.path.isdir(target):
+            target = os.path.join(target, "index.html")
+        if not os.path.isfile(target):
+            return self.send_json(404, {"error": "not found"})
+        ext = os.path.splitext(target)[1].lower()
+        content_type = GAME_CONTENT_TYPES.get(ext, "application/octet-stream")
+        return self.send_file(target, content_type)
+
     # -- GET -------------------------------------------------------------
     def do_GET(self):
         path = urlparse(self.path).path
@@ -216,6 +284,9 @@ class Handler(BaseHTTPRequestHandler):
             if not os.path.isfile(asset):
                 asset = os.path.join(HERE, name)
             return self.send_file(asset, "image/jpeg")
+        play = re.match(r"^/play/([^/]+)(?:/(.*))?$", path)
+        if play:
+            return self.serve_game(play.group(1), play.group(2))
         if path == "/api/games":
             try:
                 return self.send_json(200, fetch_games())

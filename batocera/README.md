@@ -20,7 +20,7 @@ The pieces:
 |---|---|
 | `install.sh` | One-shot bootstrapper. Installs/refreshes everything below and the Ports launcher, and checks for Chromium. |
 | `hartmann-apps.sh` | The engine. Lists, installs, updates, and uninstalls games; also offers a text menu (the GUI's fallback) and a `--json` state feed. |
-| `gui.py` | The GUI server: a python3 stdlib-only HTTP server on `127.0.0.1:8770` that serves the GUI page and runs installs in a background thread. |
+| `gui.py` | The GUI server: a python3 stdlib-only HTTP server on `127.0.0.1:8770` (port from `HARTMANN_GUI_PORT`) that serves the GUI page, runs installs in a background thread, and serves installed games over HTTP at `/play/<id>/` — game launchers run their own instance of it per game. |
 | `gui.html` | The GUI page itself — Concept D "Batocera categories" layout in the store's Midnight Hub theme (see "The GUI" below). |
 | `backdrop-meadow.jpg` / `backdrop-kingdom.jpg` | Optional painterly backdrop images for the GUI (original art, generated Dec 6, 2026). Binary — uploaded to GitHub through the web UI, not the connector. |
 
@@ -31,8 +31,9 @@ console: curl …/batocera/install.sh | bash                   │ (cached on
         └─► hartmann-apps/bin/hartmann-apps.sh ◄─────────────┘  console)
                   ├─► hartmann-apps/games/<id>/   (local files — run offline)
                   ├─► hartmann-apps/stamps/<id>.version / .name
-                  └─► roms/ports/<Game Name>.sh ─► flatpak run
-                        org.chromium.Chromium --kiosk --app=file://…/index.html
+                  └─► roms/ports/<Game Name>.sh ─► gui.py on a per-game
+                        port ─► flatpak run org.chromium.Chromium --kiosk
+                        http://127.0.0.1:<port>/play/<id>/
 ```
 
 ### Relationship to the store
@@ -214,8 +215,23 @@ normally ships both; the catalog cannot be parsed without python3).
 - `/userdata/hartmann-apps/stamps/<id>.version` and `<id>.name`.
 - `/userdata/roms/ports/<Game Name>.sh` — the generated launcher. It
   hides/shows the mouse cursor via `unclutter-remote` when available,
-  then runs:
-  `flatpak run org.chromium.Chromium --no-sandbox --disable-gpu --disable-dev-shm-usage --user-data-dir=/userdata/hartmann-apps/chromium-profile --kiosk --app=file:///userdata/hartmann-apps/games/<id>/index.html`
+  applies the gamepad device override, and then runs the game
+  **over HTTP, not `file://`**: the Chromium flatpak sandbox cannot
+  see `/userdata` file paths (console, Dec 6, 2026: `ERR_FILE_NOT_FOUND`
+  even though the game files were verified on disk — see Testing
+  notes), but Chromium can reach the local `gui.py` server. The
+  launcher computes nothing at run time: a deterministic per-game
+  port — `8800 + (sum of the id's byte values % 200)`, e.g. 8999 for
+  `black-knight` — is baked in at generation time (`GAME_PORT`). If
+  nothing answers on that port, the launcher starts
+  `HARTMANN_GUI_PORT=<port> python3 gui.py` in the background, waits
+  for `/api/status`, and stops that server again when Chromium
+  exits (only if it started it — a server left over from an earlier
+  session is reused and left running). It then runs:
+  `flatpak run org.chromium.Chromium --no-sandbox --disable-gpu --disable-dev-shm-usage --user-data-dir=/userdata/hartmann-apps/chromium-profile --kiosk http://127.0.0.1:<port>/play/<id>/`
+  If `gui.py` is missing (an install from before the GUI existed),
+  the launcher falls back to the old `--app=file://…` launch so
+  nothing regresses.
   The flags are deliberate (console launch failure, Dec 6, 2026 —
   see Testing notes): `--no-sandbox` is **required** because Batocera
   runs everything as root and Chromium refuses to start as root with
@@ -237,7 +253,11 @@ normally ships both; the catalog cannot be parsed without python3).
 - `/userdata/hartmann-apps/chromium-profile/` — created at launch.
   The dedicated `--user-data-dir` is deliberate: the games save their
   progress in the page's local storage, and a fixed profile directory
-  is what makes those saves persist between sessions. Don't delete
+  is what makes those saves persist between sessions. All games share
+  this one profile, but their local storage cannot collide: each game
+  is served from its own port, and Chromium partitions storage by
+  origin — `http://127.0.0.1:8999` and `http://127.0.0.1:8850` are
+  different origins with separate local storage. Don't delete
   this folder unless you want to lose save data.
 - `/userdata/hartmann-apps/catalog.json` — the catalog cache (above).
 
@@ -347,11 +367,20 @@ server bridges the page and the engine:
   and waits.
 - `gui.py` binds **127.0.0.1 only** and serves exactly: `/` (the
   page), `/asset/store-icon.png`, `/asset/backdrop-meadow.jpg`,
-  `/asset/backdrop-kingdom.jpg`, and the API below. Everything else
-  is 404 — no file browsing, no traversal.
+  `/asset/backdrop-kingdom.jpg`, `/play/<id>/…` (installed games,
+  below), and the API below. Everything else is 404 — no file
+  browsing, no traversal. The listen port comes from the
+  `HARTMANN_GUI_PORT` environment variable (default **8770**);
+  `hartmann-gui.sh` sets nothing, so the store GUI always uses
+  8770, while each game's launcher starts its own instance on the
+  game's baked-in port (8800–8999). Instances coexist: when a game
+  is launched from the store GUI (Play hand-off), the store's
+  server keeps running on 8770 while the game is served by its own
+  instance on its own port.
 
   | Endpoint | Behavior |
   |---|---|
+  | `GET /play/<id>/` and `GET /play/<id>/<path>` | Serves the installed game's files from `hartmann-apps/games/<id>/` (the bare route serves `index.html`), with content types for html/js/css/json/webmanifest/images/fonts/audio. The id must be a plain slug and the folder must exist; the path is URL-decoded, fully resolved, and refused (404) unless it stays inside the game folder — `..`, absolute paths, and encoded traversal all fail. |
   | `GET /api/games` | Relays `hartmann-apps.sh --json` verbatim (502 if the engine fails). |
   | `GET /api/status` | `{busy, action, id, log (last lines), lastResult}` for the progress overlay. |
   | `POST /api/install/<id>` | Runs `--install <id>` in a background thread (202); unknown id → 404, bad id → 400, busy → 409. |
@@ -488,6 +517,28 @@ at a scratch folder, against the live site and live catalog):
   relative `<image>` paths (`./media/hartmann-apps.png`,
   `./media/black-knight.png`), with the referenced files present in
   `ports/media/` and the XML parsing cleanly.
+- HTTP game serving (Dec 6, 2026): `gui.py` on a scratch port
+  (`HARTMANN_GUI_PORT=8899`) served a fake game's `index.html`
+  marker at `/play/fake-game/` (and without the trailing slash),
+  nested assets (`sub/asset.js`), and css/json/webmanifest/png with
+  correct content types; `/api/status` and `/` unaffected. Every
+  traversal attempt returned 404 with nothing leaked: literal `..`,
+  `../../` escapes toward `/etc`, `%2e%2e`, `%2e%2e%2f`, `..%2f`,
+  a doubled slash (absolute path), an encoded id, an unknown game,
+  and a missing file. Without the env var the server still binds
+  8770. `--repair-launchers` regenerated a planted old `file://`
+  launcher into the new form: `GAME_PORT=8999` for `black-knight`
+  (matches `8800 + (byte-sum 1199 % 200)` computed independently),
+  the `http://127.0.0.1:8999/play/black-knight/` launch line, and
+  `bash -n` clean. With a stub `flatpak`, running the generated
+  launcher end-to-end showed the override applied, Chromium
+  "launched" with all three flags + the games profile + the HTTP
+  URL, and the server the launcher started was killed when
+  Chromium exited; with a server already answering on the game
+  port, the launcher reused it and left it running; with `gui.py`
+  removed, the launcher fell back to the old `--app=file://…`
+  command. A fresh sandbox `install.sh` run still completes and
+  its `hartmann-gui.sh` still targets 8770.
 
 Console-reported (Dec 6, 2026, Ray's RTX 5060 console):
 
@@ -529,11 +580,31 @@ Console-reported (Dec 6, 2026, Ray's RTX 5060 console):
   `./media/<file>`; `--repair-launchers` re-asserts the store's own
   entry on every run, since ES can clobber `gamelist.xml` edits
   made while it is running. **Pending Ray's re-test.**
+- **Game launch `ERR_FILE_NOT_FOUND` (Dec 6, 2026):** with the
+  `--no-sandbox` fix in place, launching Black Knight Tactics now
+  starts Chromium but shows its `ERR_FILE_NOT_FOUND` page for the
+  `file://` URL. Ray verified via the file manager that the game
+  files **are** on disk at `/userdata/hartmann-apps/games/black-knight/`
+  (`index.html`, `manifest.webmanifest`, `sw.js`, icons all present).
+  Conclusion: the Chromium flatpak sandbox cannot see `/userdata`
+  file paths at all, while HTTP to the local server works fine (the
+  store GUI, served over `http://127.0.0.1:8770/`, is
+  console-verified). **Fix:** games are served over HTTP by
+  `gui.py` at `/play/<id>/`; each game's Ports launcher starts its
+  own `gui.py` instance on a deterministic per-game port
+  (8800 + id byte-sum % 200, baked in at generation time — also the
+  game's localStorage partition, since origins include the port)
+  and opens `http://127.0.0.1:<port>/play/<id>/` in Chromium. The
+  `file://` launch remains only as a fallback for installs missing
+  `gui.py`. Delivered via `--repair-launchers` on installer re-run
+  / self-update. **Pending Ray's re-test.**
 
 Not yet verified — needs a real console run:
 
 - XTerm interaction and `/dev/tty` prompting on the console itself.
-- Gameplay in Black Knight after the `--no-sandbox` fix (above).
+- Gameplay in Black Knight after the `--no-sandbox` fix and the
+  HTTP-serving change (above) — Chromium now starts and the files
+  are on disk, but no successful game render on the console yet.
 - Gamepad navigation of the GUI and gamepad input in the installed
   games after the `--device=all` override fix (above) — the GUI's
   launch from Ports is console-verified; controller input is not.
