@@ -437,12 +437,21 @@
      desynchronizes the two fighters inline. Map sprites untouched. */
   #battle .bUnit .spr9 { animation: breathe13 2.9s ease-in-out infinite; }
   @keyframes breathe13 { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.012); } }
-  /* v13: phase banner — an original full-width band in the Sacred
-     Stones / Path of Radiance tradition: sweeps in fast, holds a beat,
-     sweeps out; faction-colored with trim, display serif capitals.
-     Pure CSS, no image assets. Height/text scale with the viewport so
-     phone and TV read the same. */
-  #phaseBanner { position: fixed; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 90; display: none; pointer-events: none; }
+  /* v13: phase banner — an original band in the Sacred Stones / Path
+     of Radiance tradition: sweeps in fast, holds a beat, sweeps out;
+     faction-colored with trim, display serif capitals. Pure CSS, no
+     image assets. Height/text scale with the viewport so phone and TV
+     read the same.
+     v14: the band spans the BOARD, not the window (Ray's TV note: on
+     the console the board sits centered with dark margins around it,
+     and the v13 band crossed that black space too). The container is
+     clipped (overflow: hidden) and showPhaseBanner sizes it to the
+     board's rendered rect via fitPhaseBanner14, so the sweep enters
+     and leaves at the map's own edges and the band never touches the
+     margins. The symmetric 48px vertical padding gives the band's
+     soft shadow room inside the clip box while keeping the band
+     centered on the viewport middle exactly as v13. */
+  #phaseBanner { position: fixed; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 90; display: none; pointer-events: none; overflow: hidden; padding: 48px 0; }
   #phaseBanner.on { display: block; pointer-events: auto; }
   #phaseBanner .pbBand { height: 15vh; min-height: 84px; max-height: 176px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
     transform: translateX(-103%); transition: transform .18s ease-out;
@@ -727,7 +736,7 @@
       <div id="panel" style="display:none"></div>
     </div>
   </div>
-  <div class="vtag">v13 Released 12/6/26</div>
+  <div class="vtag">v14 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
@@ -2425,11 +2434,41 @@ function cameraPush13(mag) {
    skips the remainder. */
 var bannerLog13 = [];
 var phaseBannerState = null;
+/* v14: size the banner to the BOARD. The band must span exactly the
+   map's rendered width, centered over the map — on TV the board sits
+   centered with dark margins around it, and the v13 full-window band
+   crossed that black space (Ray). The board's rect is intersected
+   with the viewport: on a phone the board is wider than the screen
+   (the board view scrolls), so the visible span is the full screen
+   width — the v13 phone look, unchanged. Falls back to full window
+   width if the board cannot be measured. Runs at show time and on
+   resize while the banner is up. */
+var bannerFit14 = null;
+function fitPhaseBanner14(el) {
+  el = el || document.getElementById('phaseBanner');
+  if (!el) return null;
+  var b = document.getElementById('board');
+  var r = null;
+  try { r = (b && b.getBoundingClientRect) ? b.getBoundingClientRect() : null; } catch (e) {}
+  var iw = (typeof window !== 'undefined' && window.innerWidth) || 0;
+  if (r && iw && r.width > 40) {
+    var L = Math.max(0, r.left), R = Math.min(iw, r.left + r.width);
+    if (R - L > 40) {
+      el.style.left = L + 'px'; el.style.width = (R - L) + 'px'; el.style.right = 'auto';
+      bannerFit14 = { left: L, width: R - L };
+      return bannerFit14;
+    }
+  }
+  el.style.left = '0px'; el.style.right = '0px'; el.style.width = 'auto';
+  bannerFit14 = null;
+  return null;
+}
 function showPhaseBanner(kind, onExit) {
   var el = document.getElementById('phaseBanner');
   bannerLog13.push(kind);
   if (!el) { if (onExit) onExit(); return Promise.resolve(); }
   if (phaseBannerState) phaseBannerSkip();
+  fitPhaseBanner14(el);
   var txt = el.querySelector('.pbText');
   if (txt) txt.textContent = kind === 'enemy' ? 'ENEMY TURN' : 'PLAYER TURN';
   el.className = kind === 'enemy' ? 'enemy' : 'player';
@@ -2439,8 +2478,13 @@ function showPhaseBanner(kind, onExit) {
     el._pbWired = 1;
     el.addEventListener('pointerdown', function () { phaseBannerSkip(); });
   }
-  var st = { el: el, timers: [], done: false, exited: false, onExit: onExit || null, resolve: null };
+  var st = { el: el, timers: [], done: false, exited: false, onExit: onExit || null, resolve: null, onResize: null };
   phaseBannerState = st;
+  /* v14: if the screen changes size mid-banner, the fit follows the board */
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    st.onResize = function () { fitPhaseBanner14(el); };
+    try { window.addEventListener('resize', st.onResize); } catch (e) {}
+  }
   var prom = new Promise(function (r) { st.resolve = r; });
   var raf = (typeof requestAnimationFrame === 'function') ? requestAnimationFrame : function (f) { return setTimeout(f, 16); };
   raf(function () { raf(function () { if (!st.done) el.classList.add('in'); }); });
@@ -2458,6 +2502,10 @@ function bannerFinish(st) {
   if (st.done) return;
   st.done = true;
   st.timers.forEach(function (t) { clearTimeout(t); });
+  if (st.onResize && typeof window !== 'undefined' && window.removeEventListener) {
+    try { window.removeEventListener('resize', st.onResize); } catch (e) {}
+    st.onResize = null;
+  }
   st.el.classList.remove('on', 'in', 'out');
   st.el.setAttribute('aria-hidden', 'true');
   if (phaseBannerState === st) phaseBannerState = null;
@@ -4554,6 +4602,11 @@ window.BKT = {
     banner: showPhaseBanner, bannerSkip: phaseBannerSkip,
     get bannerLog() { return bannerLog13; }, get bannerActive() { return !!phaseBannerState; },
     exitGame: exitGame13, get exited() { return gameExited13; }
+  },
+  /* v14 */
+  v14: {
+    fitBanner: fitPhaseBanner14,
+    get bannerFit() { return bannerFit14; }
   }
 };
 if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
