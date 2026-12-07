@@ -12,10 +12,10 @@
   html, body { margin: 0; padding: 0; }
   body { color: #f1f5f9; font-family: system-ui, sans-serif; min-height: 100vh;
     background:
-      radial-gradient(ellipse 90% 42% at 50% -6%, rgba(96,165,250,.34), rgba(96,165,250,0) 62%),
+      radial-gradient(ellipse 90% 42% at 50% -6%, rgba(96,165,250,.2), rgba(96,165,250,0) 62%),
       radial-gradient(ellipse 70% 34% at 88% 108%, rgba(220,38,38,.16), rgba(220,38,38,0) 65%),
       radial-gradient(ellipse 60% 30% at 6% 96%, rgba(34,197,94,.13), rgba(34,197,94,0) 65%),
-      linear-gradient(180deg, #1c2b4d 0%, #101a30 42%, #070c18 100%);
+      linear-gradient(180deg, #12203c 0%, #0a1425 42%, #04070f 100%);
     background-attachment: fixed; }
   .wrap { max-width: 480px; margin: 0 auto; padding: 12px 10px 28px; position: relative; }
   header { display: flex; align-items: center; gap: 10px; }
@@ -48,7 +48,7 @@
   /* ===== v5: foreword + tale so far ===== */
   #fwScr { display: none; position: fixed; inset: 0; z-index: 47; flex-direction: column; background: #020617; }
   #fwScr.on { display: flex; }
-  #fwScr .fwBgWrap { position: relative; flex: 1; overflow: hidden; }
+  #fwScr .fwBgWrap { position: relative; flex: 1; overflow: hidden; background: linear-gradient(180deg, #0d1830, #04070f); }
   #fwScr .fwBgWrap .bBg { position: absolute; inset: 0; }
   #fwScr .fwBgWrap .bBg svg { width: 100%; height: 100%; display: block; }
   #fwScr .fwBgWrap .bBg .layer { position: absolute; inset: -5% -7%; }
@@ -85,7 +85,7 @@
      #groundLayer paints the continuous ground; .terr carries only the
      feature, sized 167% of the tile so it can overflow upward. */
   .tile { position: relative; aspect-ratio: 1; cursor: pointer; }
-  #groundLayer { position: absolute; inset: 0; z-index: 0; border-radius: 10px; overflow: hidden; pointer-events: none; }
+  #groundLayer { position: absolute; inset: 0; z-index: 0; border-radius: 10px; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, #0a1424, #04070f); }
   #groundLayer svg { width: 100%; height: 100%; display: block; }
   .terr { position: absolute; left: 0; bottom: 0; width: 100%; height: 167%; z-index: 0; pointer-events: none; }
   .terr svg { width: 100%; height: 100%; display: block; }
@@ -159,7 +159,7 @@
   #battle.on { display: flex; }
   .bScene { position: relative; flex: 1; overflow: hidden; box-shadow: inset 0 0 0 #000, inset 0 0 0 #000; transition: box-shadow .55s ease; }
   #battle.on .bScene { box-shadow: inset 0 27px 0 #000, inset 0 -27px 0 #000; }
-  .bScene .bBg { position: absolute; inset: 0; overflow: hidden; }
+  .bScene .bBg { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #0d1830, #04070f); }
   .bBg .layer { position: absolute; inset: -5% -7%; }
   .bBg .layer svg { width: 100%; height: 100%; display: block; }
   #battle .layer.far { animation: driftFar 26s ease-in-out infinite alternate; }
@@ -216,9 +216,9 @@
     background: linear-gradient(165deg, rgba(87,64,20,.55), rgba(24,18,8,.72)); border: 1px solid rgba(217,164,65,.4);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 14px rgba(0,0,0,.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .fscreen { display: none; position: fixed; inset: 0; z-index: 45; flex-direction: column; align-items: center; justify-content: center; padding: 22px; text-align: center;
-    background: radial-gradient(ellipse 90% 46% at 50% 12%, rgba(70,110,180,.4), rgba(70,110,180,0) 60%),
+    background: radial-gradient(ellipse 90% 46% at 50% 12%, rgba(70,110,180,.26), rgba(70,110,180,0) 60%),
       radial-gradient(ellipse 75% 36% at 50% 108%, rgba(34,90,40,.4), rgba(34,90,40,0) 65%),
-      linear-gradient(180deg, #182747 0%, #0b1322 55%, #05070f 100%); }
+      linear-gradient(180deg, #101d38 0%, #081020 55%, #030509 100%); }
   .fscreen.on { display: flex; }
   .fscreen h1.gameTitle { font-size: 36px; margin: 0 0 4px; font-weight: 900; letter-spacing: .03em; line-height: 1.12;
     background: linear-gradient(180deg, #fffbeb 8%, #fcd34d 52%, #d97706 88%); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -238,7 +238,7 @@
   /* dialogue */
   #dlg { display: none; position: fixed; inset: 0; z-index: 46; flex-direction: column; background: #020617; }
   #dlg.on { display: flex; }
-  #dlg .dlgBg { position: relative; flex: 1; overflow: hidden; }
+  #dlg .dlgBg { position: relative; flex: 1; overflow: hidden; background: linear-gradient(180deg, #0d1830, #04070f); }
   #dlg .dlgBg .bBg { position: absolute; inset: 0; }
   #dlg .dlgBg .bBg svg { width: 100%; height: 100%; display: block; }
   #dlg .dlgBg .bBg .layer { position: absolute; inset: -5% -7%; }
@@ -329,7 +329,7 @@
     .bBars { padding: 8px 14px 10px; }
   }
   /* ===== v7: zoom, walking sprites, path ribbon, terrain box, scene staging ===== */
-  #board { position: relative; width: calc(var(--cols, 10) * var(--tile, 46px)); }
+  #board { position: relative; width: calc(var(--cols, 10) * var(--tile, 46px)); background: linear-gradient(180deg, #0a1424, #04070f); }
   .zoomRow { display: flex; align-items: center; gap: 8px; margin-top: 8px; justify-content: flex-end; }
   .zoomRow .zLbl { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; color: #9db2cc; }
   .zoomRow button { width: 34px; height: 30px; border-radius: 9px; border: 1px solid rgba(148,163,184,.45); cursor: pointer;
@@ -481,7 +481,7 @@
   #forecast { position: absolute; z-index: 7; width: 300px; max-width: 86%; margin-top: 0; }
   #terrBox { position: absolute; left: 10px; bottom: 10px; z-index: 6; margin-top: 0; max-width: 250px; padding: 7px 10px; font-size: 11.5px; border-radius: 11px; }
   /* painted world map */
-  .wmArt { position: relative; border-radius: 14px; overflow: hidden; }
+  .wmArt { position: relative; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #0d1a2e, #04070f); }
   .wmArt .wmImg { width: 100%; display: block; }
   .wmNode { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
   .wmNode .wmNum { width: 27px; height: 27px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13.5px; color: #082f49;
@@ -494,7 +494,7 @@
   #worldScr .mapWrap { max-width: 430px; }
   /* title screen pop: painted key visual, Ken Burns, embers, sway */
   #titleScr { overflow: hidden; }
-  #titleScr .scrArt { position: absolute; inset: 0; z-index: 0; }
+  #titleScr .scrArt { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, #16233f, #04070f); }
   #titleScr .scrArt .kenburns { width: 100%; height: 100%; object-fit: cover; animation: kenBurns 34s ease-in-out infinite alternate; }
   @keyframes kenBurns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-1.6%, -2.2%); } }
   #titleScr .scrShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,6,23,.34) 0%, rgba(2,6,23,.08) 34%, rgba(2,6,23,.55) 72%, rgba(2,6,23,.88) 100%); }
@@ -515,6 +515,41 @@
   @media (orientation: landscape) and (min-width: 640px), (min-width: 1100px) {
     #boardView { max-height: none; }
     #worldScr .mapWrap { max-width: 520px; }
+  }
+
+  /* ===== v11: big-screen / TV treatment (≥1100px) =====
+     On a TV the v10 layout left the board as a phone-sized slab hugging
+     the left of a 1080p screen. At ≥1100px the app column centers, the
+     board centers in its view and auto-fits via tilePx() (tiles may pass
+     the 56px phone zoom cap), story screens widen with larger type, and
+     the battle scene uses the full width. Phone rules above are untouched. */
+  @media (min-width: 1100px) {
+    #boardView { display: flex; }
+    #board { margin: auto; }
+    header h1 { font-size: 20px; }
+    #statusStrip { font-size: 13px; padding: 8px 12px; }
+    #statusStrip .ssObj { font-size: 12.5px; }
+    .fscreen .tagline { max-width: 620px; font-size: 16.5px; }
+    .fscreen .menuBtns { max-width: 400px; }
+    .fscreen .foot { max-width: 560px; font-size: 13px; }
+    .fscreen h1.gameTitle { font-size: 46px; }
+    #titleScr h1.gameTitle { font-size: 56px; }
+    #worldScr .mapWrap { max-width: 900px; }
+    #worldScr h2, #completeScr h2 { font-size: 30px; }
+    #fwScr .fwText { max-width: 880px; font-size: 17.5px; }
+    #fwScr .fwBtns { max-width: 880px; }
+    #fwScr .fwTitle { font-size: 23px; }
+    #taleScr .talePanel { max-width: 720px; }
+    #taleScr .taleItem .ts { font-size: 14.5px; }
+    #dlg .dlgText { font-size: 17px; }
+    #dlg .dlgName { font-size: 16px; }
+    #chapCard .chName { font-size: 38px; }
+    #chapCard .chObj { font-size: 16px; }
+    #overlay .card { max-width: 470px; }
+    #completeScr .statTable { font-size: 16px; }
+    #battle .bUnit { max-width: 430px; }
+    #battle .bUnit.big { max-width: 560px; }
+    .bBars { max-width: 1100px; margin-left: auto; margin-right: auto; width: 100%; }
   }
 </style>
 </head>
@@ -553,7 +588,7 @@
       <div id="panel" style="display:none"></div>
     </div>
   </div>
-  <div class="vtag">v10 Released 12/6/26</div>
+  <div class="vtag">v11 Released 12/6/26</div>
 </div>
 <div id="padToast"></div>
 
@@ -679,7 +714,69 @@
 
 <script>
 'use strict';
-/* ============ Black Knight Tactics v10 ============ */
+/* ============ v11: ASSET SELF-HEALING ============
+   The Batocera/store install downloads this page + manifest + icons but
+   no assets/ folder, so every painting 404s there while the same build
+   is fine on the GitHub Pages origin. Fix: EVERY asset URL in the game
+   (unit/map/battle/screen/fx images and narration MP3s) is built by
+   assetUrl() from ASSET_BASE. At boot we probe one cheap local asset;
+   if it fails, ASSET_BASE flips to the Pages origin and all art is
+   served from there instead. If the probe loads, local paths stay
+   (offline console play keeps working once the installer ships assets).
+   Second belt: a capture-phase error listener rewrites any <img> that
+   still fails locally straight to the Pages URL. */
+var PAGES_BASE = 'https://raymonddhartmann-del.github.io/black-knight/';
+var ASSET_BASE = '';
+var ASSET_REMOTE = false;
+function assetUrl(p) { return ASSET_BASE + p; }
+function rewriteAssetImgs() {
+  try {
+    var imgs = document.querySelectorAll ? document.querySelectorAll('img') : [];
+    for (var i = 0; i < imgs.length; i++) {
+      var s = imgs[i].getAttribute ? imgs[i].getAttribute('src') : null;
+      if (!s) s = imgs[i].src || '';
+      var idx = s.indexOf('assets/');
+      if (idx >= 0 && s.indexOf(PAGES_BASE) !== 0) imgs[i].src = PAGES_BASE + s.slice(idx);
+    }
+  } catch (e) {}
+}
+function applyAssetFallback() {
+  if (ASSET_REMOTE) return;
+  ASSET_REMOTE = true;
+  ASSET_BASE = PAGES_BASE;
+  groundCache9 = {}; /* painted-ground HTML strings bake in their URL */
+  rewriteAssetImgs();
+  if (typeof state !== 'undefined' && state) { try { render(); } catch (e) {} }
+}
+function assetErrHandler(e) {
+  var t = e && e.target;
+  if (!t || t.tagName !== 'IMG') return;
+  var s = (t.getAttribute && t.getAttribute('src')) || t.src || '';
+  var idx = s.indexOf('assets/');
+  if (idx < 0 || s.indexOf(PAGES_BASE) === 0) return; /* not ours, or already remote (no loop) */
+  t.src = PAGES_BASE + s.slice(idx);
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('error', assetErrHandler, true);
+function probeAssets(cb) {
+  var finished = false;
+  function fin(ok) {
+    if (finished) return;
+    finished = true;
+    if (!ok) applyAssetFallback();
+    if (cb) cb(ASSET_REMOTE);
+  }
+  try {
+    var im = new Image();
+    im.onload = function () { fin(true); };
+    im.onerror = function () { fin(false); };
+    im.src = 'assets/units/bk.webp';
+    /* undecided after 3s (hung load): trust local — the error listener
+       still heals any individual image that actually fails */
+    setTimeout(function () { fin(true); }, 3000);
+  } catch (e) { fin(true); }
+}
+probeAssets(null);
+/* ============ Black Knight Tactics v11 ============ */
 var COLS = 8, ROWS = 6;
 var WPN = {
   sword: { name: 'Sword', glyph: '\u2694', beats: 'axe' },
@@ -1342,7 +1439,7 @@ function spriteKey9(u) {
 function spriteSVG(u) {
   var k = spriteKey9(u);
   var boss = u.boss && (k === 'soldier' || k === 'brigand' || k === 'merc');
-  return '<img class="spr9' + (boss ? ' boss9' : '') + '" src="assets/units/' + k + '.webp" alt="" draggable="false">';
+  return '<img class="spr9' + (boss ? ' boss9' : '') + '" src="' + assetUrl('assets/units/' + k + '.webp') + '" alt="" draggable="false">';
 }
 function hash2(x, y) { return ((x * 31 + y * 17) % 5 + 5) % 5; }
 function hash3(x, y, n) { return ((x * 47 + y * 29 + n * 13) % 7 + 7) % 7; }
@@ -1389,7 +1486,7 @@ var groundCache = {};
 var groundCache9 = {};
 function groundSVG() {
   var mk = state ? state.mapNum : 1;
-  if (!groundCache9[mk]) groundCache9[mk] = '<img class="mapBg" src="assets/maps/ch' + mk + '.webp" alt="" draggable="false">';
+  if (!groundCache9[mk]) groundCache9[mk] = '<img class="mapBg" src="' + assetUrl('assets/maps/ch' + mk + '.webp') + '" alt="" draggable="false">';
   return groundCache9[mk];
 }
 /* Layered pine v8 (prototype port): dark underside copy under each tier
@@ -1732,14 +1829,14 @@ function sceneBgFor(t) {
 function battleBgHTML(t, eclipse) {
   var name = { plain: 'plain', forest: 'forest', fort: 'fort', shrine: 'shrine', river: 'river', bridge: 'river' }[t] || 'plain';
   if (eclipse) name = 'shrine';
-  return '<img class="bBgImg" src="assets/battle/' + name + '.webp" alt="" draggable="false">' + (eclipse ? '<div class="bBgEclipse"></div>' : '');
+  return '<img class="bBgImg" src="' + assetUrl('assets/battle/' + name + '.webp') + '" alt="" draggable="false">' + (eclipse ? '<div class="bBgEclipse"></div>' : '');
 }
 function preloadArt9(n) {
   try {
-    ['plain', 'forest', 'fort', 'shrine', 'river'].forEach(function (b) { var i = new Image(); i.src = 'assets/battle/' + b + '.webp'; });
-    var m = new Image(); m.src = 'assets/maps/ch' + n + '.webp';
-    ['worldmap', 'fw-war', 'fw-heroes', 'fw-stones', 'fw-knight'].forEach(function (s) { var j = new Image(); j.src = 'assets/screens/' + s + '.webp'; });
-    ['slash', 'fireball', 'lightbolt', 'darkbolt', 'impact', 'arrow'].forEach(function (s) { var k2 = new Image(); k2.src = 'assets/fx/' + s + '.webp'; });
+    ['plain', 'forest', 'fort', 'shrine', 'river'].forEach(function (b) { var i = new Image(); i.src = assetUrl('assets/battle/' + b + '.webp'); });
+    var m = new Image(); m.src = assetUrl('assets/maps/ch' + n + '.webp');
+    ['worldmap', 'fw-war', 'fw-heroes', 'fw-stones', 'fw-knight'].forEach(function (s) { var j = new Image(); j.src = assetUrl('assets/screens/' + s + '.webp'); });
+    ['slash', 'fireball', 'lightbolt', 'darkbolt', 'impact', 'arrow'].forEach(function (s) { var k2 = new Image(); k2.src = assetUrl('assets/fx/' + s + '.webp'); });
   } catch (e) {}
 }
 function terrDef(u) { var t = terrainAt(u.x, u.y); return t === 'forest' ? 1 : ((t === 'fort' || t === 'shrine' || t === 'gate') ? 2 : 0); }
@@ -1918,7 +2015,7 @@ var FX_FILE = { arrow: 'arrow', fire: 'fireball', light: 'lightbolt', dark: 'dar
 function fxImg(cls, name, w) {
   var im = document.createElement('img');
   im.className = cls; im.alt = ''; im.setAttribute('draggable', 'false');
-  im.src = 'assets/fx/' + name + '.webp';
+  im.src = assetUrl('assets/fx/' + name + '.webp');
   im.style.width = w + 'px';
   return im;
 }
@@ -2370,7 +2467,7 @@ var DLG_ART10 = { forest: 'forest', fort: 'fort', shrine: 'shrine', plain: 'plai
 function playDialogue(lines, bgT, narrPrefix) {
   return new Promise(function (res) {
     dlgResolve = res; dlgLines = lines; dlgIdx = 0; dlgBgT = bgT || 'plain'; dlgNarr = narrPrefix || null;
-    document.getElementById('dlgBg').innerHTML = '<img class="bBgImg" src="assets/battle/' + (DLG_ART10[dlgBgT] || 'plain') + '.webp" alt="" draggable="false">';
+    document.getElementById('dlgBg').innerHTML = '<img class="bBgImg" src="' + assetUrl('assets/battle/' + (DLG_ART10[dlgBgT] || 'plain') + '.webp') + '" alt="" draggable="false">';
     document.getElementById('dlg').classList.add('on');
     dlgShowLine();
   });
@@ -2421,7 +2518,7 @@ var RECAP = {
 var FW_ART10 = { war: 'fw-war', heroes: 'fw-heroes', stones: 'fw-stones', knight: 'fw-knight', map: 'worldmap' };
 function fwBgSVG(kind) {
   /* v10: painted backplates — no flat vector scenery on any screen */
-  return '<img class="bBgImg" src="assets/screens/' + (FW_ART10[kind] || 'fw-war') + '.webp" alt="" draggable="false">';
+  return '<img class="bBgImg" src="' + assetUrl('assets/screens/' + (FW_ART10[kind] || 'fw-war') + '.webp') + '" alt="" draggable="false">';
 }
 var fwIdx = 0, fwCb = null, fwTimer = null, fwFull = '', fwTyping = false;
 function fwTypeClear() {
@@ -2485,7 +2582,7 @@ function showTale() {
   }
   document.getElementById('taleList').innerHTML = html;
   var tsEl = document.getElementById('taleScr');
-  tsEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.62), rgba(2,6,23,.9)), url(assets/screens/worldmap.webp) center/cover no-repeat, #020617';
+  tsEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.62), rgba(2,6,23,.9)), url(' + assetUrl('assets/screens/worldmap.webp') + ') center/cover no-repeat, #020617';
   showScreen('taleScr');
   if (taleClips.length && typeof narrQueue === 'function') narrQueue(taleClips);
 }
@@ -2503,7 +2600,7 @@ function chapterCard(n) {
     document.getElementById('chapName').textContent = m.name;
     document.getElementById('chapObj').textContent = 'Objective: ' + m.objective.text;
     var ccEl = document.getElementById('chapCard');
-    ccEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.22), rgba(2,6,23,.8)), url(assets/maps/ch' + n + '.webp) center/cover no-repeat, #020617';
+    ccEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.22), rgba(2,6,23,.8)), url(' + assetUrl('assets/maps/ch' + n + '.webp') + ') center/cover no-repeat, #020617';
     showScreen('chapCard');
     var card = document.getElementById('chapCard');
     function done() { card.removeEventListener('click', done); showScreen(null); res(); }
@@ -2525,7 +2622,7 @@ function worldMapSVG() {
      road (SW), the fort (centre), the shrine bridge (E), the altar (NE). */
   var nodes = [{ fx: 13, fy: 74 }, { fx: 29, fy: 50 }, { fx: 56, fy: 55 }, { fx: 76, fy: 15 }];
   var cur = campaign ? campaign.ch : 1, done = campaign && campaign.complete;
-  var s = '<div class="wmArt"><img class="wmImg" src="assets/screens/worldmap.webp" alt="" draggable="false">';
+  var s = '<div class="wmArt"><img class="wmImg" src="' + assetUrl('assets/screens/worldmap.webp') + '" alt="" draggable="false">';
   for (var i = 0; i < 4; i++) {
     var st = done || (i + 1) < cur ? 'done' : ((i + 1) === cur ? 'cur' : 'lock');
     s += '<div class="wmNode ' + st + '" style="left:' + nodes[i].fx + '%;top:' + nodes[i].fy + '%"><span class="wmNum">' + (st === 'done' ? '\u2713' : (i + 1)) + '</span><span class="wmLbl">' + MAPS[i].name + '</span></div>';
@@ -2554,7 +2651,7 @@ function showComplete() {
   });
   document.getElementById('completeStats').innerHTML = rows;
   var csEl = document.getElementById('completeScr');
-  csEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.5), rgba(2,6,23,.88)), url(assets/battle/shrine.webp) center/cover no-repeat, #020617';
+  csEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.5), rgba(2,6,23,.88)), url(' + assetUrl('assets/battle/shrine.webp') + ') center/cover no-repeat, #020617';
   showScreen('completeScr');
 }
 function showTitle() {
@@ -2630,8 +2727,13 @@ function focusTile(x, y) {
   if (!view || typeof view.scrollTo !== 'function' || typeof view.clientWidth !== 'number') return;
   var el = document.querySelector('.tile[data-x="' + x + '"][data-y="' + y + '"]');
   if (!el || typeof el.offsetLeft !== 'number') return;
-  var tx = el.offsetLeft - view.clientWidth / 2 + (el.offsetWidth || 46) / 2;
-  var ty = el.offsetTop - view.clientHeight / 2 + (el.offsetHeight || 46) / 2;
+  /* v11: tile offsets are board-relative; add the board's own offset in
+     the view (nonzero when the board is centered on a big screen) */
+  var op = el.offsetParent;
+  var bx = (op && typeof op.offsetLeft === 'number') ? op.offsetLeft : 0;
+  var by = (op && typeof op.offsetTop === 'number') ? op.offsetTop : 0;
+  var tx = bx + el.offsetLeft - view.clientWidth / 2 + (el.offsetWidth || 46) / 2;
+  var ty = by + el.offsetTop - view.clientHeight / 2 + (el.offsetHeight || 46) / 2;
   try { view.scrollTo({ left: Math.max(0, tx), top: Math.max(0, ty), behavior: 'smooth' }); }
   catch (e) { view.scrollLeft = Math.max(0, tx); view.scrollTop = Math.max(0, ty); }
 }
@@ -2716,10 +2818,16 @@ function renderPanel() {
   function anchorPop() {
     if (!u) return;
     var g = tileGeom(u.x, u.y), bw = COLS * tilePx(), bh = ROWS * tilePx() + tilePx();
-    var left = g.left + g.w + 6;
-    if (left + 146 > bw) left = g.left - 146;
-    if (left < 2) left = 2;
-    var top = Math.max(2, Math.min(g.top - 6, bh - 190));
+    /* v11: tileGeom is board-relative; pop-ups live in boardView space.
+       On a centered (TV) board the two differ by the board's offset —
+       zero on phone layouts, where the board hugs the view's top-left. */
+    var bd = document.getElementById('board');
+    var bl = (bd && typeof bd.offsetLeft === 'number') ? bd.offsetLeft : 0;
+    var bt = (bd && typeof bd.offsetTop === 'number') ? bd.offsetTop : 0;
+    var left = bl + g.left + g.w + 6;
+    if (left + 146 > bl + bw) left = bl + g.left - 146;
+    if (left < bl + 2) left = bl + 2;
+    var top = Math.max(bt + 2, Math.min(bt + g.top - 6, bt + bh - 190));
     popPos(pop, left, top);
   }
   if (state.mode === 'forecast' && state.target && u) {
@@ -3468,7 +3576,7 @@ function narrStart(id) {
   try { a = new Audio(); } catch (e) { a = null; }
   if (!a) { NARR.cur = null; return; }
   NARR.audio = a;
-  a.src = 'assets/narration/' + id + '.mp3';
+  a.src = assetUrl('assets/narration/' + id + '.mp3');
   a.addEventListener('ended', function () { if (NARR.audio === a) narrEnded(); });
   a.addEventListener('error', function () { if (NARR.audio === a) narrEnded(); });
   if (typeof musDuck === 'function') musDuck(true);
@@ -3816,7 +3924,29 @@ function renderTerrBox() {
 var TILE_STEPS = [38, 46, 56];
 var zoomIdx = 1;
 try { var zv0 = localStorage.getItem('bk_zoom'); if (zv0 !== null) { var zi0 = parseInt(zv0, 10); if (zi0 >= 0 && zi0 < TILE_STEPS.length) zoomIdx = zi0; } } catch (e) {}
-function tilePx() { return TILE_STEPS[zoomIdx]; }
+/* v11: on a big screen (≥1100px — the TV) the manual zoom steps are far
+   too small, so tilePx() auto-fits the board view instead: the board +
+   its 0.82-tile headroom fills the available height (and never
+   overflows the width), passing the 56px phone cap. bk_zoom keeps
+   governing smaller screens exactly as before. */
+function bigScreen() { try { return !!(window.matchMedia && window.matchMedia('(min-width: 1100px)').matches); } catch (e) { return false; } }
+function fitTilePx() {
+  var view = document.getElementById('boardView');
+  var vw = (view && view.clientWidth) || (typeof window !== 'undefined' && window.innerWidth) || 0;
+  var vh = (view && view.clientHeight) || (typeof window !== 'undefined' && window.innerHeight) || 0;
+  if (!vw || !vh || !COLS || !ROWS) return TILE_STEPS[zoomIdx];
+  var t = Math.min(Math.floor(vw / COLS), Math.floor(vh / (ROWS + 0.82)));
+  return Math.max(38, Math.min(160, t));
+}
+function tilePx() { if (bigScreen()) return fitTilePx(); return TILE_STEPS[zoomIdx]; }
+if (typeof window !== 'undefined' && window.addEventListener) {
+  var bkResizeT = null;
+  window.addEventListener('resize', function () {
+    if (!bigScreen()) return;
+    if (bkResizeT) clearTimeout(bkResizeT);
+    bkResizeT = setTimeout(function () { applyZoom(); if (typeof state !== 'undefined' && state) render(); }, 120);
+  });
+}
 function applyZoom() {
   var b = document.getElementById('board');
   if (b && b.style.setProperty) b.style.setProperty('--tile', tilePx() + 'px');
@@ -3939,7 +4069,13 @@ window.BKT = {
   },
   /* v10 */
   narr: { play: narrPlay, stop: narrStop, toggle: narrToggle, unlock: narrUnlock, queue: narrQueue, state: narrState },
-  sysMenu: sysMenuToggle
+  sysMenu: sysMenuToggle,
+  /* v11 */
+  v11: {
+    assetUrl: assetUrl, probe: probeAssets, fallback: applyAssetFallback, errHandler: assetErrHandler,
+    bigScreen: bigScreen, fitTilePx: fitTilePx, PAGES_BASE: PAGES_BASE,
+    get base() { return ASSET_BASE; }, get remote() { return ASSET_REMOTE; }
+  }
 };
 if (INSTALL_MODE) { startMap(1, 'free'); } else { showTitle(); }
 </script>

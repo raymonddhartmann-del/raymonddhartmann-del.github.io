@@ -1,5 +1,6 @@
-const CACHE = 'black-knight-v10';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png',
+const CACHE = 'black-knight-v11';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
+const ASSETS = [
   './assets/maps/ch1.webp',
   './assets/maps/ch2.webp',
   './assets/maps/ch3.webp',
@@ -38,7 +39,18 @@ const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.pn
   './assets/units/rider-captain.webp',
   './assets/units/malachar.webp'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  /* v11: the core shell MUST install even where the painted assets are
+     absent (the Batocera store install has no assets/ folder — a single
+     addAll(SHELL) used to reject the whole install there). Assets are
+     cached best-effort, one by one; the page itself heals any missing
+     art from the GitHub Pages origin at runtime. */
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(CORE).then(() =>
+        Promise.all(ASSETS.map(u => c.add(u).catch(() => {})))
+      ))
+      .then(() => self.skipWaiting())
+  );
 });
 self.addEventListener('activate', e => {
   e.waitUntil(
@@ -49,11 +61,16 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  /* cross-origin (the Pages asset fallback) passes straight through */
   if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request, e.request.mode === 'navigate' ? { cache: 'reload' } : undefined).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      /* v11: never cache an error response — a cached 404 for a painting
+         would otherwise shadow the file even after it appears */
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      }
       return res;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
