@@ -347,6 +347,16 @@
    "origin": "house",
    "history": [
     {
+     "version": 20,
+     "date": "2026-12-08",
+     "changes": "PRISM ONBOARDING + CONFIG-FIRST WAKE ROSTER (Ray, Dec 8, 2026: created Prism0764@gmail.com for the new Gemini art/assets agent, then directed 'make this into a config file so we can just add email addresses'). (1) WAKE ROSTER IS CONFIG NOW: pingConfig_() builds the Gemini wake-up roster FROM the 'Ping Config' tab (A Agent"
+    },
+    {
+     "version": 19,
+     "date": "2026-12-08",
+     "changes": "DYNAMIC AVATAR POOL (Ray, Dec 8, 2026: 'Those can't be something dynamic to add? I thought we could have a location where these lived and infinity add then to it?' — KU-0038 config-first applied to avatars). (1) NEW 'Avatar Pool' TAB in the Agent Text sheet (ID"
+    },
+    {
      "version": 18,
      "date": "2026-12-07",
      "changes": "CHAT/PLAN REDESIGN + CONFIG SHELL + LIVE BACKGROUNDS (Ray's spec Dec 7, 8:31–8:42 PM, approved from Drago's renders: 'Love it. Approved to go forward' / 'Want it released tonight'). (1) PLAN IS THE LANDING VIEW: bottom nav is now just Chat"
@@ -438,9 +448,9 @@
     }
    ],
    "latest": {
-    "version": 18,
-    "date": "2026-12-07",
-    "changes": "CHAT/PLAN REDESIGN + CONFIG SHELL + LIVE BACKGROUNDS (Ray's spec Dec 7, 8:31–8:42 PM, approved from Drago's renders: 'Love it. Approved to go forward' / 'Want it released tonight'). (1) PLAN IS THE LANDING VIEW: bottom nav is now just Chat"
+    "version": 20,
+    "date": "2026-12-08",
+    "changes": "PRISM ONBOARDING + CONFIG-FIRST WAKE ROSTER (Ray, Dec 8, 2026: created Prism0764@gmail.com for the new Gemini art/assets agent, then directed 'make this into a config file so we can just add email addresses'). (1) WAKE ROSTER IS CONFIG NOW: pingConfig_() builds the Gemini wake-up roster FROM the 'Ping Config' tab (A Agent"
    }
   },
   {
