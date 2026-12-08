@@ -1,4 +1,4 @@
-const CACHE = 'black-knight-v16';
+const CACHE = 'black-knight-v17';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
 const ASSETS = [
   './assets/maps/ch1.webp',

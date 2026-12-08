@@ -837,7 +837,7 @@
       <div id="panel" style="display:none"></div>
     </div>
   </div>
-  <div class="vtag">v16 Released 12/6/26</div>
+  <div class="vtag">v17 Released 12/7/26</div>
 </div>
 <div id="padToast"></div>
 
@@ -4141,8 +4141,10 @@ if (stEl) {
 document.getElementById('bSkip').addEventListener('click', function (e) { e.stopPropagation(); skipScene(); });
 document.getElementById('battle').addEventListener('click', function () { skipScene(); });
 /* ============ v6: MUSIC — self-contained WebAudio soundtrack ============
-   Original compositions in D minor (a somber motif that recurs across the
-   title, map and battle tracks). No audio files, no copyrighted melodies.
+   Original compositions. v17 (Ray: "less depressing, less middle ages"):
+   title/map/world/battle recomposed in bright D major at livelier tempos
+   with an octave-sheen lead; the boss keeps D minor but as a fast, defiant
+   drive instead of a dirge. No audio files, no borrowed melodies.
    The AudioContext is only created/resumed after a user gesture. */
 function mtof(n) { return 440 * Math.pow(2, (n - 69) / 12); }
 function seqEv(seq) {
@@ -4157,52 +4159,58 @@ function padEv(seq) {
 }
 var CH_DM = [50, 57, 62, 65], CH_BB = [46, 53, 58, 62], CH_F = [53, 57, 60, 65], CH_A = [45, 52, 57, 61];
 var CH_EB = [51, 55, 58, 63], CH_GM = [43, 50, 55, 58];
+/* v17: bright major-key harmony for the recomposed tracks */
+var CH_DMAJ = [50, 57, 62, 66], CH_G = [55, 59, 62, 67], CH_BM = [47, 54, 59, 62];
 function battleBass() {
-  var roots = [38, 34, 41, 33], seq = [];
+  var roots = [38, 43, 47, 45], seq = [];
   roots.forEach(function (r) { for (var i = 0; i < 8; i++) seq.push([r, 1]); });
   return seqEv(seq);
 }
 function bossBass() {
-  /* driving octave-popping bass: Dm — Eb rub — F — low turn */
-  var roots = [38, 39, 41, 36], seq = [];
+  /* driving octave-popping bass: Dm — Dm — Bb — low A turn */
+  var roots = [38, 38, 34, 33], seq = [];
   roots.forEach(function (r) {
     seq.push([r, 1], [r, 1], [r + 12, 0.5], [r, 0.5], [r, 1], [r, 1], [r, 1], [r, 1], [r, 1]);
   });
   return seqEv(seq);
 }
 var MUS_TRACKS = {
+  /* v17: title recomposed in D major — a bright, rising heroic theme */
   title: {
-    bpm: 72, loop: 32, perc: false, filter: 1700, leadGain: 0.20, bassGain: 0.20, padGain: 0.050,
-    leadEv: seqEv([[74, 2], [77, 1.5], [76, 0.5], [74, 1], [72, 1], [74, 2], [69, 2], [70, 1], [72, 1], [74, 4], [74, 2], [77, 1.5], [76, 0.5], [74, 1], [72, 1], [69, 2], [65, 2], [69, 1], [70, 1], [69, 4]]),
-    bassEv: seqEv([[50, 4], [50, 4], [46, 4], [46, 4], [53, 4], [53, 4], [45, 4], [45, 4]]),
-    padEv: padEv([[CH_DM, 8], [CH_BB, 8], [CH_F, 8], [CH_A, 8]])
+    bpm: 100, loop: 32, perc: false, filter: 3200, leadGain: 0.20, bassGain: 0.20, padGain: 0.050,
+    leadEv: seqEv([[74, 2], [78, 1], [81, 1], [83, 2], [81, 1], [78, 1], [74, 2], [76, 2], [78, 4], [83, 2], [86, 1.5], [83, 0.5], [81, 1], [78, 1], [76, 2], [74, 2], [73, 1], [74, 1], [76, 4]]),
+    bassEv: seqEv([[50, 4], [50, 4], [55, 4], [55, 4], [47, 4], [47, 4], [45, 4], [45, 4]]),
+    padEv: padEv([[CH_DMAJ, 8], [CH_G, 8], [CH_BM, 8], [CH_A, 8]])
   },
+  /* v17: map — D major with a light travelling groove (soft percussion on) */
   map: {
-    bpm: 84, loop: 32, perc: false, filter: 1350, leadGain: 0.15, bassGain: 0.17, padGain: 0.045,
-    leadEv: seqEv([[74, 1], [0, 1], [72, 1], [74, 1], [77, 2], [76, 1], [74, 1], [69, 2], [0, 2], [70, 1], [72, 1], [74, 2], [72, 1], [0, 1], [74, 1], [72, 1], [69, 2], [65, 2], [69, 4], [0, 4]]),
-    bassEv: seqEv([[50, 4], [50, 4], [46, 4], [46, 4], [53, 4], [53, 4], [45, 4], [45, 4]]),
-    padEv: padEv([[CH_DM, 8], [CH_BB, 8], [CH_F, 8], [CH_A, 8]])
+    bpm: 108, loop: 32, perc: true, filter: 2600, leadGain: 0.16, bassGain: 0.17, padGain: 0.045,
+    leadEv: seqEv([[74, 1], [76, 0.5], [78, 0.5], [81, 1], [78, 1], [76, 1], [74, 1], [73, 2], [73, 1], [76, 1], [78, 1], [76, 1], [73, 1], [69, 1], [71, 2], [71, 1], [74, 1], [78, 1], [76, 1], [74, 1], [71, 1], [69, 2], [67, 1], [71, 1], [74, 1], [79, 1], [76, 1], [74, 1], [71, 2]]),
+    bassEv: seqEv([[50, 4], [50, 4], [45, 4], [45, 4], [47, 4], [47, 4], [43, 4], [43, 4]]),
+    padEv: padEv([[CH_DMAJ, 8], [CH_A, 8], [CH_BM, 8], [CH_G, 8]])
   },
+  /* v17: battle — heroic D major, faster and brighter, same driving engine */
   battle: {
-    bpm: 118, loop: 32, perc: true, filter: 2200, leadGain: 0.20, bassGain: 0.23, padGain: 0.042,
-    leadEv: seqEv([[74, 0.5], [74, 0.5], [77, 1], [76, 0.5], [74, 0.5], [72, 1], [74, 1], [69, 1], [70, 1], [72, 1], [74, 0.5], [74, 0.5], [77, 1], [81, 1], [77, 1], [76, 1], [74, 1], [76, 2], [77, 1], [76, 1], [74, 1], [72, 1], [74, 1], [76, 1], [77, 1], [81, 1], [82, 1], [81, 1], [77, 1], [76, 1], [74, 2], [69, 2]]),
+    bpm: 126, loop: 32, perc: true, filter: 3400, leadGain: 0.20, bassGain: 0.23, padGain: 0.042,
+    leadEv: seqEv([[74, 0.5], [78, 0.5], [81, 1], [78, 0.5], [81, 0.5], [83, 1], [81, 1], [78, 1], [76, 1], [78, 1], [79, 0.5], [78, 0.5], [76, 1], [78, 1], [81, 1], [78, 1], [76, 1], [74, 1], [76, 1], [78, 0.5], [78, 0.5], [81, 1], [83, 1], [86, 1], [83, 1], [81, 1], [78, 1], [81, 1], [83, 2], [81, 1], [78, 1], [76, 1], [78, 1], [74, 2]]),
     bassEv: battleBass(),
-    padEv: padEv([[CH_DM, 4], [CH_BB, 4], [CH_F, 4], [CH_A, 4], [CH_DM, 4], [CH_BB, 4], [CH_F, 4], [CH_A, 4]])
+    padEv: padEv([[CH_DMAJ, 4], [CH_DMAJ, 4], [CH_G, 4], [CH_A, 4], [CH_DMAJ, 4], [CH_DMAJ, 4], [CH_BM, 4], [CH_A, 4]])
   },
-  /* v10: world map — a wandering, hopeful variant of the title motif */
+  /* v17: world map — a bright wandering theme in D major */
   world: {
-    bpm: 76, loop: 32, perc: false, filter: 1500, leadGain: 0.16, bassGain: 0.17, padGain: 0.05,
-    leadEv: seqEv([[74, 2], [77, 2], [81, 2], [79, 1], [77, 1], [74, 2], [72, 2], [69, 4], [70, 2], [72, 2], [74, 2], [76, 1], [74, 1], [72, 2], [69, 2], [65, 4]]),
-    bassEv: seqEv([[50, 4], [50, 4], [46, 4], [46, 4], [53, 4], [53, 4], [45, 4], [45, 4]]),
-    padEv: padEv([[CH_DM, 8], [CH_F, 8], [CH_BB, 8], [CH_A, 8]])
+    bpm: 96, loop: 32, perc: true, filter: 3000, leadGain: 0.17, bassGain: 0.17, padGain: 0.05,
+    leadEv: seqEv([[74, 2], [78, 2], [81, 2], [78, 1], [76, 1], [74, 2], [71, 2], [74, 4], [79, 2], [76, 2], [74, 2], [76, 1], [78, 1], [81, 2], [78, 2], [76, 4]]),
+    bassEv: seqEv([[50, 4], [50, 4], [47, 4], [47, 4], [55, 4], [55, 4], [45, 4], [45, 4]]),
+    padEv: padEv([[CH_DMAJ, 8], [CH_BM, 8], [CH_G, 8], [CH_A, 8]])
   },
-  /* v10: boss — darker, faster, tenser: semitone rubs, Eb/Gm harmony,
-     octave-popping bass, full percussion */
+  /* v17: boss — still D minor (a boss should bite) but fast and defiant:
+     the chromatic semitone-rub dirge is gone, replaced by a heroic
+     harmonic-minor drive at 140bpm */
   boss: {
-    bpm: 134, loop: 32, perc: true, filter: 1900, leadGain: 0.21, bassGain: 0.26, padGain: 0.05,
-    leadEv: seqEv([[74, 0.5], [75, 0.5], [74, 0.5], [70, 0.5], [74, 1], [69, 1], [74, 0.5], [75, 0.5], [77, 0.5], [75, 0.5], [74, 1], [72, 1], [70, 1], [69, 1], [74, 0.5], [75, 0.5], [74, 0.5], [70, 0.5], [74, 1], [69, 1], [81, 0.5], [80, 0.5], [81, 0.5], [77, 0.5], [76, 1], [74, 1], [75, 1], [74, 1], [70, 1], [72, 1], [74, 3], [69, 3], [65, 2], [69, 2]]),
+    bpm: 140, loop: 32, perc: true, filter: 3000, leadGain: 0.21, bassGain: 0.26, padGain: 0.05,
+    leadEv: seqEv([[74, 0.5], [77, 0.5], [81, 0.5], [77, 0.5], [74, 1], [73, 1], [74, 1], [69, 1], [70, 1], [73, 1], [74, 0.5], [77, 0.5], [81, 0.5], [84, 0.5], [81, 1], [77, 1], [76, 1], [77, 1], [81, 2], [82, 0.5], [81, 0.5], [77, 0.5], [74, 0.5], [77, 1], [81, 1], [84, 1], [81, 1], [77, 1], [76, 1], [77, 1], [76, 1], [74, 1], [73, 1], [74, 2], [69, 2]]),
     bassEv: bossBass(),
-    padEv: padEv([[CH_DM, 4], [CH_DM, 4], [CH_EB, 4], [CH_BB, 4], [CH_DM, 4], [CH_DM, 4], [CH_GM, 4], [CH_A, 4]])
+    padEv: padEv([[CH_DM, 4], [CH_DM, 4], [CH_BB, 4], [CH_F, 4], [CH_DM, 4], [CH_DM, 4], [CH_BB, 4], [CH_A, 4]])
   }
 };
 var MUS_MOOD_BPM = { morning: 1, dusk: 0.93, mist: 0.96, hollow: 0.88 };
@@ -4332,7 +4340,10 @@ function noteOn(voice, ev, t, spb, deck) {
     return;
   }
   var lp = tr.filter * (deck && deck.name === 'map' ? (MUS_MOOD_LP[MUS.mood] || 1) : 1);
-  tone({ type: 'triangle', f: mtof(ev.n), t: t, a: 0.03, d: dur, g: tr.leadGain, lp: lp, vib: 3.5, dest: dest });
+  tone({ type: 'triangle', f: mtof(ev.n), t: t, a: 0.03, d: dur, g: tr.leadGain, lp: lp, vib: 2.5, dest: dest });
+  /* v17: octave-up sheen voice — the sparkle that lifts the lead out of
+     the muffled medieval register without changing its character */
+  tone({ type: 'triangle', f: mtof(ev.n + 12), t: t, a: 0.03, d: dur * 0.6, g: tr.leadGain * 0.28, lp: Math.min(6500, lp * 1.9), dest: dest });
 }
 function percKick(t, dest) {
   try {
