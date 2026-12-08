@@ -1,4 +1,4 @@
-const CACHE = 'agent-text-v7';
+const CACHE = 'agent-text-v8';
 const SHELL = ['./', './index.html', './notify.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
