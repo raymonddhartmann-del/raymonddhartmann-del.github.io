@@ -708,6 +708,39 @@
     "date": "2026-11-17",
     "changes": "Version 2026.11.11-39-FDroid is the current build in the main F-Droid catalog (added Nov 17, 2026) — the '-FDroid' suffix is just how F-Droid labels its own build of the Nov 11, 2026 release."
    }
+  },
+  {
+   "id": "black-knight-godot",
+   "name": "Black Knight — Godot Preview",
+   "shortName": "BK Godot",
+   "tagline": "The Black Knight in real 3D — a native Android preview",
+   "description": "A first look at Black Knight rebuilt as a real 3D game in the Godot engine, installed as a native Android app — no browser involved. This preview is a showcase, not the full game: Ser Corin Vale, rebuilt as a fully modeled knight in worn, brushed-steel plate with gold trim, a woven red cape and a glowing amber visor, walks the Chapter 1 forest road and performs his overhead sword swing against a training dummy in a looping performance with cinematic cameras. It exists so the house can judge the Godot look and feel on real hardware — on a Pixel-class phone it renders on the phone's own GPU (Vulkan), sharper than any server-side preview frame. The full tactics game remains the web Black Knight Tactics in this store; a console build of the Godot version runs through Batocera Ports. Debug-signed for household sideloading.",
+   "developer": "Drago — Hartmann agent team",
+   "audience": "Android · phones",
+   "categories": [
+    "Games"
+   ],
+   "primaryCategory": "Games",
+   "color": "#991b1b",
+   "letter": "K",
+   "icon": "../black-knight/icon-512-v2.png",
+   "getUrl": "https://github.com/raymonddhartmann-del/raymonddhartmann-del.github.io/releases/download/bk-godot-taste-v1/BlackKnightTaste.apk",
+   "releasesUrl": "https://github.com/raymonddhartmann-del/raymonddhartmann-del.github.io/releases/tag/bk-godot-taste-v1",
+   "sourceName": "GitHub Releases",
+   "sourceUrl": "https://github.com/raymonddhartmann-del/raymonddhartmann-del.github.io",
+   "siteUrl": "https://raymonddhartmann-del.github.io/store/",
+   "packageId": "com.hartmann.blackknight.taste",
+   "latestVersion": "1.0",
+   "versionDate": "2026-12-07",
+   "latestNote": "First native build: Corin v2 — the detailed, worn-steel knight — walking and swinging on the Chapter 1 board in a looping showcase. Preview only; the full game is still the web Black Knight Tactics.",
+   "license": "Private — Hartmann household",
+   "origin": "external",
+   "history": [],
+   "latest": {
+    "version": "1.0",
+    "date": "2026-12-07",
+    "changes": "First native build: Corin v2 — the detailed, worn-steel knight — walking and swinging on the Chapter 1 board in a looping showcase. Preview only; the full game is still the web Black Knight Tactics."
+   }
   }
  ]
 }
