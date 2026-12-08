@@ -347,6 +347,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 18,
+     "date": "2026-12-07",
+     "changes": "CHAT/PLAN REDESIGN + CONFIG SHELL + LIVE BACKGROUNDS (Ray's spec Dec 7, 8:31–8:42 PM, approved from Drago's renders: 'Love it. Approved to go forward' / 'Want it released tonight'). (1) PLAN IS THE LANDING VIEW: bottom nav is now just Chat"
+    },
+    {
      "version": 17,
      "date": "2026-12-07",
      "changes": "THE REAL SPLASH + DRAGO'S OWN SIGN-IN, deployed as SOCI'S SUPERVISED TRAINING REP 4 (HO-0023; gate KU-0030 / training KU-0031). (1) THE SPLASH IS THE ARTWORK NOW: the loading screen plays Ray's approved Control Room render itself — full-screen hosted MP4 (splash-control-room.mp4 on the launcher's Pages site, byte-verified) with the hosted poster still-frame (splash-poster.jpg) behind it — replacing the v16 CSS re-drawing Ray rejected at 7:41 PM ('Nothing like what I approved'); the launcher's fake second splash is removed and instant forwarding restored (cache agent-text-v8). (2) DRAGO'S OWN SIGN-IN: PIN_HASHES gains Drago (salted SHA-256 of 'agenttext"
@@ -433,9 +438,9 @@
     }
    ],
    "latest": {
-    "version": 17,
+    "version": 18,
     "date": "2026-12-07",
-    "changes": "THE REAL SPLASH + DRAGO'S OWN SIGN-IN, deployed as SOCI'S SUPERVISED TRAINING REP 4 (HO-0023; gate KU-0030 / training KU-0031). (1) THE SPLASH IS THE ARTWORK NOW: the loading screen plays Ray's approved Control Room render itself — full-screen hosted MP4 (splash-control-room.mp4 on the launcher's Pages site, byte-verified) with the hosted poster still-frame (splash-poster.jpg) behind it — replacing the v16 CSS re-drawing Ray rejected at 7:41 PM ('Nothing like what I approved'); the launcher's fake second splash is removed and instant forwarding restored (cache agent-text-v8). (2) DRAGO'S OWN SIGN-IN: PIN_HASHES gains Drago (salted SHA-256 of 'agenttext"
+    "changes": "CHAT/PLAN REDESIGN + CONFIG SHELL + LIVE BACKGROUNDS (Ray's spec Dec 7, 8:31–8:42 PM, approved from Drago's renders: 'Love it. Approved to go forward' / 'Want it released tonight'). (1) PLAN IS THE LANDING VIEW: bottom nav is now just Chat"
    }
   },
   {
