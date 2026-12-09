@@ -347,6 +347,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 24,
+     "date": "2026-12-08",
+     "changes": "AVATAR PICKER OVERFLOW FIX (Ray, Dec 8, 2026: screenshot showed the Chat/Plan bottom bar apparently floating mid-screen over the avatar picker, with grid rows painting below it — a bug first reported Dec 8 05:50 and still present). Root cause found in code: #avatarPanel sits in the viewList flow with no height cap and no scroll of its own, so the tall picker overflowed its space and painted over/under the bottom nav; the sibling .boardPanel had received the cap treatment in an earlier release (max-height:48vh; overflow-y:auto) but the avatar panel was missed. Fix (Index.html only, 1 CSS delta): append '#avatarPanel { max-height:62vh; overflow-y:auto; }' to that same rule so the picker scrolls inside its own box; version tags v23→v24 (2 places). Line count unchanged (1455); script syntax check passed; export audit zero-diff after deploy. Deployed in place as deployment Version 22, same /exec, Dec 8, 2026 7:49 PM EST; live-verified splash tag 'v24 Released 12/8/26'. Code.gs untouched."
+    },
+    {
      "version": 23,
      "date": "2026-12-08",
      "changes": "ORG STRUCTURE CARD (Ray, Dec 8, 2026: 'include the org structure as a dynamic link in the messages app like you did with the gantt chart page'). Index.html only — Code.gs untouched (one whitespace line adopted from live so canonical matches the editor exactly). Plan tab gains a 'Team org structure (PDF)' card (orgCard) under the Game project schedule card, sharing its CSS, linking the living org chart at its permanent address: github release tag 'org-chart' in the Pages repo, asset org-chart.pdf (rendered by ~/workspace/org-chart/make_org.py; re-issued in place on any structure change — the app never needs an update for a chart change). The release download was verified byte-identical (sha256) to the local PDF. TRANSFER: three Find & Replace edits only, each found exactly once (tag x2). EXPORT AUDIT: ZERO diffs, raw — both files byte-identical to canonical. Deployed as Version 21 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 8, 2026, 7:16 PM EST; live tag 'v23 Released 12/8/26' verified on the loading screen."
@@ -463,9 +468,9 @@
     }
    ],
    "latest": {
-    "version": 23,
+    "version": 24,
     "date": "2026-12-08",
-    "changes": "ORG STRUCTURE CARD (Ray, Dec 8, 2026: 'include the org structure as a dynamic link in the messages app like you did with the gantt chart page'). Index.html only — Code.gs untouched (one whitespace line adopted from live so canonical matches the editor exactly). Plan tab gains a 'Team org structure (PDF)' card (orgCard) under the Game project schedule card, sharing its CSS, linking the living org chart at its permanent address: github release tag 'org-chart' in the Pages repo, asset org-chart.pdf (rendered by ~/workspace/org-chart/make_org.py; re-issued in place on any structure change — the app never needs an update for a chart change). The release download was verified byte-identical (sha256) to the local PDF. TRANSFER: three Find & Replace edits only, each found exactly once (tag x2). EXPORT AUDIT: ZERO diffs, raw — both files byte-identical to canonical. Deployed as Version 21 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 8, 2026, 7:16 PM EST; live tag 'v23 Released 12/8/26' verified on the loading screen."
+    "changes": "AVATAR PICKER OVERFLOW FIX (Ray, Dec 8, 2026: screenshot showed the Chat/Plan bottom bar apparently floating mid-screen over the avatar picker, with grid rows painting below it — a bug first reported Dec 8 05:50 and still present). Root cause found in code: #avatarPanel sits in the viewList flow with no height cap and no scroll of its own, so the tall picker overflowed its space and painted over/under the bottom nav; the sibling .boardPanel had received the cap treatment in an earlier release (max-height:48vh; overflow-y:auto) but the avatar panel was missed. Fix (Index.html only, 1 CSS delta): append '#avatarPanel { max-height:62vh; overflow-y:auto; }' to that same rule so the picker scrolls inside its own box; version tags v23→v24 (2 places). Line count unchanged (1455); script syntax check passed; export audit zero-diff after deploy. Deployed in place as deployment Version 22, same /exec, Dec 8, 2026 7:49 PM EST; live-verified splash tag 'v24 Released 12/8/26'. Code.gs untouched."
    }
   },
   {
