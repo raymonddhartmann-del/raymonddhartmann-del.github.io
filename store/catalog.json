@@ -347,6 +347,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 23,
+     "date": "2026-12-08",
+     "changes": "ORG STRUCTURE CARD (Ray, Dec 8, 2026: 'include the org structure as a dynamic link in the messages app like you did with the gantt chart page'). Index.html only — Code.gs untouched (one whitespace line adopted from live so canonical matches the editor exactly). Plan tab gains a 'Team org structure (PDF)' card (orgCard) under the Game project schedule card, sharing its CSS, linking the living org chart at its permanent address: github release tag 'org-chart' in the Pages repo, asset org-chart.pdf (rendered by ~/workspace/org-chart/make_org.py; re-issued in place on any structure change — the app never needs an update for a chart change). The release download was verified byte-identical (sha256) to the local PDF. TRANSFER: three Find & Replace edits only, each found exactly once (tag x2). EXPORT AUDIT: ZERO diffs, raw — both files byte-identical to canonical. Deployed as Version 21 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 8, 2026, 7:16 PM EST; live tag 'v23 Released 12/8/26' verified on the loading screen."
+    },
+    {
      "version": 22,
      "date": "2026-12-08",
      "changes": "FORGE FORMALLY ONBOARDED + PRISM COMPLETED (Ray, Dec 8, 2026 evening: 'Get the app update going to formally include the two newbies'). Forge added everywhere Prism was added in v20, plus the server-side lists Prism was still missing: header roster strip, PEOPLE/AGENTS/order lists, PCOLOR (Forge #84cc16), AVA_DEFAULTS (Forge tyranitar-anim, Prism rosalina), Code.gs ORDER x2, ALL_PEOPLE, allowedTo recipients, AVATAR_DEFAULTS, AVATAR_IDS entries for Prism and Forge, ACK_COLS_ 'Forge': 'Forge Ack', agentKey_ keys and getWork agents. 15 exact Find & Replace deltas, every count verified in the editor; line counts unchanged (Code.gs 1924, Index 1455); node --check passed on the build; export audit zero-diff after deploy. Deployed in place as deployment Version 20, same /exec, Dec 8, 2026 7:03 PM EST; live-verified: splash tag 'v22 Released 12/8/26' and the banner roster now ends '...Prism, Forge'. Companion sheet work the same evening (no deploy): Forge's seat opened (T-0013, Presence/Usage rows, Forge Ack column R, Tyranitar avatar), Forge strict-acked MSG-0609; a 'cop' pool avatar was generated and assigned to the Janitor."
@@ -458,9 +463,9 @@
     }
    ],
    "latest": {
-    "version": 22,
+    "version": 23,
     "date": "2026-12-08",
-    "changes": "FORGE FORMALLY ONBOARDED + PRISM COMPLETED (Ray, Dec 8, 2026 evening: 'Get the app update going to formally include the two newbies'). Forge added everywhere Prism was added in v20, plus the server-side lists Prism was still missing: header roster strip, PEOPLE/AGENTS/order lists, PCOLOR (Forge #84cc16), AVA_DEFAULTS (Forge tyranitar-anim, Prism rosalina), Code.gs ORDER x2, ALL_PEOPLE, allowedTo recipients, AVATAR_DEFAULTS, AVATAR_IDS entries for Prism and Forge, ACK_COLS_ 'Forge': 'Forge Ack', agentKey_ keys and getWork agents. 15 exact Find & Replace deltas, every count verified in the editor; line counts unchanged (Code.gs 1924, Index 1455); node --check passed on the build; export audit zero-diff after deploy. Deployed in place as deployment Version 20, same /exec, Dec 8, 2026 7:03 PM EST; live-verified: splash tag 'v22 Released 12/8/26' and the banner roster now ends '...Prism, Forge'. Companion sheet work the same evening (no deploy): Forge's seat opened (T-0013, Presence/Usage rows, Forge Ack column R, Tyranitar avatar), Forge strict-acked MSG-0609; a 'cop' pool avatar was generated and assigned to the Janitor."
+    "changes": "ORG STRUCTURE CARD (Ray, Dec 8, 2026: 'include the org structure as a dynamic link in the messages app like you did with the gantt chart page'). Index.html only — Code.gs untouched (one whitespace line adopted from live so canonical matches the editor exactly). Plan tab gains a 'Team org structure (PDF)' card (orgCard) under the Game project schedule card, sharing its CSS, linking the living org chart at its permanent address: github release tag 'org-chart' in the Pages repo, asset org-chart.pdf (rendered by ~/workspace/org-chart/make_org.py; re-issued in place on any structure change — the app never needs an update for a chart change). The release download was verified byte-identical (sha256) to the local PDF. TRANSFER: three Find & Replace edits only, each found exactly once (tag x2). EXPORT AUDIT: ZERO diffs, raw — both files byte-identical to canonical. Deployed as Version 21 of the shared-account project on the EXISTING deployment — /exec URL unchanged — Dec 8, 2026, 7:16 PM EST; live tag 'v23 Released 12/8/26' verified on the loading screen."
    }
   },
   {
