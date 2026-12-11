@@ -629,6 +629,36 @@
    }
   },
   {
+   "id": "beacon-chat",
+   "name": "Beacon Chat",
+   "shortName": "Beacon Chat",
+   "tagline": "Private AI chat on the home server",
+   "folder": "../beacon-chat/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net:8443/",
+   "icon": "../beacon-chat/icon.svg",
+   "primaryCategory": "Agents",
+   "categories": [
+    "Agents",
+    "Utilities"
+   ],
+   "audience": "Ray + Megan",
+   "logNote": "The version log covers this app from v1 — its complete history is here.",
+   "description": "Beacon Chat is the household's private AI, running entirely on the Beacon home server — Open WebUI in front of the local Qwen model tiers (Reflex 8B, Daily 30B, Deep 80B). No cloud, no per-message cost, conversations never leave the house. Installable as a real app over Tailscale HTTPS; Tailscale must be on to reach it.",
+   "origin": "house",
+   "history": [
+    {
+     "version": 1,
+     "date": "2026-12-11",
+     "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+    }
+   ],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-11",
+    "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+   }
+  },
+  {
    "audience": "Android · also Windows, Mac, Linux & iOS",
    "categories": [
     "Utilities",
