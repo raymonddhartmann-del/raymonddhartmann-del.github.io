@@ -51,6 +51,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 94,
+     "date": "2026-12-10",
+     "changes": "HANG FIX — root cause found: Google HtmlService corrupts large inline payloads (v90 Index 259 KB boots; v91 306 KB / v93 316 KB hang on 'Retrieving data…' with a served-page SyntaxError; local checks all pass). The v90→v91 growth was the inlined avatar artwork library. v94 externalizes AVA_LIB/POOL_LIB/AVA_ANIM to dashboard/avatar-lib.js on GitHub Pages (43,862 B, live-verified byte-exact), loaded in head beside the Chart.js fallback, with empty-lib fallbacks degrading to monogram avatars if the external load fails. Index drops 315,923 → 273,488 B. Client hardening: null-data guard + 20 s watchdog with Retry in loadDashboard. Code.gs unchanged from v93 canonical (70,903 B). Proven in ZZ sandboxes (MinusLib + ExternalLib boot, Energy/KPIs render, reload repeats) before production. Transfer: 8 surgical editor edits (Drive files update blocked, 403 drive.scripts scope); export audit vs candidate — Code.gs byte-identical, Index only 4 harmless editor auto-indent diffs. Deployed Version 94 on existing deployment 2026-12-10 22:25 EST, exactly one active, /exec unchanged. Live-checked: boots past 'Retrieving data', Energy KPIs/charts render, Agents overview real avatar images, v94 tag, reload boots again. Standing rule: keep HtmlService payloads under ~260 KB, ~300 KB hard ceiling. Agents-tab redesign build gate now OPEN."
+    },
+    {
      "version": 93,
      "date": "2026-12-06",
      "changes": "Chart.js resilience + brand-kit Agents tab (Ray via Workforce HQ chat): (1) Hang fix — the main script no longer dies when Chart.js fails to load: Chart87 extends a no-op stand-in when window.Chart is missing, plugin registration is conditional, mkChart() returns null without Chart — charts degrade, data still loads (hardens the app when Chart.js cannot load at all, e.g. a CDN-blocking network; proven in a headless harness with the CDN blocked — but see the outcome note at the end of this entry). (2) Agents tab reads faces from the brand Kit tab in the Agent Text sheet (kitPicks_) with canonical name merging (canonAgent_ — 'Gemini Spark'/'Spark' etc. become one card), purged-name activity rows filtered under both name forms, and the full avatar library restored (real faces for Soci/Flame/Aqua plus the AVA_ANIM block). (3) Brand-kit editor: a pencil button on each Agents-overview card opens a picker of that person's kit faces + the shared pool; saveKitAvatar writes the choice back to the Kit tab. Deployed as Version 93, 2026-12-06 17:15 EST, same /exec URL, one active deployment. Transfer: surgical editor edits; export audit by the building team — Code.gs zero-diff, Index content-verified (library regions semantically identical), node --check passed on both, harness boot test passed on the exact deployed bytes. OUTCOME: v93 hung on 'Retrieving data…' in production exactly like v91/v92 (verified by Drago in two browsers, 17:36–17:46 EST); Drago rolled the deployment back to Version 90 at ~17:48 EST and verified it rendering. The v93 code remains saved in the production editor. The served-page fault behind all three hangs is still open — Drago's sandbox probe continues from the preserved v92 export."
@@ -192,9 +197,9 @@
     }
    ],
    "latest": {
-    "version": 93,
-    "date": "2026-12-06",
-    "changes": "Chart.js resilience + brand-kit Agents tab (Ray via Workforce HQ chat): (1) Hang fix — the main script no longer dies when Chart.js fails to load: Chart87 extends a no-op stand-in when window.Chart is missing, plugin registration is conditional, mkChart() returns null without Chart — charts degrade, data still loads (hardens the app when Chart.js cannot load at all, e.g. a CDN-blocking network; proven in a headless harness with the CDN blocked — but see the outcome note at the end of this entry). (2) Agents tab reads faces from the brand Kit tab in the Agent Text sheet (kitPicks_) with canonical name merging (canonAgent_ — 'Gemini Spark'/'Spark' etc. become one card), purged-name activity rows filtered under both name forms, and the full avatar library restored (real faces for Soci/Flame/Aqua plus the AVA_ANIM block). (3) Brand-kit editor: a pencil button on each Agents-overview card opens a picker of that person's kit faces + the shared pool; saveKitAvatar writes the choice back to the Kit tab. Deployed as Version 93, 2026-12-06 17:15 EST, same /exec URL, one active deployment. Transfer: surgical editor edits; export audit by the building team — Code.gs zero-diff, Index content-verified (library regions semantically identical), node --check passed on both, harness boot test passed on the exact deployed bytes. OUTCOME: v93 hung on 'Retrieving data…' in production exactly like v91/v92 (verified by Drago in two browsers, 17:36–17:46 EST); Drago rolled the deployment back to Version 90 at ~17:48 EST and verified it rendering. The v93 code remains saved in the production editor. The served-page fault behind all three hangs is still open — Drago's sandbox probe continues from the preserved v92 export."
+    "version": 94,
+    "date": "2026-12-10",
+    "changes": "HANG FIX — root cause found: Google HtmlService corrupts large inline payloads (v90 Index 259 KB boots; v91 306 KB / v93 316 KB hang on 'Retrieving data…' with a served-page SyntaxError; local checks all pass). The v90→v91 growth was the inlined avatar artwork library. v94 externalizes AVA_LIB/POOL_LIB/AVA_ANIM to dashboard/avatar-lib.js on GitHub Pages (43,862 B, live-verified byte-exact), loaded in head beside the Chart.js fallback, with empty-lib fallbacks degrading to monogram avatars if the external load fails. Index drops 315,923 → 273,488 B. Client hardening: null-data guard + 20 s watchdog with Retry in loadDashboard. Code.gs unchanged from v93 canonical (70,903 B). Proven in ZZ sandboxes (MinusLib + ExternalLib boot, Energy/KPIs render, reload repeats) before production. Transfer: 8 surgical editor edits (Drive files update blocked, 403 drive.scripts scope); export audit vs candidate — Code.gs byte-identical, Index only 4 harmless editor auto-indent diffs. Deployed Version 94 on existing deployment 2026-12-10 22:25 EST, exactly one active, /exec unchanged. Live-checked: boots past 'Retrieving data', Energy KPIs/charts render, Agents overview real avatar images, v94 tag, reload boots again. Standing rule: keep HtmlService payloads under ~260 KB, ~300 KB hard ceiling. Agents-tab redesign build gate now OPEN."
    }
   },
   {
@@ -494,12 +499,12 @@
     {
      "version": 19,
      "date": "2026-12-11",
-     "changes": "V19 FRIDAY POLISH PASS (Flame; targets set by Ray on the evening of 2026-12-10): fog of war with light and torch vision; support bonuses for units fighting side by side; Rescue — pick up a hurt ally, carry them out of danger, drop them somewhere safe; monster enemies (Revenant and Entombed) plus Chapter 26 with Orin, built around the new systems; balance pass so the new systems play fair; lifelike visuals — animated sprites, expressive portraits and smoother movement instead of stiff pictures. Delivered early 2026-12-11; Soci first-pass checked (557,058 bytes, syntax clean, all six targets spot-checked in code); Drago Verified. Deployed live by Soci at Ray's direction: black-knight/index.html replaced, service worker cache black-knight-v19, store catalog updated with the v18 and v19 rows."
+     "changes": "V19 FRIDAY POLISH PASS (Flame, delivered 2026-12-11; deployed live to the Hartmann Apps Store by Soci at Ray's request, commit 0ef500c on raymonddhartmann-del.github.io main; service worker cache black-knight-v19). All six targets: (1) Fog of War — fogged enemies and danger ranges hidden, Light Torch action (+3 vision, decays 1/turn), HUD badge and radial mist; (2) Support Bonuses — C/B/A ranks (20/50/90 pts), 5 new pairs with full A-rank conversations, multi-partner stacking of Hit/Avo/Def/Crit/Atk bonuses with live card readout; (3) Rescue — Sacred Stones Aid/Con, Rescue/Drop/Take/Give actions, halved Skl/Spd while carrying, carrying badge, safe auto-drop if carrier falls; (4) Monster Enemies + bonus Chapter 26 'The Blighted Crypt' — Revenant and Entombed classes with Rotten/Fetid Claws, custom SVG sprites, fog + Rescue Scholar Orin + Support choke points; (5) Balance Pass — tuned Revenant/Entombed stats (+30 bonus XP on Entombed), Light magic +4 damage vs monsters, capped Support stacking; (6) Lifelike Visuals — staggered map idle breathing, flying hover, smoother walker movement, animated/status-reactive portraits. Build black_knight_tactics_v19.html (557,058 bytes, 6,755 lines), node --check clean; Soci first-pass and Drago verification gate passed 2026-12-11; store catalog shows v19 latest and sw.js serves the v19 cache (verified live by Soci)."
     },
     {
      "version": 18,
      "date": "2026-12-10",
-     "changes": "V18 SACRED STONES SYSTEMS REFINEMENT (Flame, HO-0015, Ray's order via Drago): magic trinity (anima beats light, light beats dark, dark beats anima) with Light and Dark tomes; Constitution vs weapon weight feeding Attack Speed (AS = Spd minus max(0, Wt-Con)) with +4 doubling in forecast and combat; branched promotion choices with level reset to 1; weapon ranks E-S gating equips with WEXP gain; formalized terrain costs and bonuses (forest, peak, gate, throne); Classic permadeath vs Casual toggle; Talia, a 3-tier trainee, joins the roster. Soci first-pass checked (syntax clean, features spot-checked); Drago code-audit cleared and Verified 2026-12-10. Superseded by the v19 Friday polish pass before deploy — v18 never shipped live; the live game jumped v17 to v19."
+     "changes": "V18 SACRED STONES REFINEMENT (Flame, delivered 2026-12-10; verified, never shipped to the store — live jumped v17 to v19). Magic trinity with Light and Dark tomes; Constitution and weapon weight Attack Speed with +4 doubling in forecast and combat; branched promotions with level reset to 1; E-to-S weapon ranks; formalized forest/peak/gate terrain rules; Classic Permadeath toggle alongside Casual; Talia as a new trainee unit (Recruit, three tiers, +50% XP, promotes twice). Single-file build black_knight_tactics_v18.html (534,216 bytes), JavaScript syntax check clean; Soci first-pass and Drago verification gate passed."
     },
     {
      "version": 17,
@@ -590,7 +595,37 @@
    "latest": {
     "version": 19,
     "date": "2026-12-11",
-    "changes": "V19 FRIDAY POLISH PASS (Flame; targets set by Ray on the evening of 2026-12-10): fog of war with light and torch vision; support bonuses for units fighting side by side; Rescue — pick up a hurt ally, carry them out of danger, drop them somewhere safe; monster enemies (Revenant and Entombed) plus Chapter 26 with Orin, built around the new systems; balance pass so the new systems play fair; lifelike visuals — animated sprites, expressive portraits and smoother movement instead of stiff pictures. Delivered early 2026-12-11; Soci first-pass checked (557,058 bytes, syntax clean, all six targets spot-checked in code); Drago Verified. Deployed live by Soci at Ray's direction: black-knight/index.html replaced, service worker cache black-knight-v19, store catalog updated with the v18 and v19 rows."
+    "changes": "V19 FRIDAY POLISH PASS (Flame, delivered 2026-12-11; deployed live to the Hartmann Apps Store by Soci at Ray's request, commit 0ef500c on raymonddhartmann-del.github.io main; service worker cache black-knight-v19). All six targets: (1) Fog of War — fogged enemies and danger ranges hidden, Light Torch action (+3 vision, decays 1/turn), HUD badge and radial mist; (2) Support Bonuses — C/B/A ranks (20/50/90 pts), 5 new pairs with full A-rank conversations, multi-partner stacking of Hit/Avo/Def/Crit/Atk bonuses with live card readout; (3) Rescue — Sacred Stones Aid/Con, Rescue/Drop/Take/Give actions, halved Skl/Spd while carrying, carrying badge, safe auto-drop if carrier falls; (4) Monster Enemies + bonus Chapter 26 'The Blighted Crypt' — Revenant and Entombed classes with Rotten/Fetid Claws, custom SVG sprites, fog + Rescue Scholar Orin + Support choke points; (5) Balance Pass — tuned Revenant/Entombed stats (+30 bonus XP on Entombed), Light magic +4 damage vs monsters, capped Support stacking; (6) Lifelike Visuals — staggered map idle breathing, flying hover, smoother walker movement, animated/status-reactive portraits. Build black_knight_tactics_v19.html (557,058 bytes, 6,755 lines), node --check clean; Soci first-pass and Drago verification gate passed 2026-12-11; store catalog shows v19 latest and sw.js serves the v19 cache (verified live by Soci)."
+   }
+  },
+  {
+   "id": "beacon",
+   "name": "Beacon",
+   "shortName": "Beacon",
+   "tagline": "The Hartmann home server, one tap away",
+   "folder": "../beacon/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net/",
+   "icon": "../beacon/icon.svg",
+   "primaryCategory": "Utilities",
+   "categories": [
+    "Utilities",
+    "Agents"
+   ],
+   "audience": "Ray + Megan",
+   "logNote": "The version log covers this app from v1 — its complete history is here.",
+   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Beacon Chat, the private Open WebUI front end for the local Qwen model tiers (Reflex 8B, Daily 30B, Deep 80B — no cloud, no per-message cost); Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention.",
+   "origin": "house",
+   "history": [
+    {
+     "version": 1,
+     "date": "2026-12-11",
+     "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+    }
+   ],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-11",
+    "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
    }
   },
   {

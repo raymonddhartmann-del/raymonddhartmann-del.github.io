@@ -91,6 +91,24 @@
    "audience": "Ray",
    "logNote": "The version log covers this game from v1 — its complete history is here.",
    "description": "A Fire Emblem-lite tactics game built for the house, starring the Black Knight from Ray's favorite Radiant games. Since v3 it is a full story campaign — The Hollow Crown, an original four-chapter tale in the spirit of The Sacred Stones: five Stones seal the Hollow King beneath the continent of Vael, the Empire of Korvath is breaking them one by one, and the Black Knight — the empire's own former enforcer — has defected to stop the revival he was used to start. Fight through the Forest Road and the Fort at Dusk, seize the Shrine of Stones across its river bridge, and face Malachar, the Hollow King, at the Hollow Altar, with dialogue scenes, a world map, and a party that levels up and persists between chapters — Bors the lance knight, Wren the archer, Sister Mira the healer, and Ash the fire mage. Every fight plays out in a Fire Emblem-style side-view battle scene with humanoid sprites, weapon names and HP bars (scenes can be toggled off), the weapon triangle and a full forecast decide each combat before you commit, and the Black Knight carries one Eclipse strike per chapter. The v4 overhaul gives it a modern HD look — cel-shaded, gradient-lit sprites and terrain, per-chapter mood lighting, glassy menus, typewriter dialogue and letterboxed battle scenes. The v5 update adds an illustrated eleven-screen Foreword (the 800-year tale of the Stones, and the name the Black Knight was ordered to forget) with a Tale So Far recap on the world map, and rebuilds every map at 10x8 with raised, 3D-looking terrain — hills, peaks, walls, a gated fort, villages to visit, high-ground bonuses and reinforcements. Free Battle mode still offers any map standalone with best-turns saved. The v6 update adds the house game standards: full Bluetooth controller support (cursor, menus and End Turn on the pad), a two-pane landscape layout alongside portrait, and an original built-in soundtrack (title, map and battle themes plus jingles — no audio files). A private household game, made for the phone."
+  },
+  {
+   "id": "beacon",
+   "section": "Beacon",
+   "name": "Beacon",
+   "shortName": "Beacon",
+   "tagline": "The Hartmann home server, one tap away",
+   "folder": "../beacon/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net/",
+   "icon": "../beacon/icon.svg",
+   "primaryCategory": "Utilities",
+   "categories": [
+    "Utilities",
+    "Agents"
+   ],
+   "audience": "Ray + Megan",
+   "logNote": "The version log covers this app from v1 — its complete history is here.",
+   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Beacon Chat, the private Open WebUI front end for the local Qwen model tiers (Reflex 8B, Daily 30B, Deep 80B — no cloud, no per-message cost); Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention."
   }
  ],
  "categories": [
