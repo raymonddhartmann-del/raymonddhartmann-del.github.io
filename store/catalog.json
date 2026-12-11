@@ -659,6 +659,34 @@
    }
   },
   {
+   "id": "retro-console",
+   "name": "Retro Console",
+   "shortName": "Retro Console",
+   "tagline": "Wake, swap, sync and control G1 Pro + Kamrui",
+   "folder": "../retro-console/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net:8446/",
+   "icon": "../retro-console/icon.svg",
+   "primaryCategory": "Games",
+   "categories": [
+    "Games",
+    "Utilities"
+   ],
+   "audience": "Ray + Megan",
+   "origin": "house",
+   "history": [
+    {
+     "version": 1,
+     "date": "2026-12-11",
+     "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+    }
+   ],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-11",
+    "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+   }
+  },
+  {
    "audience": "Android · also Windows, Mac, Linux & iOS",
    "categories": [
     "Utilities",

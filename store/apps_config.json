@@ -127,6 +127,22 @@
       "audience": "Ray + Megan",
       "logNote": "The version log covers this app from v1 \u2014 its complete history is here.",
       "description": "Beacon Chat is the household's private AI, running entirely on the Beacon home server \u2014 Open WebUI in front of the local Qwen model tiers (Reflex 8B, Daily 30B, Deep 80B). No cloud, no per-message cost, conversations never leave the house. Installable as a real app over Tailscale HTTPS; Tailscale must be on to reach it."
+    },
+    {
+      "id": "retro-console",
+      "section": "Beacon",
+      "name": "Retro Console",
+      "shortName": "Retro Console",
+      "tagline": "Wake, swap, sync and control G1 Pro + Kamrui",
+      "folder": "../retro-console/",
+      "installUrl": "https://beacon.tailce6f1d.ts.net:8446/",
+      "icon": "../retro-console/icon.svg",
+      "primaryCategory": "Games",
+      "categories": [
+        "Games",
+        "Utilities"
+      ],
+      "audience": "Ray + Megan"
     }
   ],
   "categories": [
