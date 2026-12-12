@@ -175,7 +175,7 @@
   <div class="muted small" style="text-align:center;margin-top:14px">Our apps' versions &amp; history come straight from the household Version Log. Open-source picks link to their official sources.</div>
 </div>
 
-<script src="catalog.js?v=11"></script>
+<script src="catalog.js?v=12"></script>
 <script>
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 
@@ -204,7 +204,9 @@
     if (appState(app) === 'installed') {
       return '<a class="btn open' + (big ? ' big' : '') + '" href="' + app.folder + '" data-stop>OPEN</a>';
     }
-    return '<a class="btn' + (big ? ' big' : '') + '" href="' + app.installUrl + '" target="_blank" rel="noopener" data-stop>GET</a>';
+    var u=app.installUrl; if(u.indexOf('http')!==0)u=new URL(u,location.href).href;
+    var intent='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+    return '<a class="btn' + (big ? ' big' : '') + '" href="' + intent + '" data-stop>GET</a>';
   }
 
   /* --- Splash (Neon Trace): fresh loads only, tap to skip, fail-safe hide --- */
