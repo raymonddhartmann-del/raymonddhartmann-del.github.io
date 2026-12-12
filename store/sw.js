@@ -1,4 +1,4 @@
-const CACHE = 'store-v12';
+const CACHE = 'store-v13';
 const SHELL = ['./', './index.html', './catalog.js', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
 /* External app icons (icons-ext/*.png) are deliberately NOT in SHELL:
    addAll would fail the whole install if an icon upload is pending.

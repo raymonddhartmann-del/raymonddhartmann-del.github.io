@@ -688,8 +688,8 @@
   },
   {
    "id": "openbot",
-   "name": "OpenBot",
-   "shortName": "OpenBot",
+   "name": "Hart Bot",
+   "shortName": "Hart Bot",
    "tagline": "Your Bots on Beacon",
    "folder": "../openbot/",
    "installUrl": "../openbot/",
