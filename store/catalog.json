@@ -692,7 +692,7 @@
    "shortName": "OpenBot",
    "tagline": "Your Bots on Beacon",
    "folder": "../openbot/",
-   "installUrl": "https://beacon.tailce6f1d.ts.net:8444/",
+   "installUrl": "../openbot/",
    "icon": "../openbot/icon.svg",
    "primaryCategory": "Agents",
    "categories": [
