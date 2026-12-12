@@ -687,6 +687,62 @@
    }
   },
   {
+   "id": "game-store",
+   "name": "Game Store",
+   "shortName": "Game Store",
+   "tagline": "Swap games on/off Kamrui + G1 Pro with box art",
+   "folder": "../game-store/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net:8445/",
+   "icon": "../game-store/icon.svg",
+   "primaryCategory": "Games",
+   "categories": [
+    "Games",
+    "Utilities"
+   ],
+   "audience": "Ray + Megan",
+   "origin": "house",
+   "history": [
+    {
+     "version": 1,
+     "date": "2026-12-11",
+     "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+    }
+   ],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-11",
+    "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+   }
+  },
+  {
+   "id": "openbot",
+   "name": "OpenBot",
+   "shortName": "OpenBot",
+   "tagline": "Your Bots on Beacon",
+   "folder": "../openbot/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net:8444/",
+   "icon": "../openbot/icon.svg",
+   "primaryCategory": "Agents",
+   "categories": [
+    "Agents",
+    "Utilities"
+   ],
+   "audience": "Ray + Megan",
+   "origin": "house",
+   "history": [
+    {
+     "version": 1,
+     "date": "2026-12-11",
+     "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+    }
+   ],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-11",
+    "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+   }
+  },
+  {
    "audience": "Android · also Windows, Mac, Linux & iOS",
    "categories": [
     "Utilities",
