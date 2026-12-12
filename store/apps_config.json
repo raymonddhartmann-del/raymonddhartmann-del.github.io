@@ -133,26 +133,10 @@
       "section": "Beacon",
       "name": "Retro Console",
       "shortName": "Retro Console",
-      "tagline": "Wake, swap, sync and control G1 Pro + Kamrui",
+      "tagline": "Control Center + Game Store for G1 Pro + Kamrui",
       "folder": "../retro-console/",
       "installUrl": "https://beacon.tailce6f1d.ts.net:8446/",
       "icon": "../retro-console/icon.svg",
-      "primaryCategory": "Games",
-      "categories": [
-        "Games",
-        "Utilities"
-      ],
-      "audience": "Ray + Megan"
-    },
-    {
-      "id": "game-store",
-      "section": "Beacon",
-      "name": "Game Store",
-      "shortName": "Game Store",
-      "tagline": "Swap games on/off Kamrui + G1 Pro with box art",
-      "folder": "../game-store/",
-      "installUrl": "https://beacon.tailce6f1d.ts.net:8445/",
-      "icon": "../game-store/icon.svg",
       "primaryCategory": "Games",
       "categories": [
         "Games",
