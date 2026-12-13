@@ -51,6 +51,31 @@
    "origin": "house",
    "history": [
     {
+     "version": 101,
+     "date": "2026-12-13",
+     "changes": "Energy Flow Beacon estimate slice: Uses stack gains Beacon server (estimate, violet, part of home usage) between EV charging and Everything else, with legend and insight wording; backend getBeaconEnergy_() reads Drive AI Agent Work/Beacon Solar/beacon-energy.json (BEACON_V101_ENERGY_SLICE marker verified exactly once in live export), energyFlow beacon clamped to usage-EV and otherHome = usage-EV-Beacon floored at 0, pre-Dec-2026 periods null/unchanged. Estimator live on Beacon every 15 min (CPU-history power model 12W idle to 45W full, avg ~12.9W, Dec 2026 partial 0.245 kWh at first run). Beacon slice pending a Dec period: latest Energy period is Oct 2-Nov 1, so no Beacon segment shows until Dec period data lands. Solar Live stale threshold raised 5 to 20 min for the 15-min poller. Canonical fixed/ re-synced byte-identical from live export (Code.gs 74,909 B, Index.html 276,745 B, appsscript.json 390 B); node --check passes Code.gs and extracted Index scripts, div 297/297, button 33/33, v101 tag x2."
+    },
+    {
+     "version": 100,
+     "date": "2026-12-13",
+     "changes": "Solar Live net-grid fix (final): getSolarLive() treats PVS live.load_kw as net grid flow (+import/-export) — house = max(0, pv + netGrid), grid = house - pv, plus house_kw/export_kw/import_kw fields and SOLAR_V100_NETGRID audit marker (verified exactly once in live export; v100 tag x2). Chips and diagram now agree by construction: house + export = producing while exporting (correct figures at pv 1.9 kW: house ~1.1, export ~0.8, Panels 36). Canonical fixed/ re-synced byte-identical from live export (Code.gs 73,053 B, Index.html 276,239 B, appsscript.json with oauthScopes); node --check passes both, div 297/297, button 33/33. Known cosmetic: live stale threshold is 5 min vs 15-min poller cadence, so Updated chip often flags stale between polls."
+    },
+    {
+     "version": 99,
+     "date": "2026-12-13",
+     "changes": "Solar Live grid-consistency attempt: intended net-grid derivation (house = pv + netGrid, grid = load - pv), but live export audit shows deployed getSolarLive is NOT the staged candidate — it returns poller live.grid_kw directly (double-counts pv: chip Grid exporting 2.7 kW) and load_kw = max(0, raw live.load_kw) = 0.0 house, while diagram derives grid = load - pv = 1.9 kW exporting. Correct figures at pv 1.9: house ~1.1 kW, export ~0.8 kW. v100 staged with SOLAR_V100_NETGRID audit marker; editor must verify marker + absence of 'grid = num(live.grid_kw)' before deploying."
+    },
+    {
+     "version": 98,
+     "date": "2026-12-13",
+     "changes": "Solar Live mapping fix: getSolarLive() now reads nested latest.json (live.pv_kw, totals.panels) — live-verified Solar 3.6 kW, Panels 36, Energy renders, Refresh works. Known at v98: Grid chip (exporting 6.2 kW) disagrees with diagram (3.6 kW) and House using reads 0.0 — PVS consumption meter is net grid flow, not house load; correct derivation (house = pv + netGrid, grid = netGrid) staged for v99. Poller cadence 15 min, so Updated can lag ~15 min normally."
+    },
+    {
+     "version": 97,
+     "date": "2026-12-13",
+     "changes": "Energy tab: new 'Solar — Live' section above Production & Usage — Hartmann-house energy-flow diagram only (text underneath removed at Ray's request; externalized dashboard/solar-flow-lib.js v1.1.0, 34,833 B, commit 65c711b) fed Beacon PVS data via getSolarLive() reading Drive AI Agent Work/Beacon Solar/latest.json, stat chips + Refresh. Shipped as v95, which hung on 'Retrieving data…' (editor transfer dropped 'const pu = d.prodUsage"
+    },
+    {
      "version": 94,
      "date": "2026-12-10",
      "changes": "HANG FIX — root cause found: Google HtmlService corrupts large inline payloads (v90 Index 259 KB boots; v91 306 KB / v93 316 KB hang on 'Retrieving data…' with a served-page SyntaxError; local checks all pass). The v90→v91 growth was the inlined avatar artwork library. v94 externalizes AVA_LIB/POOL_LIB/AVA_ANIM to dashboard/avatar-lib.js on GitHub Pages (43,862 B, live-verified byte-exact), loaded in head beside the Chart.js fallback, with empty-lib fallbacks degrading to monogram avatars if the external load fails. Index drops 315,923 → 273,488 B. Client hardening: null-data guard + 20 s watchdog with Retry in loadDashboard. Code.gs unchanged from v93 canonical (70,903 B). Proven in ZZ sandboxes (MinusLib + ExternalLib boot, Energy/KPIs render, reload repeats) before production. Transfer: 8 surgical editor edits (Drive files update blocked, 403 drive.scripts scope); export audit vs candidate — Code.gs byte-identical, Index only 4 harmless editor auto-indent diffs. Deployed Version 94 on existing deployment 2026-12-10 22:25 EST, exactly one active, /exec unchanged. Live-checked: boots past 'Retrieving data', Energy KPIs/charts render, Agents overview real avatar images, v94 tag, reload boots again. Standing rule: keep HtmlService payloads under ~260 KB, ~300 KB hard ceiling. Agents-tab redesign build gate now OPEN."
@@ -197,9 +222,9 @@
     }
    ],
    "latest": {
-    "version": 94,
-    "date": "2026-12-10",
-    "changes": "HANG FIX — root cause found: Google HtmlService corrupts large inline payloads (v90 Index 259 KB boots; v91 306 KB / v93 316 KB hang on 'Retrieving data…' with a served-page SyntaxError; local checks all pass). The v90→v91 growth was the inlined avatar artwork library. v94 externalizes AVA_LIB/POOL_LIB/AVA_ANIM to dashboard/avatar-lib.js on GitHub Pages (43,862 B, live-verified byte-exact), loaded in head beside the Chart.js fallback, with empty-lib fallbacks degrading to monogram avatars if the external load fails. Index drops 315,923 → 273,488 B. Client hardening: null-data guard + 20 s watchdog with Retry in loadDashboard. Code.gs unchanged from v93 canonical (70,903 B). Proven in ZZ sandboxes (MinusLib + ExternalLib boot, Energy/KPIs render, reload repeats) before production. Transfer: 8 surgical editor edits (Drive files update blocked, 403 drive.scripts scope); export audit vs candidate — Code.gs byte-identical, Index only 4 harmless editor auto-indent diffs. Deployed Version 94 on existing deployment 2026-12-10 22:25 EST, exactly one active, /exec unchanged. Live-checked: boots past 'Retrieving data', Energy KPIs/charts render, Agents overview real avatar images, v94 tag, reload boots again. Standing rule: keep HtmlService payloads under ~260 KB, ~300 KB hard ceiling. Agents-tab redesign build gate now OPEN."
+    "version": 101,
+    "date": "2026-12-13",
+    "changes": "Energy Flow Beacon estimate slice: Uses stack gains Beacon server (estimate, violet, part of home usage) between EV charging and Everything else, with legend and insight wording; backend getBeaconEnergy_() reads Drive AI Agent Work/Beacon Solar/beacon-energy.json (BEACON_V101_ENERGY_SLICE marker verified exactly once in live export), energyFlow beacon clamped to usage-EV and otherHome = usage-EV-Beacon floored at 0, pre-Dec-2026 periods null/unchanged. Estimator live on Beacon every 15 min (CPU-history power model 12W idle to 45W full, avg ~12.9W, Dec 2026 partial 0.245 kWh at first run). Beacon slice pending a Dec period: latest Energy period is Oct 2-Nov 1, so no Beacon segment shows until Dec period data lands. Solar Live stale threshold raised 5 to 20 min for the 15-min poller. Canonical fixed/ re-synced byte-identical from live export (Code.gs 74,909 B, Index.html 276,745 B, appsscript.json 390 B); node --check passes Code.gs and extracted Index scripts, div 297/297, button 33/33, v101 tag x2."
    }
   },
   {
@@ -687,13 +712,13 @@
    }
   },
   {
-   "id": "openbot",
+   "id": "hartbot",
    "name": "Hart Bot",
    "shortName": "Hart Bot",
-   "tagline": "Your Bots on Beacon",
-   "folder": "../openbot/",
-   "installUrl": "../openbot/",
-   "icon": "../openbot/icon.svg",
+   "tagline": "Your Bots on Beacon — custom household app",
+   "folder": "../hartbot/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net:8448/",
+   "icon": "../hartbot/icon.svg",
    "primaryCategory": "Agents",
    "categories": [
     "Agents",
@@ -704,14 +729,14 @@
    "history": [
     {
      "version": 1,
-     "date": "2026-12-11",
-     "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+     "date": "2026-12-13",
+     "changes": "Store cutover: Hart Bot listing now installs the custom Hart Bot app on Beacon (https://beacon.tailce6f1d.ts.net:8448/) instead of the OpenBot-based app on :8444; old OpenBot wrapper redirects to :8448 for existing installs; store cache store-v14. OpenBot retired after live verification, data backup kept."
     }
    ],
    "latest": {
     "version": 1,
-    "date": "2026-12-11",
-    "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+    "date": "2026-12-13",
+    "changes": "Store cutover: Hart Bot listing now installs the custom Hart Bot app on Beacon (https://beacon.tailce6f1d.ts.net:8448/) instead of the OpenBot-based app on :8444; old OpenBot wrapper redirects to :8448 for existing installs; store cache store-v14. OpenBot retired after live verification, data backup kept."
    }
   },
   {
