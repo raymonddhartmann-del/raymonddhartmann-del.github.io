@@ -54,11 +54,65 @@
   }
   var navType = 'navigate';
   try { var navEntry = performance.getEntriesByType('navigation')[0]; if (navEntry && navEntry.type) navType = navEntry.type; } catch (e) {}
+  var EXEC_URL = 'https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec';
+  var VAPID_PUBLIC = 'BOSPPwhkbCzZ3KqrvCsxuERfivuYKTRpZvw_3xDRitovx0KAkS_R9z4_ns5LapYLGN703MbLCdR_imwGcKPYAJs';
+  function urlB64ToUint8Array(s) {
+    var padding = '='.repeat((4 - s.length % 4) % 4);
+    var raw = atob((s + padding).replace(/-/g, '+').replace(/_/g, '/'));
+    var arr = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+    return arr;
+  }
+  function deviceLabel() {
+    var ua = navigator.userAgent || '';
+    var os = /Android/.test(ua) ? 'Android' : (/iPhone|iPad/.test(ua) ? 'iPhone/iPad' : (/Windows/.test(ua) ? 'Windows PC' : (/Macintosh/.test(ua) ? 'Mac' : 'Device')));
+    var br = /Edg\//.test(ua) ? 'Edge' : (/Chrome\//.test(ua) ? 'Chrome' : (/Firefox\//.test(ua) ? 'Firefox' : 'Browser'));
+    return os + ' · ' + br;
+  }
+  /* Push self-heal (v26): if this device paired before (deviceId stored)
+     and notifications are allowed, make sure a live subscription exists
+     and the server has its current endpoint. Sync rides the first-party
+     navigation we were about to do anyway (?resub=...), only when the
+     endpoint changed; otherwise forward instantly as before. Bounded by
+     a 1.5s race so launch never hangs on push plumbing. */
+  function launchTarget() {
+    return new Promise(function (resolve) {
+      var done = false;
+      function finish(url) { if (!done) { done = true; resolve(url); } }
+      setTimeout(function () { finish(EXEC_URL); }, 1500);
+      try {
+        var deviceId = localStorage.getItem('agent_text_device_id') || '';
+        if (!deviceId || !('serviceWorker' in navigator) || !('PushManager' in window) ||
+            !('Notification' in window) || Notification.permission !== 'granted') {
+          finish(EXEC_URL); return;
+        }
+        navigator.serviceWorker.ready.then(function (reg) {
+          return reg.pushManager.getSubscription().then(function (sub) {
+            if (sub) return sub;
+            return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC) });
+          });
+        }).then(function (sub) {
+          var j = sub.toJSON();
+          var last = '';
+          try { last = localStorage.getItem('agent_text_push_endpoint') || ''; } catch (e) {}
+          if (j.endpoint && j.endpoint === last) { finish(EXEC_URL); return; }
+          try { localStorage.setItem('agent_text_push_endpoint', j.endpoint || ''); } catch (e) {}
+          var payload = {
+            action: 'resubscribe', endpoint: j.endpoint,
+            p256dh: (j.keys || {}).p256dh || '', auth: (j.keys || {}).auth || '',
+            device: deviceLabel(), deviceId: deviceId, oldEndpoint: last,
+            expiration: sub.expirationTime ? new Date(sub.expirationTime).toISOString() : ''
+          };
+          finish(EXEC_URL + '?resub=' + encodeURIComponent(JSON.stringify(payload)));
+        }).catch(function () { finish(EXEC_URL); });
+      } catch (e) { finish(EXEC_URL); }
+    });
+  }
   if (!INSTALL_MODE && navType !== 'back_forward') {
     /* No launcher splash (Ray, Dec 7): forward instantly — the ONE splash is
        the approved Control Room render inside the app itself. */
-    location.replace('https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec');
-    setTimeout(function () { location.href = 'https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec'; }, 6000);
+    launchTarget().then(function (url) { location.replace(url); });
+    setTimeout(function () { location.href = EXEC_URL; }, 6000);
   }
   setTimeout(function () { var b = document.querySelector('a.open'); if (b) b.classList.add('show'); }, 10000);
 </script>
