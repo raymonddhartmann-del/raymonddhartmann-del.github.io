@@ -66,12 +66,11 @@
       if (perm !== "granted") { statusEl.innerHTML = "<span class='err'>Notifications weren't allowed. Enable them for this site in the browser settings, then tap the button again.</span>"; btn.disabled = false; return; }
       var reg = await navigator.serviceWorker.register("sw.js");
       await navigator.serviceWorker.ready;
-      /* v26 self-heal: explicit pairing always mints a FRESH subscription.
-         Reusing an existing one re-paired an aging endpoint on Dec 15 and
-         it died ~1.5h later (HTTP 410). */
-      var old = await reg.pushManager.getSubscription();
-      if (old) { try { await old.unsubscribe(); } catch (e) {} }
-      var sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC) });
+      /* Dec 16 research: unsubscribe->subscribe can return an endpoint
+         the in-flight unsubscribe then kills. Reuse an existing
+         subscription; only mint when none exists. */
+      var sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC) });
       var j = sub.toJSON();
       /* Persistent device identity for self-heal re-registration: kept in
          localStorage (launcher) and IndexedDB (service worker). */
