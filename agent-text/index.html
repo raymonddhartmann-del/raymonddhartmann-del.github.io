@@ -76,8 +76,10 @@
      (?resub=...) on EVERY launch — the old "only when endpoint changed"
      shortcut trusted a browser-held endpoint that FCM had already
      expired server-side (HTTP 410 twice: Dec 15 + Dec 16), so nothing
-     ever re-registered. The subscription is also force-rotated when
-     the last rotation is over 12h old, pre-empting silent expiry.
+     ever re-registered. NO forced rotation: research Dec 16 showed
+     unsubscribe->subscribe can return an endpoint the in-flight
+     unsubscribe then kills (the 09:07 two-minute death). Only
+     subscribe when getSubscription() is null.
      Bounded by a 2.5s race so launch never hangs on push plumbing. */
   function launchTarget() {
     return new Promise(function (resolve) {
@@ -92,19 +94,8 @@
         }
         navigator.serviceWorker.ready.then(function (reg) {
           return reg.pushManager.getSubscription().then(function (sub) {
-            var lastRot = 0;
-            try { lastRot = parseInt(localStorage.getItem('agent_text_push_rotated') || '0', 10) || 0; } catch (e) {}
-            var stale = (Date.now() - lastRot) > 12 * 60 * 60 * 1000;
-            if (sub && !stale) return sub;
-            var fresh = function () {
-              return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC) })
-                .then(function (s) {
-                  try { localStorage.setItem('agent_text_push_rotated', String(Date.now())); } catch (e) {}
-                  return s;
-                });
-            };
-            if (!sub) return fresh();
-            return sub.unsubscribe().catch(function () {}).then(fresh);
+            if (sub) return sub;
+            return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC) });
           });
         }).then(function (sub) {
           var j = sub.toJSON();
