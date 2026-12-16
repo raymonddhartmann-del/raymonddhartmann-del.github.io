@@ -69,17 +69,21 @@
     var br = /Edg\//.test(ua) ? 'Edge' : (/Chrome\//.test(ua) ? 'Chrome' : (/Firefox\//.test(ua) ? 'Firefox' : 'Browser'));
     return os + ' · ' + br;
   }
-  /* Push self-heal (v26): if this device paired before (deviceId stored)
-     and notifications are allowed, make sure a live subscription exists
-     and the server has its current endpoint. Sync rides the first-party
-     navigation we were about to do anyway (?resub=...), only when the
-     endpoint changed; otherwise forward instantly as before. Bounded by
-     a 1.5s race so launch never hangs on push plumbing. */
+  /* Push self-heal (v26, hardened Dec 16, 2026): if this device paired
+     before (deviceId stored) and notifications are allowed, make sure a
+     live subscription exists and the server has its current endpoint.
+     Sync rides the first-party navigation we were about to do anyway
+     (?resub=...) on EVERY launch — the old "only when endpoint changed"
+     shortcut trusted a browser-held endpoint that FCM had already
+     expired server-side (HTTP 410 twice: Dec 15 + Dec 16), so nothing
+     ever re-registered. The subscription is also force-rotated when
+     the last rotation is over 12h old, pre-empting silent expiry.
+     Bounded by a 2.5s race so launch never hangs on push plumbing. */
   function launchTarget() {
     return new Promise(function (resolve) {
       var done = false;
       function finish(url) { if (!done) { done = true; resolve(url); } }
-      setTimeout(function () { finish(EXEC_URL); }, 1500);
+      setTimeout(function () { finish(EXEC_URL); }, 2500);
       try {
         var deviceId = localStorage.getItem('agent_text_device_id') || '';
         if (!deviceId || !('serviceWorker' in navigator) || !('PushManager' in window) ||
@@ -88,14 +92,24 @@
         }
         navigator.serviceWorker.ready.then(function (reg) {
           return reg.pushManager.getSubscription().then(function (sub) {
-            if (sub) return sub;
-            return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC) });
+            var lastRot = 0;
+            try { lastRot = parseInt(localStorage.getItem('agent_text_push_rotated') || '0', 10) || 0; } catch (e) {}
+            var stale = (Date.now() - lastRot) > 12 * 60 * 60 * 1000;
+            if (sub && !stale) return sub;
+            var fresh = function () {
+              return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC) })
+                .then(function (s) {
+                  try { localStorage.setItem('agent_text_push_rotated', String(Date.now())); } catch (e) {}
+                  return s;
+                });
+            };
+            if (!sub) return fresh();
+            return sub.unsubscribe().catch(function () {}).then(fresh);
           });
         }).then(function (sub) {
           var j = sub.toJSON();
           var last = '';
           try { last = localStorage.getItem('agent_text_push_endpoint') || ''; } catch (e) {}
-          if (j.endpoint && j.endpoint === last) { finish(EXEC_URL); return; }
           try { localStorage.setItem('agent_text_push_endpoint', j.endpoint || ''); } catch (e) {}
           var payload = {
             action: 'resubscribe', endpoint: j.endpoint,
