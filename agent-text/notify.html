@@ -38,7 +38,7 @@
   var btn = document.getElementById("goBtn");
   document.getElementById("codeBox").textContent = code || "NO CODE";
   if (!code) {
-    statusEl.innerHTML = "<span class='err'>No pairing code in this link. Go back to the app, tap 🔔 Alerts, and use the fresh link it gives you.</span>";
+    statusEl.innerHTML = "<span class='err'>No pairing code in this link. Go back to the app, tap Plan → Pair a device for notifications, and use the fresh link it gives you.</span>";
   } else if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
     statusEl.innerHTML = "<span class='err'>This browser can't do push notifications. On a phone, open this page from the installed Agent Text app or Chrome; on a computer, use Chrome or Edge.</span>";
   } else {
@@ -66,11 +66,36 @@
       if (perm !== "granted") { statusEl.innerHTML = "<span class='err'>Notifications weren't allowed. Enable them for this site in the browser settings, then tap the button again.</span>"; btn.disabled = false; return; }
       var reg = await navigator.serviceWorker.register("sw.js");
       await navigator.serviceWorker.ready;
-      var sub = await reg.pushManager.getSubscription();
-      if (!sub) {
-        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC) });
-      }
+      /* v26 self-heal: explicit pairing always mints a FRESH subscription.
+         Reusing an existing one re-paired an aging endpoint on Dec 15 and
+         it died ~1.5h later (HTTP 410). */
+      var old = await reg.pushManager.getSubscription();
+      if (old) { try { await old.unsubscribe(); } catch (e) {} }
+      var sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC) });
       var j = sub.toJSON();
+      /* Persistent device identity for self-heal re-registration: kept in
+         localStorage (launcher) and IndexedDB (service worker). */
+      var deviceId = "";
+      try {
+        deviceId = localStorage.getItem("agent_text_device_id") || "";
+        if (!deviceId) {
+          deviceId = (crypto.randomUUID ? crypto.randomUUID() : "dev-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+          localStorage.setItem("agent_text_device_id", deviceId);
+        }
+        localStorage.setItem("agent_text_push_endpoint", j.endpoint || "");
+      } catch (e) {}
+      try {
+        await new Promise(function (resolve) {
+          var rq = indexedDB.open("agent-text-push", 1);
+          rq.onupgradeneeded = function () { rq.result.createObjectStore("kv"); };
+          rq.onsuccess = function () {
+            var tx = rq.result.transaction("kv", "readwrite");
+            tx.objectStore("kv").put(deviceId, "deviceId");
+            tx.oncomplete = resolve; tx.onerror = resolve;
+          };
+          rq.onerror = resolve;
+        });
+      } catch (e) {}
       statusEl.textContent = "Pairing this device…";
       /* v4: deliver the subscription by TOP-LEVEL NAVIGATION to the app
          (doGet ?pair=...). The old cross-origin fetch POST never executed
@@ -80,7 +105,8 @@
       var payload = {
         action: "pair", code: code,
         endpoint: j.endpoint, p256dh: (j.keys || {}).p256dh || "", auth: (j.keys || {}).auth || "",
-        device: deviceLabel()
+        device: deviceLabel(), deviceId: deviceId,
+        expiration: sub.expirationTime ? new Date(sub.expirationTime).toISOString() : ""
       };
       location.href = EXEC_URL + "?pair=" + encodeURIComponent(JSON.stringify(payload));
       return;
