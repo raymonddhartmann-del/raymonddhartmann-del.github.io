@@ -1,4 +1,6 @@
-const CACHE = 'agent-text-v8';
+const CACHE = 'agent-text-v9';
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec';
+const VAPID_PUBLIC = 'BOSPPwhkbCzZ3KqrvCsxuERfivuYKTRpZvw_3xDRitovx0KAkS_R9z4_ns5LapYLGN703MbLCdR_imwGcKPYAJs';
 const SHELL = ['./', './index.html', './notify.html', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -29,6 +31,57 @@ self.addEventListener('push', e => {
     tasks.push(self.navigator.setAppBadge(data.badge).catch(() => {}));
   }
   e.waitUntil(Promise.all(tasks));
+});
+/* Push self-heal (v26): Chrome/FCM can rotate the subscription endpoint at
+   any time. Re-subscribe immediately and report old->new to the server;
+   if that POST cannot land (cross-origin), the launcher re-syncs on next
+   open via its first-party navigation, so this is belt-and-suspenders. */
+function idbGet(key) {
+  return new Promise(resolve => {
+    try {
+      const rq = indexedDB.open('agent-text-push', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+      rq.onsuccess = () => {
+        const tx = rq.result.transaction('kv', 'readonly');
+        const g = tx.objectStore('kv').get(key);
+        g.onsuccess = () => resolve(g.result || '');
+        g.onerror = () => resolve('');
+      };
+      rq.onerror = () => resolve('');
+    } catch (err) { resolve(''); }
+  });
+}
+function urlB64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(base64);
+  const arr = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+  return arr;
+}
+self.addEventListener('pushsubscriptionchange', e => {
+  e.waitUntil((async () => {
+    try {
+      const oldEndpoint = (e.oldSubscription && e.oldSubscription.endpoint) || '';
+      const sub = e.newSubscription || await self.registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC)
+      });
+      const j = sub.toJSON();
+      const deviceId = await idbGet('deviceId');
+      const body = new URLSearchParams({
+        action: 'resubscribe',
+        endpoint: j.endpoint || '',
+        p256dh: (j.keys || {}).p256dh || '',
+        auth: (j.keys || {}).auth || '',
+        device: 'Android · Chrome',
+        deviceId: deviceId || '',
+        oldEndpoint: oldEndpoint,
+        expiration: sub.expirationTime ? new Date(sub.expirationTime).toISOString() : ''
+      });
+      await fetch(EXEC_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    } catch (err) { /* launcher launch-sync is the backstop */ }
+  })());
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
