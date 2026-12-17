@@ -768,9 +768,14 @@
    ],
    "audience": "Ray",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Twenty-four interactive courses across six faculties — Foundations of Code, AI & Machine Learning, Reporting & BI (Power Platform, Power BI, Qlik, Tableau, D3), Analytics Craft, Quality Faculty (root cause analysis, CAPA, fact finding, quality tools, auditing), and Game Development (Chromium, Godot, Unity, Unreal Engine, Game Design) — 393 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Compact tiles grouped by faculty, gold-ringed medallion icons, Dark Academia green and gold. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software.",
+   "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Twenty-five interactive courses across six faculties — Foundations of Code, AI & Machine Learning, Reporting & BI (Power Platform, Power BI, Qlik, Tableau, D3), Analytics Craft, Quality Faculty (root cause analysis, CAPA, fact finding, quality tools, auditing), and Game Development (Chromium, Godot, Unity, Unreal Engine, Game Design) — 409 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Compact tiles grouped by faculty, gold-ringed medallion icons, Dark Academia green and gold. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software.",
    "origin": "house",
    "history": [
+    {
+     "version": 13,
+     "date": "2026-12-17",
+     "changes": "Command Prompt & Environment Setup course added (Ray via Agent Text MSG-1232): 16 lessons/4 phases, Foundations of Code (now 6 courses), terminal medallion icon. 25 courses, 409 lessons. Course JSON uploaded to Drive folder; Dev copy first (v13 DEV, deployment Version 2), then production surgical Find & Replace, export audit identical vs canonical, deployment Version 18, same /exec. Device-surface verification pending Ray device browser availability."
+    },
     {
      "version": 12,
      "date": "2026-12-16",
@@ -833,9 +838,9 @@
     }
    ],
    "latest": {
-    "version": 12,
-    "date": "2026-12-16",
-    "changes": "Title wrap polish: orphan single letters on longest words removed (overflow-wrap normal, mobile title 14px). Compact grouped layout verified clean on device. Deployment version 17."
+    "version": 13,
+    "date": "2026-12-17",
+    "changes": "Command Prompt & Environment Setup course added (Ray via Agent Text MSG-1232): 16 lessons/4 phases, Foundations of Code (now 6 courses), terminal medallion icon. 25 courses, 409 lessons. Course JSON uploaded to Drive folder; Dev copy first (v13 DEV, deployment Version 2), then production surgical Find & Replace, export audit identical vs canonical, deployment Version 18, same /exec. Device-surface verification pending Ray device browser availability."
    }
   },
   {
@@ -1083,7 +1088,7 @@
     "Dev"
    ],
    "audience": "Ray",
-   "description": "Dev copy of Drago University (v12, 24 courses, 393 lessons). Course material reads the production Drive folder; progress writes to a ZZ Dev sheet, so test lessons never mark real progress complete.",
+   "description": "Dev copy of Drago University (v13, 25 courses, 409 lessons). Course material reads the production Drive folder; progress writes to a ZZ Dev sheet, so test lessons never mark real progress complete.",
    "origin": "dev",
    "history": [],
    "latest": {
