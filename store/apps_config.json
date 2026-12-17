@@ -176,7 +176,7 @@
       ],
       "audience": "Ray",
       "logNote": "The version log covers this app from v1 \u2014 its complete history is here.",
-      "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Eight interactive courses \u2014 Python, SQL, JavaScript, Google Apps Script, GitHub, AI, Machine Learning, and Power Platform from Automate to Azure and Copilot Studio \u2014 137 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software; the Dark Academia theme keeps it fancy."
+      "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Thirteen interactive courses \u2014 Python, SQL, JavaScript, Google Apps Script, GitHub, AI, Machine Learning, Power Platform from Automate to Azure and Copilot Studio, plus a full game-dev faculty: Chromium Web Games, Godot, Unity, Unreal Engine, and Game Design & Production \u2014 217 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software; the Dark Academia theme keeps it fancy."
     }
   ],
   "categories": [

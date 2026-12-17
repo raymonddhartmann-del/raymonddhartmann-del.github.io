@@ -764,9 +764,19 @@
    ],
    "audience": "Ray",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Eight interactive courses — Python, SQL, JavaScript, Google Apps Script, GitHub, AI, Machine Learning, and Power Platform from Automate to Azure and Copilot Studio — 137 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software; the Dark Academia theme keeps it fancy.",
+   "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Thirteen interactive courses — Python, SQL, JavaScript, Google Apps Script, GitHub, AI, Machine Learning, Power Platform from Automate to Azure and Copilot Studio, plus a full game-dev faculty: Chromium Web Games, Godot, Unity, Unreal Engine, and Game Design & Production — 217 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software; the Dark Academia theme keeps it fancy.",
    "origin": "house",
    "history": [
+    {
+     "version": 5,
+     "date": "2026-12-16",
+     "changes": "Five game-dev courses added at Ray's request (16 lessons each, authored in parallel, schema-validated): Chromium Web Games (Tier 4), Godot (Tier 3), Unity (Tier 2), Unreal Engine (Tier 1), Game Design & Production — 13 courses, 217 lessons. Hero count updated to thirteen. Deploy incident: browser agent twice REWROTE Code.gs instead of transferring staging (markers passed, export audit caught wrong progress schema + professor-drago.png); fixed by four surgical Find & Replace edits restoring sheet schema (Course/LessonID/Status/XP/Checkpoint/Exercise/Notes/Updated/Person), export-audit verified, canonical Code.gs re-synced from live (114 lines, art cache kept). Deployment versions 7→9, same /exec."
+    },
+    {
+     "version": 4,
+     "date": "2026-12-16",
+     "changes": "Dark Academia layout matched to the approved render (Ray: v3 was too subtle — \"Where is this theme? Like app layout and such\"): gold serif masthead with LEARN · BUILD · MASTER motto, double-ring professor medallion, gold XP pill, ornamental diamond dividers, \"Welcome back, scholar / Continue your academic journey\" hero + dragon-hoard quote, Your Courses heading with course-count pill, emerald cards with full gold border + inner pinstripe frame, level pills (Beginner/In progress/Mastered), gold glowing progress bars with %, Continue Learning/Start Course buttons, Est. MMXXIV footer; course/lesson screens restyled to match. Whole-file paste-entry deploy via cloud browser (saved Google password fixed by Ray same evening); export audit byte-exact vs canonical. Deployment version 6, same /exec."
+    },
     {
      "version": 3,
      "date": "2026-12-16",
@@ -784,9 +794,9 @@
     }
    ],
    "latest": {
-    "version": 3,
+    "version": 5,
     "date": "2026-12-16",
-    "changes": "Dark Academia restyle (Ray picked render 1 of 4): deep green/gold, serif titles, professor gold medallion, gold-top-border cards, circular badges. New Power Platform course authored by Drago (16 lessons: Foundations & Power Apps, Power Automate, Dataverse & Power BI, Azure & Copilot Studio incl. AI Builder + governance) — 8 courses, 137 lessons. Deployment version 5, same /exec."
+    "changes": "Five game-dev courses added at Ray's request (16 lessons each, authored in parallel, schema-validated): Chromium Web Games (Tier 4), Godot (Tier 3), Unity (Tier 2), Unreal Engine (Tier 1), Game Design & Production — 13 courses, 217 lessons. Hero count updated to thirteen. Deploy incident: browser agent twice REWROTE Code.gs instead of transferring staging (markers passed, export audit caught wrong progress schema + professor-drago.png); fixed by four surgical Find & Replace edits restoring sheet schema (Course/LessonID/Status/XP/Checkpoint/Exercise/Notes/Updated/Person), export-audit verified, canonical Code.gs re-synced from live (114 lines, art cache kept). Deployment versions 7→9, same /exec."
    }
   },
   {
