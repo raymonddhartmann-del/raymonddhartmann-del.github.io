@@ -51,6 +51,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 102,
+     "date": "2026-12-13",
+     "changes": "Bobbing overview agent cards removed (compact team-faces list, avatar editing still reachable via pencil on every row) + every Hub face renders the person's current Agent Text pick from the same artwork source the message app uses (Kit picks merged over Avatars, Avatar Pool artwork read live, built-in library served in payload; external avatar-lib.js tag removed; no initial-letter fallback — all 13 faces resolve). Deployed by Soci 2026-12-13 ~20:44 EST after Drago export audit cleared (MSG-0966, deploy ordered MSG-0967): Apps Script version 102, existing deployment updated in place, same /exec URL, exactly one active. Index 3,610 lines / Code.gs 1,564 lines verified equal to staged (Index 267,680 B, Code.gs 111,093 B). Sign-in unblocked by Ray's updated saved shared-account password; temp transfer project trashed, temp GCP project shut down, Apps Script API setting restored Off. Drago to verify live (off Mon Dec 14, may wait) and mirror this row into VERSIONS.md on his machine."
+    },
+    {
      "version": 101,
      "date": "2026-12-13",
      "changes": "Energy Flow Beacon estimate slice: Uses stack gains Beacon server (estimate, violet, part of home usage) between EV charging and Everything else, with legend and insight wording; backend getBeaconEnergy_() reads Drive AI Agent Work/Beacon Solar/beacon-energy.json (BEACON_V101_ENERGY_SLICE marker verified exactly once in live export), energyFlow beacon clamped to usage-EV and otherHome = usage-EV-Beacon floored at 0, pre-Dec-2026 periods null/unchanged. Estimator live on Beacon every 15 min (CPU-history power model 12W idle to 45W full, avg ~12.9W, Dec 2026 partial 0.245 kWh at first run). Beacon slice pending a Dec period: latest Energy period is Oct 2-Nov 1, so no Beacon segment shows until Dec period data lands. Solar Live stale threshold raised 5 to 20 min for the 15-min poller. Canonical fixed/ re-synced byte-identical from live export (Code.gs 74,909 B, Index.html 276,745 B, appsscript.json 390 B); node --check passes Code.gs and extracted Index scripts, div 297/297, button 33/33, v101 tag x2."
@@ -222,9 +227,9 @@
     }
    ],
    "latest": {
-    "version": 101,
+    "version": 102,
     "date": "2026-12-13",
-    "changes": "Energy Flow Beacon estimate slice: Uses stack gains Beacon server (estimate, violet, part of home usage) between EV charging and Everything else, with legend and insight wording; backend getBeaconEnergy_() reads Drive AI Agent Work/Beacon Solar/beacon-energy.json (BEACON_V101_ENERGY_SLICE marker verified exactly once in live export), energyFlow beacon clamped to usage-EV and otherHome = usage-EV-Beacon floored at 0, pre-Dec-2026 periods null/unchanged. Estimator live on Beacon every 15 min (CPU-history power model 12W idle to 45W full, avg ~12.9W, Dec 2026 partial 0.245 kWh at first run). Beacon slice pending a Dec period: latest Energy period is Oct 2-Nov 1, so no Beacon segment shows until Dec period data lands. Solar Live stale threshold raised 5 to 20 min for the 15-min poller. Canonical fixed/ re-synced byte-identical from live export (Code.gs 74,909 B, Index.html 276,745 B, appsscript.json 390 B); node --check passes Code.gs and extracted Index scripts, div 297/297, button 33/33, v101 tag x2."
+    "changes": "Bobbing overview agent cards removed (compact team-faces list, avatar editing still reachable via pencil on every row) + every Hub face renders the person's current Agent Text pick from the same artwork source the message app uses (Kit picks merged over Avatars, Avatar Pool artwork read live, built-in library served in payload; external avatar-lib.js tag removed; no initial-letter fallback — all 13 faces resolve). Deployed by Soci 2026-12-13 ~20:44 EST after Drago export audit cleared (MSG-0966, deploy ordered MSG-0967): Apps Script version 102, existing deployment updated in place, same /exec URL, exactly one active. Index 3,610 lines / Code.gs 1,564 lines verified equal to staged (Index 267,680 B, Code.gs 111,093 B). Sign-in unblocked by Ray's updated saved shared-account password; temp transfer project trashed, temp GCP project shut down, Apps Script API setting restored Off. Drago to verify live (off Mon Dec 14, may wait) and mirror this row into VERSIONS.md on his machine."
    }
   },
   {
@@ -377,6 +382,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 25,
+     "date": "2026-12-13",
+     "changes": "SPLASH CLEANUP + READ CHIPS + LAG FIXES + RISE-AND-FADE + THEMES (Ray, Dec 10, 2026 feedback; animation picked by Ray from renders: 'Rise and fade'). (1) SPLASH: plain white duplicate title/loading text removed — artwork + version tag only; fresh devices go straight to PIN (hideSplash force). (2) READ CHIPS: ACK/'Seen by' text lines replaced with overlapping 18px reader avatar chips under the last message each person read (Google Messages style, 'Read by <name>' tooltips). (3) LAG: render signature skips DOM rewrite on unchanged polls; append-only polls preserve scroll, auto-scroll only when near bottom; poll cadence 6s active / 15s after 3 idle min / 30s hidden, immediate poll on visibility return; initial render capped at latest 60 with 'Load earlier messages'. (4) ENTRY ANIMATION: new messages rise-and-fade (translateY 16px, 340ms, cascade stagger 110ms capped 8, reduced-motion safe). (5) THEMES: six presets (Ops default, Ocean, Violet, Ember, Forest, Rose) as CSS variables; per-chat or default-for-all picker via chat tools + thread long-press; picks persist per-person in Config keys theme_default/theme_picks via new setTheme() (auth + allowlist + membership check). (6) Plan ETAs format human ('Dec 14, 7:00 PM'). Index 1,680 lines / 158,501 B build (152,251 B live, indentation stripped in transfer), Code.gs 1,974 lines live (one blank line short of 1,975 build), tag balance + node --check clean both files. TRANSFER: chunked paste-entry from Drive staging; export audit caught merged lines in first Code.gs attempt and a rewritten pingGemini region in the chunk redo (agent batched chunks from memory) — both rejected pre-deploy, repaired via numbered fix-chunks one-per-trip with cumulative line verification and brace stubs for mid-function saves; final export audit content-identical (diff -w -B clean) on both files. Deployed as Version 23 on the EXISTING deployment — /exec URL unchanged — Dec 13, 2026, 6:36 PM EST, no new consent. Live-verified: v25 tag on splash, no plain title text, app loads to main view. Canonical re-synced from live export."
+    },
+    {
      "version": 24,
      "date": "2026-12-08",
      "changes": "AVATAR PICKER OVERFLOW FIX (Ray, Dec 8, 2026: screenshot showed the Chat/Plan bottom bar apparently floating mid-screen over the avatar picker, with grid rows painting below it — a bug first reported Dec 8 05:50 and still present). Root cause found in code: #avatarPanel sits in the viewList flow with no height cap and no scroll of its own, so the tall picker overflowed its space and painted over/under the bottom nav; the sibling .boardPanel had received the cap treatment in an earlier release (max-height:48vh; overflow-y:auto) but the avatar panel was missed. Fix (Index.html only, 1 CSS delta): append '#avatarPanel { max-height:62vh; overflow-y:auto; }' to that same rule so the picker scrolls inside its own box; version tags v23→v24 (2 places). Line count unchanged (1455); script syntax check passed; export audit zero-diff after deploy. Deployed in place as deployment Version 22, same /exec, Dec 8, 2026 7:49 PM EST; live-verified splash tag 'v24 Released 12/8/26'. Code.gs untouched."
@@ -498,9 +508,9 @@
     }
    ],
    "latest": {
-    "version": 24,
-    "date": "2026-12-08",
-    "changes": "AVATAR PICKER OVERFLOW FIX (Ray, Dec 8, 2026: screenshot showed the Chat/Plan bottom bar apparently floating mid-screen over the avatar picker, with grid rows painting below it — a bug first reported Dec 8 05:50 and still present). Root cause found in code: #avatarPanel sits in the viewList flow with no height cap and no scroll of its own, so the tall picker overflowed its space and painted over/under the bottom nav; the sibling .boardPanel had received the cap treatment in an earlier release (max-height:48vh; overflow-y:auto) but the avatar panel was missed. Fix (Index.html only, 1 CSS delta): append '#avatarPanel { max-height:62vh; overflow-y:auto; }' to that same rule so the picker scrolls inside its own box; version tags v23→v24 (2 places). Line count unchanged (1455); script syntax check passed; export audit zero-diff after deploy. Deployed in place as deployment Version 22, same /exec, Dec 8, 2026 7:49 PM EST; live-verified splash tag 'v24 Released 12/8/26'. Code.gs untouched."
+    "version": 25,
+    "date": "2026-12-13",
+    "changes": "SPLASH CLEANUP + READ CHIPS + LAG FIXES + RISE-AND-FADE + THEMES (Ray, Dec 10, 2026 feedback; animation picked by Ray from renders: 'Rise and fade'). (1) SPLASH: plain white duplicate title/loading text removed — artwork + version tag only; fresh devices go straight to PIN (hideSplash force). (2) READ CHIPS: ACK/'Seen by' text lines replaced with overlapping 18px reader avatar chips under the last message each person read (Google Messages style, 'Read by <name>' tooltips). (3) LAG: render signature skips DOM rewrite on unchanged polls; append-only polls preserve scroll, auto-scroll only when near bottom; poll cadence 6s active / 15s after 3 idle min / 30s hidden, immediate poll on visibility return; initial render capped at latest 60 with 'Load earlier messages'. (4) ENTRY ANIMATION: new messages rise-and-fade (translateY 16px, 340ms, cascade stagger 110ms capped 8, reduced-motion safe). (5) THEMES: six presets (Ops default, Ocean, Violet, Ember, Forest, Rose) as CSS variables; per-chat or default-for-all picker via chat tools + thread long-press; picks persist per-person in Config keys theme_default/theme_picks via new setTheme() (auth + allowlist + membership check). (6) Plan ETAs format human ('Dec 14, 7:00 PM'). Index 1,680 lines / 158,501 B build (152,251 B live, indentation stripped in transfer), Code.gs 1,974 lines live (one blank line short of 1,975 build), tag balance + node --check clean both files. TRANSFER: chunked paste-entry from Drive staging; export audit caught merged lines in first Code.gs attempt and a rewritten pingGemini region in the chunk redo (agent batched chunks from memory) — both rejected pre-deploy, repaired via numbered fix-chunks one-per-trip with cumulative line verification and brace stubs for mid-function saves; final export audit content-identical (diff -w -B clean) on both files. Deployed as Version 23 on the EXISTING deployment — /exec URL unchanged — Dec 13, 2026, 6:36 PM EST, no new consent. Live-verified: v25 tag on splash, no plain title text, app loads to main view. Canonical re-synced from live export."
    }
   },
   {
@@ -737,6 +747,46 @@
     "version": 1,
     "date": "2026-12-13",
     "changes": "Store cutover: Hart Bot listing now installs the custom Hart Bot app on Beacon (https://beacon.tailce6f1d.ts.net:8448/) instead of the OpenBot-based app on :8444; old OpenBot wrapper redirects to :8448 for existing installs; store cache store-v14. OpenBot retired after live verification, data backup kept."
+   }
+  },
+  {
+   "id": "drago-university",
+   "name": "Drago University",
+   "shortName": "Drago U",
+   "tagline": "Professor Drago presiding — class is in session",
+   "folder": "../drago-university/",
+   "installUrl": "../drago-university/?install=1",
+   "icon": "../drago-university/icon-512-v2.png",
+   "primaryCategory": "Lifestyle",
+   "categories": [
+    "Lifestyle",
+    "Agents"
+   ],
+   "audience": "Ray",
+   "logNote": "The version log covers this app from v1 — its complete history is here.",
+   "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Eight interactive courses — Python, SQL, JavaScript, Google Apps Script, GitHub, AI, Machine Learning, and Power Platform from Automate to Azure and Copilot Studio — 137 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software; the Dark Academia theme keeps it fancy.",
+   "origin": "house",
+   "history": [
+    {
+     "version": 3,
+     "date": "2026-12-16",
+     "changes": "Dark Academia restyle (Ray picked render 1 of 4): deep green/gold, serif titles, professor gold medallion, gold-top-border cards, circular badges. New Power Platform course authored by Drago (16 lessons: Foundations & Power Apps, Power Automate, Dataverse & Power BI, Azure & Copilot Studio incl. AI Builder + governance) — 8 courses, 137 lessons. Deployment version 5, same /exec."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-16",
+     "changes": "Professor Drago (Ray: professor outfit, old-man mustache, monocle): splash screen on load — full-screen Professor Drago artwork (Drive professor-drago.webp, served via getArt), title, motto \"Professor Drago presiding — class is in session\", loading line; fades after courses+progress load (1.6s minimum) to home with professor thumbnail in header. Installed via surgical Find & Replace on device browser (cloud sign-in blocked by stale saved Google password; paste-entry unsupported on device). Deployment version 4, same /exec. Export audit + node --check clean; canonical re-synced from live."
+    },
+    {
+     "version": 1,
+     "date": "2026-12-16",
+     "changes": "Initial release (Ray order): all 7 curricula (Python 18, SQL 16, JavaScript 18, Google Apps Script 19, GitHub 16, AI 18, Machine Learning 16; 121 lessons) extracted from the spaces to one schema, stored as JSON in Drive; slim shell app (course picker with progress bars + XP, lesson player with captions/highlighted code/output/vars and play/step/scrub, predict-the-output checkpoint, exercise playground with check/hint/solution, cheat sheet, notes, mark-complete) loads courses per demand, progress synced via Drago University Progress sheet. Renamed from Hartmann Training to Drago University same evening (Ray) before first use; deployment version 3, same /exec."
+    }
+   ],
+   "latest": {
+    "version": 3,
+    "date": "2026-12-16",
+    "changes": "Dark Academia restyle (Ray picked render 1 of 4): deep green/gold, serif titles, professor gold medallion, gold-top-border cards, circular badges. New Power Platform course authored by Drago (16 lessons: Foundations & Power Apps, Power Automate, Dataverse & Power BI, Azure & Copilot Studio incl. AI Builder + governance) — 8 courses, 137 lessons. Deployment version 5, same /exec."
    }
   },
   {
