@@ -764,9 +764,34 @@
    ],
    "audience": "Ray",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Twenty-four interactive courses — Python, SQL, JavaScript, Google Apps Script, GitHub, AI, Machine Learning, Power Platform from Automate to Azure and Copilot Studio, plus a full game-dev faculty: Chromium Web Games, Godot, Unity, Unreal Engine, and Game Design & Production — 217 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software; the Dark Academia theme keeps it fancy.",
+   "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Twenty-four interactive courses across six faculties — Foundations of Code, AI & Machine Learning, Reporting & BI (Power Platform, Power BI, Qlik, Tableau, D3), Analytics Craft, Quality Faculty (root cause analysis, CAPA, fact finding, quality tools, auditing), and Game Development (Chromium, Godot, Unity, Unreal Engine, Game Design) — 393 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Compact tiles grouped by faculty, gold-ringed medallion icons, Dark Academia green and gold. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software.",
    "origin": "house",
    "history": [
+    {
+     "version": 12,
+     "date": "2026-12-16",
+     "changes": "Title wrap polish: orphan single letters on longest words removed (overflow-wrap normal, mobile title 14px). Compact grouped layout verified clean on device. Deployment version 17."
+    },
+    {
+     "version": 11,
+     "date": "2026-12-16",
+     "changes": "Compact CSS cascade fix: v8 compact block had landed before Dark Academia overrides (big-card padding/title/medallion won, titles broke mid-word); block moved to end of stylesheet. Export audit identical. Deployment version 16."
+    },
+    {
+     "version": 10,
+     "date": "2026-12-16",
+     "changes": "Tile title wrap fix: long course names spilled across tile borders (inline cbody span); display block + overflow-wrap + pctrow gap. Export audit identical. Deployment version 15."
+    },
+    {
+     "version": 9,
+     "date": "2026-12-16",
+     "changes": "Tile grid overflow fix: v8 right column clipped on phone (grid min-content); minmax(0,1fr) + min-width:0 on grid items. Export audit identical. Deployment version 14."
+    },
+    {
+     "version": 8,
+     "date": "2026-12-16",
+     "changes": "Compact + grouped (Ray: big boxes without much inside; group classes/curriculum; liked faculty-list render): slim horizontal tiles (medallion left, name, lessons/hours, thin progress, level + %) under six faculty headings — Foundations of Code, AI & Machine Learning, Reporting & BI, Analytics Craft, Quality Faculty, Game Development (FACULTIES config in Index; ungrouped courses fall into More Courses). Hero tightened. Index only; export audit identical. Deployment version 13."
+    },
     {
      "version": 7,
      "date": "2026-12-16",
@@ -804,9 +829,9 @@
     }
    ],
    "latest": {
-    "version": 7,
+    "version": 12,
     "date": "2026-12-16",
-    "changes": "Quality Faculty added at Ray's request (fact finding, problem statements, RCA tools/templates, CAPA, impact assessment): Problem Solving & Root Cause Analysis, CAPA & Quality Systems, Fact Finding & Investigations, Quality Tools: SPC/FMEA/MSA, Auditing & Continuous Improvement (16 lessons each, templates in lesson steps). 24 courses, 393 lessons. Export audit caught 5 rewritten icon lines; restored exactly, re-audited clean. Deployment version 12."
+    "changes": "Title wrap polish: orphan single letters on longest words removed (overflow-wrap normal, mobile title 14px). Compact grouped layout verified clean on device. Deployment version 17."
    }
   },
   {
