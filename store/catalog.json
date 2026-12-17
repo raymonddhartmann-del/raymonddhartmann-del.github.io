@@ -28,6 +28,10 @@
   {
    "name": "Utilities",
    "blurb": "Open-source tools that earn their place on the phone"
+  },
+  {
+   "name": "Dev",
+   "blurb": "Sandbox copies — safe to break, never production"
   }
  ],
  "apps": [
@@ -998,6 +1002,94 @@
     "version": "2026.11.11-39-FDroid",
     "date": "2026-11-17",
     "changes": "Version 2026.11.11-39-FDroid is the current build in the main F-Droid catalog (added Nov 17, 2026) — the '-FDroid' suffix is just how F-Droid labels its own build of the Nov 11, 2026 release."
+   }
+  },
+  {
+   "id": "dev-hub",
+   "name": "Household Hub Dev",
+   "shortName": "Household Hub Dev",
+   "tagline": "Sandbox Hub — reads live data, writes guarded",
+   "folder": "https://script.google.com/macros/s/AKfycbzoS6YFHPRKdOH-o5AyG2nEoKnfZOs9bxolF5Ptel7TXBqDsbHT1wKTSmFCtcBd9-FU-A/exec",
+   "installUrl": "https://script.google.com/macros/s/AKfycbzoS6YFHPRKdOH-o5AyG2nEoKnfZOs9bxolF5Ptel7TXBqDsbHT1wKTSmFCtcBd9-FU-A/exec",
+   "icon": "../dashboard/icon-512-v2.png",
+   "primaryCategory": "Dev",
+   "categories": [
+    "Dev"
+   ],
+   "audience": "Ray",
+   "description": "Dev copy of the Household Hub (v102). Reads production data so it looks real; the one write path (avatar save) is guarded off. Built Dec 17, 2026 for testing Hub changes without touching production.",
+   "origin": "dev",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-17",
+    "changes": "Dev copy built and boot-verified Dec 17, 2026."
+   }
+  },
+  {
+   "id": "dev-scanner",
+   "name": "Scanner Dev",
+   "shortName": "Scanner Dev",
+   "tagline": "Sandbox Scanner — writes to Dev sheets only",
+   "folder": "https://script.google.com/macros/s/AKfycbz-6DX6KSaZzzLEePMdkQShxHFKYetWG-Qpqv2o4CzppW6zzARHt1rBEtRfJrmJTmZy9g/exec",
+   "installUrl": "https://script.google.com/macros/s/AKfycbz-6DX6KSaZzzLEePMdkQShxHFKYetWG-Qpqv2o4CzppW6zzARHt1rBEtRfJrmJTmZy9g/exec",
+   "icon": "../scanner/icon-512-v2.png",
+   "primaryCategory": "Dev",
+   "categories": [
+    "Dev"
+   ],
+   "audience": "Ray",
+   "description": "Dev copy of Scanner (v34). All sheets and folders point at ZZ Dev copies, so test scans never touch the real logs. Note: the Gemini API key property is not set in Dev yet, so AI reads will fail until it is added in the editor.",
+   "origin": "dev",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-17",
+    "changes": "Dev copy built and boot-verified Dec 17, 2026."
+   }
+  },
+  {
+   "id": "dev-ratings",
+   "name": "Meal Ratings Dev",
+   "shortName": "Meal Ratings Dev",
+   "tagline": "Sandbox Meal Ratings — Dev sheet only",
+   "folder": "https://script.google.com/macros/s/AKfycbyHjgPSSyGoj6OGOtx0WTwLbFnNrwGtp1cRoSPUWc0z3HK27Ysipv_-sDIgpZR-LDD_9Q/exec",
+   "installUrl": "https://script.google.com/macros/s/AKfycbyHjgPSSyGoj6OGOtx0WTwLbFnNrwGtp1cRoSPUWc0z3HK27Ysipv_-sDIgpZR-LDD_9Q/exec",
+   "icon": "../ratings/icon-512-v2.png",
+   "primaryCategory": "Dev",
+   "categories": [
+    "Dev"
+   ],
+   "audience": "Ray",
+   "description": "Dev copy of Meal Ratings (v18), wired to a ZZ Dev copy of the ratings sheet. Rate freely — production ratings are untouched.",
+   "origin": "dev",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-17",
+    "changes": "Dev copy built and boot-verified Dec 17, 2026."
+   }
+  },
+  {
+   "id": "dev-university",
+   "name": "Drago University Dev",
+   "shortName": "Drago University Dev",
+   "tagline": "Sandbox university — Dev progress sheet",
+   "folder": "https://script.google.com/macros/s/AKfycbx1hXpA6s7NQfVzJJNW3Qm9I3tbhqg-jMZqyUYK3EbyXLma_deiOcN38fsEstf8xtqZ/exec",
+   "installUrl": "https://script.google.com/macros/s/AKfycbx1hXpA6s7NQfVzJJNW3Qm9I3tbhqg-jMZqyUYK3EbyXLma_deiOcN38fsEstf8xtqZ/exec",
+   "icon": "../drago-university/icon-512-v2.png",
+   "primaryCategory": "Dev",
+   "categories": [
+    "Dev"
+   ],
+   "audience": "Ray",
+   "description": "Dev copy of Drago University (v12, 24 courses, 393 lessons). Course material reads the production Drive folder; progress writes to a ZZ Dev sheet, so test lessons never mark real progress complete.",
+   "origin": "dev",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-17",
+    "changes": "Dev copy built and boot-verified Dec 17, 2026."
    }
   }
  ]

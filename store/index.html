@@ -312,11 +312,11 @@
     document.getElementById('catChips').innerHTML = chips.map(function (c) {
       return '<span class="chip' + (c === activeCat ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</span>';
     }).join('');
-    var ochips = [['all', 'All apps'], ['house', 'Ours'], ['external', 'Open Source']];
+    var ochips = [['all', 'All apps'], ['house', 'Ours'], ['external', 'Open Source'], ['dev', 'Dev']];
     document.getElementById('originChips').innerHTML = ochips.map(function (o) {
       return '<span class="chip' + (o[0] === activeOrigin ? ' on' : '') + '" data-origin="' + o[0] + '">' + o[1] + '</span>';
     }).join('');
-    var sorted = C.apps.filter(function (a) { return !isExt(a); }).slice().sort(function (a, b) {
+    var sorted = C.apps.filter(function (a) { return !isExt(a) && a.origin !== 'dev'; }).slice().sort(function (a, b) {
       if (a.latest.date !== b.latest.date) return a.latest.date < b.latest.date ? 1 : -1;
       return b.latest.version - a.latest.version;
     });
