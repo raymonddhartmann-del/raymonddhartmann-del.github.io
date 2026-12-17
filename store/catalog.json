@@ -764,9 +764,19 @@
    ],
    "audience": "Ray",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Thirteen interactive courses — Python, SQL, JavaScript, Google Apps Script, GitHub, AI, Machine Learning, Power Platform from Automate to Azure and Copilot Studio, plus a full game-dev faculty: Chromium Web Games, Godot, Unity, Unreal Engine, and Game Design & Production — 217 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software; the Dark Academia theme keeps it fancy.",
+   "description": "Ray's personal university, presided over by Professor Drago (mustache, monocle, green academic gown). Twenty-four interactive courses — Python, SQL, JavaScript, Google Apps Script, GitHub, AI, Machine Learning, Power Platform from Automate to Azure and Copilot Studio, plus a full game-dev faculty: Chromium Web Games, Godot, Unity, Unreal Engine, and Game Design & Production — 217 lessons in the video style: captioned steps with highlighted code and live output, a predict-the-output checkpoint, a hands-on exercise with hints and solutions, a cheat sheet, notes, and XP. Course material lives in Drive and progress syncs through a Google Sheet, so a lesson started at work resumes at home. Google-hosted, so it launches on the work PC with no extra software; the Dark Academia theme keeps it fancy.",
    "origin": "house",
    "history": [
+    {
+     "version": 7,
+     "date": "2026-12-16",
+     "changes": "Quality Faculty added at Ray's request (fact finding, problem statements, RCA tools/templates, CAPA, impact assessment): Problem Solving & Root Cause Analysis, CAPA & Quality Systems, Fact Finding & Investigations, Quality Tools: SPC/FMEA/MSA, Auditing & Continuous Improvement (16 lessons each, templates in lesson steps). 24 courses, 393 lessons. Export audit caught 5 rewritten icon lines; restored exactly, re-audited clean. Deployment version 12."
+    },
+    {
+     "version": 6,
+     "date": "2026-12-16",
+     "changes": "Medallion icons (Ray: improve icons for class materials): letter circles replaced by gold-ringed emerald medallions with pictorial SVG glyphs per course (ICONS map + courseIcon()). Reporting Faculty added at Ray's request — Power BI, QlikView & Qlik Sense, D3.js, Tableau, Data Analytics Philosophy, Data Presentation & Storytelling (16 lessons each, schema-validated). 19 courses, 313 lessons. Code.gs surgical edit only; export audit clean; verified live on device browser. Deployment version 10."
+    },
     {
      "version": 5,
      "date": "2026-12-16",
@@ -794,9 +804,9 @@
     }
    ],
    "latest": {
-    "version": 5,
+    "version": 7,
     "date": "2026-12-16",
-    "changes": "Five game-dev courses added at Ray's request (16 lessons each, authored in parallel, schema-validated): Chromium Web Games (Tier 4), Godot (Tier 3), Unity (Tier 2), Unreal Engine (Tier 1), Game Design & Production — 13 courses, 217 lessons. Hero count updated to thirteen. Deploy incident: browser agent twice REWROTE Code.gs instead of transferring staging (markers passed, export audit caught wrong progress schema + professor-drago.png); fixed by four surgical Find & Replace edits restoring sheet schema (Course/LessonID/Status/XP/Checkpoint/Exercise/Notes/Updated/Person), export-audit verified, canonical Code.gs re-synced from live (114 lines, art cache kept). Deployment versions 7→9, same /exec."
+    "changes": "Quality Faculty added at Ray's request (fact finding, problem statements, RCA tools/templates, CAPA, impact assessment): Problem Solving & Root Cause Analysis, CAPA & Quality Systems, Fact Finding & Investigations, Quality Tools: SPC/FMEA/MSA, Auditing & Continuous Improvement (16 lessons each, templates in lesson steps). 24 courses, 393 lessons. Export audit caught 5 rewritten icon lines; restored exactly, re-audited clean. Deployment version 12."
    }
   },
   {
