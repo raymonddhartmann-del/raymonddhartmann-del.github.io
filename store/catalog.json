@@ -861,6 +861,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 8,
+     "date": "2026-12-18",
+     "changes": "v1.8: single-entry clone icon wiring — Ray's diagnostic proved the generated icon sharp (white circle, blue M, green ring, F badge) while the installed launcher icon stayed blurred. Now ONE 512px nodpi PNG per APK part and every icon/round/monochrome/adaptive resources.arsc entry in every part repoints to that single path; no per-density scaled variants for the launcher to resolve low and upscale. Synthetic split test asserts every icon entry resolves to the 512 nodpi path."
+    },
+    {
      "version": 7,
      "date": "2026-12-18",
      "changes": "v1.7: raster-first clone icons — ring was fixed but Muse-Soci launcher icon was a purple blur square with the M glyph lost, while preview looked perfect. Audit: preview/My Clones/clone each re-rendered adaptive-icon layers and the launcher masked the written PNG again. Now the highest-density ORIGINAL icon raster is extracted from the source APK parts, decoded exactly, and only ring/badge (tint only if selected) are drawn on top — no adaptive re-render, no mask clipping. Preview, My Clones and APK use the same master; glyph-loss guard aborts custom icon if glyph ratio drops >30%; result dialog shows icon diagnostic (source entry, dimensions, glyph before/after) with Share icon button for the exact generated PNG."
@@ -897,9 +902,9 @@
     }
    ],
    "latest": {
-    "version": 7,
+    "version": 8,
     "date": "2026-12-18",
-    "changes": "v1.7: raster-first clone icons — ring was fixed but Muse-Soci launcher icon was a purple blur square with the M glyph lost, while preview looked perfect. Audit: preview/My Clones/clone each re-rendered adaptive-icon layers and the launcher masked the written PNG again. Now the highest-density ORIGINAL icon raster is extracted from the source APK parts, decoded exactly, and only ring/badge (tint only if selected) are drawn on top — no adaptive re-render, no mask clipping. Preview, My Clones and APK use the same master; glyph-loss guard aborts custom icon if glyph ratio drops >30%; result dialog shows icon diagnostic (source entry, dimensions, glyph before/after) with Share icon button for the exact generated PNG."
+    "changes": "v1.8: single-entry clone icon wiring — Ray's diagnostic proved the generated icon sharp (white circle, blue M, green ring, F badge) while the installed launcher icon stayed blurred. Now ONE 512px nodpi PNG per APK part and every icon/round/monochrome/adaptive resources.arsc entry in every part repoints to that single path; no per-density scaled variants for the launcher to resolve low and upscale. Synthetic split test asserts every icon entry resolves to the 512 nodpi path."
    }
   },
   {

@@ -193,7 +193,54 @@
    ],
    "audience": "Ray",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "Our own app cloner, built for the house — no third party, no premium tier, no ads. Tap any installed app and Hartmann Cloner makes a standalone clone with its own package name, signed with your own signing key, sitting in the app drawer like any other app. Clone as many apps as you want, and as many copies of the same app as you want. Give each clone its own name, recolor its icon, add a colored ring around it, or attach a small symbol or letter badge so copies are easy to tell apart. Copies are auto-numbered (.clone1, .clone2, …) so a second clone never overwrites the first, and each clone can wear a colored ring around its icon. Best of all, clones update themselves: when the source app updates, the cloner quietly re-clones it in the background with the same package and key, so the clone installs as an update and keeps its data — you do nothing. My Clones shows every clone, its source, and whether it is up to date. Note: apps that check their own signature (Google sign-in, Play Integrity, banking) may refuse to run as clones, same as with any cloner."
+   "description": "Our own app cloner, built for the house — no third party, no premium tier, no ads. Tap any installed app and Hartmann Cloner makes a standalone clone with its own package name, signed with your own signing key, sitting in the app drawer like any other app. Clone as many apps as you want, and as many copies of the same app as you want. Give each clone its own name, recolor its icon, add a colored ring around it, or attach a small symbol or letter badge so copies are easy to tell apart. Copies are auto-numbered (.clone1, .clone2, …) so a second clone never overwrites the first, and each clone can wear a colored ring around its icon. Best of all, clones update themselves: when the source app updates, the cloner quietly re-clones it in the background with the same package and key, so the clone installs as an update and keeps its data — you do nothing. My Clones shows every clone, its source, and whether it is up to date. Note: apps that check their own signature (Google sign-in, Play Integrity, banking) may refuse to run as clones, same as with any cloner.",
+   "history": [
+    {
+     "version": 8,
+     "date": "2026-12-18",
+     "changes": "v1.8: single-entry clone icon wiring — Ray's diagnostic proved the generated icon sharp (white circle, blue M, green ring, F badge) while the installed launcher icon stayed blurred. Now ONE 512px nodpi PNG per APK part and every icon/round/monochrome/adaptive resources.arsc entry in every part repoints to that single path; no per-density scaled variants for the launcher to resolve low and upscale. Synthetic split test asserts every icon entry resolves to the 512 nodpi path."
+    },
+    {
+     "version": 7,
+     "date": "2026-12-18",
+     "changes": "v1.7: raster-first clone icons — ring was fixed but Muse-Soci launcher icon was a purple blur square with the M glyph lost, while preview looked perfect. Audit: preview/My Clones/clone each re-rendered adaptive-icon layers and the launcher masked the written PNG again. Now the highest-density ORIGINAL icon raster is extracted from the source APK parts, decoded exactly, and only ring/badge (tint only if selected) are drawn on top — no adaptive re-render, no mask clipping. Preview, My Clones and APK use the same master; glyph-loss guard aborts custom icon if glyph ratio drops >30%; result dialog shows icon diagnostic (source entry, dimensions, glyph before/after) with Share icon button for the exact generated PNG."
+    },
+    {
+     "version": 6,
+     "date": "2026-12-18",
+     "changes": "v1.6: split-app icon wiring fixed — preview was perfect but installed Muse clone icon was a white square because the density split's own resources.arsc icon entries win at that density and only the base APK was patched. Now every split is patched: adaptive anydpi, round, monochrome and density icon entries in every part point at the generated PNG, written into each part at all density qualifiers. Glyph guard tightened so a ring alone can't pass a glyph-less render."
+    },
+    {
+     "version": 5,
+     "date": "2026-12-18",
+     "changes": "v1.5: fixed white-square clone icons (Muse-Forge) — adaptive icons now rendered layer-by-layer like the launcher (background + foreground), clipped to the round launcher mask, ring/badge drawn on top; every icon entry points at one generated PNG (no more PNG bytes in .webp entries); preview and My Clones show the exact bitmap written into the clone; blank-render guard keeps the original icon and tells you instead of shipping a blank square."
+    },
+    {
+     "version": 4,
+     "date": "2026-12-18",
+     "changes": "v1.4: second clone of same app no longer overwrites the first — package auto-increments to first unused .clone1/.clone2/.clone3 (with warning if you manually pick an existing clone's package); colored icon ring option (toggle/color/thickness, e.g. purple for Soci, green for Forge); symbol badge shrunk to 28% default with Small/Medium/Large sizes."
+    },
+    {
+     "version": 3,
+     "date": "2026-12-18",
+     "changes": "v1.3: launcher icon (duplicate phone + green plus, Ray's pick) + listed in the Hartmann Apps Store with APK download."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-18",
+     "changes": "v1.2: icon color/symbol editor with live preview, redesigned GUI with search and My Clones tab (open/update/edit icon/uninstall)."
+    },
+    {
+     "version": 1,
+     "date": "2026-12-18",
+     "changes": "v1.0–1.1: first build — unlimited standalone clones with own signing key, split-APK support, automatic clone updates when source apps update; install-confirmation fix."
+    }
+   ],
+   "latest": {
+    "version": 8,
+    "date": "2026-12-18",
+    "changes": "v1.8: single-entry clone icon wiring — Ray's diagnostic proved the generated icon sharp (white circle, blue M, green ring, F badge) while the installed launcher icon stayed blurred. Now ONE 512px nodpi PNG per APK part and every icon/round/monochrome/adaptive resources.arsc entry in every part repoints to that single path; no per-density scaled variants for the launcher to resolve low and upscale. Synthetic split test asserts every icon entry resolves to the 512 nodpi path."
+   }
   }
  ],
  "categories": [
