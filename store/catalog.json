@@ -861,6 +861,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 7,
+     "date": "2026-12-18",
+     "changes": "v1.7: raster-first clone icons — ring was fixed but Muse-Soci launcher icon was a purple blur square with the M glyph lost, while preview looked perfect. Audit: preview/My Clones/clone each re-rendered adaptive-icon layers and the launcher masked the written PNG again. Now the highest-density ORIGINAL icon raster is extracted from the source APK parts, decoded exactly, and only ring/badge (tint only if selected) are drawn on top — no adaptive re-render, no mask clipping. Preview, My Clones and APK use the same master; glyph-loss guard aborts custom icon if glyph ratio drops >30%; result dialog shows icon diagnostic (source entry, dimensions, glyph before/after) with Share icon button for the exact generated PNG."
+    },
+    {
      "version": 6,
      "date": "2026-12-18",
      "changes": "v1.6: split-app icon wiring fixed — preview was perfect but installed Muse clone icon was a white square because the density split's own resources.arsc icon entries win at that density and only the base APK was patched. Now every split is patched: adaptive anydpi, round, monochrome and density icon entries in every part point at the generated PNG, written into each part at all density qualifiers. Glyph guard tightened so a ring alone can't pass a glyph-less render."
@@ -892,9 +897,9 @@
     }
    ],
    "latest": {
-    "version": 6,
+    "version": 7,
     "date": "2026-12-18",
-    "changes": "v1.6: split-app icon wiring fixed — preview was perfect but installed Muse clone icon was a white square because the density split's own resources.arsc icon entries win at that density and only the base APK was patched. Now every split is patched: adaptive anydpi, round, monochrome and density icon entries in every part point at the generated PNG, written into each part at all density qualifiers. Glyph guard tightened so a ring alone can't pass a glyph-less render."
+    "changes": "v1.7: raster-first clone icons — ring was fixed but Muse-Soci launcher icon was a purple blur square with the M glyph lost, while preview looked perfect. Audit: preview/My Clones/clone each re-rendered adaptive-icon layers and the launcher masked the written PNG again. Now the highest-density ORIGINAL icon raster is extracted from the source APK parts, decoded exactly, and only ring/badge (tint only if selected) are drawn on top — no adaptive re-render, no mask clipping. Preview, My Clones and APK use the same master; glyph-loss guard aborts custom icon if glyph ratio drops >30%; result dialog shows icon diagnostic (source entry, dimensions, glyph before/after) with Share icon button for the exact generated PNG."
    }
   },
   {
