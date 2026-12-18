@@ -662,9 +662,14 @@
    ],
    "audience": "Ray + Megan",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Beacon Chat, the private Open WebUI front end for the local Qwen model tiers (Reflex 8B, Daily 30B, Deep 80B — no cloud, no per-message cost); Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention.",
+   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention.",
    "origin": "house",
    "history": [
+    {
+     "version": 2,
+     "date": "2026-12-18",
+     "changes": "Beacon Chat tile removed at Ray direction (OpenBot fulfills; Open WebUI shut down, tailnet :8443 removed, data archived). Launcher redeployed on Beacon, front door verified 200 with Music/Git/Alerts/Metrics tiles. Store Beacon description updated canonical; catalog regen/publish pending batched store push."
+    },
     {
      "version": 1,
      "date": "2026-12-11",
@@ -672,9 +677,9 @@
     }
    ],
    "latest": {
-    "version": 1,
-    "date": "2026-12-11",
-    "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+    "version": 2,
+    "date": "2026-12-18",
+    "changes": "Beacon Chat tile removed at Ray direction (OpenBot fulfills; Open WebUI shut down, tailnet :8443 removed, data archived). Launcher redeployed on Beacon, front door verified 200 with Music/Git/Alerts/Metrics tiles. Store Beacon description updated canonical; catalog regen/publish pending batched store push."
    }
   },
   {
@@ -691,18 +696,19 @@
     "Utilities"
    ],
    "audience": "Ray + Megan",
+   "description": "The control center for the Hartmann retro consoles — Titan (G1 Pro) and Beta (Kamrui) — served from Beacon over Tailscale. The Control Center tab shows each console's status and storage and can wake, reboot, or power it off, sync saves, and swap games; the Game Store tab browses the Beacon game library by system so titles can be added to or sent back from a console. Retro Console absorbed the separate Game Store app on December 11, 2026, so both live here under one listing.",
    "origin": "house",
    "history": [
     {
      "version": 1,
      "date": "2026-12-11",
-     "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+     "changes": "Retro Console listed in the Hartmann Apps Store: Titan (G1 Pro) + Beta (Kamrui) status/storage, Wake-on-LAN, kill-emulator, reboot, power off, save sync, and game swapping. Same evening it absorbed the separate Game Store at Ray direction (Control Center tab + Game Store tab) and the Game Store listing was removed. Section added Dec 18, 2026: the store config previously pointed Retro Console at the Beacon section, so its listing showed Beacon's version history and no description."
     }
    ],
    "latest": {
     "version": 1,
     "date": "2026-12-11",
-    "changes": "Beacon launcher hub v1, live on install day: one home-screen app for the Hartmann home server with tiles and live status lights for Beacon Chat (Open WebUI), Music (Navidrome), Git (Forgejo) and Alerts (ntfy), model-tier readiness (Reflex qwen3:8b / Daily qwen3:30b / Deep qwen3-next:80b), RAM, system-disk and monster-drive free space, and uptime, refreshing every 15 seconds. Served by a stdlib Python service (beacon-launcher) on port 80; installable PWA via Tailscale HTTPS; listed in the Hartmann Apps Store."
+    "changes": "Retro Console listed in the Hartmann Apps Store: Titan (G1 Pro) + Beta (Kamrui) status/storage, Wake-on-LAN, kill-emulator, reboot, power off, save sync, and game swapping. Same evening it absorbed the separate Game Store at Ray direction (Control Center tab + Game Store tab) and the Game Store listing was removed. Section added Dec 18, 2026: the store config previously pointed Retro Console at the Beacon section, so its listing showed Beacon's version history and no description."
    }
   },
   {

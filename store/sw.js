@@ -1,4 +1,4 @@
-const CACHE = 'store-v16'; /* v16 Dec 18, 2026: Beacon Chat canned, OpenBot listed */
+const CACHE = 'store-v17'; /* v17 Dec 18, 2026: Beacon v2 description/history, Retro Console history fix */
 const SHELL = ['./', './index.html', './catalog.js', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
 /* External app icons (icons-ext/*.png) are deliberately NOT in SHELL:
    addAll would fail the whole install if an icon upload is pending.

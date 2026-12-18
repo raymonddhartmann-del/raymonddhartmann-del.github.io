@@ -108,11 +108,11 @@
       ],
       "audience": "Ray + Megan",
       "logNote": "The version log covers this app from v1 — its complete history is here.",
-      "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Beacon Chat, the private Open WebUI front end for the local Qwen model tiers (Reflex 8B, Daily 30B, Deep 80B — no cloud, no per-message cost); Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention."
+      "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention."
     },
     {
       "id": "retro-console",
-      "section": "Beacon",
+      "section": "Retro Console",
       "name": "Retro Console",
       "shortName": "Retro Console",
       "tagline": "Control Center + Game Store for G1 Pro + Kamrui",
@@ -124,7 +124,8 @@
         "Games",
         "Utilities"
       ],
-      "audience": "Ray + Megan"
+      "audience": "Ray + Megan",
+      "description": "The control center for the Hartmann retro consoles — Titan (G1 Pro) and Beta (Kamrui) — served from Beacon over Tailscale. The Control Center tab shows each console's status and storage and can wake, reboot, or power it off, sync saves, and swap games; the Game Store tab browses the Beacon game library by system so titles can be added to or sent back from a console. Retro Console absorbed the separate Game Store app on December 11, 2026, so both live here under one listing."
     },
     {
       "id": "openbot",
