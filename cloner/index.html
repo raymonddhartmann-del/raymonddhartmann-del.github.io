@@ -16,7 +16,7 @@ async function download(){
   const st=document.getElementById('status');
   try{
     st.textContent='Fetching APK…';
-    const txt=await (await fetch('hartmann-cloner.apk.b64.txt')).text();
+    let txt='';for(let p=0;p<8;p++){st.textContent='Fetching APK part '+(p+1)+'/8…';txt+=await (await fetch('apk-part-0'+p+'.txt')).text();}
     const bin=atob(txt.replace(/\s/g,''));
     const bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
