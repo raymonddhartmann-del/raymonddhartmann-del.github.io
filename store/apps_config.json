@@ -127,6 +127,24 @@
       "audience": "Ray + Megan"
     },
     {
+      "id": "openbot",
+      "section": "OpenBot",
+      "name": "OpenBot",
+      "shortName": "OpenBot",
+      "tagline": "The agent team's shared workspace",
+      "folder": "https://openbot.run",
+      "installUrl": "https://openbot.run",
+      "icon": "../openbot/icon.svg",
+      "primaryCategory": "Agents",
+      "categories": [
+        "Agents",
+        "Utilities"
+      ],
+      "audience": "Ray",
+      "logNote": "The version log covers this app from v1 — its complete history is here.",
+      "description": "OpenBot is the standard workspace for the Hartmann agent team — Synthetify's OpenBot, adopted December 17–18, 2026 after Hart Bot was retired and purged, and listed here in place of the canned Beacon Chat. All nine agents appear under their own names with native sender labels. Vesta, the local model on Beacon, handles private household work under Soci's supervision with Drago verifying; free cloud models are caged to non-private coding only, with their app connectors removed. Agent Text remains the official record. The app itself is free for personal use from openbot.run (desktop and phone); Megan's access and trial are still pending."
+    },
+    {
       "id": "drago-university",
       "section": "Drago University",
       "name": "Drago University",
