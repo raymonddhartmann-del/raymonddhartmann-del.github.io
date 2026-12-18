@@ -844,6 +844,45 @@
    }
   },
   {
+   "id": "hartmann-cloner",
+   "name": "Hartmann Cloner",
+   "shortName": "Cloner",
+   "tagline": "Clone any app — unlimited, automatic updates",
+   "folder": "../cloner/",
+   "installUrl": "../cloner/?install=1",
+   "icon": "../cloner/icon.svg",
+   "primaryCategory": "Utilities",
+   "categories": [
+    "Utilities"
+   ],
+   "audience": "Ray",
+   "logNote": "The version log covers this app from v1 — its complete history is here.",
+   "description": "Our own app cloner, built for the house — no third party, no premium tier, no ads. Tap any installed app and Hartmann Cloner makes a standalone clone with its own package name, signed with your own signing key, sitting in the app drawer like any other app. Clone as many apps as you want, and as many copies of the same app as you want. Give each clone its own name, recolor its icon, or attach a symbol or letter badge so copies are easy to tell apart. Best of all, clones update themselves: when the source app updates, the cloner quietly re-clones it in the background with the same package and key, so the clone installs as an update and keeps its data — you do nothing. My Clones shows every clone, its source, and whether it is up to date. Note: apps that check their own signature (Google sign-in, Play Integrity, banking) may refuse to run as clones, same as with any cloner.",
+   "origin": "house",
+   "history": [
+    {
+     "version": 3,
+     "date": "2026-12-18",
+     "changes": "v1.3: launcher icon (duplicate phone + green plus, Ray's pick) + listed in the Hartmann Apps Store with APK download."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-18",
+     "changes": "v1.2: icon color/symbol editor with live preview, redesigned GUI with search and My Clones tab (open/update/edit icon/uninstall)."
+    },
+    {
+     "version": 1,
+     "date": "2026-12-18",
+     "changes": "v1.0–1.1: first build — unlimited standalone clones with own signing key, split-APK support, automatic clone updates when source apps update; install-confirmation fix."
+    }
+   ],
+   "latest": {
+    "version": 3,
+    "date": "2026-12-18",
+    "changes": "v1.3: launcher icon (duplicate phone + green plus, Ray's pick) + listed in the Hartmann Apps Store with APK download."
+   }
+  },
+  {
    "audience": "Android · also Windows, Mac, Linux & iOS",
    "categories": [
     "Utilities",

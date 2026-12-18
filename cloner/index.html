@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hartmann Cloner — Download</title>
+<link rel="icon" href="icon.svg">
+<style>body{font-family:system-ui;background:#0d1b3e;color:#e5efff;text-align:center;padding:40px 20px}
+img{width:160px;height:160px;border-radius:36px}button{background:#22c55e;color:#fff;border:0;border-radius:99px;padding:16px 34px;font-size:18px;font-weight:700}
+p{color:#a9bde0;max-width:520px;margin:14px auto;word-break:break-all}</style></head><body>
+<img src="icon.svg" alt="Hartmann Cloner icon">
+<h1>Hartmann Cloner v1.3</h1>
+<p>Unlimited standalone clones, automatic updates, icon color/symbol editor, your own signing key, no ads.</p>
+<button id="dl">Download APK</button>
+<p id="status">Preparing…</p>
+<p>SHA-256: 5c83fbea1b2787de3051efd609d65db2224b95e34f0a8f6bcdb59a573011cbbd</p>
+<script>
+async function download(){
+  const st=document.getElementById('status');
+  try{
+    st.textContent='Fetching APK…';
+    const txt=await (await fetch('hartmann-cloner.apk.b64.txt')).text();
+    const bin=atob(txt.replace(/\s/g,''));
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+    const a=document.createElement('a');a.href=url;a.download='hartmann-cloner.apk';a.click();
+    st.textContent='Download started — open hartmann-cloner.apk to install.';
+  }catch(e){st.textContent='Failed: '+e;}
+}
+document.getElementById('dl').onclick=download;
+if(new URLSearchParams(location.search).has('install'))download();
+else document.getElementById('status').textContent='Tap Download APK.';
+</script></body></html>
