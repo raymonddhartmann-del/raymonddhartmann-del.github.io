@@ -196,6 +196,11 @@
    "description": "Our own app cloner, built for the house — no third party, no premium tier, no ads. Tap any installed app and Hartmann Cloner makes a standalone clone with its own package name, signed with your own signing key, sitting in the app drawer like any other app. Clone as many apps as you want, and as many copies of the same app as you want. Give each clone its own name, recolor its icon, add a colored ring around it, or attach a small symbol or letter badge so copies are easy to tell apart. Copies are auto-numbered (.clone1, .clone2, …) so a second clone never overwrites the first, and each clone can wear a colored ring around its icon. Best of all, clones update themselves: when the source app updates, the cloner quietly re-clones it in the background with the same package and key, so the clone installs as an update and keeps its data — you do nothing. My Clones shows every clone, its source, and whether it is up to date. Note: apps that check their own signature (Google sign-in, Play Integrity, banking) may refuse to run as clones, same as with any cloner.",
    "history": [
     {
+     "version": 9,
+     "date": "2026-12-18",
+     "changes": "v1.9: clone icon blur fixed the TwinnDroid way — compared Muse (adaptive vector icon), App Cloner and TwinnDroid open source. Muse legacy raster is at most 192px and v1.7/v1.8 upscaled it to 512, baking in blur. Now adaptive icons render from vector layers at 192px, and the icon is injected as one new drawable resource in the base APK with manifest icon/roundIcon repointed (splits untouched), instead of repointing every icon entry in every part."
+    },
+    {
      "version": 8,
      "date": "2026-12-18",
      "changes": "v1.8: single-entry clone icon wiring — Ray's diagnostic proved the generated icon sharp (white circle, blue M, green ring, F badge) while the installed launcher icon stayed blurred. Now ONE 512px nodpi PNG per APK part and every icon/round/monochrome/adaptive resources.arsc entry in every part repoints to that single path; no per-density scaled variants for the launcher to resolve low and upscale. Synthetic split test asserts every icon entry resolves to the 512 nodpi path."
@@ -237,9 +242,9 @@
     }
    ],
    "latest": {
-    "version": 8,
+    "version": 9,
     "date": "2026-12-18",
-    "changes": "v1.8: single-entry clone icon wiring — Ray's diagnostic proved the generated icon sharp (white circle, blue M, green ring, F badge) while the installed launcher icon stayed blurred. Now ONE 512px nodpi PNG per APK part and every icon/round/monochrome/adaptive resources.arsc entry in every part repoints to that single path; no per-density scaled variants for the launcher to resolve low and upscale. Synthetic split test asserts every icon entry resolves to the 512 nodpi path."
+    "changes": "v1.9: clone icon blur fixed the TwinnDroid way — compared Muse (adaptive vector icon), App Cloner and TwinnDroid open source. Muse legacy raster is at most 192px and v1.7/v1.8 upscaled it to 512, baking in blur. Now adaptive icons render from vector layers at 192px, and the icon is injected as one new drawable resource in the base APK with manifest icon/roundIcon repointed (splits untouched), instead of repointing every icon entry in every part."
    }
   }
  ],

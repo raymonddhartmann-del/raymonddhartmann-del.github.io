@@ -861,6 +861,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 9,
+     "date": "2026-12-18",
+     "changes": "v1.9: clone icon blur fixed the TwinnDroid way — compared Muse (adaptive vector icon), App Cloner and TwinnDroid open source. Muse legacy raster is at most 192px and v1.7/v1.8 upscaled it to 512, baking in blur. Now adaptive icons render from vector layers at 192px, and the icon is injected as one new drawable resource in the base APK with manifest icon/roundIcon repointed (splits untouched), instead of repointing every icon entry in every part."
+    },
+    {
      "version": 8,
      "date": "2026-12-18",
      "changes": "v1.8: single-entry clone icon wiring — Ray's diagnostic proved the generated icon sharp (white circle, blue M, green ring, F badge) while the installed launcher icon stayed blurred. Now ONE 512px nodpi PNG per APK part and every icon/round/monochrome/adaptive resources.arsc entry in every part repoints to that single path; no per-density scaled variants for the launcher to resolve low and upscale. Synthetic split test asserts every icon entry resolves to the 512 nodpi path."
@@ -902,9 +907,9 @@
     }
    ],
    "latest": {
-    "version": 8,
+    "version": 9,
     "date": "2026-12-18",
-    "changes": "v1.8: single-entry clone icon wiring — Ray's diagnostic proved the generated icon sharp (white circle, blue M, green ring, F badge) while the installed launcher icon stayed blurred. Now ONE 512px nodpi PNG per APK part and every icon/round/monochrome/adaptive resources.arsc entry in every part repoints to that single path; no per-density scaled variants for the launcher to resolve low and upscale. Synthetic split test asserts every icon entry resolves to the 512 nodpi path."
+    "changes": "v1.9: clone icon blur fixed the TwinnDroid way — compared Muse (adaptive vector icon), App Cloner and TwinnDroid open source. Muse legacy raster is at most 192px and v1.7/v1.8 upscaled it to 512, baking in blur. Now adaptive icons render from vector layers at 192px, and the icon is injected as one new drawable resource in the base APK with manifest icon/roundIcon repointed (splits untouched), instead of repointing every icon entry in every part."
    }
   },
   {
