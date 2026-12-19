@@ -108,7 +108,7 @@
       ],
       "audience": "Ray + Megan",
       "logNote": "The version log covers this app from v1 — its complete history is here.",
-      "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention."
+      "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel; Metrics, live CPU/RAM/disk/temperature status; and Hartmann BI, the household reporting app. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention."
     },
     {
       "id": "retro-console",
@@ -144,6 +144,24 @@
       "audience": "Ray",
       "logNote": "The version log covers this app from v1 — its complete history is here.",
       "description": "OpenBot is the standard workspace for the Hartmann agent team — Synthetify's OpenBot, adopted December 17–18, 2026 after Hart Bot was retired and purged, and listed here in place of the canned Beacon Chat. All nine agents appear under their own names with native sender labels. Vesta, the local model on Beacon, handles private household work under Soci's supervision with Drago verifying; free cloud models are caged to non-private coding only, with their app connectors removed. Agent Text remains the official record. The app itself is free for personal use from openbot.run (desktop and phone); Megan's access and trial are still pending."
+    },
+    {
+      "id": "hartmann-bi",
+      "section": "Hartmann BI",
+      "name": "Hartmann BI",
+      "shortName": "Hartmann BI",
+      "tagline": "Household reports, Power BI style — on Beacon",
+      "folder": "https://beacon.tailce6f1d.ts.net:8455/",
+      "installUrl": "https://beacon.tailce6f1d.ts.net:8455/",
+      "icon": "../hartmann-bi/icon.svg",
+      "primaryCategory": "Metrics",
+      "categories": [
+        "Metrics",
+        "Money"
+      ],
+      "audience": "Ray",
+      "logNote": "The version log covers this app from v1 — its complete history is here.",
+      "description": "Hartmann BI is the household's own Power BI-style reporting app, running on Beacon over Tailscale HTTPS so it installs on the phone as a real app. The viewer opens published reports — KPI cards, line/bar/donut charts, tables and click-to-filter slicers — in eight Hartmann BI themes, with the synthetic Sample Solar Home report (PV, house and EV use, grid import/export, solar coverage and net energy cost) as the first example. The authoring app imports CSVs, builds a star schema, and defines DAX-lite measures. Access needs Tailscale on plus a personal token pasted once (Remember this device keeps it on that phone); no token or household data lives in this catalog, and real-data sources are wired only as Ray approves them."
     },
     {
       "id": "drago-university",

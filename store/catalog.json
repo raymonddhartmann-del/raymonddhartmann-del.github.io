@@ -662,13 +662,18 @@
    ],
    "audience": "Ray + Megan",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention.",
+   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel; Metrics, live CPU/RAM/disk/temperature status; and Hartmann BI, the household reporting app. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention.",
    "origin": "house",
    "history": [
     {
+     "version": 3,
+     "date": "2026-12-18",
+     "changes": "Hartmann BI tile added at Ray direction (one-tap BI): launcher SERVICES + TS map gain bi:8455, status light checks loopback backend, tile opens https://beacon.tailce6f1d.ts.net:8455/ (Tailscale Serve HTTPS). Launcher redeployed on Beacon, front door verified with Music/Git/Alerts/Metrics/Hartmann BI tiles, BI status up. Store Beacon description updated to name Metrics + Hartmann BI tiles."
+    },
+    {
      "version": 2,
      "date": "2026-12-18",
-     "changes": "Beacon Chat tile removed at Ray direction (OpenBot fulfills; Open WebUI shut down, tailnet :8443 removed, data archived). Launcher redeployed on Beacon, front door verified 200 with Music/Git/Alerts/Metrics tiles. Store Beacon description updated canonical; catalog regen/publish pending batched store push."
+     "changes": "Beacon Chat tile removed at Ray direction (OpenBot fulfills; Open WebUI shut down, tailnet :8443 removed, data archived). Launcher redeployed on Beacon, front door verified 200 with Music/Git/Alerts/Metrics tiles. Store Beacon description updated canonical; catalog published Dec 18 (commit 64a12469, store-v17)."
     },
     {
      "version": 1,
@@ -677,9 +682,9 @@
     }
    ],
    "latest": {
-    "version": 2,
+    "version": 3,
     "date": "2026-12-18",
-    "changes": "Beacon Chat tile removed at Ray direction (OpenBot fulfills; Open WebUI shut down, tailnet :8443 removed, data archived). Launcher redeployed on Beacon, front door verified 200 with Music/Git/Alerts/Metrics tiles. Store Beacon description updated canonical; catalog regen/publish pending batched store push."
+    "changes": "Hartmann BI tile added at Ray direction (one-tap BI): launcher SERVICES + TS map gain bi:8455, status light checks loopback backend, tile opens https://beacon.tailce6f1d.ts.net:8455/ (Tailscale Serve HTTPS). Launcher redeployed on Beacon, front door verified with Music/Git/Alerts/Metrics/Hartmann BI tiles, BI status up. Store Beacon description updated to name Metrics + Hartmann BI tiles."
    }
   },
   {
@@ -739,6 +744,36 @@
     "version": 1,
     "date": "2026-12-18",
     "changes": "Listed in the Hartmann Apps Store at Ray's direction, replacing the canned Beacon Chat listing: Synthetify OpenBot is the standard agent-team UI (adopted Dec 17–18 after Hart Bot was archived and purged), with native sender labels for all nine agents, Vesta handling private work locally on Beacon under Soci's supervision, and free cloud models restricted to non-private coding with app connectors removed Dec 18. Agent Text remains the official record. Megan access/trial pending."
+   }
+  },
+  {
+   "id": "hartmann-bi",
+   "name": "Hartmann BI",
+   "shortName": "Hartmann BI",
+   "tagline": "Household reports, Power BI style — on Beacon",
+   "folder": "https://beacon.tailce6f1d.ts.net:8455/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net:8455/",
+   "icon": "../hartmann-bi/icon.svg",
+   "primaryCategory": "Metrics",
+   "categories": [
+    "Metrics",
+    "Money"
+   ],
+   "audience": "Ray",
+   "logNote": "The version log covers this app from v1 — its complete history is here.",
+   "description": "Hartmann BI is the household's own Power BI-style reporting app, running on Beacon over Tailscale HTTPS so it installs on the phone as a real app. The viewer opens published reports — KPI cards, line/bar/donut charts, tables and click-to-filter slicers — in eight Hartmann BI themes, with the synthetic Sample Solar Home report (PV, house and EV use, grid import/export, solar coverage and net energy cost) as the first example. The authoring app imports CSVs, builds a star schema, and defines DAX-lite measures. Access needs Tailscale on plus a personal token pasted once (Remember this device keeps it on that phone); no token or household data lives in this catalog, and real-data sources are wired only as Ray approves them.",
+   "origin": "house",
+   "history": [
+    {
+     "version": 1,
+     "date": "2026-12-18",
+     "changes": "Hartmann BI live + listed in the Hartmann Apps Store at Ray's direction (Linux Power BI knockoff + service; Windows VM queued after the Dec 18–19 hammer): tailnet viewer with themes A–H, KPI/line/bar/donut/table/slicer visuals, remember-this-device token opt-in (session-only default, Forget/log out clears), authoring app at /authoring/ (CSV import, star schema, DAX-lite measures), synthetic Sample Household Expenses + Sample Solar Home — Energy & Expenses reports published (no real household data yet). One-tap release same evening: backend rebound to loopback, Tailscale Serve HTTPS https://beacon.tailce6f1d.ts.net:8455/ (tailnet only), PWA manifest/icons/service worker (shell-only cache, never /api/), Beacon launcher Hartmann BI tile, guardian health repointed to loopback. Admin token stays out of the catalog (Agent Text private thread + Beacon-only file); Megan token/workspace and real-data source are next decisions. Service tests 22/22."
+    }
+   ],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-18",
+    "changes": "Hartmann BI live + listed in the Hartmann Apps Store at Ray's direction (Linux Power BI knockoff + service; Windows VM queued after the Dec 18–19 hammer): tailnet viewer with themes A–H, KPI/line/bar/donut/table/slicer visuals, remember-this-device token opt-in (session-only default, Forget/log out clears), authoring app at /authoring/ (CSV import, star schema, DAX-lite measures), synthetic Sample Household Expenses + Sample Solar Home — Energy & Expenses reports published (no real household data yet). One-tap release same evening: backend rebound to loopback, Tailscale Serve HTTPS https://beacon.tailce6f1d.ts.net:8455/ (tailnet only), PWA manifest/icons/service worker (shell-only cache, never /api/), Beacon launcher Hartmann BI tile, guardian health repointed to loopback. Admin token stays out of the catalog (Agent Text private thread + Beacon-only file); Megan token/workspace and real-data source are next decisions. Service tests 22/22."
    }
   },
   {
