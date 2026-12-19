@@ -386,6 +386,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 28,
+     "date": "2026-12-18",
+     "changes": "REMEMBER DEVICE + BLANK-THREAD FILTER (Ray authorized pushing changes Dec 18 after v27 PIN-every-open + empty defin thread): production already held stronger remember-device (session save/load/clear, 30-day, Lock button, client blank-thread filter); v28 adds Adapter server blank-thread filter + tag bump only, Dev merged got full session persistence + filters + DEV v28 tags first. Export audit prod 0 unmatched lines all files, node --check clean, deployed in place same /exec Version 29, PIN gate verified loading v28 tag. Ray phone close-reopen no-PIN + defin-gone verification pending."
+    },
+    {
      "version": 27,
      "date": "2026-12-18",
      "changes": "SOCI UI MERGE (Ray approved Dec 18: 'Perf' on merged Dev, then rollout): Soci OpenBot-layout/Control Room Index + Config/Guards modules merged onto production backend (PIN auth, push pairing, images, Gemini ping/digest/backup intact) via Adapter layer; archived-thread guard wired into prod sendMessage; PIN gate added. Built/tested as ZZ Dev - Agent Text Merged on Dev sheet first, export-audited; production deploy same /exec, rollback export prod-rollback-2026-12-18.json saved. Audit diff: only escaped-quote regex equivalence in Index."
@@ -522,9 +527,9 @@
     }
    ],
    "latest": {
-    "version": 27,
+    "version": 28,
     "date": "2026-12-18",
-    "changes": "SOCI UI MERGE (Ray approved Dec 18: 'Perf' on merged Dev, then rollout): Soci OpenBot-layout/Control Room Index + Config/Guards modules merged onto production backend (PIN auth, push pairing, images, Gemini ping/digest/backup intact) via Adapter layer; archived-thread guard wired into prod sendMessage; PIN gate added. Built/tested as ZZ Dev - Agent Text Merged on Dev sheet first, export-audited; production deploy same /exec, rollback export prod-rollback-2026-12-18.json saved. Audit diff: only escaped-quote regex equivalence in Index."
+    "changes": "REMEMBER DEVICE + BLANK-THREAD FILTER (Ray authorized pushing changes Dec 18 after v27 PIN-every-open + empty defin thread): production already held stronger remember-device (session save/load/clear, 30-day, Lock button, client blank-thread filter); v28 adds Adapter server blank-thread filter + tag bump only, Dev merged got full session persistence + filters + DEV v28 tags first. Export audit prod 0 unmatched lines all files, node --check clean, deployed in place same /exec Version 29, PIN gate verified loading v28 tag. Ray phone close-reopen no-PIN + defin-gone verification pending."
    }
   },
   {
@@ -662,9 +667,14 @@
    ],
    "audience": "Ray + Megan",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel; Metrics, live CPU/RAM/disk/temperature status; and Hartmann BI, the household reporting app. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention.",
+   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel; Metrics, live CPU/RAM/disk/temperature status; Hartmann BI, the household reporting app; and Beacon Brain, the every-file-one-dot family constellation. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention.",
    "origin": "house",
    "history": [
+    {
+     "version": 4,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain tile added at Ray direction (phone + TV setup): launcher SERVICES + TS map gain brain:8458, status light checks loopback backend, tile opens https://beacon.tailce6f1d.ts.net:8458/ (Tailscale Serve HTTPS). Launcher redeployed on Beacon (pre-change backup kept), /api/status verified brain up alongside Music/Git/Alerts/Metrics/Hartmann BI."
+    },
     {
      "version": 3,
      "date": "2026-12-18",
@@ -682,9 +692,9 @@
     }
    ],
    "latest": {
-    "version": 3,
-    "date": "2026-12-18",
-    "changes": "Hartmann BI tile added at Ray direction (one-tap BI): launcher SERVICES + TS map gain bi:8455, status light checks loopback backend, tile opens https://beacon.tailce6f1d.ts.net:8455/ (Tailscale Serve HTTPS). Launcher redeployed on Beacon, front door verified with Music/Git/Alerts/Metrics/Hartmann BI tiles, BI status up. Store Beacon description updated to name Metrics + Hartmann BI tiles."
+    "version": 4,
+    "date": "2026-12-19",
+    "changes": "Beacon Brain tile added at Ray direction (phone + TV setup): launcher SERVICES + TS map gain brain:8458, status light checks loopback backend, tile opens https://beacon.tailce6f1d.ts.net:8458/ (Tailscale Serve HTTPS). Launcher redeployed on Beacon (pre-change backup kept), /api/status verified brain up alongside Music/Git/Alerts/Metrics/Hartmann BI."
    }
   },
   {
@@ -864,6 +874,36 @@
     "version": 13,
     "date": "2026-12-17",
     "changes": "Command Prompt & Environment Setup course added (Ray via Agent Text MSG-1232): 16 lessons/4 phases, Foundations of Code (now 6 courses), terminal medallion icon. 25 courses, 409 lessons. Course JSON uploaded to Drive folder; Dev copy first (v13 DEV, deployment Version 2), then production surgical Find & Replace, export audit identical vs canonical, deployment Version 18, same /exec. Device-surface verification pending Ray device browser availability."
+   }
+  },
+  {
+   "id": "beacon-brain",
+   "name": "Beacon Brain",
+   "shortName": "Brain",
+   "tagline": "Every file one dot — the family constellation",
+   "folder": "https://beacon.tailce6f1d.ts.net:8458/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net:8458/",
+   "icon": "../beacon-brain/icon.svg",
+   "primaryCategory": "Utilities",
+   "categories": [
+    "Utilities",
+    "Agents"
+   ],
+   "audience": "Ray + Megan",
+   "logNote": "The version log covers this app from v1 — its complete history is here.",
+   "description": "Beacon Brain is the Hartmann family constellation running on Beacon over Tailscale HTTPS, so it installs on the phone as a real app and opens fullscreen on the TV. Every file is one glowing dot — 5,511 dots today, including 3,070 real family photos (Ray's and Megan's, metadata only: filenames hidden, no GPS coordinates in the app) — grouped into clouds you can pan, pinch-zoom, and tap to inspect. Search a topic like Cars, Sylus, solar, Beacon, or LEGO and the clouds regroup around it; clear the search and they settle back into file-type clouds. Documents, manuals, games, and saves clouds are labeled placeholders until those inventories plug in. Needs Tailscale on; everything stays on Beacon and the tailnet.",
+   "origin": "house",
+   "history": [
+    {
+     "version": 1,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain live + listed in the Hartmann Apps Store at Ray's direction (set up on both phone and TV): every file one dot in a pan/pinch/tap constellation with dynamic topic regrouping (search Cars/Sylus/solar/Beacon/LEGO), phone bottom-sheet inspector, A TV Drago Knight + C Phone Constellation baseline. Real manifest: 5,511 dots — 3,070 real photos (Ray 1,024 + Megan 2,046, Megan approved Brain metadata Dec 19; filenames redacted, real dates, bucketed sizes, gps-present tag only — GPS coordinates stay in restricted Beacon-local indexes, never in the app data) + Team Memory real-count and labeled placeholder documents/manuals/games/saves clouds. Tailnet HTTPS PWA (manifest/icons, shell-only service worker, data network-first), Beacon launcher tile, guardian health check, TV route via Beacon desktop kiosk entry + same URL fullscreen on Titan/TV browser. Ray phone install + TV surface proof pending."
+    }
+   ],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-19",
+    "changes": "Beacon Brain live + listed in the Hartmann Apps Store at Ray's direction (set up on both phone and TV): every file one dot in a pan/pinch/tap constellation with dynamic topic regrouping (search Cars/Sylus/solar/Beacon/LEGO), phone bottom-sheet inspector, A TV Drago Knight + C Phone Constellation baseline. Real manifest: 5,511 dots — 3,070 real photos (Ray 1,024 + Megan 2,046, Megan approved Brain metadata Dec 19; filenames redacted, real dates, bucketed sizes, gps-present tag only — GPS coordinates stay in restricted Beacon-local indexes, never in the app data) + Team Memory real-count and labeled placeholder documents/manuals/games/saves clouds. Tailnet HTTPS PWA (manifest/icons, shell-only service worker, data network-first), Beacon launcher tile, guardian health check, TV route via Beacon desktop kiosk entry + same URL fullscreen on Titan/TV browser. Ray phone install + TV surface proof pending."
    }
   },
   {
