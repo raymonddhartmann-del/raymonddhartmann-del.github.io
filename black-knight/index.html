@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Black Knight Tactics v19</title>
+<title>Black Knight Tactics v20</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="icon-192-v2.png" type="image/png">
@@ -126,7 +126,7 @@
   .tile.sel .ring16.acted { filter: brightness(1.4) saturate(.35); }
   @media (prefers-reduced-motion: reduce) { .ringSpin16, .ring16 { animation: none; } }
   /* v8: slim HP micro-bar tucked at the unit's feet (was a full-width pill) */
-  .hpbar { position: absolute; left: 27%; right: 27%; bottom: 1px; height: 3px; background: rgba(2,6,23,.55); border-radius: 2px; overflow: hidden; z-index: 3; box-shadow: 0 1px 2px rgba(0,0,0,.45); }
+  .hpbar { position: absolute; left: 27%; right: 27%; bottom: 1px; height: 3px; background: rgba(2,6,23,.55); border-radius: 2px; overflow: hidden; z-index: 3; box-shadow: 0 1px 2px rgba(0,0,0,.45); pointer-events: none; }
   .hpbar > div { height: 100%; background: linear-gradient(180deg, #d9f99d 0%, #4ade80 48%, #16a34a 100%); transition: width .45s ease; }
   .hpbar > div.low { background: linear-gradient(180deg, #fecaca 0%, #f87171 48%, #b91c1c 100%); }
   .hpbar > div.mid { background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #ca8a04 100%); }
@@ -823,6 +823,40 @@
   .supRank { color: #f9a8d4; font-weight: 900; }
   @media (max-width: 760px) { #prepBody { flex-direction: column; } #prepRoster, #prepSide { flex: 1 1 auto; width: 100%; } }
 
+
+  /* ===== v20 fixes ===== */
+  .tile.move::after { background: rgba(37,99,235,.52); box-shadow: inset 0 0 0 2px rgba(147,197,253,.95), inset 0 0 14px rgba(59,130,246,.55); }
+  .tile.atk::after { background: rgba(220,38,38,.45); box-shadow: inset 0 0 0 2px rgba(254,202,202,.9), inset 0 0 14px rgba(239,68,68,.5); }
+  .tile.seize20::before, .tile.escape20::before { content: ""; position: absolute; inset: 2px; z-index: 1; pointer-events: none; border: 3px solid #fbbf24; border-radius: 6px; box-shadow: 0 0 14px rgba(251,191,36,.85), inset 0 0 12px rgba(251,191,36,.45); animation: seizePulse20 1.1s ease-in-out infinite; }
+  @keyframes seizePulse20 { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
+  .seizeFlag20 { position: absolute; left: 50%; top: -4px; transform: translateX(-50%); z-index: 4; pointer-events: none; background: #b45309; color: #fff7ed; border: 1.5px solid #fde68a; border-radius: 999px; padding: 1px 7px; font-size: 10px; font-weight: 900; letter-spacing: .06em; white-space: nowrap; box-shadow: 0 3px 9px rgba(0,0,0,.55); }
+  .tile.shake20 { animation: shake20 .32s ease-in-out; }
+  @keyframes shake20 { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  #toast20 { display: none; position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 60; max-width: min(92vw, 430px); padding: 10px 14px; border-radius: 12px; background: rgba(8,13,26,.96); border: 1px solid rgba(251,191,36,.65); color: #fde68a; font-size: 13.5px; font-weight: 700; text-align: center; box-shadow: 0 14px 34px rgba(0,0,0,.6); }
+  #toast20.on { display: block; }
+  .modal20 { display: none; position: fixed; inset: 0; z-index: 70; align-items: center; justify-content: center; background: rgba(2,6,23,.72); padding: 18px; }
+  .modal20.on { display: flex; }
+  .modal20 .mcard { width: min(94vw, 460px); max-height: 88vh; overflow: auto; border-radius: 16px; padding: 20px; background: linear-gradient(165deg, rgba(38,52,74,.98), rgba(3,8,18,.99)); border: 1px solid rgba(251,191,36,.55); box-shadow: 0 24px 60px rgba(0,0,0,.7); color: #e2e8f0; }
+  .modal20 h2 { margin: 0 0 10px; font-size: 20px; color: #fde68a; }
+  .modal20 p { font-size: 14px; line-height: 1.55; color: #cbd5e1; }
+  .modal20 .mbtns { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .modal20 .mbtns button { width: 100%; }
+  .modal20 li { font-size: 13.5px; line-height: 1.55; color: #cbd5e1; margin-bottom: 6px; }
+  #feedPop .feedHead20 { display: flex; align-items: center; justify-content: space-between; }
+  #feedClose20 { border: 1px solid rgba(148,163,184,.5); background: rgba(15,23,42,.7); color: #e2e8f0; border-radius: 8px; padding: 3px 10px; font-weight: 800; cursor: pointer; }
+  .buyWarn20 { border: 1px solid rgba(251,191,36,.6); border-radius: 10px; padding: 9px 11px; margin: 8px 0; font-size: 13px; line-height: 1.5; color: #fde68a; background: rgba(69,26,3,.45); }
+  .pmTile.seize20, .pmTile.escape20 { box-shadow: inset 0 0 0 2px #fbbf24, inset 0 0 8px rgba(251,191,36,.65); }
+  .pmFlag20 { position: absolute; left: 50%; top: -3px; transform: translateX(-50%); z-index: 3; pointer-events: none; color: #fde68a; font-size: 11px; font-weight: 900; line-height: 1; text-shadow: 0 1px 2px #000, 0 0 6px rgba(251,191,36,.9); }
+  /* fog readability: raised floor, foe silhouette + HP marker above fog */
+  .fogV { background: radial-gradient(circle at 50% 50%, rgba(30,41,59,.34), rgba(15,23,42,.5)); backdrop-filter: none; }
+  .unit.fogUnit20 { filter: brightness(0) opacity(.5); }
+  .fogFoe20 { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); z-index: 5; pointer-events: none; background: rgba(69,10,10,.88); color: #fecaca; border: 1.5px solid rgba(248,113,113,.9); border-radius: 999px; padding: 1px 7px; font-size: 10px; font-weight: 900; white-space: nowrap; box-shadow: 0 3px 9px rgba(0,0,0,.6); }
+  /* acted units: clearly dimmed/greyed, never near-invisible */
+  .unit.acted { opacity: .85; filter: grayscale(.45); }
+  .unit.acted .spr9 { filter: grayscale(.35) brightness(.96) drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+  .ring16.acted { opacity: .55; }
+  /* battle HUD hidden until a battle is actually on screen */
+  body:not(.inBattle20) #battleLayout { display: none !important; }
 </style>
 </head>
 <body>
@@ -854,31 +888,33 @@
           <button type="button" class="sysItem" id="btnCasual">Mode: Casual</button>
           <button type="button" class="sysItem" id="btnDangerMenu">Danger Zone</button>
           <button type="button" class="sysItem" id="logBtn">Battle Log</button>
+          <button type="button" class="sysItem" id="howBtn20">How to Play</button>
           <label class="scenetoggle"><input type="checkbox" id="sceneToggle" checked> Battle scenes (tap a scene to skip)</label>
           <div class="zoomRow"><span class="zLbl">ZOOM</span><button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button><button type="button" id="zoomIn" aria-label="Zoom in">+</button><span class="zVal" id="zoomVal">46px tiles</span></div>
           <button type="button" class="sysItem exitItem" id="btnExitGame">Exit Game</button>
         </div>
-        <div id="feedPop"><div class="sysTitle">BATTLE LOG</div><div id="feed"></div></div>
+        <div id="feedPop"><div class="feedHead20"><div class="sysTitle">BATTLE LOG</div><button type="button" id="feedClose20" aria-label="Close battle log">Close ×</button></div><div id="feed"></div></div>
       </div>
       <div id="statusStrip"><span class="phase player" id="phaseBar">PLAYER PHASE</span><span id="hudMap">1</span><span class="ssDot">·</span><span>Turn <b id="hudTurn">1</b></span><span class="ssDot">·</span><span>Foes <b id="hudFoes">5</b></span><span class="ssDot">·</span><span>Best <b id="hudBest">—</b></span><span id="bridgeInd" title="Console controller bridge connected">🎮 bridge</span><span class="ssObj" id="objLine">Objective: Defeat all enemies</span></div>
       <div id="padHint">D-pad / stick: move cursor &middot; A: confirm &middot; B: cancel &middot; LB/RB: switch unit &middot; Start: end turn &middot; Y: zoom &middot; Select: menu</div>
       <div id="panel" style="display:none"></div>
     </div>
   </div>
-  <div class="vtag">v19 Sacred Stones Edition (12/11/26)</div>
+  <div class="vtag">v20 Released 12/22/26</div>
 </div>
 <div id="padToast"></div>
 
 <div class="fscreen" id="titleScr">
   <div class="scrArt"><img class="kenburns" src="assets/screens/fw-knight.webp" alt="" draggable="false"><div class="scrShade"></div><div id="titleEmbers"></div></div>
   <h1 class="gameTitle">Black Knight Tactics</h1>
-  <div class="tagline">The Hollow Crown — a four-chapter campaign. The empire he once served is waking what the Stones were made to seal. He rides to stop it.</div>
+  <div class="tagline">The Hollow Crown — a twenty-six-chapter campaign. The empire he once served is waking what the Stones were made to seal. He rides to stop it.</div>
   <div class="menuBtns">
     <button class="act" id="btnContinue" style="display:none">Continue Campaign</button>
     <button class="act gold" id="btnNewCamp">New Campaign</button>
     <button class="act dark" id="btnForeword">Foreword — The Tale of the Stones</button>
     <button class="act dark" id="btnFree">Free Battle</button>
     <button class="act dark" id="btnMusicTitle">Music: On 🔊</button>
+    <button class="act dark" id="howBtnTitle20">How to Play</button>
     <div id="freePick" style="display:none"></div>
   </div>
   <div class="foot">Casual mode: a knight who falls in battle returns for the next chapter, wounded but alive. Only the Black Knight's fall ends a chapter.<br>Free Battle plays any chapter's map on its own, best turns saved as before.</div>
@@ -957,7 +993,7 @@
   <div id="prepBody">
     <div id="prepRoster"></div>
     <div id="prepSide">
-      <div class="prepPanel"><div class="prepHead">STARTING POSITIONS — tap two units to swap</div><div id="prepMap"></div></div>
+      <div class="prepPanel"><div class="prepHead">STARTING POSITIONS — tap two nearby units to swap (posted units far from the Knight stay put)</div><div id="prepMap"></div></div>
       <div class="prepPanel"><div class="prepHead">STORES &amp; ARMORY</div><div id="prepInv"></div></div>
       <div class="prepPanel"><div class="prepHead">SUPPORTS</div><div id="prepSup"></div></div>
     </div>
@@ -1006,6 +1042,20 @@
   <p><a href="./" id="playInstead">Play instead &rarr;</a></p>
 </div>
 
+<div id="toast20" role="status"></div>
+<div class="modal20" id="confirm20"><div class="mcard"><h2 id="confirmTitle20"></h2><p id="confirmText20"></p><div class="mbtns" id="confirmBtns20"></div></div></div>
+<div class="modal20" id="help20"><div class="mcard"><h2>How to Play</h2>
+<ul>
+<li><b>Goal:</b> each chapter states its objective at the top of the map (rout, defeat the boss, seize the gold ⚑ tile, defend, escape, or protect).</li>
+<li><b>Move:</b> tap one of your units, then tap a <b style="color:#93c5fd">blue tile</b> to move there. Rivers, walls and peaks block ground units — cross rivers at bridges. Fliers cross almost anything.</li>
+<li><b>Fight:</b> after moving, choose Attack and tap a red-highlighted foe. Check the forecast (damage, hit %, counter) before confirming. Weapons matter: sword beats axe, axe beats lance, lance beats sword.</li>
+<li><b>Terrain:</b> forests, forts and shrines protect the unit standing on them; hills give high ground. Tap a tile to inspect it.</li>
+<li><b>Specials:</b> the Black Knight's <b>Eclipse</b> is a devastating strike usable <b>once per chapter</b>. Rookan can <b>SHIFT</b> into wolf form when his gauge is full; Revert restores his human stats.</li>
+<li><b>Preparations:</b> before each chapter, choose who deploys, swap nearby starting positions, buy and equip weapons (watch weapon rank!), and promote level-10 units with a Knight's Crest.</li>
+<li><b>Saving:</b> the campaign autosaves at the start of every player turn. Continue resumes mid-chapter; Restart Map returns to Preparations with your full party.</li>
+<li><b>Menu (☰):</b> Battle Log, danger zone, zoom, narration, and Restart Map live there.</li>
+</ul>
+<div class="mbtns"><button class="act gold" id="helpClose20">Got it</button></div></div></div>
 <script>
 'use strict';
 /* ============ v11: ASSET SELF-HEALING ============
@@ -1780,9 +1830,11 @@ function monsterSVG19(k, boss) {
     '<path d="M13 54 L10 61 M49 54 L52 61" stroke="#bef264" stroke-width="2" stroke-linecap="round"/>' +
     '</svg>';
 }
+var SPRITE_KEYS20 = { bk:1, bors:1, wren:1, mira:1, ash:1, sella:1, dain:1, rookan:1, wolf:1, hawk:1, petra:1, skree:1, 'skree-human':1, branna:1, maelis:1, vesper:1, ostran:1, severin:1, elder:1, soldier:1, brigand:1, merc:1, hunter:1, mage:1, acolyte:1, sable:1, 'shade-sword':1, 'shade-tome':1, rider:1, 'rider-captain':1, malachar:1, 'bk-p':1, 'bors-p':1, 'wren-p':1, 'mira-p':1, 'ash-p':1 };
 function spriteSVG(u) {
   var k = spriteKey9(u);
   if (k === 'revenant' || k === 'entombed') return monsterSVG19(k, !!u.boss);
+  if (!SPRITE_KEYS20[k]) k = (u.wpn === 'lance') ? 'soldier' : (u.wpn === 'axe' ? 'brigand' : (u.wpn === 'bow' ? 'hunter' : (u.wpn === 'claw' ? 'wolf' : (u.wpn === 'staff' ? 'mira' : 'merc'))));
   var boss = u.boss && (k === 'soldier' || k === 'brigand' || k === 'merc');
   return '<img class="spr9' + (boss ? ' boss9' : '') + '" src="' + assetUrl('assets/units/' + k + '.webp') + '" alt="" draggable="false">';
 }
@@ -2218,17 +2270,44 @@ function forecast(att, def, eclipse) {
   var t = tri(att.wpn, def.wpn);
   var dmg, hit, crt = 5;
   var bowEff15 = !eclipse && att.wpn === 'bow' && flies(def);
-  if (eclipse) { dmg = Math.max(1, att.atk * 2 - def.def - terrDef(def)); hit = 90; }
+  /* v20 fix: the breakdown is built here, from the exact terms below, so
+     the forecast card can never disagree with the damage (Bishop Mira's
+     light magic is Def-based like every non-tome weapon in this formula,
+     plus the +4 monster bonus; high ground/support/etc. all included). */
+  var bd20 = '';
+  if (eclipse) {
+    var eRaw20 = att.atk * 2 - def.def - terrDef(def);
+    dmg = Math.max(1, eRaw20); hit = 90;
+    bd20 = 'Eclipse: Atk ' + att.atk + ' \u00d72 \u2212 Def ' + def.def +
+      (terrDef(def) ? ' \u2212 terrain ' + terrDef(def) : '') +
+      (eRaw20 < 1 ? ' \u2192 1 (floor)' : '');
+  }
   else {
     var supA15 = supportAdj15(att);
     var supD15 = supportAdj15(def);
     var monsterBonus19 = (def.monster && (att.id === 'mira' || (att.item && WEAPONS15[att.item] && WEAPONS15[att.item].cls === 'light'))) ? 4 : 0;
     var attSkl19 = att.carrying19 ? Math.floor((att.skl || 5) / 2) : (att.skl || 5);
     var defSpd19 = def.carrying19 ? Math.floor((def.spd || 5) / 2) : (def.spd || 5);
-    dmg = Math.max(0, att.atk + (supA15.atk || 0) + monsterBonus19 + t - (att.wpn === 'tome' ? (def.res || 3) : def.def) - (supD15.def || 0) - terrDef(def));
-    if (bowEff15) dmg *= 3;
-    if ((def.id === 'bors' || def.id === 'branna') && onDefTerrain15(def)) dmg = Math.max(0, dmg - 2);
-    if (def.id === 'sella' && att.wpn !== 'bow' && def.hp >= def.maxhp) dmg = Math.max(0, dmg - 2);
+    var defStatF20 = att.wpn === 'tome' ? (def.res || 3) : def.def;
+    var rawF20 = att.atk + (supA15.atk || 0) + monsterBonus19 + t - defStatF20 - (supD15.def || 0) - terrDef(def);
+    dmg = Math.max(0, rawF20);
+    bd20 = 'Atk ' + att.atk +
+      (supA15.atk ? ' +' + supA15.atk + ' support' : '') +
+      (monsterBonus19 ? ' +' + monsterBonus19 + ' vs monster' : '') +
+      (t ? ' ' + (t > 0 ? '+' : '') + t + ' triangle' : '') +
+      ' \u2212 ' + (att.wpn === 'tome' ? 'Res ' : 'Def ') + defStatF20 +
+      (supD15.def ? ' \u2212 ' + supD15.def + ' support' : '') +
+      (terrDef(def) ? ' \u2212 terrain ' + terrDef(def) : '') +
+      (rawF20 < 0 ? ' \u2192 0 (floor)' : '');
+    if (bowEff15) { dmg *= 3; bd20 = '(' + bd20 + ') \u00d73 vs flier'; }
+    if ((def.id === 'bors' || def.id === 'branna') && onDefTerrain15(def)) {
+      bd20 += ' \u2212 2 ' + (def.id === 'bors' ? 'Bulwark' : 'Iron Oath') + (dmg - 2 < 0 ? ' \u2192 0 (floor)' : '');
+      dmg = Math.max(0, dmg - 2);
+    }
+    if (def.id === 'sella' && att.wpn !== 'bow' && def.hp >= def.maxhp) {
+      bd20 += ' \u2212 2 Skyshield' + (dmg - 2 < 0 ? ' \u2192 0 (floor)' : '');
+      dmg = Math.max(0, dmg - 2);
+    }
     hit = 88 + t * 15 - terrAvo(def) - (supD15.avo || 0) + ((att.lck || 5) - 5) - (defSpd19 - 5);
     if (att.id === 'petra' && flies(def)) hit += 15;   /* v16 Second Sky */
     if (def.id === 'petra' && flies(att)) hit -= 15;   /* v16 Second Sky */
@@ -2243,6 +2322,7 @@ function forecast(att, def, eclipse) {
   }
   var hg = elevAt(att.x, att.y) > elevAt(def.x, def.y);
   if (hg) { dmg += 1; hit += 10; }
+  bd20 += (hg ? ' +1 high ground' : '') + ' = ' + dmg + ' dmg';
   hit = Math.max(40, Math.min(100, hit));
   crt = Math.max(0, Math.min(100, crt));
   var canCounter = def.wpn !== 'staff' && def.hp > dmg && dist(att, def) === def.range;
@@ -2267,7 +2347,7 @@ function forecast(att, def, eclipse) {
   var defAS18 = (typeof effSpd18 === 'function') ? effSpd18(def) : (def.spd || 5);
   var attDbl18 = !eclipse && (attAS18 - defAS18 >= 4);
   var defDbl18 = canCounter && (defAS18 - attAS18 >= 4);
-  return { dmg: dmg, hit: hit, tri: t, canCounter: canCounter, cdmg: cdmg, chit: chit, highGround: hg, crt: crt, ccrt: ccrt, bowEff: bowEff15, attAS: attAS18, defAS: defAS18, attDouble: attDbl18, defDouble: defDbl18 };
+  return { dmg: dmg, hit: hit, tri: t, canCounter: canCounter, cdmg: cdmg, chit: chit, highGround: hg, crt: crt, ccrt: ccrt, bowEff: bowEff15, attAS: attAS18, defAS: defAS18, attDouble: attDbl18, defDouble: defDbl18, breakdown: bd20 };
 }
 /* ============ v2: combat — roll first, then scene or instant ============ */
 var sceneOn = true;
@@ -3132,8 +3212,18 @@ function saveCampaign() {
 }
 function newCampaign() {
   campaign = { ch: 1, units: {}, turns: {}, complete: false, gold: 200, stock: [], crests: 0, supports: {}, recruited: {}, vigil: false };
+  clearAutosave20();
   saveCampaign();
   return campaign;
+}
+function confirmNewCampaign20() {
+  var sv = loadCampaign();
+  var go = function () { newCampaign(); showScreen(null); playForeword(function () { startCampaignChapter(1); }); };
+  if (!sv) { go(); return; }
+  showConfirm20('Start a new campaign?',
+    'This overwrites your saved campaign (Chapter ' + (sv.ch || 1) + (sv.gold !== undefined ? ', ' + sv.gold + ' gold' : '') + '). This cannot be undone.',
+    [{ label: 'Keep my saved campaign', cls: 'act gold', fn: null },
+     { label: 'Overwrite — start over', cls: 'act red', fn: go }]);
 }
 function statsFor(id, lv) {
   var r = ROSTER[id], hp = r.base.hp + (lv - 1), atk = r.base.atk, def = r.base.def;
@@ -3151,7 +3241,9 @@ function persistUnit(u) {
   if (!state || state.mode2 !== 'campaign' || !u.id || !campaign) return;
   var cu = ensureCampUnit(u.id);
   cu.lv = u.lv; cu.xp = u.xp;
-  if (u.maxhp !== undefined) cu.stats = { hp: u.maxhp, atk: u.atk - (u.item ? (WEAPONS15[u.item].might || 0) : 0), def: u.def, skl: u.skl || 5, spd: u.spd || 5, lck: u.lck || 5, res: u.res || 3 };
+  var baseAtk20 = (u.form === 'beast' && u.humanStats15) ? u.humanStats15.atk : u.atk;
+  var baseDef20 = (u.form === 'beast' && u.humanStats15) ? u.humanStats15.def : u.def;
+  if (u.maxhp !== undefined) cu.stats = { hp: u.maxhp, atk: baseAtk20 - (u.item ? (WEAPONS15[u.item].might || 0) : 0), def: baseDef20, skl: u.skl || 5, spd: u.spd || 5, lck: u.lck || 5, res: u.res || 3 };
   if (u.item !== undefined) { cu.item = u.item; cu.uses = u.uses; }
   cu.promoted = !!u.promoted;
   if (u.id === 'rookan') cu.gauge = u.gauge || 0;
@@ -3457,7 +3549,7 @@ function showTale() {
   var taleClips = [];
   for (var n = 1; n <= MAPS.length; n++) {
     var doneT = campaign && (n <= 5 ? ((n <= 4 && (campaign.complete || n < campaign.ch)) || (n === 5 && !!campaign.vigil)) : !!campaign.turns[n]);
-    var curT = campaign && !doneT && (n <= 5 ? ((n <= 4 && !campaign.complete && n === campaign.ch) || (n === 5 && campaign.complete && !campaign.vigil)) : (!campaign.ending16 && n === campaign.ch));
+    var curT = campaign && !doneT && (n <= 5 ? ((n <= 4 && !campaign.complete && n === campaign.ch) || (n === 5 && campaign.complete && !campaign.vigil)) : (!campaignDone20(campaign) && n === campaign.ch));
     if (doneT && n <= 4) taleClips.push('tale-' + n);
     html += '<div class="taleItem' + (doneT || curT ? '' : ' locked') + '"><b>Chapter ' + n + ' — ' + MAPS[n - 1].name + '</b>' +
       '<div class="ts">' + (doneT ? RECAP[n] : (curT ? 'In progress — the road is being written now.' : 'Not yet written.')) + '</div></div>';
@@ -3471,6 +3563,7 @@ function showTale() {
 
 /* ============ v3: chapter flow + screens ============ */
 function showScreen(id) {
+  if (id && document.body && document.body.classList) document.body.classList.remove('inBattle20');
   ['titleScr', 'chapCard', 'worldScr', 'completeScr', 'taleScr', 'prepScr'].forEach(function (s) {
     var el = document.getElementById(s); if (el) el.classList.toggle('on', s === id);
   });
@@ -3522,7 +3615,8 @@ function showWorld() {
   var bk1El = document.getElementById('btnBook1'); if (bk1El) bk1El.addEventListener('click', function () { worldBook16 = 1; worldBookTouched16 = true; showWorld(); });
   var bk2El = document.getElementById('btnBook2'); if (bk2El) bk2El.addEventListener('click', function () { worldBook16 = 2; worldBookTouched16 = true; showWorld(); });
   var cur = campaign ? campaign.ch : 1;
-  document.getElementById('btnBeginChap').textContent = campaign && campaign.ending16 ? 'Replay Final Chapter — Chapter 25' : 'Begin Chapter ' + cur + ' — ' + MAPS[cur - 1].name;
+  var asvW = loadAutosave20();
+  document.getElementById('btnBeginChap').textContent = campaignDone20(campaign) ? 'Replay Final Chapter — Chapter 26' : (asvW && asvW.mapNum === cur ? 'Resume Chapter ' + cur + ' — Turn ' + asvW.turn + ' (autosaved)' : 'Begin Chapter ' + cur + ' — ' + MAPS[cur - 1].name + ' (Preparations)');
   showScreen('worldScr');
 }
 function showComplete() {
@@ -3537,7 +3631,7 @@ function showComplete() {
     var cu = campaign.units[id];
     if (cu) rows += ROSTER[id].name + ': <b>Lv ' + cu.lv + '</b><br>';
   });
-  document.getElementById('completeStats').innerHTML = (campaign && campaign.ending16) ? '<div style="font-size:17px;color:#fde68a;font-weight:900;margin-bottom:8px">THE ASHEN CROWN \u2014 REFUSED</div><div style="margin-bottom:10px">Twenty-five chapters. The claimant is refused, the Stones are quiet, and the road home is just a road.</div>' + rows : rows;
+  document.getElementById('completeStats').innerHTML = campaignDone20(campaign) ? '<div style="font-size:17px;color:#fde68a;font-weight:900;margin-bottom:8px">THE ASHEN CROWN \u2014 REFUSED</div><div style="margin-bottom:10px">Twenty-six chapters. The claimant is refused, the Stones are quiet, and the road home is just a road.</div>' + rows : rows;
   var csEl = document.getElementById('completeScr');
   csEl.style.background = 'linear-gradient(180deg, rgba(2,6,23,.5), rgba(2,6,23,.88)), url(' + assetUrl('assets/battle/shrine.webp') + ') center/cover no-repeat, #020617';
   showScreen('completeScr');
@@ -3557,22 +3651,34 @@ function showTitle() {
   var sv = loadCampaign();
   var bc = document.getElementById('btnContinue');
   bc.style.display = sv ? 'block' : 'none';
-  if (sv) bc.textContent = sv.complete ? 'Continue (Campaign Complete)' : 'Continue Campaign — Chapter ' + sv.ch;
+  if (sv) {
+    var asv = loadAutosave20();
+    if (asv && asv.mapNum === sv.ch && !campaignDone20(sv)) bc.textContent = 'Resume Chapter ' + asv.mapNum + ' — Turn ' + asv.turn + ' (autosaved)';
+    else if (campaignDone20(sv)) bc.textContent = 'Continue — Campaign Complete';
+    else bc.textContent = 'Continue Campaign — Chapter ' + sv.ch + ' (from Preparations)';
+  }
   showScreen('titleScr');
 }
 async function onChapterVictory() {
   var n = state.mapNum;
   campaign.turns[n] = state.turn;
+  var prevBest20 = getBest(n);
+  if (!prevBest20 || state.turn < prevBest20) setBest(n, state.turn);
+  clearAutosave20();
   if (state.mode2 === 'campaign') {
     addGold15(150 + 50 * n, 'Chapter ' + n + ' cleared');
     if (n === 3) { campaign.crests = (campaign.crests || 0) + 1; saveCampaign(); log('The shrine wardens press a Knight’s Crest into the Knight’s hand. (Promotions await at Preparations.)'); }
     if (n === 3 && state && (((state.npcs || []).some(function (u) { return u.hp > 0; })) || state.elderSafe15)) addGold15(200, 'Elder Maran protected');
   }
   state.players.forEach(function (u) { persistUnit(u); });
+  await showResults20(n, prevBest20);
   if (n === 4) campaign.complete = true;   /* Book One finished (keeps its v15 meaning) */
   if (n === 5) campaign.vigil = true;      /* the Vigil epilogue is done */
   if (n === 25) {
-    campaign.ending16 = true; campaign.ch = 26; saveCampaign();
+    /* v20 fix: Ch.25 is not the end — Chapter 26 (the Crypt) still lies
+       ahead, so ending16 must NOT be set here or Ch.26 is unreachable.
+       Campaign Complete waits for the Ch.26 victory below. */
+    campaign.ending16 = false; campaign.ch = 26; saveCampaign();
     await playDialogue(STORY[25].outro, STORY[25].bg);
     showWorld();
     return;
@@ -3588,6 +3694,7 @@ async function onChapterVictory() {
   showWorld();
 }
 function onChapterDefeat() {
+  clearAutosave20();
   if (typeof musJingle === 'function') musJingle('defeat');
   if (state.mode2 === 'campaign') {
     showOverlay('Defeat\u2026', state.defeatWhy16 || 'The Black Knight has fallen. The chapter is lost — but the campaign remembers where it began.', false, 'Retry Chapter');
@@ -3603,7 +3710,7 @@ function startMap(n, mode2) {
   var m = MAPS[n - 1];
   COLS = m.cols || 8; ROWS = m.rows || 6;
   state = {
-    mapNum: n, map: m, turn: 1, phase: 'player', mode2: mode2 || 'free',
+    mapNum: n, map: m, turn: 1, phase: 'player', mode2: mode2 || 'free', goldStart20: (campaign && campaign.gold !== undefined) ? campaign.gold : null,
     players: buildPlayers(n, mode2 || 'free'),
     enemies: m.enemies.map(function (u) { var c = Object.assign({}, u); c.maxhp = c.hp; c.side = 'enemy'; c.lv = 0; return initEnemy15(c); }),
     sel: null, moves: null, mode: 'idle', from: null, eclipseUsed: false, eclipseArmed: false, target: null,
@@ -3624,6 +3731,7 @@ function startMap(n, mode2) {
      (pure flourish here — campaign starts sit behind dialogue, and
      free battles keep input live underneath the sweep) */
   showPhaseBanner('player');
+  if (state.mode2 === 'campaign') autosave20();
 }
 /* ============ v5: keep the active unit in view on the scrolling board ============ */
 function focusTile(x, y) {
@@ -3645,9 +3753,9 @@ function render() {
   document.getElementById('hudMap').textContent = state.mapNum + ' — ' + state.map.name;
   document.getElementById('hudTurn').textContent = state.turn;
   document.getElementById('hudFoes').textContent = state.enemies.filter(function (e) { return e.hp > 0; }).length;
-  var b = getBest(state.mapNum);
-  document.getElementById('hudBest').textContent = state.mode2 === 'campaign' ? '—' : (b ? b + ' turns' : '—');
-  document.getElementById('objLine').innerHTML = 'Objective: ' + state.map.objective.text + (state.map.objective.type === 'defend' ? ' — Turn ' + state.turn + '/' + (state.map.defendTurns || 8) : '') + ((state.map && state.map.fog) ? '<span class="fogPill19">FOG OF WAR</span>' : '');
+  var b = getBest(state.mapNum) || (campaign && campaign.turns ? campaign.turns[state.mapNum] : null);
+  document.getElementById('hudBest').textContent = b ? b + ' turns' : '—';
+  document.getElementById('objLine').innerHTML = 'Objective: ' + state.map.objective.text + (state.map.objective.type === 'seize' ? ' — stand on the gold \u2691 SEIZE tile, then choose Seize' : '') + (state.map.objective.type === 'escape' ? ' — reach the gold \u2691 ESCAPE tile' : '') + (state.map.objective.type === 'defend' ? ' — Turn ' + state.turn + '/' + (state.map.defendTurns || 8) : '') + ((state.map && state.map.fog) ? '<span class="fogPill19">FOG OF WAR</span>' : '');
   var mtEl = document.getElementById('moodTint'); if (mtEl) mtEl.className = 'mood-' + (state.map.mood || 'morning');
   var msEl = document.getElementById('boardMist'); if (msEl) msEl.className = 'mist-' + (state.map.mood || 'morning');
   var pb = document.getElementById('phaseBar');
@@ -3658,7 +3766,8 @@ function render() {
   state.fogSet15 = (state.map && state.map.fog) ? visionSet15() : null;
   var dbEl15 = document.getElementById('dangerBtn'); if (dbEl15) dbEl15.classList.toggle('on', !!state.danger);
   var board = document.getElementById('board');
-  if (board) board.style.filter = (state.map && state.map.fog) ? 'brightness(.62) saturate(.85)' : '';
+  if (board) board.style.filter = (state.map && state.map.fog) ? 'brightness(.88) saturate(.92)' : '';
+  if (document.body && document.body.classList) document.body.classList.add('inBattle20');
   board.style.gridTemplateColumns = 'repeat(' + COLS + ', 1fr)';
   if (board.style.setProperty) { board.style.setProperty('--cols', COLS); board.style.setProperty('--rows', ROWS); }
   var html = '';
@@ -3674,6 +3783,8 @@ function render() {
       if (hu && hu.side === 'player' && hu !== state.sel && hu.hp < hu.maxhp && dist(state.sel, hu) === 1) cls += ' healhl';
     }
     if (state.sel && state.sel.x === x && state.sel.y === y) cls += ' sel';
+    if (state.map.seize && key(x, y) === state.map.seize) cls += ' seize20';
+    if (state.map.escape && key(x, y) === state.map.escape) cls += ' escape20';
     if (typeof padCursor !== 'undefined' && padCursor && padCursor.x === x && padCursor.y === y && padConnected()) cls += ' padcur';
     if (t === 'village' && state.visited && state.visited[key(x, y)]) cls += ' vis';
     if (state.dangerSet15 && state.dangerSet15[key(x, y)]) cls += ' danger';
@@ -3695,15 +3806,18 @@ function render() {
     var u = unitAt(x, y);
     if (u && state.walkingUnit === u) u = null;
     var fogHidden19 = !!(state.fogSet15 && !state.fogSet15[key(x, y)]);
-    if (u && !(fogHidden19 && u.side === 'enemy')) {
+    if (u) { /* v20: fog-hidden foes render as silhouette + HP marker */
       var pct = Math.round(100 * u.hp / u.maxhp);
       var hc = pct <= 30 ? 'low' : (pct <= 60 ? 'mid' : '');
       var el5 = elevAt(x, y);
-      html += (fogHidden19 ? '' : ringSVG16(u)) + '<div class="unit ' + u.side + (u.boss ? ' boss' : '') + (u.acted ? ' acted' : '') + (flies(u) ? ' flies19' : '') + (el5 > 0 ? ' e' + el5 : '') + '" style="--d:-' + (((x * 7 + y * 13) % 24) / 10) + 's">' + spriteSVG(u) + '</div>' +
+      html += (fogHidden19 ? '' : ringSVG16(u)) + '<div class="unit ' + u.side + (u.boss ? ' boss' : '') + (u.acted ? ' acted' : '') + (flies(u) ? ' flies19' : '') + (el5 > 0 ? ' e' + el5 : '') + ((fogHidden19 && u.side === 'enemy') ? ' fogUnit20' : '') + '" style="--d:-' + (((x * 7 + y * 13) % 24) / 10) + 's">' + spriteSVG(u) + '</div>' +
+        ((fogHidden19 && u.side === 'enemy') ? '<div class="fogFoe20">\u26a0 ' + u.hp + ' HP</div>' : '') +
         (u.carrying19 ? '<div class="carryBadge19" title="Carrying ' + u.carrying19.name + '">R</div>' : '') +
         (u.torchTurns19 > 0 ? '<div class="torchGlow19"></div>' : '') +
         '<div class="hpbar"><div class="' + hc + '" style="width:' + pct + '%"></div></div>';
     }
+    if (state.map.seize && key(x, y) === state.map.seize) html += '<div class="seizeFlag20">\u2691 SEIZE</div>';
+    if (state.map.escape && key(x, y) === state.map.escape) html += '<div class="seizeFlag20">\u2691 ESCAPE</div>';
     html += chestHtml15(x, y);
     if (state.fogSet15 && !state.fogSet15[key(x, y)]) html += '<div class="fogV"></div>';
     html += '</div>';
@@ -3822,9 +3936,12 @@ function renderPanel() {
   if (state.mode === 'forecast' && state.target && u) {
     var f = forecast(u, state.target, state.eclipseArmed);
     var triHtml = f.tri > 0 ? ' <span class="tri-up">\u25B2 weapon advantage</span>' : (f.tri < 0 ? ' <span class="tri-dn">\u25BC weapon disadvantage</span>' : '');
+    /* breakdown comes from forecast() itself — same terms, same total */
+    var breakdown20 = f.breakdown || ('Atk ' + u.atk + ' = ' + f.dmg + ' dmg');
     fc.innerHTML = '<b>' + u.name + ' vs ' + state.target.name + '</b>' + triHtml + (f.highGround ? ' <span class="tri-up">\u2197 High ground +1 dmg / +10 hit</span>' : '') + '<br>' +
       '<span style="color:#9db2cc">' + hpText(state.target) + ' &middot; ' + wpnName(state.target) + ' &middot; Def ' + state.target.def + (state.eclipseArmed ? ' &middot; <span class="tri-up">ECLIPSE armed</span>' : '') + '</span><br>' +
       u.name + ': ' + f.dmg + (f.attDouble ? ' <b style="color:#fbbf24">&times;2</b>' : '') + ' dmg &middot; ' + f.hit + '% hit &middot; ' + (f.crt !== undefined ? f.crt : 5) + '% crit <span style="color:#9db2cc">(AS ' + f.attAS + ' vs ' + f.defAS + ')</span>' + (f.bowEff ? '<br><span style="color:#f87171">&#9888; BOWS BANE — triple damage against fliers!</span>' : '') + (u.item && durabOn15() && isFinite(WEAPONS15[u.item].uses) ? '<br><span style="color:#9db2cc">' + WEAPONS15[u.item].name + ' [' + (WEAPONS15[u.item].rank || 'E') + ']: ' + u.uses + ' uses left</span>' : '') + '<br>' +
+      '<br><span style="color:#9db2cc">' + breakdown20 + '</span><br>' +
       (f.canCounter ? state.target.name + ' counters: ' + f.cdmg + (f.defDouble ? ' <b style="color:#fbbf24">&times;2</b>' : '') + ' dmg &middot; ' + f.chit + '% hit &middot; ' + (f.ccrt !== undefined ? f.ccrt : 5) + '% crit' : state.target.name + ' cannot counter.') +
       '<div class="btnrow"><button class="act red" id="btnFight">Fight!</button><button class="act dark" id="btnBackT">Back</button></div>';
     fc.style.display = 'block';
@@ -3854,7 +3971,8 @@ function renderPanel() {
     var canVisit = !!vil && !(state.visited && state.visited[vil.k]);
     var h = '';
     if (foes.length) h += '<button class="act red" id="btnAttack">Attack</button>';
-    if (u.bk && !state.eclipseUsed && foes.length) h += '<button class="act gold" id="btnEclipse">Eclipse</button>';
+    if (u.bk && !state.eclipseUsed && foes.length) h += '<button class="act gold" id="btnEclipse">Eclipse (once/chapter)</button><div class="popHint">Eclipse: one devastating strike that ignores most defenses. Usable once per chapter.</div>';
+    if (u.bk && state.eclipseUsed) h += '<div class="popHint">Eclipse is spent for this chapter.</div>';
     if (allies.length) h += '<button class="act" id="btnHeal" style="background:#22c55e;color:#052e16">Heal</button>';
     if (canSeize) h += '<button class="act gold" id="btnSeize">Seize</button>';
     if (state.map.objective.type === 'escape' && state.map.escape && key(u.x, u.y) === state.map.escape) h += '<button class="act gold" id="btnEscape16">Escape</button>';
@@ -3918,7 +4036,7 @@ function renderPanel() {
     return;
   }
   if (state.mode === 'target') {
-    pop.innerHTML = '<div class="popHint">' + (padOn13 ? 'Select a highlighted enemy to see the forecast' : 'Tap a highlighted enemy to see the forecast') + (state.eclipseArmed ? ' — Eclipse ignores most defenses.' : '') + '</div><button class="act dark" id="btnBackM">Back</button>';
+    pop.innerHTML = '<div class="popHint">' + (padOn13 ? 'Select a highlighted enemy to see the forecast' : 'Tap a highlighted enemy to see the forecast') + (state.eclipseArmed ? ' — Eclipse (once per chapter) ignores most defenses and roughly doubles the Knight\u2019s attack.' : '') + '</div><button class="act dark" id="btnBackM">Back</button>';
     pop.className = 'on'; anchorPop(); showCard('');
     document.getElementById('btnBackM').addEventListener('click', function () { state.eclipseArmed = false; state.mode = 'menu'; render(); });
     return;
@@ -3930,6 +4048,22 @@ function onTile(e) {
   if (state.phase !== 'player' || state.busy || state.over) return;
   var x = parseInt(e.currentTarget.getAttribute('data-x'), 10), y = parseInt(e.currentTarget.getAttribute('data-y'), 10);
   var u = unitAt(x, y);
+  /* v20 fix: a tapped empty tile that is a legal move destination wins
+     over the sprite overlapping it from the tile below — the overlap
+     pick must not steal the move. */
+  var dest20 = state.mode === 'move' && !u && state.moves && state.moves[key(x, y)] !== undefined;
+  var below20 = (y + 1 < ROWS) ? unitAt(x, y + 1) : null;
+  if (!dest20 && below20 && below20 !== u && e && typeof e.offsetY === 'number') {
+    var tileH20 = (e.currentTarget && e.currentTarget.offsetHeight) || 46;
+    if (e.offsetY < tileH20 * 0.55) {
+      var relevant20 = false;
+      if (state.mode === 'idle') relevant20 = (below20.side === 'player' && !below20.acted) || below20.side === 'enemy';
+      else if (state.mode === 'move') relevant20 = below20.side === 'player' && !below20.acted;
+      else if (state.mode === 'target') relevant20 = below20.side === 'enemy' && state.sel && dist(state.sel, below20) === state.sel.range;
+      else if (state.mode === 'heal') relevant20 = below20.side === 'player' && state.sel && below20 !== state.sel && below20.hp < below20.maxhp && dist(state.sel, below20) === 1;
+      if (relevant20) u = below20;
+    }
+  }
   if (state.mode === 'move' && state.sel) {
     if (u === state.sel) { state.mode = 'menu'; render(); return; }
     if (!u && state.moves[key(x, y)] !== undefined) {
@@ -3945,6 +4079,7 @@ function onTile(e) {
       return;
     }
     if (u && u.side === 'player' && !u.acted) { selectUnit(u); return; }
+    invalidTap20(e, x, y);
     return;
   }
   if (state.mode === 'heal' && state.sel && u && u.side === 'player' && u !== state.sel && u.hp < u.maxhp && dist(state.sel, u) === 1) {
@@ -3958,10 +4093,11 @@ function onTile(e) {
   if (state.mode === 'target' && state.sel && u && u.side === 'enemy' && dist(state.sel, u) === state.sel.range) {
     state.target = u; state.mode = 'forecast'; render(); return;
   }
+  if ((state.mode === 'target' || state.mode === 'heal') && state.sel) { invalidTap20(e, x, y); return; }
   if ((state.mode === 'idle') && u && u.side === 'player' && !u.acted) { selectUnit(u); return; }
   if (state.mode === 'idle' && u && u.side === 'enemy' && u.hp > 0 && !(state.fogSet15 && !state.fogSet15[key(x, y)])) { state.inspect = u; state.terrTile = null; render(); return; }
   if (state.mode === 'idle' && !u && state.inspect) { state.inspect = null; render(); return; }
-  if (state.mode === 'idle' || state.mode === 'move') { state.terrTile = { x: x, y: y }; renderTerrBox(); }
+  if (state.mode === 'idle' || state.mode === 'move') { state.terrTile = { x: x, y: y }; renderTerrBox(); var tt20 = terrainAt(x, y); if (tt20 === 'river' || tt20 === 'wall' || tt20 === 'peak') invalidTap20(e, x, y); }
 }
 function selectUnit(u) { state.sel = u; state.inspect = null; state.cardHidden = false; state.moves = reachable(u); state.mode = 'move'; if (typeof padCursor !== 'undefined') padCursor = { x: u.x, y: u.y }; render(); focusTile(u.x, u.y); }
 function cancelMove() {
@@ -4034,8 +4170,9 @@ function victoryFlow() {
   if (typeof musJingle === 'function') musJingle('victory');
   if (state.mode2 === 'campaign' && campaign) { onChapterVictory(); return; }
   var prev = getBest(state.mapNum);
-  if (!prev || state.turn < prev) setBest(state.mapNum, state.turn);
-  showOverlay('Victory!', 'Map ' + state.mapNum + ' cleared in ' + state.turn + ' turn' + (state.turn === 1 ? '' : 's') + '. Best: ' + getBest(state.mapNum) + ' turns.', state.mapNum < MAPS.length, 'Replay Map');
+  var isBest = !prev || state.turn < prev;
+  if (isBest) setBest(state.mapNum, state.turn);
+  showOverlay('Victory!', 'Chapter ' + state.mapNum + ' — ' + state.map.name + ' cleared in ' + state.turn + ' turn' + (state.turn === 1 ? '' : 's') + '. Best: ' + getBest(state.mapNum) + ' turns' + (isBest ? ' (new best!)' : '') + '.', state.mapNum < MAPS.length, 'Replay Map');
   render();
 }
 function checkEnd() {
@@ -4137,6 +4274,7 @@ function enemyPhase() {
       state.phase = 'player'; state.turn++;
       state.justSpawned = [];
       state.players.forEach(function (pl) { pl.acted = false; });
+      if (state.mode2 === 'campaign') autosave20();
       log('\u2014 Player phase, turn ' + state.turn + ' \u2014');
       /* v13: the PLAYER TURN banner sweeps over the fresh phase; input
          stays locked until its exit sweep begins (no dead time after) */
@@ -4229,18 +4367,30 @@ document.getElementById('ovRestart').addEventListener('click', function () {
 });
 document.getElementById('ovNext').addEventListener('click', function () { startMap(Math.min(MAPS.length, state.mapNum + 1), 'free'); });
 function retryChapter() {
-  if (state && state.mode2 === 'campaign' && campSnapshot) {
-    campaign = JSON.parse(JSON.stringify(campSnapshot));
+  /* v20: Restart returns to Preparations with the full party available —
+     the old code jumped straight into the map reusing the previous
+     deployment filter, silently dropping benched units (e.g. Mira). */
+  if (state && state.mode2 === 'campaign') {
+    var n = state.mapNum;
+    if (campSnapshot) campaign = JSON.parse(JSON.stringify(campSnapshot));
+    if (!campaign) campaign = loadCampaign() || newCampaign();
+    campaign.ch = n;
+    campSnapshot = JSON.parse(JSON.stringify(campaign));
+    prepApply15 = null;
+    clearAutosave20();
     saveCampaign();
-    startMap(state.mapNum, 'campaign');
+    document.getElementById('overlay').style.display = 'none';
+    sysMenuToggle(false);
+    openPrep15(n, 'campaign', function () { startMap(n, 'campaign'); });
   } else if (state) {
+    prepApply15 = null;
     startMap(state.mapNum, 'free');
   }
 }
 /* ============ v3: screen button wiring ============ */
 document.getElementById('dlgNext').addEventListener('click', dlgAdvance);
 document.getElementById('dlgSkip').addEventListener('click', skipDialogue);
-document.getElementById('btnNewCamp').addEventListener('click', function () { newCampaign(); showScreen(null); playForeword(function () { startCampaignChapter(1); }); });
+document.getElementById('btnNewCamp').addEventListener('click', confirmNewCampaign20);
 document.getElementById('btnForeword').addEventListener('click', function () { showScreen(null); playForeword(function () { showTitle(); }); });
 document.getElementById('fwNext').addEventListener('click', fwAdvance);
 document.getElementById('fwSkip').addEventListener('click', skipForeword);
@@ -4251,7 +4401,10 @@ document.getElementById('btnContinue').addEventListener('click', function () {
   campaign = loadCampaign();
   if (!campaign) { newCampaign(); startCampaignChapter(1); return; }
   migrateCampaign16();
-  if (campaign.ending16) { showComplete(); return; }
+  /* Campaign Complete only once Ch.26 has cleared; a legacy save at
+     ch=26 with ending16 already set still routes into Chapter 26. */
+  if (campaignDone20(campaign)) { showComplete(); return; }
+  if (resumeAutosave20()) return;
   showWorld();
 });
 document.getElementById('btnFree').addEventListener('click', function () {
@@ -4268,10 +4421,11 @@ document.getElementById('btnFree').addEventListener('click', function () {
 document.getElementById('btnBeginChap').addEventListener('click', function () {
   if (!campaign) campaign = loadCampaign() || newCampaign();
   if (campaign) migrateCampaign16();
-  startCampaignChapter(campaign.ending16 ? 25 : campaign.ch);
+  if (!campaignDone20(campaign) && resumeAutosave20()) return;
+  startCampaignChapter(campaignDone20(campaign) ? 26 : campaign.ch);
 });
 document.getElementById('btnWorldTitle').addEventListener('click', showTitle);
-document.getElementById('btnCompNew').addEventListener('click', function () { newCampaign(); showScreen(null); playForeword(function () { startCampaignChapter(1); }); });
+document.getElementById('btnCompNew').addEventListener('click', confirmNewCampaign20);
 document.getElementById('btnCompFree').addEventListener('click', function () { showTitle(); document.getElementById('btnFree').click(); });
 document.getElementById('btnCompTitle').addEventListener('click', showTitle);
 
@@ -4758,6 +4912,8 @@ function padScreenEl() {
   return null;
 }
 function padContext() {
+  var cm20 = document.getElementById('confirm20'); if (cm20 && cm20.classList.contains('on')) return 'confirm20';
+  var hm20 = document.getElementById('help20'); if (hm20 && hm20.classList.contains('on')) return 'help20';
   var b = document.getElementById('battle'); if (b && b.classList.contains('on')) return 'battle';
   var d = document.getElementById('dlg'); if (d && d.classList.contains('on')) return 'dlg';
   var f = document.getElementById('fwScr'); if (f && f.classList.contains('on')) return 'fw';
@@ -4788,14 +4944,16 @@ function padFocusables(ctx) {
   var list = [];
   function add(el) { if (el && !el.disabled && padVisible(el)) list.push(el); }
   function addAll(root) { if (root) Array.prototype.forEach.call(root.querySelectorAll('button'), add); }
-  if (ctx === 'battle') add(document.getElementById('bSkip'));
+  if (ctx === 'confirm20') addAll(document.getElementById('confirm20'));
+  else if (ctx === 'help20') add(document.getElementById('helpClose20'));
+  else if (ctx === 'battle') add(document.getElementById('bSkip'));
   else if (ctx === 'dlg') { add(document.getElementById('dlgNext')); add(document.getElementById('dlgSkip')); }
   else if (ctx === 'fw') { add(document.getElementById('fwNext')); add(document.getElementById('fwSkip')); }
   else if (ctx === 'install') add(document.getElementById('installBtn'));
   else if (ctx === 'overlay') addAll(document.getElementById('overlay'));
   else if (ctx === 'screen') addAll(padScreenEl());
   else if (ctx === 'sysmenu') {
-    ['btnToTitle', 'restartBtn', 'narrBtn', 'btnDurab', 'btnDangerMenu', 'logBtn', 'zoomOut', 'zoomIn', 'musicBtn', 'btnExitGame'].forEach(function (id) { add(document.getElementById(id)); });
+    ['btnToTitle', 'restartBtn', 'narrBtn', 'btnDurab', 'btnDangerMenu', 'logBtn', 'howBtn20', 'zoomOut', 'zoomIn', 'musicBtn', 'btnExitGame'].forEach(function (id) { add(document.getElementById(id)); });
   }
   else if (ctx === 'menu') {
     addAll(document.getElementById('actPop'));
@@ -5141,7 +5299,7 @@ function fitTilePx() {
   var t = Math.min(Math.floor(vw / COLS), Math.floor(vh / (ROWS + 0.82)));
   return Math.max(38, Math.min(160, t));
 }
-function tilePx() { if (bigScreen()) return fitTilePx(); return TILE_STEPS[zoomIdx]; }
+function tilePx() { if (bigScreen()) return Math.max(24, Math.round(fitTilePx() * [0.78, 1, 1.28][zoomIdx])); return TILE_STEPS[zoomIdx]; }
 if (typeof window !== 'undefined' && window.addEventListener) {
   var bkResizeT = null;
   window.addEventListener('resize', function () {
@@ -5363,6 +5521,8 @@ function migrateCampaign15() {
   if (!campaign.supports) campaign.supports = {};
   if (!campaign.recruited) campaign.recruited = {};
   if (campaign.durab === undefined) campaign.durab = DURAB15;
+  (campaign.stock || []).forEach(function (e) { if (e && (e.uses === null || e.uses === undefined) && WEAPONS15[e.item]) e.uses = WEAPONS15[e.item].uses; });
+  Object.keys(campaign.units || {}).forEach(function (id) { var cu = campaign.units[id]; if (cu && cu.item && (cu.uses === null || cu.uses === undefined) && WEAPONS15[cu.item]) cu.uses = WEAPONS15[cu.item].uses; });
 }
 function addGold15(n, why) {
   if (!campaign) return;
@@ -5419,7 +5579,7 @@ function equipItem15(u, itemId) {
 function refreshArtKey15(u) {
   if (!u) return;
   if (u.id === 'rookan') { u.artKey15 = u.form === 'beast' ? 'wolf' : 'rookan'; return; }
-  if (u.id === 'wolf') { u.artKey15 = 'shade-wolf'; return; }
+  if (u.id === 'wolf') { u.artKey15 = 'wolf'; return; }
   if (u.id === 'skree') { u.artKey15 = 'skree'; return; }
   if (u.id === 'petra') { u.artKey15 = 'petra'; return; }
   if (u.id === 'branna') { u.artKey15 = 'branna'; return; }
@@ -5662,10 +5822,12 @@ function buildNpcs15(map) {
 /* ---------- the Therian: shift & revert ---------- */
 function doShift15(u) {
   if (!u || u.id !== 'rookan' || u.form === 'beast' || (u.gauge || 0) < 30) return false;
-  u.humanStats15 = { atk: u.atk, def: u.def, move: u.move };
+  /* v20: set from the recorded human base, never += onto a possibly
+     already-boosted value — the bonus can never stack. */
+  if (!u.humanStats15) u.humanStats15 = { atk: u.atk, def: u.def, move: u.move };
   var gw = !!u.promoted;
-  u.atk += gw ? 8 : 6;
-  u.def += gw ? 4 : 3;
+  u.atk = u.humanStats15.atk + (gw ? 8 : 6);
+  u.def = u.humanStats15.def + (gw ? 4 : 3);
   u.move = gw ? 8 : 7;
   u.form = 'beast';
   refreshArtKey15(u);
@@ -5677,6 +5839,8 @@ function doShift15(u) {
 function revertBeast15(u, forced) {
   if (!u || u.form !== 'beast') return false;
   if (u.humanStats15) { u.atk = u.humanStats15.atk; u.def = u.humanStats15.def; u.move = u.humanStats15.move; }
+  else { u.atk -= u.promoted ? 8 : 6; u.def -= u.promoted ? 4 : 3; u.move = 6; }
+  delete u.humanStats15;
   u.form = 'human';
   refreshArtKey15(u);
   log(forced ? 'The beast fades \u2014 Rookan stands panting, himself again.' : 'Rookan lets the beast go, and is a man again.');
@@ -5787,7 +5951,8 @@ function unitExtra15(u) {
   if (sk) h += '<div class="ucHint">\u2726 <b>' + sk.name + '</b> \u2014 ' + sk.desc + '</div>';
   if (u.side === 'player' && u.item && durabOn15() && isFinite(WEAPONS15[u.item].uses)) h += '<div class="ucHint">' + WEAPONS15[u.item].name + ': ' + u.uses + ' uses left</div>';
   if (u.side === 'player' && u.unarmed) h += '<div class="ucHint" style="color:#f87171">Unarmed \u2014 re-equip at Preparations.</div>';
-  if (u.id === 'rookan') h += '<div class="ucHint">Therian gauge: <b>' + (u.gauge || 0) + '/30</b>' + (u.form === 'beast' ? ' \u2014 BEAST FORM' : ((u.gauge || 0) >= 30 ? ' \u2014 ready to SHIFT!' : '')) + '</div>';
+  if (u.id === 'rookan') h += '<div class="ucHint">Therian gauge: <b>' + (u.gauge || 0) + '/30</b>' + (u.form === 'beast' ? ' \u2014 BEAST FORM (Revert restores human stats)' : ((u.gauge || 0) >= 30 ? ' \u2014 ready to SHIFT!' : ' \u2014 fills in combat; SHIFT at 30')) + '</div>';
+  if (u.bk && state) h += '<div class="ucHint">Eclipse: ' + (state.eclipseUsed ? 'spent this chapter' : 'ready \u2014 once per chapter, ignores most defenses') + '</div>';
   if ((u.keys || 0) > 0) h += '<div class="ucHint">\uD83D\uDD11 Chest Keys: ' + u.keys + '</div>';
   if (u.side === 'player') {
     h += '<div class="ucHint">Con ' + con19(u) + ' &middot; Aid ' + aid19(u) + (u.torchTurns19 > 0 ? ' &middot; Torch +' + u.torchTurns19 + ' sight' : '') + '</div>';
@@ -5839,6 +6004,11 @@ function openPrep15(n, mode2, cb) {
     sess.deploy[p.id] = p.id === 'bk' ? true : (i < limit);
     sess.pos[p.id] = { x: p.x, y: p.y };
   });
+  /* v20 fix: the swap anchor is the Knight's ORIGINAL tile, frozen for
+     the whole prep session (reset here, per chapter). Measuring from his
+     current tile let a chain of swaps walk the anchor across a split map
+     (Ch7: BK->Wren, then BK->Rookan) and defeat the split deployment. */
+  sess.anchor20 = sess.pos.bk ? { x: sess.pos.bk.x, y: sess.pos.bk.y } : null;
   prepSession15 = sess;
   renderPrep15();
   showScreen('prepScr');
@@ -5861,21 +6031,65 @@ function prepToggleDeploy15(id) {
 }
 function prepSwap15(idA, idB) {
   var s = prepSession15; if (!s || idA === idB) return false;
+  /* v20 anti-exploit: only units within 6 tiles of the Knight's ORIGINAL
+     tile (sess.anchor20, frozen at prep open) may swap. A unit posted far
+     from that anchor (Mira inside the Ch2 fort, Ash across the Ch3 river,
+     the Ch7/Ch8/Ch18 split parties) is posted there by the story and
+     cannot trade places — and chaining swaps cannot move the anchor. */
+  var anchor = s.anchor20 || s.pos.bk;
+  var far = function (id) { var q = s.pos[id]; return !q || !anchor || (Math.abs(q.x - anchor.x) + Math.abs(q.y - anchor.y)) > 6; };
+  if (far(idA) || far(idB)) {
+    s.swapFirst = null;
+    s.swapMsg20 = 'That unit is posted far from the Knight and cannot swap starting positions.';
+    renderPrep15();
+    return false;
+  }
   var t = s.pos[idA]; s.pos[idA] = s.pos[idB]; s.pos[idB] = t;
-  s.swapFirst = null;
+  s.swapFirst = null; s.swapMsg20 = null;
   renderPrep15();
   return true;
 }
-function prepBuy15(itemId) {
+function prepBuy15(itemId, confirmed) {
   var s = prepSession15; if (!s || !campaign) return false;
   migrateCampaign15();
   var w = WEAPONS15[itemId];
   if (!w || !w.price || campaign.gold < w.price) return false;
+  if (!confirmed) { s.pendingBuy20 = itemId; renderPrep15(); return false; }
+  s.pendingBuy20 = null;
   campaign.gold -= w.price;
   campaign.stock.push({ item: itemId, uses: w.uses });
   saveCampaign();
   renderPrep15();
   return true;
+}
+/* v20 fix (documented choice): weapon class is ENFORCED at equip time,
+   using this one shared rule, so the shop warning and prepEquip15 can
+   never disagree. A unit wields its roster weapon class; Sister Mira may
+   also wield light magic (Bishop), and a tome user wields anima tomes.
+   Weapons already held from an older save are untouched — only new
+   equips are gated. */
+function canEquipClass20(unitId, w) {
+  if (!ROSTER[unitId] || !w) return false;
+  return ROSTER[unitId].wpn === w.cls ||
+    (w.cls === 'light' && unitId === 'mira') ||
+    (w.cls === 'anima' && ROSTER[unitId].wpn === 'tome');
+}
+function buyWarning20(itemId) {
+  var w = WEAPONS15[itemId]; if (!w) return '';
+  var roster = prepRoster15(prepSession15.n);
+  var can = [], cannot = [];
+  roster.forEach(function (p) {
+    var cu = campaign && campaign.units ? campaign.units[p.id] : null;
+    var rank = wpnRankForWexp18(cu && cu.wexp !== undefined ? cu.wexp : 35);
+    var classOk = canEquipClass20(p.id, w);
+    if (classOk && canUseRank18(rank, w.rank || 'E')) can.push(ROSTER[p.id].name);
+    else if (classOk) cannot.push(ROSTER[p.id].name + ' (rank ' + rank + ', needs ' + (w.rank || 'E') + ')');
+  });
+  var msg = 'Buy ' + w.name + ' for ' + w.price + 'g? Purse after: ' + (campaign.gold - w.price) + 'g.';
+  if (can.length) msg += ' Can equip now: ' + can.join(', ') + '.';
+  else msg += ' WARNING: nobody in the party can equip this yet.';
+  if (cannot.length) msg += ' Cannot equip yet: ' + cannot.join(', ') + '.';
+  return msg;
 }
 function prepEquip15(unitId, stockIdx) {
   var s = prepSession15; if (!s || !campaign) return false;
@@ -5884,16 +6098,22 @@ function prepEquip15(unitId, stockIdx) {
   if (!entry) return false;
   var cu = ensureCampUnit(unitId);
   var wObj = WEAPONS15[entry.item];
+  if (!wObj) return false;
+  if (!canEquipClass20(unitId, wObj)) {
+    showToast20(ROSTER[unitId].name + ' cannot equip ' + wObj.name + ' — wrong weapon class for a ' + ROSTER[unitId].cls + '.');
+    return false;
+  }
   var uRank = wpnRankForWexp18(cu.wexp !== undefined ? cu.wexp : 35);
-  if (wObj && wObj.rank && !canUseRank18(uRank, wObj.rank)) {
-    window.alert(ROSTER[unitId].name + ' needs weapon rank ' + wObj.rank + ' to equip ' + wObj.name + ' (current rank: ' + uRank + ').');
+  if (wObj.rank && !canUseRank18(uRank, wObj.rank)) {
+    showToast20(ROSTER[unitId].name + ' needs weapon rank ' + wObj.rank + ' to equip ' + wObj.name + ' (current rank: ' + uRank + ').');
     return false;
   }
   var curItem = cu.item !== undefined ? cu.item : DEFAULT_ITEM15[unitId];
-  var curUses = cu.uses !== undefined ? cu.uses : (curItem ? WEAPONS15[curItem].uses : 0);
+  var curUses = (cu.uses !== undefined && cu.uses !== null) ? cu.uses : (curItem && WEAPONS15[curItem] ? WEAPONS15[curItem].uses : 0);
   campaign.stock.splice(stockIdx, 1);
   if (curItem) campaign.stock.push({ item: curItem, uses: curUses });
-  cu.item = entry.item; cu.uses = entry.uses;
+  cu.item = entry.item;
+  cu.uses = (entry.uses !== undefined && entry.uses !== null) ? entry.uses : wObj.uses;
   saveCampaign();
   renderPrep15();
   return true;
@@ -5905,9 +6125,20 @@ function prepPromote15(id, branchIdx) {
   var branches = BRANCH_PROMO18[id];
   if (cu.promoted || (cu.lv || 1) < 10 || (campaign.crests || 0) <= 0 || (!PROMO15[id] && !branches)) return false;
   if (branches && branchIdx === undefined) {
-    var choice = window.prompt('Master Seal — Choose Promotion Branch for ' + ROSTER[id].name + ':\n1) ' + branches[0].cls + ' (' + branches[0].desc + ')\n2) ' + branches[1].cls + ' (' + branches[1].desc + ')\nEnter 1 or 2:', '1');
-    if (choice === null) return false;
-    branchIdx = (String(choice).trim() === '2') ? 1 : 0;
+    showConfirm20("Knight's Crest — promote " + ROSTER[id].name + '?',
+      'The Knight\u2019s Crest promotes ' + ROSTER[id].name + ' and resets them to level 1 with much stronger stats. Choose a class:',
+      branches.map(function (b, bi) { return { label: b.cls + ' — ' + b.desc, cls: 'act gold', fn: function () { prepPromote15(id, bi); } }; })
+        .concat([{ label: 'Not yet', cls: 'act dark', fn: null }]));
+    return false;
+  }
+  if (!branches && branchIdx === undefined) {
+    /* v20 fix: single-class promotes (Petra/Branna/Skree) get the same
+       confirmation — a Crest is never spent on a bare tap. */
+    showConfirm20("Knight's Crest — promote " + ROSTER[id].name + '?',
+      'The Knight\u2019s Crest promotes ' + ROSTER[id].name + ' to ' + PROMO15[id].cls + ' and resets them to level 1 with much stronger stats. This spends one Crest (' + campaign.crests + ' held).',
+      [{ label: 'Promote to ' + PROMO15[id].cls, cls: 'act gold', fn: function () { prepPromote15(id, 0); } },
+       { label: 'Not yet', cls: 'act dark', fn: null }]);
+    return false;
   }
   var chosen = branches ? (branches[branchIdx || 0] || branches[0]) : PROMO15[id];
   var st = cu.stats ? Object.assign({}, cu.stats) : statsFor(id, cu.lv);
@@ -5969,20 +6200,21 @@ function renderPrep15() {
   roster.forEach(function (p) {
     var u = prepDispUnit15(p, n, s.mode2);
     var dep = !!s.deploy[p.id];
-    var canPromote = s.mode2 === 'campaign' && campaign && !u.promoted && (u.lv || 1) >= 10 && (campaign.crests || 0) > 0 && PROMO15[p.id];
+    var canPromote = s.mode2 === 'campaign' && campaign && !u.promoted && (u.lv || 1) >= 10 && (campaign.crests || 0) > 0 && (PROMO15[p.id] || (typeof BRANCH_PROMO18 !== 'undefined' && BRANCH_PROMO18[p.id]));
     rh += '<div class="prepRow' + (dep ? '' : ' off') + (s.sel === p.id ? ' sel' : '') + '" data-act="sel" data-id="' + p.id + '">' +
       '<div class="pport">' + spriteSVG(u) + '</div>' +
       '<div class="pinfo"><div class="pname">' + u.name + ' \u2014 ' + u.cls + (u.promoted ? ' \u2726' : '') + '</div>' +
       '<div class="pstats">Lv ' + u.lv + ' \u00b7 HP ' + u.maxhp + ' \u00b7 Atk ' + u.atk + ' \u00b7 Def ' + u.def + ' \u00b7 Skl ' + u.skl + ' \u00b7 Spd ' + u.spd + ' \u00b7 Lck ' + u.lck + ' \u00b7 Res ' + u.res + '<br>' +
-      (u.item ? WEAPONS15[u.item].name + ' (' + (isFinite(u.uses) ? u.uses + ' uses' : '\u221e') + ')' : (p.id === 'rookan' ? 'Claws (Therian)' : 'Unarmed')) + ' \u00b7 Move ' + u.move + (SKILLS15[p.id] ? ' \u00b7 \u2726 ' + SKILLS15[p.id].name : '') + '</div></div>' +
+      (u.item ? WEAPONS15[u.item].name + ' (' + usesLabel20(u.uses) + ')' : (p.id === 'rookan' ? 'Claws (Therian)' : 'Unarmed')) + ' \u00b7 Move ' + u.move + (SKILLS15[p.id] ? ' \u00b7 \u2726 ' + SKILLS15[p.id].name : '') + '</div></div>' +
       '<div class="pbtns">' +
       '<button type="button" class="prepBtn" data-act="sel" data-id="' + p.id + '">Select</button>' +
       (p.id === 'bk' ? '<span class="prepBtn on">Deployed</span>' : '<button type="button" class="prepBtn' + (dep ? ' on' : '') + '" data-act="deploy" data-id="' + p.id + '">' + (dep ? 'Deployed' : 'Deploy') + '</button>') +
-      (canPromote ? '<button type="button" class="prepBtn gold" data-act="promote" data-id="' + p.id + '">Promote (Crest)</button>' : '') +
+      (canPromote ? '<button type="button" class="prepBtn gold" data-act="promote" data-id="' + p.id + '">Promote (Knight\u2019s Crest)</button>' : '') +
       '</div></div>';
   });
   document.getElementById('prepRoster').innerHTML = rh;
   /* mini-map */
+  if (s.swapMsg20) rh = '<div class="buyWarn20">' + s.swapMsg20 + '</div>' + rh;
   var mm = document.getElementById('prepMap');
   mm.style.gridTemplateColumns = 'repeat(' + m.cols + ', 1fr)';
   var mh = '';
@@ -5990,7 +6222,10 @@ function renderPrep15() {
     var t = terrainAtPrep15(m, x, y);
     var unitHere = null;
     roster.forEach(function (p) { if (s.deploy[p.id] && s.pos[p.id].x === x && s.pos[p.id].y === y) unitHere = p; });
-    mh += '<div class="pmTile ' + t + '" data-x="' + x + '" data-y="' + y + '">' + (unitHere ? '<button type="button" class="pmUnit' + (s.swapFirst === unitHere.id ? ' swapPick' : '') + '" data-act="swap" data-id="' + unitHere.id + '">' + unitHere.name.replace(/^(The )/, '').slice(0, 2).toUpperCase() + '</button>' : '') + '</div>';
+    var objTile20 = (m.seize && key(x, y) === m.seize) ? 'SEIZE' : ((m.escape && key(x, y) === m.escape) ? 'ESCAPE' : null);
+    mh += '<div class="pmTile ' + t + (objTile20 ? ' ' + objTile20.toLowerCase() + '20' : '') + '" data-x="' + x + '" data-y="' + y + '"' + (objTile20 ? ' title="' + objTile20 + ' tile"' : '') + '>' +
+      (objTile20 ? '<span class="pmFlag20">\u2691</span>' : '') +
+      (unitHere ? '<button type="button" class="pmUnit' + (s.swapFirst === unitHere.id ? ' swapPick' : '') + '" data-act="swap" data-id="' + unitHere.id + '">' + unitHere.name.replace(/^(The )/, '').slice(0, 2).toUpperCase() + '</button>' : '') + '</div>';
   }
   mm.innerHTML = mh;
   /* armory + stores */
@@ -6000,21 +6235,23 @@ function renderPrep15() {
     var selP = roster.filter(function (p) { return p.id === s.sel; })[0];
     if (selP) {
       var su = prepDispUnit15(selP, n, s.mode2);
-      ih += '<div class="invLine"><span>' + su.name + ' holds: <b>' + (su.item ? WEAPONS15[su.item].name + ' (' + (isFinite(su.uses) ? su.uses : '\u221e') + ')' : 'nothing') + '</b></span></div>';
+      ih += '<div class="invLine"><span>' + su.name + ' holds: <b>' + (su.item ? WEAPONS15[su.item].name + ' (' + usesLabel20(su.uses) + ')' : 'nothing') + '</b></span></div>';
     }
     if (campaign.stock.length) {
       ih += '<div class="prepHead" style="margin-top:6px">Party Stores</div>';
       campaign.stock.forEach(function (entry, idx) {
-        ih += '<div class="invLine"><span>' + WEAPONS15[entry.item].name + ' (' + (isFinite(entry.uses) ? entry.uses + ' uses' : '\u221e') + ')</span><button type="button" class="prepBtn" data-act="equip" data-idx="' + idx + '">Give to ' + (selP ? selP.name.split(' ')[0] : 'unit') + '</button></div>';
+        ih += '<div class="invLine"><span>' + WEAPONS15[entry.item].name + ' (' + usesLabel20(entry.uses) + ')</span><button type="button" class="prepBtn" data-act="equip" data-idx="' + idx + '">Give to ' + (selP ? selP.name : 'unit') + '</button></div>';
       });
     }
+    if (s.pendingBuy20) ih += '<div class="buyWarn20">' + buyWarning20(s.pendingBuy20) + '<div style="margin-top:8px;display:flex;gap:8px"><button type="button" class="prepBtn gold" data-act="buyconfirm" data-id="' + s.pendingBuy20 + '">Confirm purchase</button><button type="button" class="prepBtn" data-act="buycancel">Cancel</button></div></div>';
     ih += '<div class="prepHead" style="margin-top:6px">Armory</div>';
-    var classesSeen = {};
-    roster.forEach(function (p) { classesSeen[ROSTER[p.id].wpn] = true; });
     Object.keys(WEAPONS15).forEach(function (wid) {
       var w = WEAPONS15[wid];
-      if (!w.price || !classesSeen[w.cls]) return;
-      ih += '<div class="invLine"><span>' + w.name + ' \u2014 ' + w.uses + ' uses, +' + w.might + ' Atk</span><button type="button" class="prepBtn" data-act="buy" data-id="' + wid + '"' + (campaign.gold < w.price ? ' disabled' : '') + '>' + w.price + 'g</button></div>';
+      /* list what someone on this roster could actually equip (same
+         shared class rule as the warning/equip gate — this also surfaces
+         anima tomes for Ash and light magic for Sister Mira) */
+      if (!w.price || !roster.some(function (p) { return canEquipClass20(p.id, w); })) return;
+      ih += '<div class="invLine"><span>' + w.name + ' [' + (w.rank || 'E') + '] \u2014 ' + usesLabel20(w.uses) + ', +' + w.might + ' Atk</span><button type="button" class="prepBtn" data-act="buy" data-id="' + wid + '"' + (campaign.gold < w.price ? ' disabled' : '') + '>' + w.price + 'g</button></div>';
     });
   } else {
     ih = '<div class="invLine"><span>The armory opens during the campaign.</span></div>';
@@ -6061,6 +6298,8 @@ function prepClick15(e) {
   else if (act === 'deploy') { prepSession15.sel = id; prepToggleDeploy15(id); }
   else if (act === 'promote') { prepPromote15(id); }
   else if (act === 'buy') { prepBuy15(id); }
+  else if (act === 'buyconfirm') { prepBuy15(id, true); }
+  else if (act === 'buycancel') { prepSession15.pendingBuy20 = null; renderPrep15(); }
   else if (act === 'equip') { if (prepSession15.sel) prepEquip15(prepSession15.sel, parseInt(t.getAttribute('data-idx'), 10)); }
   else if (act === 'convo') { playSupportConvo15(t.getAttribute('data-pair'), t.getAttribute('data-rank')); }
   else if (act === 'swap') {
@@ -6174,7 +6413,7 @@ MAPS.push(
 { name: "The Duchess's Garden", chapter: 'Chapter 10', objective: {"type": "boss", "text": "Defeat Duchess Maelis"}, bg: "fort", mood: "dusk", cols: 14, rows: 10, deploy: 8, forests: ["3,2", "5,2", "7,2", "9,2", "11,2", "3,7", "5,7", "7,7", "9,7", "11,7"], forts: ["12,4", "12,5", "12,6"], hills: ["10,3", "10,7"], walls: ["11,0", "11,1", "11,8", "11,9"], roads: ["0,5", "1,5", "2,5", "3,5", "4,5", "5,5", "6,5", "7,5", "8,5", "9,5", "10,5", "11,5"], villages: [{k: "1,2", boon: "xp", line: "The garden hamlet’s old keeper bows the party through the hedge gate. “The Duchess prunes everything, sir — roses, regiments, relatives. Mind she doesn’t prune you.” (+50 XP)"}], chests: [{k: "13,1", loot: "item", item: "silver-lance"}, {k: "13,9", loot: "gold", gold: 500}], players: [P16("bk", 0, 5), P16("bors", 1, 5), P16("wren", 0, 4), P16("mira", 0, 6), P16("ash", 1, 4), P16("sella", 2, 5), P16("rookan", 1, 6), P16("dain", 2, 4, {"ifRecruited": true}), P16("petra", 2, 6, {"ifRecruited": true})], enemies: [{"name": "Duchess Maelis", "wpn": "lance", "hp": 50, "atk": 17, "def": 9, "move": 6, "range": 1, "x": 12, "y": 5, "id": "maelis", "cls": "Grand Duchess", "boss": true}, {"name": "Garden Guard", "wpn": "lance", "hp": 38, "atk": 16, "def": 8, "move": 4, "range": 1, "x": 11, "y": 4}, {"name": "Garden Guard", "wpn": "lance", "hp": 38, "atk": 16, "def": 8, "move": 4, "range": 1, "x": 11, "y": 6}, {"name": "Hunter", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 9, "y": 2}, {"name": "Hunter", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 9, "y": 7}, {"name": "Dark Mage", "wpn": "tome", "hp": 31, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 10, "y": 4, "dropKey": true}, {"name": "Dark Mage", "wpn": "tome", "hp": 31, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 10, "y": 6, "dropKey": true}, {"name": "Mercenary", "wpn": "sword", "hp": 36, "atk": 15, "def": 5, "move": 5, "range": 1, "x": 8, "y": 3}, {"name": "Mercenary", "wpn": "sword", "hp": 36, "atk": 15, "def": 5, "move": 5, "range": 1, "x": 8, "y": 6}, {"name": "Rider", "wpn": "lance", "hp": 36, "atk": 15, "def": 6, "move": 6, "range": 1, "x": 13, "y": 3}, {"name": "Rider", "wpn": "lance", "hp": 36, "atk": 15, "def": 6, "move": 6, "range": 1, "x": 13, "y": 7}, {"name": "Brigand", "wpn": "axe", "hp": 38, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 6, "y": 2}, {"name": "Brigand", "wpn": "axe", "hp": 38, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 6, "y": 7}, {"name": "Soldier", "wpn": "lance", "hp": 35, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 5, "y": 5}, {"name": "Acolyte", "wpn": "tome", "hp": 30, "atk": 16, "def": 3, "move": 4, "range": 2, "x": 12, "y": 2}] },
 { name: "The Village of Bells", chapter: 'Chapter 11', objective: {"type": "protect", "text": "Rout the hollow things — keep the Bell-Keeper alive"}, bg: "forest", mood: "dusk", cols: 14, rows: 10, deploy: 8, forests: ["1,1", "4,1", "6,2", "2,4", "12,3", "5,6", "11,8", "8,8", "13,6", "0,5"], forts: [], shrines: ["5,3"], hills: ["9,1", "3,8"], roads: ["0,7", "1,7", "2,7", "3,7", "4,7", "5,7", "6,7", "7,7", "8,7", "9,7", "10,7", "11,7", "12,7", "13,7"], villages: [{k: "3,3", boon: "gold", line: "The villagers press a coin-purse on the party with shaking hands. “For the bells, sir. For keeping them ringing.” (+300 gold)"}, {k: "10,6", boon: "heal", line: "A grandmother with a spine of iron ladles soup for the whole company. “Eat. The dead can’t abide a fed village, everyone knows that.” (Fully healed.)"}], players: [P16("bk", 0, 9), P16("bors", 1, 9), P16("wren", 0, 8), P16("mira", 2, 8), P16("ash", 1, 7), P16("sella", 3, 9), P16("rookan", 2, 9), P16("dain", 3, 7, {"ifRecruited": true}), P16("petra", 4, 9, {"ifRecruited": true})], npcs: [{"id": "elder", "name": "Bell-Keeper Ansa", "hp": 18, "atk": 0, "def": 3, "move": 2, "x": 3, "y": 2, "protect": true}], enemies: [{"name": "Shade Knight", "wpn": "sword", "hp": 36, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 7, "y": 3}, {"name": "Shade Knight", "wpn": "sword", "hp": 36, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 8, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 32, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 7, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 32, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 9, "y": 4}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 30, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 5, "y": 1, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 30, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 9, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 30, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 11, "y": 3, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 28, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 6, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 28, "atk": 14, "def": 3, "move": 7, "range": 1, "x": 12, "y": 2, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Possessed Guard", "wpn": "lance", "hp": 36, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 4, "y": 5}, {"name": "Possessed Guard", "wpn": "lance", "hp": 36, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 10, "y": 7}, {"name": "Dark Mage", "wpn": "tome", "hp": 31, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 8, "y": 2}, {"name": "Grave Robber", "wpn": "axe", "hp": 38, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 2, "y": 6}] },
 { name: "The Matriarch's Den", chapter: 'Chapter 12', objective: {"type": "protect", "text": "Rout the poachers — keep the Matriarch alive"}, bg: "forest", mood: "morning", cols: 14, rows: 10, deploy: 8, forests: ["2,1", "4,2", "6,1", "8,2", "3,4", "5,5", "7,6", "9,5", "12,6", "6,8", "10,8", "2,7", "13,3", "1,4", "11,0", "8,7"], forts: ["11,2"], hills: ["12,1", "10,3"], chests: [{k: "1,9", loot: "gold", gold: 450}], players: [P16("bk", 0, 9), P16("bors", 0, 8), P16("wren", 1, 9), P16("mira", 1, 7), P16("ash", 2, 8), P16("sella", 3, 9), P16("rookan", 2, 6), P16("dain", 3, 8, {"ifRecruited": true}), P16("petra", 4, 9, {"ifRecruited": true})], npcs: [{"id": "elder", "name": "The Matriarch", "hp": 26, "atk": 0, "def": 4, "move": 2, "x": 11, "y": 2, "protect": true}], enemies: [{"name": "Skree", "wpn": "claw", "hp": 32, "atk": 15, "def": 4, "move": 7, "range": 1, "x": 8, "y": 3, "id": "skree", "cls": "Hawk-Kindred", "form": "beast", "beastKind": "hawk", "flies": true, "hold": true, "talkable": true, "talkWith": "rookan"}, {"name": "Poacher", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 5, "y": 2}, {"name": "Poacher", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 7, "y": 5}, {"name": "Poacher", "wpn": "bow", "hp": 30, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 10, "y": 5, "dropKey": true}, {"name": "Poacher", "wpn": "bow", "hp": 31, "atk": 15, "def": 3, "move": 5, "range": 2, "x": 12, "y": 4}, {"name": "Brigand", "wpn": "axe", "hp": 39, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 6, "y": 7}, {"name": "Brigand", "wpn": "axe", "hp": 39, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 9, "y": 7}, {"name": "Mercenary", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 4, "y": 4}, {"name": "Mercenary", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 11, "y": 7}, {"name": "Poacher Guard", "wpn": "lance", "hp": 37, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 8, "y": 8}, {"name": "Rider", "wpn": "lance", "hp": 37, "atk": 15, "def": 5, "move": 6, "range": 1, "x": 13, "y": 6}, {"name": "Poacher Hexer", "wpn": "tome", "hp": 32, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 10, "y": 1}, {"name": "Poacher King Brant", "wpn": "axe", "hp": 42, "atk": 16, "def": 6, "move": 4, "range": 1, "x": 12, "y": 3}] },
-{ name: "The Sunken Road", chapter: 'Chapter 13', objective: {"type": "rout", "text": "Defeat all enemies"}, bg: "river", mood: "dusk", cols: 14, rows: 10, deploy: 8, forests: ["2,2", "3,7", "7,1", "11,8", "1,4", "13,3", "7,8", "4,6"], forts: [], rivers: ["4,0", "4,1", "3,2", "3,3", "5,4", "4,4", "3,5", "5,6", "4,7", "3,8", "4,9", "5,9", "9,0", "10,1", "9,2", "10,3", "10,4", "10,5", "9,6", "10,7", "9,8", "10,9"], bridges: ["4,5", "9,4", "3,6"], hills: ["2,1", "12,7"], roads: ["0,5", "1,5", "2,5", "3,5", "4,5", "6,5", "7,5", "8,5", "10,5", "11,5", "12,5", "13,5"], players: [P16("bk", 0, 5), P16("bors", 1, 5), P16("wren", 0, 4), P16("mira", 1, 6), P16("ash", 0, 6), P16("sella", 2, 5), P16("rookan", 1, 4), P16("dain", 2, 6, {"ifRecruited": true}), P16("petra", 3, 5, {"ifRecruited": true}), P16("skree", 4, 4, {"ifRecruited": true})], enemies: [{"name": "Shade Shepherd", "wpn": "tome", "hp": 44, "atk": 17, "def": 6, "move": 4, "range": 2, "x": 11, "y": 4, "boss": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 31, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 5, "y": 1, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 31, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 7, "y": 7, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 32, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 12, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 6, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 10, "y": 2, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Shade Knight", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 7, "y": 3}, {"name": "Shade Knight", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 8, "y": 6}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 33, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 6, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 33, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 11, "y": 6}, {"name": "Possessed Soldier", "wpn": "lance", "hp": 37, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 2, "y": 4}, {"name": "Possessed Soldier", "wpn": "lance", "hp": 37, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 12, "y": 4}, {"name": "Dark Mage", "wpn": "tome", "hp": 32, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 8, "y": 1}, {"name": "Brigand", "wpn": "axe", "hp": 39, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 2, "y": 7}] },
+{ name: "The Sunken Road", chapter: 'Chapter 13', objective: {"type": "rout", "text": "Defeat all enemies"}, bg: "river", mood: "dusk", cols: 14, rows: 10, deploy: 8, forests: ["2,2", "3,7", "7,1", "11,8", "1,4", "13,3", "7,8", "4,6"], forts: [], rivers: ["4,0", "4,1", "3,2", "3,3", "5,4", "4,4", "3,5", "5,6", "4,7", "3,8", "4,9", "5,9", "9,0", "10,1", "9,2", "10,3", "10,4", "10,5", "9,6", "10,7", "9,8", "10,9"], bridges: ["4,5", "9,4", "10,4", "3,6"], hills: ["2,1", "12,7"], roads: ["0,5", "1,5", "2,5", "3,5", "4,5", "6,5", "7,5", "8,5", "10,5", "11,5", "12,5", "13,5"], players: [P16("bk", 0, 5), P16("bors", 1, 5), P16("wren", 0, 4), P16("mira", 1, 6), P16("ash", 0, 6), P16("sella", 2, 5), P16("rookan", 1, 4), P16("dain", 2, 6, {"ifRecruited": true}), P16("petra", 3, 5, {"ifRecruited": true}), P16("skree", 4, 4, {"ifRecruited": true})], enemies: [{"name": "Shade Shepherd", "wpn": "tome", "hp": 44, "atk": 17, "def": 6, "move": 4, "range": 2, "x": 11, "y": 4, "boss": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 31, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 5, "y": 1, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 31, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 7, "y": 7, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 32, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 12, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 6, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 10, "y": 2, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Shade Knight", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 7, "y": 3}, {"name": "Shade Knight", "wpn": "sword", "hp": 37, "atk": 16, "def": 5, "move": 5, "range": 1, "x": 8, "y": 6}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 33, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 6, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 33, "atk": 17, "def": 3, "move": 4, "range": 2, "x": 11, "y": 6}, {"name": "Possessed Soldier", "wpn": "lance", "hp": 37, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 2, "y": 4}, {"name": "Possessed Soldier", "wpn": "lance", "hp": 37, "atk": 15, "def": 6, "move": 4, "range": 1, "x": 12, "y": 4}, {"name": "Dark Mage", "wpn": "tome", "hp": 32, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 8, "y": 1}, {"name": "Brigand", "wpn": "axe", "hp": 39, "atk": 16, "def": 4, "move": 4, "range": 1, "x": 2, "y": 7}] },
 { name: "Hold the Roost", chapter: 'Chapter 14', objective: {"type": "defend", "text": "Defend the roost shrine — survive 8 turns"}, defendTurns: 8, bg: "shrine", mood: "dusk", cols: 14, rows: 10, deploy: 9, forests: ["2,2", "3,6", "12,8", "1,7"], forts: ["9,3", "9,5"], shrines: ["10,4"], hills: ["8,3", "8,5", "10,3"], peaks: ["9,2", "11,2", "9,6", "11,6", "12,4"], chests: [{k: "0,9", loot: "item", item: "mend"}], reinforcements: [{turn: 3, note: "Hollow wings on the wind — more of the flock!", units: [{"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 0, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 13, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 32, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 6, "y": 9, "id": "wolf", "form": "beast", "beastKind": "wolf"}]}, {turn: 5, note: "The flock presses harder!", units: [{"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 0, "y": 9, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 13, "y": 9, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 34, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 7, "y": 0}]}, {turn: 7, note: "The last wave — hold the roost!", units: [{"name": "Hollow Hawk", "wpn": "claw", "hp": 31, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 7, "y": 9, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Shade Knight", "wpn": "sword", "hp": 39, "atk": 17, "def": 5, "move": 5, "range": 1, "x": 0, "y": 4}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 13, "y": 5, "id": "wolf", "form": "beast", "beastKind": "wolf"}]}], players: [P16("bk", 8, 4), P16("bors", 7, 4), P16("wren", 8, 6), P16("mira", 10, 6), P16("ash", 7, 5), P16("sella", 10, 3), P16("rookan", 8, 3), P16("dain", 7, 3, {"ifRecruited": true}), P16("petra", 11, 5, {"ifRecruited": true}), P16("skree", 11, 3, {"ifRecruited": true})], enemies: [{"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 2, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 12, "y": 0, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 1, "y": 9, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 32, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 0, "y": 5, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 32, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 13, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Shade Knight", "wpn": "sword", "hp": 38, "atk": 17, "def": 5, "move": 5, "range": 1, "x": 6, "y": 0, "dropKey": true}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 33, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 7, "y": 9}, {"name": "Alpha Hollow Wolf", "wpn": "claw", "hp": 40, "atk": 17, "def": 5, "move": 7, "range": 1, "x": 13, "y": 4, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 29, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 5, "y": 9, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 15, "def": 3, "move": 7, "range": 1, "x": 3, "y": 3, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}] },
 { name: "The Spymaster", chapter: 'Chapter 15', objective: {"type": "boss", "text": "Defeat Vesper, the spymaster"}, bg: "shrine", mood: "dusk", cols: 14, rows: 10, deploy: 9, forests: ["3,3", "4,6", "7,2", "8,8"], forts: ["10,3", "10,6"], shrines: ["12,4"], peaks: ["13,0", "13,9", "0,0"], walls: ["11,2", "11,3", "11,5", "11,6"], chests: [{k: "13,8", loot: "item", item: "silver-bow"}, {k: "0,9", loot: "gold", gold: 600}], players: [P16("bk", 0, 5), P16("bors", 1, 5), P16("wren", 0, 4), P16("mira", 1, 6), P16("ash", 2, 5), P16("sella", 1, 3), P16("rookan", 2, 6), P16("dain", 3, 5, {"ifRecruited": true}), P16("petra", 2, 3, {"ifRecruited": true}), P16("skree", 3, 6, {"ifRecruited": true})], enemies: [{"name": "Vesper", "wpn": "tome", "hp": 56, "atk": 19, "def": 7, "move": 5, "range": 2, "x": 12, "y": 4, "id": "vesper", "cls": "Spymaster", "boss": true}, {"name": "Veil Agent", "wpn": "sword", "hp": 39, "atk": 17, "def": 5, "move": 5, "range": 1, "x": 9, "y": 3, "dropKey": true}, {"name": "Veil Agent", "wpn": "sword", "hp": 39, "atk": 17, "def": 5, "move": 5, "range": 1, "x": 9, "y": 6}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 7, "y": 1, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Hawk", "wpn": "claw", "hp": 30, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 13, "y": 7, "id": "hawk", "form": "beast", "beastKind": "hawk", "flies": true}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 6, "y": 5, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 33, "atk": 16, "def": 3, "move": 7, "range": 1, "x": 11, "y": 8, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 34, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 10, "y": 5}, {"name": "Hunter", "wpn": "bow", "hp": 31, "atk": 16, "def": 3, "move": 5, "range": 2, "x": 6, "y": 2}, {"name": "Hunter", "wpn": "bow", "hp": 31, "atk": 16, "def": 3, "move": 5, "range": 2, "x": 8, "y": 7, "dropKey": true}, {"name": "Roost Guard", "wpn": "lance", "hp": 38, "atk": 16, "def": 7, "move": 4, "range": 1, "x": 11, "y": 4}, {"name": "Dark Mage", "wpn": "tome", "hp": 33, "atk": 18, "def": 3, "move": 4, "range": 2, "x": 7, "y": 6}, {"name": "Brigand", "wpn": "axe", "hp": 40, "atk": 17, "def": 4, "move": 4, "range": 1, "x": 4, "y": 4}, {"name": "Rider", "wpn": "lance", "hp": 38, "atk": 16, "def": 6, "move": 6, "range": 1, "x": 13, "y": 2}] },
 { name: "The Night Post", chapter: 'Chapter 16', objective: {"type": "defend", "text": "Hold the night post — survive 6 turns"}, defendTurns: 6, fog: true, bg: "forest", mood: "hollow", cols: 14, rows: 10, deploy: 9, forests: ["1,1", "2,3", "12,2", "11,7", "3,8", "13,5", "0,6", "5,1", "9,8", "4,5"], forts: ["6,4", "7,4"], walls: ["5,3", "6,7", "8,3", "8,7"], roads: ["7,0", "7,1", "7,2", "7,3", "7,4", "7,5", "7,6", "7,7", "7,8", "7,9", "0,4", "1,4", "2,4", "3,4", "4,4", "5,4", "6,4", "8,4", "9,4", "10,4", "11,4", "12,4", "13,4"], reinforcements: [{turn: 4, note: "Shapes in the fog — the night is not done with you!", units: [{"name": "Shade Knight", "wpn": "sword", "hp": 42, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 0, "y": 0}, {"name": "Shade Knight", "wpn": "sword", "hp": 42, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 13, "y": 9}]}], players: [P16("bk", 6, 4), P16("bors", 7, 4), P16("wren", 6, 5), P16("mira", 7, 5), P16("ash", 8, 4), P16("sella", 8, 5), P16("rookan", 6, 6), P16("dain", 8, 6, {"ifRecruited": true}), P16("petra", 5, 4, {"ifRecruited": true}), P16("skree", 9, 5, {"ifRecruited": true})], enemies: [{"name": "Shade Knight", "wpn": "sword", "hp": 41, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 1, "y": 1}, {"name": "Shade Knight", "wpn": "sword", "hp": 41, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 12, "y": 1}, {"name": "Shade Knight", "wpn": "sword", "hp": 41, "atk": 18, "def": 6, "move": 5, "range": 1, "x": 1, "y": 8}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 35, "atk": 19, "def": 4, "move": 4, "range": 2, "x": 2, "y": 5}, {"name": "Shade Acolyte", "wpn": "tome", "hp": 35, "atk": 19, "def": 4, "move": 4, "range": 2, "x": 11, "y": 5}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 34, "atk": 17, "def": 4, "move": 7, "range": 1, "x": 0, "y": 4, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Hollow Wolf", "wpn": "claw", "hp": 34, "atk": 17, "def": 4, "move": 7, "range": 1, "x": 13, "y": 5, "id": "wolf", "form": "beast", "beastKind": "wolf"}, {"name": "Night Guard", "wpn": "lance", "hp": 40, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 5, "y": 1}, {"name": "Night Guard", "wpn": "lance", "hp": 40, "atk": 17, "def": 7, "move": 4, "range": 1, "x": 8, "y": 8}, {"name": "Hunter", "wpn": "bow", "hp": 33, "atk": 17, "def": 4, "move": 5, "range": 2, "x": 4, "y": 8}, {"name": "Dark Mage", "wpn": "tome", "hp": 34, "atk": 19, "def": 4, "move": 4, "range": 2, "x": 9, "y": 1}] },
@@ -6196,7 +6435,8 @@ Object.assign(RECAP, {"6": "At the Ford of Banners, the company — now sworn wa
    escape objective + Book Two world map. Book One data and flow above are
    untouched except for the surgical patches in apply16b.py. campaign.complete
    keeps its Book One meaning ("Book One finished"); the true ending of the
-   whole campaign is campaign.ending16, set only by the Ch.25 victory. */
+   whole campaign is campaign.ending16, set only by the Ch.26 victory
+   (v20 fix: Ch.25 victory advances to ch=26 with the Crypt still ahead). */
 
 /* ---------- new party units ---------- */
 Object.assign(GROWTHS15, {
@@ -6748,6 +6988,204 @@ function doTorch19(u) {
   };
   RECAP[26] = "In the Blighted Crypt beneath the Altar, the company braved thick fog, rescued Scholar Orin, and purged the risen Revenants and Entombed.";
 })();
+
+/* ============ v20: fix build (autosave/resume, confirm UI, results) ============ */
+/* Chapter 26 gate: the campaign is complete only after the Crypt clears.
+   A legacy save written by the old Ch.25 victory ({ch:26, ending16:true},
+   no cryptCleared19) is NOT complete — Continue/Begin must route into
+   Chapter 26 (prep, or its stranded autosave), never Campaign Complete. */
+function cryptPending20(c) { return !!(c && c.ch === 26 && !c.cryptCleared19); }
+function campaignDone20(c) { return !!(c && (c.cryptCleared19 || (c.ending16 && !cryptPending20(c)))); }
+function usesLabel20(u) { return (u === null || u === undefined || !isFinite(u)) ? '\u221e uses' : u + ' uses'; }
+var toastTimer20 = null;
+function showToast20(msg) {
+  var t = document.getElementById('toast20'); if (!t) return;
+  t.textContent = msg; t.classList.add('on');
+  if (toastTimer20) clearTimeout(toastTimer20);
+  toastTimer20 = setTimeout(function () { t.classList.remove('on'); }, 2600);
+}
+function invalidTap20(e, x, y) {
+  var t = terrainAt(x, y);
+  var msg = t === 'river' ? 'River — ground units cannot enter. Cross at a bridge.'
+    : t === 'wall' ? 'Wall — impassable.'
+    : t === 'peak' ? 'Peak — too steep for this unit.'
+    : (state.mode === 'target' ? 'That foe is not in weapon range.' : 'That tile is out of reach — tap a blue tile.');
+  showToast20(msg);
+  var el = e && e.currentTarget;
+  if (el && el.classList) { el.classList.add('shake20'); setTimeout(function () { el.classList.remove('shake20'); }, 360); }
+  state.terrTile = { x: x, y: y }; renderTerrBox();
+}
+function showConfirm20(title, text, buttons) {
+  var m = document.getElementById('confirm20'); if (!m) return;
+  document.getElementById('confirmTitle20').textContent = title;
+  document.getElementById('confirmText20').textContent = text;
+  var box = document.getElementById('confirmBtns20');
+  box.innerHTML = buttons.map(function (b, i) { return '<button type="button" class="' + (b.cls || 'act') + '" data-c20="' + i + '">' + b.label + '</button>'; }).join('');
+  box.querySelectorAll ? Array.prototype.forEach.call(box.querySelectorAll('[data-c20]') || [], function () {}) : null;
+  /* wire by id-free delegation fallback + direct lookup */
+  box.onclick = function (ev) {
+    var t = ev.target;
+    while (t && !(t.getAttribute && t.getAttribute('data-c20') !== null)) t = t.parentNode;
+    if (!t) return;
+    var b = buttons[parseInt(t.getAttribute('data-c20'), 10)];
+    m.classList.remove('on');
+    if (b && b.fn) b.fn();
+  };
+  m.classList.add('on');
+  /* DOM-stub / pad friendliness: expose buttons for tests */
+  m._buttons20 = buttons;
+  m._pick20 = function (i) { m.classList.remove('on'); if (buttons[i] && buttons[i].fn) buttons[i].fn(); };
+}
+function hideConfirm20() { var m = document.getElementById('confirm20'); if (m) m.classList.remove('on'); }
+var AUTOSAVE_KEY20 = 'bk_autosave_v20';
+function clearAutosave20() { try { localStorage.removeItem(AUTOSAVE_KEY20); } catch (e) {} }
+/* v20 fix: an autosave is only resumable if its shape is sound. A corrupt
+   snapshot (e.g. {mapNum:5, turn:9} with no units) used to resume into a
+   0-player soft-lock; now loadAutosave20 rejects it (labels stay truthful)
+   and resumeAutosave20 falls back to Preparations instead. */
+function validAutosaveUnit20(u, m) {
+  /* typeof guards first: bare isFinite() coerces null/"20"/true to numbers */
+  return !!(u && typeof u === 'object' &&
+    typeof u.x === 'number' && typeof u.y === 'number' &&
+    isFinite(u.x) && isFinite(u.y) && u.x >= 0 && u.y >= 0 &&
+    u.x < (m.cols || 14) && u.y < (m.rows || 10) &&
+    typeof u.hp === 'number' && typeof u.maxhp === 'number' &&
+    isFinite(u.hp) && isFinite(u.maxhp) && u.maxhp > 0 &&
+    typeof u.atk === 'number' && typeof u.def === 'number' &&
+    isFinite(u.atk) && isFinite(u.def) && typeof u.name === 'string' && u.name);
+}
+function validAutosave20(a) {
+  if (!a || typeof a !== 'object') return false;
+  var m = MAPS[a.mapNum - 1];
+  if (!m || a.mapNum !== Math.floor(a.mapNum)) return false;
+  if (typeof a.turn !== 'number' || !isFinite(a.turn) || a.turn < 1) return false;
+  if (!Array.isArray(a.players) || !a.players.length) return false;
+  if (!Array.isArray(a.enemies)) return false;
+  if (a.npcs !== undefined && !Array.isArray(a.npcs)) return false;
+  if (a.campaign !== undefined && a.campaign !== null && typeof a.campaign !== 'object') return false;
+  var unitsOk = a.players.every(function (u) { return validAutosaveUnit20(u, m); }) &&
+    a.enemies.every(function (u) { return validAutosaveUnit20(u, m); }) &&
+    (a.npcs || []).every(function (u) { return validAutosaveUnit20(u, m); });
+  if (!unitsOk) return false;
+  return a.players.some(function (u) { return u.hp > 0 && (u.bk || u.id === 'bk'); });
+}
+function loadAutosave20() {
+  try { var v = localStorage.getItem(AUTOSAVE_KEY20); var a = v ? JSON.parse(v) : null; return validAutosave20(a) ? a : null; }
+  catch (e) { return null; }
+}
+function sanitizeUses20(u) {
+  /* Infinity uses (Alondite) serialize to null in JSON — restore them.
+     Negative uses clamp to 0; itemless/unknown-item units get 0 for any
+     non-numeric or negative uses (null/string/bool must not survive). */
+  if (!u) return;
+  if (u.item && WEAPONS15[u.item]) {
+    if (u.uses === null || u.uses === undefined || typeof u.uses !== 'number' || isNaN(u.uses)) u.uses = WEAPONS15[u.item].uses;
+    else if (u.uses < 0) u.uses = 0;
+  } else if (typeof u.uses !== 'number' || isNaN(u.uses) || u.uses < 0) u.uses = 0;
+}
+function autosave20() {
+  if (!state || state.mode2 !== 'campaign' || state.over || state.phase !== 'player') return false;
+  try {
+    var snap = {
+      v: 20, mapNum: state.mapNum, turn: state.turn, eclipseUsed: !!state.eclipseUsed,
+      goldStart20: state.goldStart20, visited: state.visited || {}, reinfDone: state.reinfDone || {},
+      chests: state.chests || [], elderSafe15: !!state.elderSafe15,
+      players: state.players, enemies: state.enemies, npcs: state.npcs || [],
+      campaign: campaign, campSnapshot: campSnapshot, prepApply: prepApply15
+    };
+    localStorage.setItem(AUTOSAVE_KEY20, JSON.stringify(snap, function (k, val) {
+      if (k === 'carriedBy19') return undefined;
+      if (k === 'carrying19' && val) return { __carryId: val.id || null, __carryName: val.name };
+      return val;
+    }));
+    return true;
+  } catch (e) { return false; }
+}
+function resumeAutosave20() {
+  var a = loadAutosave20();
+  if (!a) {
+    var rawStr = null;
+    try { rawStr = localStorage.getItem(AUTOSAVE_KEY20); } catch (e) {}
+    if (!rawStr) return false;
+    /* a present-but-invalid autosave: clear it and fall back to
+       Preparations for the campaign's current chapter */
+    var raw = null;
+    try { raw = JSON.parse(rawStr); } catch (e) {}
+    clearAutosave20();
+    var rawMap = (raw && MAPS[raw.mapNum - 1]) ? raw.mapNum : null;
+    if (rawMap && campaign && campaign.ch && rawMap !== campaign.ch) return false;
+    if (!campaign) campaign = loadCampaign() || newCampaign();
+    var n20 = MAPS[campaign.ch - 1] ? campaign.ch : (rawMap || 1);
+    campaign.ch = n20;
+    prepApply15 = null;
+    openPrep15(n20, 'campaign', function () { startMap(n20, 'campaign'); });
+    showToast20('That autosave was damaged \u2014 back to Preparations for Chapter ' + n20 + '.');
+    return true;
+  }
+  if (campaign && campaign.ch && a.mapNum !== campaign.ch) return false;
+  campaign = a.campaign || campaign;
+  if (campaign && typeof migrateCampaign15 === 'function') migrateCampaign15();
+  campSnapshot = a.campSnapshot || (campaign ? JSON.parse(JSON.stringify(campaign)) : null);
+  prepApply15 = a.prepApply || null;
+  var m = MAPS[a.mapNum - 1];
+  COLS = m.cols || 14; ROWS = m.rows || 10;
+  var players = a.players || [], enemies = a.enemies || [], npcs = a.npcs || [];
+  players.concat(npcs).forEach(function (u) {
+    if (u.carrying19 && u.carrying19.__carryId !== undefined) {
+      var carried = players.concat(npcs).filter(function (x) { return x.id === u.carrying19.__carryId; })[0] || null;
+      u.carrying19 = carried;
+      if (carried) carried.carriedBy19 = u;
+    }
+    sanitizeUses20(u);
+    if (u.id) refreshArtKey15(u);
+  });
+  enemies.forEach(function (u) { sanitizeUses20(u); refreshArtKey15(u); });
+  state = {
+    mapNum: a.mapNum, map: m, turn: a.turn || 1, phase: 'player', mode2: 'campaign',
+    goldStart20: a.goldStart20, players: players, enemies: enemies,
+    sel: null, moves: null, mode: 'idle', from: null, eclipseUsed: !!a.eclipseUsed, eclipseArmed: false, target: null,
+    feed: [], over: false, busy: false, walkingUnit: null, walking: false, terrTile: null, walkPath: null,
+    visited: a.visited || {}, reinfDone: a.reinfDone || {}, justSpawned: [], npcs: npcs,
+    chests: a.chests || [], danger: false, inspect: null,
+    supports15: (campaign && campaign.supports) ? campaign.supports : {}, struck15: {}, elderSafe15: !!a.elderSafe15
+  };
+  document.getElementById('overlay').style.display = 'none';
+  showScreen(null);
+  if (typeof musSetTrack === 'function') { musSetMood(m.mood); musSetTrack('map'); }
+  applyZoom();
+  log('Resumed Chapter ' + a.mapNum + ' at turn ' + state.turn + ' (autosave). Objective: ' + m.objective.text + '.');
+  render();
+  showToast20('Resumed Chapter ' + a.mapNum + ', turn ' + state.turn + '.');
+  return true;
+}
+function showResults20(n, prevBest) {
+  return new Promise(function (res) {
+    var goldGain = (state.goldStart20 !== null && state.goldStart20 !== undefined && campaign && campaign.gold !== undefined) ? campaign.gold - state.goldStart20 : null;
+    var best = getBest(n);
+    var lines = 'Chapter ' + n + ' — ' + MAPS[n - 1].name + ' cleared in ' + state.turn + ' turn' + (state.turn === 1 ? '' : 's') + '.';
+    lines += ' Best: ' + (best ? best + ' turns' : '—') + (!prevBest || state.turn < prevBest ? ' (new best!)' : '') + '.';
+    if (goldGain !== null) lines += ' Gold gained: ' + (goldGain >= 0 ? '+' : '') + goldGain + 'g (purse ' + campaign.gold + 'g).';
+    showConfirm20('Victory!', lines, [{ label: 'Continue', cls: 'act gold', fn: function () { res(); } }]);
+  });
+}
+(function wire20() {
+  var fc = document.getElementById('feedClose20');
+  if (fc) fc.addEventListener('click', function () { document.getElementById('feedPop').classList.remove('on'); });
+  var openHelp = function () { sysMenuToggle(false); document.getElementById('help20').classList.add('on'); };
+  var hb = document.getElementById('howBtn20'); if (hb) hb.addEventListener('click', openHelp);
+  var ht = document.getElementById('howBtnTitle20'); if (ht) ht.addEventListener('click', openHelp);
+  var hc = document.getElementById('helpClose20'); if (hc) hc.addEventListener('click', function () { document.getElementById('help20').classList.remove('on'); });
+})();
+if (window.BKT) window.BKT.v20 = {
+  autosave: autosave20, loadAutosave: loadAutosave20, resume: resumeAutosave20, clearAutosave: clearAutosave20,
+  confirmNewCampaign: confirmNewCampaign20, showConfirm: showConfirm20, hideConfirm: hideConfirm20,
+  toast: showToast20, usesLabel: usesLabel20, buyWarning: buyWarning20, results: showResults20,
+  campaignDone: campaignDone20, cryptPending: cryptPending20,
+  canEquipClass: canEquipClass20, validAutosave: validAutosave20,
+  render: render,
+  get campaign() { return campaign; }, get prepApply() { return prepApply15; }
+};
+
 </script>
 
 </body>
