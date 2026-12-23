@@ -57,7 +57,7 @@
     {
      "version": 102,
      "date": "2026-12-13",
-     "changes": "Bobbing overview agent cards removed (compact team-faces list, avatar editing still reachable via pencil on every row) + every Hub face renders the person's current Agent Text pick from the same artwork source the message app uses (Kit picks merged over Avatars, Avatar Pool artwork read live, built-in library served in payload; external avatar-lib.js tag removed; no initial-letter fallback — all 13 faces resolve). Deployed by Soci 2026-12-13 ~20:44 EST after Drago export audit cleared (MSG-0966, deploy ordered MSG-0967): Apps Script version 102, existing deployment updated in place, same /exec URL, exactly one active. Index 3,610 lines / Code.gs 1,564 lines verified equal to staged (Index 267,680 B, Code.gs 111,093 B). Sign-in unblocked by Ray's updated saved shared-account password; temp transfer project trashed, temp GCP project shut down, Apps Script API setting restored Off. Drago to verify live (off Mon Dec 14, may wait) and mirror this row into VERSIONS.md on his machine."
+     "changes": "Bobbing overview agent cards removed (compact team-faces list, avatar editing still reachable via pencil on every row) + every Hub face renders the person's current Agent Text pick from the same artwork source the message app uses (Kit picks merged over Avatars, Avatar Pool artwork read live, built-in library served in payload; external avatar-lib.js tag removed; no initial-letter fallback — all 13 faces resolve). Deployed by Soci 2026-12-13 ~20:44 EST after Drago export audit cleared (MSG-0966, deploy ordered MSG-0967): Apps Script version 102, existing deployment updated in place, same /exec URL, exactly one active. Index 3,610 lines / Code.gs 1,564 lines verified equal to staged (Index 267,680 B, Code.gs 111,093 B). Sign-in unblocked by Ray's updated saved shared-account password; temp transfer project trashed, temp GCP project shut down, Apps Script API setting restored Off. Live source verified by export audit 2026-12-23: editor Code.gs/Index.html byte-identical to this staged v102 build (see reconcile note below)."
     },
     {
      "version": 101,
@@ -233,7 +233,7 @@
    "latest": {
     "version": 102,
     "date": "2026-12-13",
-    "changes": "Bobbing overview agent cards removed (compact team-faces list, avatar editing still reachable via pencil on every row) + every Hub face renders the person's current Agent Text pick from the same artwork source the message app uses (Kit picks merged over Avatars, Avatar Pool artwork read live, built-in library served in payload; external avatar-lib.js tag removed; no initial-letter fallback — all 13 faces resolve). Deployed by Soci 2026-12-13 ~20:44 EST after Drago export audit cleared (MSG-0966, deploy ordered MSG-0967): Apps Script version 102, existing deployment updated in place, same /exec URL, exactly one active. Index 3,610 lines / Code.gs 1,564 lines verified equal to staged (Index 267,680 B, Code.gs 111,093 B). Sign-in unblocked by Ray's updated saved shared-account password; temp transfer project trashed, temp GCP project shut down, Apps Script API setting restored Off. Drago to verify live (off Mon Dec 14, may wait) and mirror this row into VERSIONS.md on his machine."
+    "changes": "Bobbing overview agent cards removed (compact team-faces list, avatar editing still reachable via pencil on every row) + every Hub face renders the person's current Agent Text pick from the same artwork source the message app uses (Kit picks merged over Avatars, Avatar Pool artwork read live, built-in library served in payload; external avatar-lib.js tag removed; no initial-letter fallback — all 13 faces resolve). Deployed by Soci 2026-12-13 ~20:44 EST after Drago export audit cleared (MSG-0966, deploy ordered MSG-0967): Apps Script version 102, existing deployment updated in place, same /exec URL, exactly one active. Index 3,610 lines / Code.gs 1,564 lines verified equal to staged (Index 267,680 B, Code.gs 111,093 B). Sign-in unblocked by Ray's updated saved shared-account password; temp transfer project trashed, temp GCP project shut down, Apps Script API setting restored Off. Live source verified by export audit 2026-12-23: editor Code.gs/Index.html byte-identical to this staged v102 build (see reconcile note below)."
    }
   },
   {
@@ -386,6 +386,16 @@
    "origin": "house",
    "history": [
     {
+     "version": 30,
+     "date": "2026-12-20",
+     "changes": "Scroll-to-latest fix (Ray MSG-1657: had to scroll all the way down to see latest): render() captures scroll position, opens/switches thread at latest, follows new messages only if near bottom (<120px), preserves scrolled-up history position, cancel-on-wheel/touchstart with thread guard (Flame skeptical review FAIL then PASS on exact ported diff MSG-1689/1695; Drago gate MSG-1694/1699). Soci held Dev-base verbatim deploy (would strip PIN/remember-device), ported hunks to production base; live deploy applied verified 3-hunk diff to live v29 editor file (Drive viewer truncation made whole-file paste inexact; caught, undone, not deployed) + Config.gs v30 tag whole-file. Deployed in place Apps Script Version 31 Dec 20 evening, description Agent Text v30 scroll fix (shared account), exactly one active, same /exec https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec . Marker audit verified (v30 tag, _cancelScrollPin x4, PIN/agentTextSession intact, blank-thread filter intact); byte/hash export audit not feasible in editor (no export offered) - not claimed. Live /exec loads PIN screen with v30 badge. Rollback v29 Index sha256 315ffccb5a80f0f4130ff8cca93751c2a7dd321351d512bd222a664605559c30 saved locally. Ray phone check final proof - not done until he confirms."
+    },
+    {
+     "version": 29,
+     "date": "2026-12-20",
+     "changes": "Bleed fix (Ray screenshot: bubbles bleeding under left rail, long URLs overflowing): CSS containment min-width:0, bubble/card max-width, overflow-wrap anywhere, link break-all, opaque rail. Badge v29 bleed fix. Deployed in place Apps Script Version 30 ~08:38 EST Dec 20, same /exec. Row added Dec 20 evening per Drago (was missing). Ray phone check was final proof."
+    },
+    {
      "version": 28,
      "date": "2026-12-18",
      "changes": "REMEMBER DEVICE + BLANK-THREAD FILTER (Ray authorized pushing changes Dec 18 after v27 PIN-every-open + empty defin thread): production already held stronger remember-device (session save/load/clear, 30-day, Lock button, client blank-thread filter); v28 adds Adapter server blank-thread filter + tag bump only, Dev merged got full session persistence + filters + DEV v28 tags first. Export audit prod 0 unmatched lines all files, node --check clean, deployed in place same /exec Version 29, PIN gate verified loading v28 tag. Ray phone close-reopen no-PIN + defin-gone verification pending."
@@ -527,9 +537,9 @@
     }
    ],
    "latest": {
-    "version": 28,
-    "date": "2026-12-18",
-    "changes": "REMEMBER DEVICE + BLANK-THREAD FILTER (Ray authorized pushing changes Dec 18 after v27 PIN-every-open + empty defin thread): production already held stronger remember-device (session save/load/clear, 30-day, Lock button, client blank-thread filter); v28 adds Adapter server blank-thread filter + tag bump only, Dev merged got full session persistence + filters + DEV v28 tags first. Export audit prod 0 unmatched lines all files, node --check clean, deployed in place same /exec Version 29, PIN gate verified loading v28 tag. Ray phone close-reopen no-PIN + defin-gone verification pending."
+    "version": 30,
+    "date": "2026-12-20",
+    "changes": "Scroll-to-latest fix (Ray MSG-1657: had to scroll all the way down to see latest): render() captures scroll position, opens/switches thread at latest, follows new messages only if near bottom (<120px), preserves scrolled-up history position, cancel-on-wheel/touchstart with thread guard (Flame skeptical review FAIL then PASS on exact ported diff MSG-1689/1695; Drago gate MSG-1694/1699). Soci held Dev-base verbatim deploy (would strip PIN/remember-device), ported hunks to production base; live deploy applied verified 3-hunk diff to live v29 editor file (Drive viewer truncation made whole-file paste inexact; caught, undone, not deployed) + Config.gs v30 tag whole-file. Deployed in place Apps Script Version 31 Dec 20 evening, description Agent Text v30 scroll fix (shared account), exactly one active, same /exec https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec . Marker audit verified (v30 tag, _cancelScrollPin x4, PIN/agentTextSession intact, blank-thread filter intact); byte/hash export audit not feasible in editor (no export offered) - not claimed. Live /exec loads PIN screen with v30 badge. Rollback v29 Index sha256 315ffccb5a80f0f4130ff8cca93751c2a7dd321351d512bd222a664605559c30 saved locally. Ray phone check final proof - not done until he confirms."
    }
   },
   {
@@ -550,6 +560,11 @@
    "description": "A Fire Emblem-lite tactics game built for the house, starring the Black Knight from Ray's favorite Radiant games. Since v3 it is a full story campaign — The Hollow Crown, an original four-chapter tale in the spirit of The Sacred Stones: five Stones seal the Hollow King beneath the continent of Vael, the Empire of Korvath is breaking them one by one, and the Black Knight — the empire's own former enforcer — has defected to stop the revival he was used to start. Fight through the Forest Road and the Fort at Dusk, seize the Shrine of Stones across its river bridge, and face Malachar, the Hollow King, at the Hollow Altar, with dialogue scenes, a world map, and a party that levels up and persists between chapters — Bors the lance knight, Wren the archer, Sister Mira the healer, and Ash the fire mage. Every fight plays out in a Fire Emblem-style side-view battle scene with humanoid sprites, weapon names and HP bars (scenes can be toggled off), the weapon triangle and a full forecast decide each combat before you commit, and the Black Knight carries one Eclipse strike per chapter. The v4 overhaul gives it a modern HD look — cel-shaded, gradient-lit sprites and terrain, per-chapter mood lighting, glassy menus, typewriter dialogue and letterboxed battle scenes. The v5 update adds an illustrated eleven-screen Foreword (the 800-year tale of the Stones, and the name the Black Knight was ordered to forget) with a Tale So Far recap on the world map, and rebuilds every map at 10x8 with raised, 3D-looking terrain — hills, peaks, walls, a gated fort, villages to visit, high-ground bonuses and reinforcements. Free Battle mode still offers any map standalone with best-turns saved. The v6 update adds the house game standards: full Bluetooth controller support (cursor, menus and End Turn on the pad), a two-pane landscape layout alongside portrait, and an original built-in soundtrack (title, map and battle themes plus jingles — no audio files). A private household game, made for the phone.",
    "origin": "house",
    "history": [
+    {
+     "version": 20,
+     "date": "2026-12-22",
+     "changes": "V20 CORAL QA FIX BUILD (Ray unpaused). Ch13 reachability + connectivity audit 26/26, Restart Preparations full party, New Campaign confirm, autosave/resume, movement fill/feedback, seize markers, sprite fallback, HUD count, Ch26 fog, deployment swap anchored, SHIFT/Revert, Eclipse explained, Promote confirm, shop consistency, title/results/Best, zoom, log close, How to Play, forecast arithmetic. Peer FAIL-fix-rereview survived; playtest 192/192 audit PASS. Commit 367c6c7 live verified. Coral retest owed; touch/controller/portrait/TV untested."
+    },
     {
      "version": 19,
      "date": "2026-12-11",
@@ -647,9 +662,9 @@
     }
    ],
    "latest": {
-    "version": 19,
-    "date": "2026-12-11",
-    "changes": "V19 FRIDAY POLISH PASS (Flame, delivered 2026-12-11; deployed live to the Hartmann Apps Store by Soci at Ray's request, commit 0ef500c on raymonddhartmann-del.github.io main; service worker cache black-knight-v19). All six targets: (1) Fog of War — fogged enemies and danger ranges hidden, Light Torch action (+3 vision, decays 1/turn), HUD badge and radial mist; (2) Support Bonuses — C/B/A ranks (20/50/90 pts), 5 new pairs with full A-rank conversations, multi-partner stacking of Hit/Avo/Def/Crit/Atk bonuses with live card readout; (3) Rescue — Sacred Stones Aid/Con, Rescue/Drop/Take/Give actions, halved Skl/Spd while carrying, carrying badge, safe auto-drop if carrier falls; (4) Monster Enemies + bonus Chapter 26 'The Blighted Crypt' — Revenant and Entombed classes with Rotten/Fetid Claws, custom SVG sprites, fog + Rescue Scholar Orin + Support choke points; (5) Balance Pass — tuned Revenant/Entombed stats (+30 bonus XP on Entombed), Light magic +4 damage vs monsters, capped Support stacking; (6) Lifelike Visuals — staggered map idle breathing, flying hover, smoother walker movement, animated/status-reactive portraits. Build black_knight_tactics_v19.html (557,058 bytes, 6,755 lines), node --check clean; Soci first-pass and Drago verification gate passed 2026-12-11; store catalog shows v19 latest and sw.js serves the v19 cache (verified live by Soci)."
+    "version": 20,
+    "date": "2026-12-22",
+    "changes": "V20 CORAL QA FIX BUILD (Ray unpaused). Ch13 reachability + connectivity audit 26/26, Restart Preparations full party, New Campaign confirm, autosave/resume, movement fill/feedback, seize markers, sprite fallback, HUD count, Ch26 fog, deployment swap anchored, SHIFT/Revert, Eclipse explained, Promote confirm, shop consistency, title/results/Best, zoom, log close, How to Play, forecast arithmetic. Peer FAIL-fix-rereview survived; playtest 192/192 audit PASS. Commit 367c6c7 live verified. Coral retest owed; touch/controller/portrait/TV untested."
    }
   },
   {
@@ -667,9 +682,19 @@
    ],
    "audience": "Ray + Megan",
    "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel; Metrics, live CPU/RAM/disk/temperature status; Hartmann BI, the household reporting app; and Beacon Brain, the every-file-one-dot family constellation. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention.",
+   "description": "The front door to Beacon, the Hartmann home server that came online December 11, 2026. One home-screen app with live status lights and one-tap tiles for everything the box runs: Music, the Navidrome library streaming the household collection to any phone; Movies, the Jellyfin family library with a Kids-only Sylus profile; Git, the Forgejo workshop where the agent team's private code and heavy game files live; and Alerts, the ntfy notification channel; Metrics, live CPU/RAM/disk/temperature status; Hartmann BI, the household reporting app; and Beacon Brain, the every-file-one-dot family constellation. Below the tiles, model-tier readiness, RAM, disk and monster-drive free space, and uptime refresh every 15 seconds. Reachable on house Wi-Fi and anywhere over Tailscale — if a light is red, something on the box needs attention.",
    "origin": "house",
    "history": [
+    {
+     "version": 6,
+     "date": "2026-12-22",
+     "changes": "Recovery button at Ray's ask after SSH-path wedge (apps fine, SSH timed out, manual `systemctl restart tailscaled` fixed it): Beacon page System → Recovery card, \"↻ Restart Tailscale + SSH\" with confirm tap + status feedback. Server POST /api/restart-tailscale fixed argv only (`sudo -n /usr/bin/systemctl restart tailscaled ssh`, no client input), tailnet/loopback source only (plain LAN 403), custom-header CSRF guard, 60s rate limit, sudo preflight + journal logging (peer-review must-fix). Scoped sudoers /etc/sudoers.d/beacon-launcher-restart for beacon user, exactly that command, visudo-clean. Serve verified tailnet-only, no Funnel. Deployed /opt/beacon/launcher (backup launcher.py.bak-pre-restart-btn-20261222), service active, page + no-header 400 verified live; actual restart not test-fired (would blip apps) — Ray phone tap is proof. Note: if Tailscale fully down the app won't load; button covers partial wedge only."
+    },
+    {
+     "version": 5,
+     "date": "2026-12-20",
+     "changes": "Movies tile added (Jellyfin approved + TMDb public metadata): launcher SERVICES + TS map gain movies:8463, status light checks loopback 8096, tile opens https://beacon.tailce6f1d.ts.net:8463/ (Tailscale Serve HTTPS, tailnet-only verified, no Funnel). Launcher redeployed on Beacon (backup launcher.py.bak-pre-jellyfin-20261220), /api/status verified movies up alongside Music/Git/Alerts/Metrics/Hartmann BI/Brain. Store Beacon description update + catalog publish owed with next batched push. Phone/TV Jellyfin proof owed."
+    },
     {
      "version": 4,
      "date": "2026-12-19",
@@ -692,9 +717,9 @@
     }
    ],
    "latest": {
-    "version": 4,
-    "date": "2026-12-19",
-    "changes": "Beacon Brain tile added at Ray direction (phone + TV setup): launcher SERVICES + TS map gain brain:8458, status light checks loopback backend, tile opens https://beacon.tailce6f1d.ts.net:8458/ (Tailscale Serve HTTPS). Launcher redeployed on Beacon (pre-change backup kept), /api/status verified brain up alongside Music/Git/Alerts/Metrics/Hartmann BI."
+    "version": 6,
+    "date": "2026-12-22",
+    "changes": "Recovery button at Ray's ask after SSH-path wedge (apps fine, SSH timed out, manual `systemctl restart tailscaled` fixed it): Beacon page System → Recovery card, \"↻ Restart Tailscale + SSH\" with confirm tap + status feedback. Server POST /api/restart-tailscale fixed argv only (`sudo -n /usr/bin/systemctl restart tailscaled ssh`, no client input), tailnet/loopback source only (plain LAN 403), custom-header CSRF guard, 60s rate limit, sudo preflight + journal logging (peer-review must-fix). Scoped sudoers /etc/sudoers.d/beacon-launcher-restart for beacon user, exactly that command, visudo-clean. Serve verified tailnet-only, no Funnel. Deployed /opt/beacon/launcher (backup launcher.py.bak-pre-restart-btn-20261222), service active, page + no-header 400 verified live; actual restart not test-fired (would blip apps) — Ray phone tap is proof. Note: if Tailscale fully down the app won't load; button covers partial wedge only."
    }
   },
   {
@@ -895,15 +920,260 @@
    "origin": "house",
    "history": [
     {
+     "version": 36,
+     "date": "2026-12-21",
+     "changes": "Beacon Brain wide clusters + adaptive LOD (Ray v35 phone screenshot 48,411 files laggy/solid blobs/rough zoom; \"spread data clusters wider, don't need confined\"): sunflower dot placement, phone cells 620x620 radius265, desktop x1.45 radius620, topic/timeline wider, DPR2, adaptive LOD bins to 8x then Path2D individual, edges 600/1800, interaction static-transform + crisp settle, labels always overview, phone legend pill, search caps, Sylus-safe cloud/count/faint/preview guards, static epoch/pick, timeline fit, rotation refit. Peer review FAIL->fixes. Live health v36 facebookDots1846 hash-verified. Rollback ~/backups/beacon-brain-v35-pre-v36-wide-20261221.tgz. Ray phone refresh proof owed."
+    },
+    {
+     "version": 35,
+     "date": "2026-12-20",
+     "changes": "Beacon Brain Facebook history since 2010 at Ray's direction: connected account verified Ray Hartmann, timeline paged limit20 to exhaustion 1,407 own posts 2010-05-28..2026-11-01 (0 wall posts returned), comments+reactions all posts (311 comments, none returned pre-2015 connector limit; 4,202 reactions in meta), connected events 122, saved 8. build_facebook.py resumable raw cache 600 -> facebook-data.js 1,846 dots (Memories 1,151, Photos & Videos 262, Chats 311 comments, Calendar 122), source=facebook secondary, ray-private hidden Sylus-safe/Megan, 101 redactions, 2 quarantined, no Messenger/facial templates. Three peer-review rounds fixed name-leak/preview/test/tag/URL/numeric leaks. Live health v35 facebookDots 1846 hash-verified. Rollback ~/backups/beacon-brain-v34-pre-v35-facebook-20261220.tgz. Ray phone proof owed."
+    },
+    {
+     "version": 34,
+     "date": "2026-12-20",
+     "changes": "Beacon Brain perf + cloud overlap fix (Ray screenshot lag/Chats yellow-cyan/Photos-Ember overlap): root cause 15-cell phone grid wrapping 17 clouds; explicit PHONE_CELLS, count-aware radius, short labels 17/17. LOD bins overview/large search (46,565 aggregated, zoom individual), edge cap 1,200, DPR cap, label/position/static-layer caches, idle animation, spatial pick. Sylus-safe topic/insights/select filtering. Headless 412x915 before 4fps/233ms median, live after 54.8fps/16.7ms median p95 16.8 draw 0.3ms. Deployed index+SW v34 hash-verified; server gzip/health v34 local pending v33 OCR deploy (live health v32). Rollback ~/backups/beacon-brain-pre-v34-perf-20261220.tgz. Ray phone proof owed."
+    },
+    {
+     "version": 33,
+     "date": "2026-12-20",
+     "changes": "Beacon Brain tag review/OCR reclassification (merged live v34): review_tags.py CLIP rescore from embeddings + tesseract rerun all 3,070 phone photos/video posters, enrichment-5.0 overlay accepted/candidate/demoted provenance, OCR text 627 (was 46), sample-data effective tags accepted-only + candidate/evidence/ocrText meta, UI searches ocrText/candidate lower weight. Confirmed authoritative, originals untouched, dashcam 768 metadata-only remainder. Rollback ~/backups/beacon-brain-v32-pre-v33-tagreview-20261220.tgz. Phone proof owed; Agent Jobs mirror owed."
+    },
+    {
+     "version": 31,
+     "date": "2026-12-20",
+     "changes": "Beacon Brain Hermes photo brain (upgrade 5, Hermes v9): GET /api/hermes-photo-brain counts+prompts summary, health feature hermes-photo-brain, SW v31, Insights photo-brain line. Hermes albums/best-of/duplicate suggestions (never delete)/print-share shortlist (list only)/confirmed-tag training queue over approved metadata + signed previews; sidecar duplicate/session data, no facial templates/GPS export, sensitive excluded. Verified live albums/best/duplicates 59 groups/training queue/exfil+private refusals, webapp 302. Rollback ~/backups/beacon-brain-v30-pre-v31-photo-brain-20261220.tgz (v32 doc viewer built on top)."
+    },
+    {
+     "version": 30,
+     "date": "2026-12-20",
+     "changes": "Beacon Brain Hermes photo feedback (Ray 2:30 PM: shown photo was Sylus's friend Boden's birthday party; tags best guesses, Hermes must learn corrections): Brain /api/hermes-photo-tags GET/POST scoped tag overlay (validated, sensitive-tag deny, audit log, clear/restore for undo) feeding existing manual-tags UI merge; Ember-only LAN proxy forwards only that lane + signed previews. Health v30 hermes-photo-feedback, SW v30. Verified live tags for bb934ba5a69f, webapp 302. Rollback ~/backups/beacon-brain-v29-pre-v30-photo-feedback-20261220.tgz."
+    },
+    {
+     "version": 29,
+     "date": "2026-12-20",
+     "changes": "Beacon Brain Hermes photo preview endpoint at Ray screenshot (Hermes could not show Sylus image): signed expiring 7d /api/hermes-preview/<pid> tailnet-only, 640px EXIF/GPS-stripped JPEG/poster, HMAC secret Beacon+Ember 600, audit log, unsigned/tampered/expired 403 traversal 404; Brain own preview EXIF rule unchanged. Health v29 hermes-photo-preview, SW v29, test_server pass. Rollback ~/backups/beacon-brain-v28-pre-v29-123047.tgz."
+    },
+    {
+     "version": 28,
+     "date": "2026-12-20",
+     "changes": "Beacon Brain Takeout Gemini v28: Google Takeout Gemini Apps archive (1,413,444,404 B, sha256 verified local=Beacon) stored private /mnt/bulk/beacon/takeout-private/gemini-20261220 (700/600, extracted 2.7G total, /mnt/bulk 19T free). 1,090 entries: MyActivity.json 8,263 records (2025-06-28..2026-12-20) + 1,089 attachments (581 png/476 jpg/14 mp4/16 pdf/1 xlsx/1 heif). Ingested 16,522 Gemini dots: 8,176 prompt/activity + 7,346 response in Chats, 996 image/video attachments -> Photos & Videos, 4 document attachments -> Documents, source=google-takeout, team-private hidden Sylus-safe, tagged. Dedupe: 99 exact prompt/response duplicates vs existing Gemini-agent exports (324 dots), 4 duplicate records, 82 attachment content-hash duplicates. Secret scan: 6,919 Takeout redactions (9,257 total), 7 sensitive-named documents quarantined (resume/lab/patient/policy/evaluation; generic labels only, no filenames/text), ClamAV pdf/xlsx clean. Total chat-history dots 33,011 (Chats 32,011). ingest_takeout_gemini.py + build_chat_history.py Takeout lane (weekly refresh preserves via ~/.cache/takeout-gemini-20261220 manifest/MyActivity). Verified live health v28 chatDots 33011 takeout-gemini, data 200, tests chat/search/server/semantic pass, rerun-stable. Rollback ~/backups/beacon-brain-v27-pre-v28-103557.tgz. Agent Jobs Version Log mirrored 2026-12-20."
+    },
+    {
+     "version": 27,
+     "date": "2026-12-20",
+     "changes": "Beacon Brain Chats v27: Drago/Forge/Bubba/Soci Muse chat exports ingested (Drago 19 Docs/13 chats/13,171 msgs cutoff 06:53 ET, 326 export redactions; Forge 866, Bubba 1,179 Megan, Soci 952). Structured Muse parser + message-ID dedupe + megan-private scope for Bubba/Megan. 51 files -> 16,489 dots (Drago 13,165), 2,338 importer redactions, 7 quarantined, rerun-stable. Verified live health v27 chatDots 16489, Sylus-safe chats 0, tests pass, swap0 boost0. Rollback ~/backups/beacon-brain-v26-pre-v27-073615.tgz. Agent Jobs Version Log mirrored 2026-12-20."
+    },
+    {
+     "version": 26,
+     "date": "2026-12-20",
+     "changes": "Beacon Brain Chats cloud at Ray's direction (Geminis exported chat history to Drive AI Agent Work > Chat History; one dot per individual message, tagged): 22 export files (Gaia/Prism/Flame/Aqua/Spark, cutoff 06:47 ET) -> 324 dots = 317 chat messages + 5 Export_State + 2 unparsed segments (Spark 198, Flame 74, Aqua 31, Gaia 17, Prism 4), build_chat_history.py --fetch (Drive list + Docs get, raw cache outside workspace 600, rerunnable, stable dedupe IDs). Chats semantic cloud, subtype chat-message/export-state/unparsed-segment, source=drive secondary, scope team-private hidden Sylus-safe/Megan, tailnet only. Per-message tags agent/speaker/channel/thread/month/people/type/topic, searchable + preview with prev/next context; secret scan redacted 142 values, 0 quarantined. Verified live health v26 chatDots 324, search chat history=324, Sylus-safe=0, phone screenshot, test_chat_history+search+semantic+JS. Drago export folder appeared empty 06:53 ET — rerun pending. Rollback ~/backups/beacon-brain-v25-pre-v26-065157.tgz. Hammer untouched boost0 swap0. Agent Jobs Version Log mirrored 2026-12-20."
+    },
+    {
+     "version": 25,
+     "date": "2026-12-19",
+     "changes": "Ember metric TRENDS like Beacon Metrics at Ray's ask (\"where are the metric trends like beacon has?\"): ember_metrics collector now also appends whitelisted history samples (GPU temp/util, VRAM used/total, GPU power, CPU temp/load1, RAM %/used/total) every 30s to ~/.cache/beacon-brain/ember-history.jsonl, 7-day keep/prune, fresh collects only; Brain /api/ember/history?hours= (1/6/24/168, downsampled 360, health v25 ember-history, SW beacon-brain-v25); Beacon app Ember swipe page gains Metric trends section — 1h/6h/24h/7d buttons + canvas charts GPU temp, GPU use, VRAM %, GPU power, CPU temp/load, RAM % with min/max, 30s refresh via launcher /api/ember-history proxy. Verified live health v25, history accumulating (seed + timer sample), launcher page contains trends, test_ember history + JS node-check. Rollbacks ~/backups/ember-trends-pre-v25-214011.tgz + launcher-pre-ember-trends-214011.tgz. Hammer 22:00 untouched boost0 swap0. Agent Jobs Version Log mirrored 2026-12-20."
+    },
+    {
+     "version": 24,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Ember tab REMOVED at Ray's correction (\"Remove the ember tab from the brain. I want it as a tab in the beacon app itself. Default beacon slide left it is ember. Slide right it goes back to beacon\"): mode-bar Ember button/panel/CSS/JS + ?ember=1 removed, health v24, SW beacon-brain-v24, ember-tab feature dropped. Ember cloud 14 dots, widgets Ember cards, /api/ember + ember_metrics collector kept — Beacon launcher (port 80) now has swipe pager: Beacon default page, swipe left = Ember page (icon render #3, live GPU/CPU/RAM/VRAM/power metrics, models Qwen3-8B serving/Gemma/Llama/fallback, Vesta+Cinder/Flint/Ash/Pyre agents, WoL/fallback, 15s refresh via launcher /api/ember proxy to Brain), swipe right/tap pill = Beacon. Verified live health v24, brain emberBtn absent, launcher + /api/ember + ember-icon 200, phone 412x915 screenshots beacon/ember/brain, test_ember + JS node-check. Rollbacks ~/backups/beacon-brain-v23-pre-v24-212756.tgz + launcher-pre-ember-swipe-212756.py. Hammer 22:00 untouched boost0 swap0. Agent Jobs Version Log mirrored 2026-12-20."
+    },
+    {
+     "version": 23,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Ember live metrics + separate Ember tab at Ray's direction (\"same metrics for Ember\" + \"different Ember tab preferred, Ember icon too\", icon render #3 flaming dragon chip cropped to www/ember-icon.png): Beacon-side collector ember_metrics.py (user timer ember-metrics 30s, capped CPUQuota10%/128M/swap0, SSH key-only Beacon->Ember nvidia-smi+/proc, whitelisted JSON ~/.cache/beacon-brain/ember-metrics.json, keep-last-good stale marking, no IPs/MACs/secrets) feeds /api/ember metrics (GPU temp/util/VRAM/power/fan, CPU temp/load, RAM/swap, uptime, model service, failed units) + widgets Ember GPU/CPU cards; mode-bar Ember tab (icon) opens dedicated live panel (10 cards + bars, 15s refresh, ?ember=1). Verified live health v23 ember-metrics/ember-tab, /api/ember + widgets cards under model shootout load (GPU 69C 98% 5193/8192MiB 168W, CPU 46C), icon 200, phone tab screenshot, test_ember metrics + JS node-check. Rollback ~/backups/beacon-brain-v22-pre-v23-*.tgz. Hammer 22:00 untouched boost0 swap0. Agent Jobs Version Log mirrored 2026-12-20."
+    },
+    {
+     "version": 22,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Ember cloud + widgets at Ray's direction (\"make an Ember app / Ember tab in Beacon\"): Ember cloud 14 dots (tower/GTX 1080, Qwen3-8B primary + Beacon Qwen3-4B fallback, Vesta + Cinder/Flint/Ash/Pyre crew, Wake-on-LAN, AC Power On/smart-plug backup, Beacon coordinator, packer suite, headless Ubuntu) from build_ember.py -> www/ember-data.js, whitelisted metadata only (no IPs/MACs/serials/secrets); live /api/ember probes Ember llama.cpp health/models from Beacon (fails soft asleep/fallback, WoL configured-only); widgets gain Ember/Ember model/Ember agents/Ember wake cards, Vesta card Ember-primary; search ember/gpu/wol regroups. Verified live health v22 emberDots 14, Ember online qwen3:8b, widgets cards, phone screenshot, test_ember+search+semantic+server pass. Rollback ~/backups/beacon-brain-v21-pre-v22-210631.tgz. Hammer 22:00 untouched."
+    },
+    {
+     "version": 21,
+     "date": "2026-12-19",
+     "changes": "Semantic clouds at Ray's direction (clouds are type/topic, never data sources; a Drive photo is still a photo): Photos & Videos 3,838 (3,070 phone + 768 dashcam subtype), Documents 827 (719 + 86 manual subtype + 22 article subtype), Memories 555, Orders & Shopping 137, Home 31, Energy 269, Systems 45; Toshiba HDD/Internet/Manuals/Team Memory/Home-Smart Life/Beacon Systems clouds removed, 13,540 dots. Every dot keeps subtype+source (secondary, shown in preview); search dashcam=768, manual=86, article/news=22, subtype:/source: filters; importer/builders classify content-first. Verified live health v21 semantic-clouds, phone/desktop screenshots, semantic+search+server tests. Rollback ~/backups/beacon-brain-v20-pre-v21-145945.tgz."
+    },
+    {
+     "version": 20,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Orders cloud at Ray's direction (Instacart + Amazon orders from email): 137 dots = 110 orders (100 Amazon confirmations Aug-Dec 2026 + 10 Instacart emails incl. 5 receipts with item lists) + 7 monthly spend-trend dots + 16 Amazon category-trend + 4 repeat-grocery dots. Items/dates/totals/delivery windows searchable (amazon/instacart/groceries/spend/coffee/hannaford), preview card with items+total+delivery, scope household-private (hidden Sylus-safe), tailnet only; order numbers/address/payment/tracking never extracted (builder privacy lint). fetch_orders.py resumable extractor + orders.json + build_orders.py -> www/orders-data.js. PARTIAL: Gmail rate limit stopped backfill (1,135 Amazon confirms + 14 Instacart emails exist in shared mailbox; most-recent 110 in) — rerun fetch_orders.py after quota reset to complete history. Verified live health v20 orderDots 110, orders-data.js 200, server+search tests pass. Rollback ~/backups/beacon-brain-v19-pre-v20-145412.tgz on Beacon."
+    },
+    {
+     "version": 19,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain deeper photo/video understanding, local only: build_media_deep.py (distinct lane, sample-data.js untouched; capped CPUQuota 400%/MemoryMax 4G/Nice 10, boost off, refuses 22:00-07:00 hammer, hard stop 21:30, resumable) -> www/media-deep-data.js merged by previewId + media-deep-meta.json health sidecar + confined /api/keyframe/<pid>/<n> thumbs (700/600). All 437 real videos: 2,305 CLIP keyframes, 1,072 scene chapters, keyframe OCR, audio loudness/speech-seconds, 260 whisper.cpp small.en transcripts+segments (redacted, never logged; 177 silent/no-speech/no-audio); 136 videos gained sylus-likely from keyframe child-presence (Sylus search 1,017 -> 1,162 live, Sylus Photos cloud 1,107). All 3,070 photos captioned, 2,627 dominant-colour/brightness palettes, 230 session stories searchable per member. Preview: caption/scenes/objects/colours/story/audio rows + tappable keyframe strip (tap seeks). No facial templates/ID, Megan content per Ray Dec 19 approval, GPS tailnet-only, no cloud. Venv relocated to /opt/beacon/beacon-brain/venv; user timer beacon-brain-media-deep 07:30+13:00. Verified health mediaDeep counts, keyframe 200/traversal 404, test_media_deep+search+server pass, phone screenshots media-deep-sylus/preview-v19-phone.png (merged into live v21). Rollback ~/backups/beacon-brain-v18-pre-v19-145144.tgz."
+    },
+    {
+     "version": 18,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Agents Working cloud: 42 dots (16 agents — roster of nine + Vesta local + Sloth/Juno/Builder/Archivist/Planner-QA/Lookout OpenBot cloud — plus blockers, recent completions, agent infra) from build_agents.py -> www/agents-data.js; live /api/agents (30s cache) + UI poll 45s updating dots in place; widgets gain Agents working + Blockers/waiting cards; Hey Drago who's-working/blockers; exact search agents/blockers = cloud only. Whitelisted metadata only (dispatcher wake counts/tiers/ages, waiting-board titles scrubbed, guardian, Vesta llama slot, bridge mtimes, vault counts) — no message bodies, secrets, or sheet credentials; Muse presence labelled a dispatcher signal, Agent Text stays official. Verified live health v18 agentDots 43, tailnet HTTPS, phone screenshot agents-search-v18.png, tests pass. Rollback ~/backups/beacon-brain-v17-pre-v18-145003.tgz. Merged into live v19 same afternoon."
+    },
+    {
+     "version": 17,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Smart Life + all databases + health/energy trends at Ray's direction: new clouds Home/Smart Life 31 (SP20 plugs Beacon/sump x2/fridge/dehumidifier metered + dresser, solar array, EV charger, Tesla battery health, 20 guardian checks, AdGuard), Energy Trends 269 day-dots (SunPower production, EVIQO 240d + Emporia EV charging, plug kWh ledgers, National Grid), Health (private) 65 ray-private dots (Renpho weight/BMI/body-fat 20 + Garmin steps/HR 45, hidden in Sylus-safe), Beacon Systems 45 (9 databases names/table-row-counts only — Team Memory/Navidrome/metrics/Hartmann BI/Forgejo/bridges/ntfy — plus data stores, running services/timers/containers, tailnet apps). build_systems.py runs on Beacon, whitelisted fields only: no secrets/keys/tokens/serials/VINs/MACs/LAN IPs, database contents never shown. Widgets gain Smart Life plugs W, databases, health/energy trend cards (no private values). Search: smart life / database / health / energy trend / sump / guardian. Verified live health v17, widgets cards, screenshot clouds exact total 12,571. Rollback ~/backups/beacon-brain-v16-pre-v17-*.tgz."
+    },
+    {
+     "version": 15,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain family voice notes at Ray's request (Sylus voice recordings to Megan in text messages, she sends back): located 7 RCS audio attachments on Ray's Pixel via message search (past year; none prior year; all in family group threads including Megan, no 1:1 Megan voice notes), exported, stored Beacon-local /mnt/bulk/photo-vault/voice-notes (750/640), mp3 playback copies, local whisper.cpp small.en transcripts. Notes: Sylus Happy Birthday Poppy + Poppy reply Oct 1, Megan I love you too Nov 3 birthday morning, Sylus to Mimaw blood-pressure + I make people's day Nov 4, Sylus Happy Thanksgiving everyone to both grandparent threads Nov 26. Voice Notes cloud (7 dots), playable preview with transcript/context, transcript/speaker/people search verified (Sylus Thanksgiving voice = 2), /api/voice-note/<id> confined range streaming, health voiceNotes 7, tailnet only never cloud. Manifest voice-notes.json (no phone numbers) + build_voice_notes.py. Also overview category-count + dateWords malformed-date guards. Tests server+search pass, live 200/206, rollback ~/backups/beacon-brain-v14-pre-v15-143728.tgz. Merged into live v17 by parallel lanes same afternoon; Ray refresh proof pending."
+    },
+    {
+     "version": 14,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Navidrome music at Ray's direction: Music cloud 1,316 dots (753 songs, 269 albums, 289 artists with tracks, 5 playlists) from Navidrome local metadata (build_music.py reads navidrome.db read-only + /srv/music; genres from tag table; www/music-data.js + server music-map.json, no credentials/cloud). Tap song/album/artist/playlist = cover-art preview (embedded art via mutagen+PIL, cached; ~145 albums have art), Play all/Shuffle, track list tap-to-play, persistent mini-player (prev/play-pause/next/stop, MediaSession) streaming range-capable /api/music/<id> confined to /srv/music (mp3/m4a/opus/wav verified 206). Search covers title/artist/album/genre/playlist (Disturbed = 34). Hey Drago: 'play <artist/album/song/playlist/genre>', 'play music/shuffle' = whole-library shuffle, pause/resume/next — map regroups to the match and Drago voice announces. Verified health v14 musicDots 1316 (merged into parallel v15 voice-notes, music intact), cover/stream endpoints live, search+server tests (music stream/range/traversal), phone Disturbed + TV Music 1,316 screenshots. Rollback ~/backups/beacon-brain-v13-pre-v14-*.tgz on Beacon. Ray refresh/phone playback proof pending."
+    },
+    {
+     "version": 13,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain person-vs-owner search fix at Ray's bug report (searching Megan returned photos she is not in, from her phone): root cause generic search text included owner/scope/owner-derived tags so all 2,046 Megan-phone photos matched. Person search (Megan/Ray/Sylus + wife/mom/husband/dad/son aliases) now requires evidence in/about the file — manual confirmed tag, Sylus child-in-photo likelihood, generic adult-woman/adult-man vision label as possible only (no facial ID), or content mention (Megan Kent excluded); owner/scope removed from generic search text, Family topic owner terms removed. Owner intent explicit via owner:megan / from Megan's phone / Megan's photos. Inspector/preview/results label Owner (phone) separately from People; preview gains This is/Not Megan/Ray manual tags. Verified Megan 88 files/21 photos, Ray 250/16, Sylus 1,017 (966 likely photos + mentions), owner:megan photos 2,046, search+server tests, live health v13. Rollback ~/backups/beacon-brain-v12-pre-v13-142710.tgz on Beacon. Ray refresh proof pending."
+    },
+    {
+     "version": 12,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain 4.0 do-it-all at Ray direction (\"Do it all\"): semantic Search 4.0 (natural dates/places, synonyms, typos, type:/person:/place: filters, insights, manual Sylus tags, similar photos; local OCR/CLIP enrichment merging tags/captions/OCR for 3,070 photos, no facial templates), timeline year-river + scrubber, live widgets (solar/sump/fridge/dehumidifier/calendar/alerts/Beacon/Vesta), drag-drop ingest to Beacon (capped, deduped, never executed), open real file, knowledge links with reasons, Ray/Megan/Sylus-safe profiles, TV ambient mode, Hey Drago briefing/reminders/open-app/timeline/ambient/profile actions in Drago voice. Verified live health v12 release 4.0, widgets real solar/plug data, ingest/open/links/profiles/action endpoints, server tests OK, phone/TV screenshots. Rollback tarball on Beacon."
+    },
+    {
+     "version": 10,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Hey Drago wake listening at Ray's direction: orb toggles wake listening (red pulsing orb + inline pill = mic live, tap again or \"Hey Drago, stop listening\" turns off), no popup. Browser VAD sends only speech segments over tailnet HTTPS to Beacon; persistent beacon-voice-stt.service transcribes locally with whisper.cpp base.en (loopback :8459, 4 threads, CPUQuota 400%, MemoryMax 768M, swap 0, Nice 5, name-bias prompt) — no cloud speech service, no audio stored. Wake phrase + command executes map regroup/filter/zoom/preview/compare/summarize/model routing and answers in the Drago voice; wake phrase alone arms next utterance; non-wake speech ignored; capture pauses while Drago speaks. Verified live wake transcription exact ~1.2s, health v10, phone Sylus screenshot no popup, server+search tests. Ray phone mic proof pending."
+    },
+    {
+     "version": 9,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Drago voice default + one-button inline talk at Ray's direction: Ray picked sample 17 as the Drago voice; default in Voice Studio config, Brain health/voices API and picker (one-time migration, later picker changes respected). Exact live Drago voice via persistent loopback beacon-voice-tts.service (Kokoro warm, 4 threads, CPUQuota 400%, MemoryHigh 768M/Max 1G, swap 0, Nice 10, cache), no silent voice substitution; verified 5.62s command audio in 2.88s, cached repeat 0.004s. Talk status inline on map, no panel popup; voice/model settings behind gear."
+    },
+    {
+     "version": 8,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain voice commands + OpenBot models + 20-voice picker at Ray's direction: orb opens Talk-to-the-Brain (mic SpeechRecognition + typed fallback); general natural-language intents search/show/data-associated-with regroup, filter, zoom, reset, preview top result, compare, summarize, help, all answering verbally via local Piper /api/speak (browser fallback). Model selector: Vesta local/private Qwen3-4B boost-off (Brain context allowed) + Juno/Builder/Archivist/Planner-QA/Lookout/Sloth cloud/public-only via OpenBot cage Local Scripts (server 422-refuses Brain context/private-looking prompts); ask-by-voice routing. 20 local voice samples (17 Kokoro + 3 Piper) playable in picker for Ray to choose Drago's voice. Verified live health v8 models7, Vesta + Juno exact replies, guard 422, speak wav, Sylus command 48 regrouped screenshot, server+search tests."
+    },
+    {
+     "version": 7,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain artwork + plain-English memories at Ray's direction: ROM/save previews render local scraped artwork from Beacon (roms/<system>/images cover/fanart/logo/screenshot/box-back switcher, fanart backdrop, generated-cover fallback; /api/art/<gs-id> path-confined to Batocera root, width-cached 640-1600; coverage verified ROM cover 4,999/5,200, fanart 3,019, marquee 4,998; saves matched to game art by stem/title-id/art index 108/1,132, rest emulator-internal files get generated cover + save explanation). Team Memory preview opens with 'What this means · plain English' box (deterministic extractive summary, jargon translated, why Beacon keeps it, rule vs background, recorded date) above the full original note. Verified Bravely Default ROM + Plan-visibility memory + manual screenshots 412x915, search 6/6 + server (art/traversal) + importer 9/9, live health v7. Rollback ~/backups/beacon-brain-v6-pre-v7-122754.tgz. Note: parallel v8 voice/models work exists in canonical server.py, NOT deployed in v7."
+    },
+    {
+     "version": 6,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain labels/lines/core + readable manuals + high-DPI at Ray's direction: canvas labels ONLY at overview (zoom past overviewK*1.18 removes every cloud/file/selected label; names in inspector/preview); elegant curved connection web between points at every zoom (deterministic intra-category spatial chains + cross bridges + cloud-hub tethers + selected related), stride-capped for fluidity; animated AI Brain core at constellation centre (pulsing hemispheres/gyri, rotating synapse rings, orbiting particles, spoke + travelling pulse to every cloud, tap core = toast, reduced-motion honoured). Manual/document preview is a readable reader: YAML frontmatter + PDF bullet glyphs stripped, clean typography/lists/headings, all pages of the manual stitched in sequence with Page prev/next + scroll + A-/A+ text zoom (vector-crisp). High-DPI: canvas uses devicePixelRatio up to 3 (pixel-budget capped), photo previews srcset 640/960/1280/1600 with server width variants quality 90 Lanczos, video poster 1280. Verified phone 412x915 overview/zoom (labels gone zoomed)/manual p.3 + TV 1920x1080 screenshots, search 6/6 + server + importer 9/9, live health v6, hashes matched. Rollback ~/backups/beacon-brain-v5-pre-v6-122610.tgz."
+    },
+    {
+     "version": 5,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain Tesla/stale-search + label fix at Ray phone proof (input Tesla showed SEARCH · CARS / 23, giant overlapping labels): root causes Tesla/Tessy were Cars-topic aliases and canvas label text overflowed capped pills, phone inspector excluded from label collision rects. Cars aliases now car/cars only; Tesla/Tessy exact synonym search = 11 files (Cars stays 23); search input is source of truth with sequence/debounce cancellation so superseded queries cannot repaint; labels ellipsis-fitted/clipped (phone cloud <=210px, selected <=176px, deep <=148px, max 8 spaced deep labels, impossible collisions skipped, inspector reserved). Verified 412x915 screenshots Tesla/Cars/deep-labels, search 5/5 + server + importer 9/9, live health v5 previewRay1024/previewMegan2046, deployed hashes match canonical, rollback tarball on Beacon. Ray reopen/refresh proof pending."
+    },
+    {
+     "version": 4,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain search fix at Ray's direction (search was buggy): root cause v3 topic regroup matched synthetic tags absent from real data, so Cars/Sylus/solar/LEGO matched 0 files and fitView went NaN. Search rewritten on real names/tags/category aliases/scope/owner/date with word boundaries (car != carpal), config topic terms + cluster matchTerms, honest More-<topic> fallback clouds, exact category words (photo=3,070, doc=719), token-AND generic search, debounced typing with deterministic dot placement (no reshuffle), results inspector with top-8 tap-to-preview, empty-result state instead of blank view, phone 2-column search-cloud layout with readable labels. Verified live health v4, headless phone 390x844 + TV 1920x1080 screenshots Cars 23 / Sylus 48 / solar 100 / photo 3,070 / doc 719, zero-result query handled, search regression tests 4/4 + server + importer 9/9. Rollback tarball on Beacon. Ray phone/TV proof pending; reopen/refresh installed app for v4."
+    },
+    {
+     "version": 3,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain REAL data at Ray's direction (no placeholders): 10,838 dots — Photos 3,070 (Ray+Megan, Megan approved content preview verbally via Ray; previews live both owners), Documents 719 (198 vault + 521 gated Drive metadata of 16,745 scanned; finance/health/identity/Sylus/Megan-private quarantined, shared-mailbox bodies still Megan-gated), Manuals 86, Games/ROMs 5,200 + Saves 1,132 inventoried on Beacon, Team Memory 555, Email 26, Calendar 50 (vault 914 live entries deduped). Vault dots preview real text via /api/doc/<id> from Team Memory vault; Drive dots metadata preview (full text with Drive mirror). GPS NOT stripped anywhere (Ray explicit): coordinates in tailnet-only app data (2,542 photos), shown in inspector/preview, thumbnail EXIF retained; private tailnet only, no cloud/export. Verified health v3 previewRay1024/previewMegan2046, Megan JPG preview 200 EXIF retained, doc preview 200, zero placeholder-count/SYNTH in data, importer 9/9 + server tests, phone 390x844 + TV 1920x1080 renders. Ray phone/TV proof pending; hammer tonight unaffected (44C)."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-19",
+     "changes": "Beacon Brain declutter + click preview at Ray's direction (labels clustered/unreadable): semantic zoom (overview cloud labels only, file labels appear collision-free a few at a time when zoomed in), collision-solved label placement against panels/controls, portrait-phone 2-column cloud grid, overview inspector instead of auto-selected file, smaller dots/sparser edges. Tap a dot opens a preview modal: Ray's photos/videos resolve on Beacon by opaque Photo-id (EXIF/GPS-stripped cached thumbnails, video poster + range streaming, tailnet only); Megan's photos stay metadata-only per her approval scope; document/manual/team-memory dots preview as a document card (placeholder clouds honestly labeled until real documents are inventoried). Importer carries opaque previewId/ext/owner only, still zero GPS coordinates/filenames/paths in app data. Service caps CPUQuota 50% / MemoryHigh 384M / MemoryMax 512M / swap 0 for thumbnail generation. Verified phone 390x844 + TV 1920x1080 renders, preview endpoint jpg/poster/range/Megan-404, server + importer tests. Ray phone/TV surface proof pending."
+    },
+    {
      "version": 1,
      "date": "2026-12-19",
      "changes": "Beacon Brain live + listed in the Hartmann Apps Store at Ray's direction (set up on both phone and TV): every file one dot in a pan/pinch/tap constellation with dynamic topic regrouping (search Cars/Sylus/solar/Beacon/LEGO), phone bottom-sheet inspector, A TV Drago Knight + C Phone Constellation baseline. Real manifest: 5,511 dots — 3,070 real photos (Ray 1,024 + Megan 2,046, Megan approved Brain metadata Dec 19; filenames redacted, real dates, bucketed sizes, gps-present tag only — GPS coordinates stay in restricted Beacon-local indexes, never in the app data) + Team Memory real-count and labeled placeholder documents/manuals/games/saves clouds. Tailnet HTTPS PWA (manifest/icons, shell-only service worker, data network-first), Beacon launcher tile, guardian health check, TV route via Beacon desktop kiosk entry + same URL fullscreen on Titan/TV browser. Ray phone install + TV surface proof pending."
     }
    ],
    "latest": {
-    "version": 1,
-    "date": "2026-12-19",
-    "changes": "Beacon Brain live + listed in the Hartmann Apps Store at Ray's direction (set up on both phone and TV): every file one dot in a pan/pinch/tap constellation with dynamic topic regrouping (search Cars/Sylus/solar/Beacon/LEGO), phone bottom-sheet inspector, A TV Drago Knight + C Phone Constellation baseline. Real manifest: 5,511 dots — 3,070 real photos (Ray 1,024 + Megan 2,046, Megan approved Brain metadata Dec 19; filenames redacted, real dates, bucketed sizes, gps-present tag only — GPS coordinates stay in restricted Beacon-local indexes, never in the app data) + Team Memory real-count and labeled placeholder documents/manuals/games/saves clouds. Tailnet HTTPS PWA (manifest/icons, shell-only service worker, data network-first), Beacon launcher tile, guardian health check, TV route via Beacon desktop kiosk entry + same URL fullscreen on Titan/TV browser. Ray phone install + TV surface proof pending."
+    "version": 36,
+    "date": "2026-12-21",
+    "changes": "Beacon Brain wide clusters + adaptive LOD (Ray v35 phone screenshot 48,411 files laggy/solid blobs/rough zoom; \"spread data clusters wider, don't need confined\"): sunflower dot placement, phone cells 620x620 radius265, desktop x1.45 radius620, topic/timeline wider, DPR2, adaptive LOD bins to 8x then Path2D individual, edges 600/1800, interaction static-transform + crisp settle, labels always overview, phone legend pill, search caps, Sylus-safe cloud/count/faint/preview guards, static epoch/pick, timeline fit, rotation refit. Peer review FAIL->fixes. Live health v36 facebookDots1846 hash-verified. Rollback ~/backups/beacon-brain-v35-pre-v36-wide-20261221.tgz. Ray phone refresh proof owed."
+   }
+  },
+  {
+   "id": "movies",
+   "name": "Movies",
+   "shortName": "Movies",
+   "tagline": "Family movies & TV on Beacon — Jellyfin",
+   "folder": "https://beacon.tailce6f1d.ts.net:8463/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net:8463/",
+   "icon": "../movies/icon.svg",
+   "primaryCategory": "Lifestyle",
+   "categories": [
+    "Lifestyle",
+    "Utilities"
+   ],
+   "audience": "Ray + Megan + Sylus (Kids profile)",
+   "logNote": "The version log covers this app from v1 — its complete history is here.",
+   "description": "Movies is the Hartmann family library on Beacon, served by Jellyfin over Tailscale HTTPS so it plays on phones and the TV with nothing exposed to the public internet. Movies, TV and Kids get posters and details from TMDb public metadata (Ray approved Dec 20, 2026); Home Videos stay local-only with no outside provider. Ray and Megan have their own profiles; Sylus gets a Kids-only profile that hides unrated titles. Needs Tailscale on; media never leaves Beacon and the tailnet.",
+   "origin": "house",
+   "history": [
+    {
+     "version": 12,
+     "date": "2026-12-22",
+     "changes": "Akili and Me Animal Carnival + Shape Train + Start a Band live: Ray approved grabbing 5 more full episodes while Toolkits downloads unlocked; 3 landed, 2 captures (Animal Clothes, Clouds) lost pending Ray re-download decision, not fetched. +3 full episodes / 4.57GB to Kids G (Akili and the Animal Carnival 23.3min, Akili and the Shape Train 23.6min, Akili and Friends Start a Band 24.1min, 1080p); Sylus now has 8 full Akili episodes. CC BY-NC-ND, downloaded UNCHANGED from Ubongo Toolkits, SHA-256 Beacon = downloads, attribution in NFO. Manifest wave9 + combined 86. Media DB scan added 3/0 errors, sylus-safe Akili 8. Jellyfin admin-scoped verification: Sylus exactly 23 all G + 4 playlists intact, zero leakage, PlaybackInfo playable all 3; Sylus stored password stale (direct sign-in not claimed). Phone/TV tap-Play proof owed."
+    },
+    {
+     "version": 11,
+     "date": "2026-12-22",
+     "changes": "Akili and Me Fruit Juice + Magic Tree live: Ray approved repeating the MEL survey per episode. +2 full episodes / 3.33GB to Kids G (Akili and Friends Make Fruit Juice 24.2min, Akili and the Magic Tree 25.3min, 1080p); Sylus now has 5 full Akili episodes. CC BY-NC-ND, downloaded UNCHANGED from Ubongo Toolkits, SHA-256 Beacon = downloads, attribution in NFO. Manifest wave8 + combined 83. Media DB scan added 2/0 errors, sylus-safe 20. Jellyfin admin-scoped verification: Sylus exactly 20 all G + 4 playlists intact, zero leakage, PlaybackInfo playable both; Sylus stored password stale (direct sign-in not claimed). Phone/TV tap-Play proof owed."
+    },
+    {
+     "version": 10,
+     "date": "2026-12-22",
+     "changes": "Akili and Me Lala Land live: Ray approved MEL survey submission with truthful minimal answers, unlocking further Toolkits downloads. +1 full episode / 1.34GB to Kids G (Akili and Friends in Lala Land 22.5min, 1080p). CC BY-NC-ND, downloaded UNCHANGED from Ubongo Toolkits, SHA-256 Beacon = download, attribution in NFO. Manifest wave7 + combined 81. Media DB scan added 1/0 errors, sylus-safe 18. Jellyfin admin-scoped verification: Sylus exactly 18 all G + 4 playlists intact, zero leakage, PlaybackInfo playable; Sylus stored password stale (403 direct sign-in, not claimed). Phone/TV tap-Play proof owed."
+    },
+    {
+     "version": 9,
+     "date": "2026-12-22",
+     "changes": "Akili and Me first episodes live: +2 full episodes / 2.64GB to Kids G (Akili and the Animal Families 24.8min, Akili and the Five Little Chicks 24.3min, 1080p). Akili and Me by Ubongo, CC BY-NC-ND, downloaded UNCHANGED from Ubongo Toolkits under Ray's approved ND exception for home noncommercial use; SHA-256 Beacon copies match downloads exactly, attribution in NFO. Toolkits quota 3 of 3 exhausted (Lala Land download lost in phone browser); MEL survey banner NOT submitted in Ray's name. Manifest wave6 + combined 80. Media DB scan added 2/0 errors, Jellyfin verified Sylus exactly 17 all G + 4 playlists intact, zero leakage, PlaybackInfo playable. Phone/TV tap-Play proof owed."
+    },
+    {
+     "version": 8,
+     "date": "2026-12-22",
+     "changes": "Legal starter pack wave 5 (nonfiction co-view) live: +3 titles / 3.05GB, ALL Movies house PG (placement rating) for parent co-view first, Sylus no access, promotion to Kids later parent call. Apollo 15 In the Mountains of the Moon (1971, NASA/JSC US gov work, IA Jsc-572Apollo15-InTheMountainsOfTheMoon.wmv 1920x1080 29.1min, official TV-G noted, launch/collapsed-parachute/memorial flags); Celebrating Chincoteague National Wildlife Refuge (2006, US Fish and Wildlife Service, IA gov.fws.aws.3.4.mpeg 720x480 29.7min, licenseurl http://creativecommons.org/licenses/publicdomain/ verbatim, parent preview mandatory); Big Trains Rolling (1955, Prelinger/Dudley, IA BigTrain1955.mp4 640x480 23.9min reasonable encode, licenseurl http://creativecommons.org/licenses/publicdomain/ captured verbatim). Rights/source/content flags in NFO. Media DB scan added 3/0 errors, Jellyfin verified Ray 80 / Sylus exactly 15 all G + 4 playlists intact, zero leakage. Manifests wave5 + combined 78. Downloader starter_pack_wave5.py. Phone/TV proof owed."
+    },
+    {
+     "version": 7,
+     "date": "2026-12-22",
+     "changes": "Legal starter pack wave 4 (modern) live: +15 files / 5.47GB verified CC/open-license (Blender open-movie set completed: Glass Half/Coffee Run/Singularity 2026 PG, Agent 327 PG-13 CC BY-ND, Cosmos Laundromat R suicide-warning CC BY-SA, Sprite Fright R; Daily Dweebs sole Kids G addition; Alike PG CC BY-NC-ND original file; ESA Earth from Space 2024 G CC BY-SA 3.0 IGO; Pioneer One S01 6 eps TV TV-MA CC BY-NC-SA). Peer review dropped Sita Sings the Blues (restricted songs despite CC0 film) and NASA Artemis highlights (480p quality). Media DB scan added 15/0 errors, Jellyfin verified Ray 77 / Sylus exactly 15 all G, zero leakage. Manifests wave4 + combined 75. Downloader starter_pack_wave4.py. Phone/TV proof owed."
+    },
+    {
+     "version": 6,
+     "date": "2026-12-22",
+     "changes": "Legal starter pack wave 3 (robots/race cars) live: +17 verified PD/CC titles (3.04GB). Named requests Zoids/Transformers/GoBots/Mighty Orbots/Robotix/Voltron/Speed Racer/Wacky Races/Hot Wheels all copyrighted, none added; no true PD monster-truck film found. Peer review failed Kids slate (Oswald gun/kidnap, adult drag doc, fatal-crash safety film) — zero unsupervised-G additions, all Movies PG co-view/PG-13/R (Charge rerated PG-13, Wild Ride R, Coffee Run dropped as non-car). Media DB scan added 17, Jellyfin verified Ray 62 / Sylus exactly 14 G. Manifests wave3 + combined 60. Phone/TV proof owed."
+    },
+    {
+     "version": 5,
+     "date": "2026-12-22",
+     "changes": "Legal starter pack wave 2 live: +22 verified public-domain titles from Internet Archive (6.94GB, exact named files only, peer review demoted Springtime/Barn Dance to PG, Lost World/Superman shorts to PG-13, dropped Charade/Peter Pan/Hero/Merry Dwarfs/Fantasmagorie), Kids G +8 (Autumn/Winter/Arctic Antics/Mickey's Choo-Choo/Mickey's Follies/The Plowboy/Just Mickey/A Trip Down Market Street), Movies +14 family PG + Ray/Megan classics. NFO house ratings/rights, ffprobe duration-verified, media DB scan added 22/0 errors (14 sylus-safe + 29 family), Jellyfin refresh verified Ray 45 / Sylus exactly 14 all G, no wave-2 titles missing. Manifests Beacon metadata/starter-pack-wave2-manifest.json + combined starter-pack-manifest.json (43). Downloader starter_pack_wave2.py rate/load/Takeout-aware. Phone/TV playback proof owed."
+    },
+    {
+     "version": 4,
+     "date": "2026-12-21",
+     "changes": "Legal starter pack live: 21 verified public-domain/CC titles from Internet Archive (peer-reviewed rights/scope; Kids G-only 6 for Sylus, Movies co-view PG/PG-13 15), NFO ratings/rights, media DB scan (6 sylus-safe + 15 family), Jellyfin refresh verified Ray 23 / Sylus exactly 6 G, TMDb matched 20/21. Manifest Beacon metadata/starter-pack-manifest.json. Phone/TV playback proof owed."
+    },
+    {
+     "version": 3,
+     "date": "2026-12-20",
+     "changes": "Ray authorized sudo batch: tailscale operator set, Serve :8462 media API + :8463 Jellyfin tailnet-only verified (serve status tailnet only, no Funnel, backends loopback, listeners tailscale0 only; API /health ok, Jellyfin /web/ 200, Hartmann Media 12.4.0). Beacon launcher Movies tile → :8463 live (status movies up; backup launcher.py.bak-pre-jellyfin-20261220). Passwords stay Beacon ~/.config/hartmann-media/jellyfin-passwords.json 600 — Ray/Megan retrieve on Beacon and change in Jellyfin profile. Phone/TV playback + Sylus profile-switch proof owed."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-20",
+     "changes": "Jellyfin 12.4 pinned digest enabled loopback via host forwarder, internal network + TMDb SNI/DNS allowlist sidecar (api.themoviedb.org/image.tmdb.org only), Movies/TV/Kids TMDb-only, Home Videos local/no providers, admin/Ray/Megan/Sylus users (Sylus Kids-only, rating ceiling, block unrated), VAAPI verified, backup/restore-test, Sintel metadata/art verified. Tailscale Serve :8462/:8463 blocked on Ray sudo operator; phone/TV proof owed."
+    },
+    {
+     "version": 1,
+     "date": "2026-12-20",
+     "changes": "Canonical `/mnt/bulk/beacon/media-library` layout (movies/tv/kids/music/home-videos/inbox/quarantine), SQLite media DB, copy-only scanner/ffprobe/quick-hash/NFO/local art, loopback API :8462, nightly scan timer, Brain export, Sylus-safe fail-closed scope, Jellyfin compose staged tailnet-only/local-metadata/capped/VAAPI. Peer-review scope/path/limit/quarantine/Brain/missing/probe fixes. Tailscale Serve + Jellyfin first admin pending Ray sudo/approval."
+    }
+   ],
+   "latest": {
+    "version": 12,
+    "date": "2026-12-22",
+    "changes": "Akili and Me Animal Carnival + Shape Train + Start a Band live: Ray approved grabbing 5 more full episodes while Toolkits downloads unlocked; 3 landed, 2 captures (Animal Clothes, Clouds) lost pending Ray re-download decision, not fetched. +3 full episodes / 4.57GB to Kids G (Akili and the Animal Carnival 23.3min, Akili and the Shape Train 23.6min, Akili and Friends Start a Band 24.1min, 1080p); Sylus now has 8 full Akili episodes. CC BY-NC-ND, downloaded UNCHANGED from Ubongo Toolkits, SHA-256 Beacon = downloads, attribution in NFO. Manifest wave9 + combined 86. Media DB scan added 3/0 errors, sylus-safe Akili 8. Jellyfin admin-scoped verification: Sylus exactly 23 all G + 4 playlists intact, zero leakage, PlaybackInfo playable all 3; Sylus stored password stale (direct sign-in not claimed). Phone/TV tap-Play proof owed."
    }
   },
   {
