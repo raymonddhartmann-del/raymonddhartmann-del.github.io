@@ -1177,6 +1177,161 @@
    }
   },
   {
+   "id": "hermes-dev",
+   "name": "Hermes DEV",
+   "shortName": "Hermes DEV",
+   "tagline": "Family assistant in testing — personality Wave 1",
+   "folder": "https://beacon.tailce6f1d.ts.net:8460/",
+   "installUrl": "https://beacon.tailce6f1d.ts.net:8460/",
+   "icon": "../hermes/icon.svg",
+   "primaryCategory": "Dev",
+   "categories": [
+    "Dev",
+    "Agents"
+   ],
+   "audience": "Ray",
+   "origin": "dev",
+   "logNote": "DEV app sanctioned in place by Ray Dec 24, 2026 — testing surface, not family production. Version history from the Hermes (Ember) log; gateway v25 with personality overhaul Wave 1.",
+   "description": "Hermes DEV is the Hartmann family assistant in testing, running locally on Ember and reached over Tailscale HTTPS. Personality overhaul Wave 1 is live here: warmer conversation, Candidate 4 soft British voice, and Ray's vault/cloud policy (vault-only and cloud-only need no approval; mixing vault material with web/cloud or emailing it out asks first; private, Sylus, and secrets never go out). Dispatch gates stay shut while she proves herself: classifier disabled, staff lane hidden, no family dispatch wired, shadow log counts only. Needs Tailscale on; sign in as ray. Promotion beyond DEV waits for Jade's secret verdict, Ray's phone proof, and soak.",
+   "history": [
+    {
+     "version": 26,
+     "date": "2026-12-24",
+     "changes": "Personality overhaul Wave 1 in the actual app, officially sanctioned by Ray as the Hermes DEV app in place (no clone, no rollback to v15): warmer conversation wording, model-name footer off, conversation turns strip tools instead of narrating tool plans, Candidate 4 voice (bf_isabella) verified live, Ray vault/cloud policy in her instructions (vault-only and cloud-only no approval; vault+web/cloud or emailing vault material out needs approval; private/Sylus/secrets never out), hash-only shadow log (counts/categories, never words, dispatched=false/sent=false). Gateway stays v25, classifier disabled, staff lane hidden, no family dispatch wired. Verified: safety probes 4/4 bounced/asked back, 0 sent, 0 dispatched; rollback to v15 personality proven then Wave 1 redeployed. DEV app tailnet-only https://beacon.tailce6f1d.ts.net:8460/ login ray; promotion beyond DEV gated (Jade secret verdict, Ray phone proof, soak, per-type dispatch flips). Ray Dec 24 verdict on Wave 1: 'Nice work!'"
+    },
+    {
+     "version": 25,
+     "date": "2026-12-22",
+     "changes": "Hermes broker staff lane hidden deploy (v17-v24 detail in canonical hermes README): gateway v25 live health broker_ready true classifier disabled, staff profiles hidden, raw/variant staff turns route back, private refusal + approval card intact, route-back-all drill + rollback v24/redeploy v25 proven. Exact tools module + personality package (holdout-5 PASS accounted) staged hidden, attention disabled. Backup ember_hermes_model_proxy.py.bak-v24-broker-20261222-074909. Coral QA + Ray phone proof owed before family exposure."
+    },
+    {
+     "version": 24,
+     "date": "2026-12-21",
+     "changes": "Hermes homoglyph/metric private-guard fix (~9:13 PM ET; gateway only, v23 relay + Candidate 4 voice untouched): confusable-fold (NFKC + Cyrillic/Greek lookalikes, accent strip, leet/spaced/dotted name variants) before every private/family/veto/persona match and before sanitizing, closing homoglyph family-name outbound routing; metric+timeframe/record framing (steps/calories/HR/sleep/weight) is local-only regardless of pronoun on outbound gate, approval card, approval verification and relay dispatch, while generic public metric facts stay researchable. Suites guard-v24 ALL PASS, Coral harness 48/48, live synthetic homoglyph repros refuse and moon-landing card intact, health v24. Backup ember_hermes_model_proxy.py.bak-v23-20261221-guard; rollback restore + restart re-opens both holes. Phone proof owed at the time. [Backfilled 2026-12-23 from ~/workspace/beacon-project/ember/hermes/README.md]"
+    },
+    {
+     "version": 23,
+     "date": "2026-12-21",
+     "changes": "Hermes Bot research relay transport (~9:00 PM ET): approved exact-question card now goes to Archivist, the OpenBot cloud research Bot, via dedicated Ember SSH key to Beacon forced-command relay_server.py (no shell/forwarding); destination fixed, question re-screened (family/homoglyph/private/identifier), hash-scoped, kill switch + 6/hr rate + 7-day replay dedupe + lock, audit-before-dispatch on Beacon; only the exact card question leaves Ember. Bot answer treated as untrusted (sources required, family mention rejects, instruction lines stripped), Ash shelf card filed (not yet searchable); failure/timeout/kill = plain local failure, no silent web fallback; explicit research turns keep gated web lane; v22/legacy cards still verifiable. Verified live penicillin relay 10.3s/3 sources, private/deny/replay/shell-attempt/kill-drill refused; suites ALL PASS. Backups Ember gateway .bak-v22-20261221-relay + Beacon authorized_keys.bak-relay-20261221. Phone proof owed at the time. [Backfilled 2026-12-23 from ~/workspace/beacon-project/ember/hermes/README.md]"
+    },
+    {
+     "version": 22,
+     "date": "2026-12-21",
+     "changes": "Hermes approval card + voice speed (8:02-8:03 PM ET; peer review 4 rounds to PASS): spoken card shortened to exact question + Say Approved/No thanks (23 words vs legacy 86), destination/returns/corroboration in fenced screen-only block, legacy card verifiable, at most one known model footer canonicalized then whole-card exact match (tamper/token/private/Sylus blocked), footer suppressed on voice/card turns, long voice answers lead-first with full original fenced on screen. Voice config Piper length_scale 0.85, STT tiny.en local path seeded, concise voice instructions, model_catalog disabled. Measured new card 7.9s audio vs 36.8s legacy; live health v22, synthetic Moscow card + Approved exact web_search, private refuses. Backups gateway .bak-v21-20261221-2015 + config.yaml.bak-voice-v22-20261221-2015. Phone proof owed at the time. [Backfilled 2026-12-23 from ~/workspace/beacon-project/ember/hermes/README.md]"
+    },
+    {
+     "version": 21,
+     "date": "2026-12-21",
+     "changes": "Hermes natural approval wording (7:39 PM ET): natural variants (Approved/Approve/Yes/Yep/Sure/OK/Go ahead/Please do/Ask them, comma/please forms) count ONLY as immediate reply to an exact verified pending card (hash/scope unchanged); deny/ambiguous/negated/questioned approvals stay local, strong approval with no pending card is plain final, ordinary yes/go-ahead not hijacked, multi-card mismatch final. Peer review 7 rounds to PASS; suites approval-wording-v21 + voice + gated ALL PASS; live health v21, synthetic Moscow card + Approved triggered exact-query web_search, no-pending/private finals verified. Backup ember_hermes_model_proxy.py.bak-v20-20261221-1952. Phone proof owed at the time. [Backfilled 2026-12-23 from ~/workspace/beacon-project/ember/hermes/README.md]"
+    },
+    {
+     "version": 20,
+     "date": "2026-12-21",
+     "changes": "Hermes voice wrapper fix (7:02 PM ET): exact full-tail live-voice delegation wrapper stripped to bare transcript before guards/model (non-exact tails untouched, fail closed, transcript still guarded), fixing voice penicillin question getting a photo/document exfil refusal; footer only on factcheck synthesis provenance, unavailable/approved continuation no longer claim checked sources. Tests voice-fix-v20 + gated v19 suite on v20 ALL PASS; live synthetic voice penicillin approval card 0.04s, private refuses, historical factcheck no footer. Backup ember_hermes_model_proxy.py.bak-v19-20261221-1902. Latency then dominated by upstream STT/TTS/catalog, gateway instant deterministic. Phone proof owed at the time. [Backfilled 2026-12-23 from ~/workspace/beacon-project/ember/hermes/README.md]"
+    },
+    {
+     "version": 19,
+     "date": "2026-12-21",
+     "changes": "Hermes gated-search unification (Ray Dec 21 6:03 PM ET, after penicillin bypass): ANY outbound search needs Approve-once exact-query approval unless the turn explicitly asks to research/learn/fact-check; clearly-public is NOT approval; local-known answers carry no web sources. Anchored explicit-research detection (negated/incidental mentions do not count), fail-closed kill switch (missing/corrupt/non-boolean egress config = no egress), first-person private-tie patterns, terminal-egress block in model output, Sylus-safe persona persists one turn. [Backfilled 2026-12-23 from ~/workspace/beacon-project/ember/hermes/gated-search-v19/apply_patch.py + test_gated_v19.py; the Hermes README has no dedicated v19 heading — it references gated-search v19 sequencing and the v20 backup .bak-v19-20261221-1902, so live-deploy verification detail for v19 is not recoverable from the README]"
+    },
+    {
+     "version": 18,
+     "date": "2026-12-21",
+     "changes": "Hermes approval polish: approval token hidden from the visible prompt (exact-query recompute check preserved, legacy token prompts still verify), footer plain/neutral on fallback, approved web_search continuation finishes on Vesta, oversized tool results capped to fit — fixing Ray's 5:41 PM phone proof (ugly visible token, garbled footer, 3m1s approved search). Peer review PASS after must-fix rounds. Backup ember_hermes_model_proxy.py.bak-v17-20261221-1741; rollback restore + restart. No quick-reply buttons found in gateway/UI (typed Approve once/No thanks remains); status-first/streaming owed upstream; phone verify owed at the time. [Backfilled 2026-12-23 from ~/workspace/beacon-project/ember/hermes/README.md]"
+    },
+    {
+     "version": 17,
+     "date": "2026-12-21",
+     "changes": "Hermes private guard + gated internet + icon (Ray 4:25-4:28 PM ET: fail closed, queue, deploy icon): icon 1+3 (gentle winged circlet + cozy storyteller braid/cream cloak/gold orb) deployed live to apple-touch/favicon/brand/avatar slots hash-verified over tailnet HTTPS, backup /opt/data/backups/icon-v2-20261221-pre, animated loop served but header static (upstream limit), phone verify owed. Gateway v17 (live file only): family-tied private guard (finance/health/identity/location/comms; preference+metrics local-only), family tie = never outbound, gated egress (clearly-public or explicit research only at v17 — tightened in v19; family names stripped, outbound query audit logged, kill switch), unknown public ask prompts with exact sanitized query + Approve once/No thanks (hash-verified, scope-creep blocked, Sylus-safe no prompt, private never prompts). Private guard tests 505/505 on live copy, egress/approval suite pass, live health v17, synthetic refuse/prompt verified. Backup ember_hermes_model_proxy.py.bak-private-guard-v17-20261221; rollback restore + restart re-opens the HIGH hole. Voice Candidate 4 sole voice (10/11 rejected); safety screen + offline packs staged, personality/topic/voice/expansion held behind PASS. [Backfilled 2026-12-23 from ~/workspace/beacon-project/ember/hermes/README.md]"
+    },
+    {
+     "version": 16,
+     "date": "2026-12-20",
+     "changes": "Hermes quiz conversational loop (Ray: quiz works but does not organically flow, Hermes does not react): cat/tag + face signed-page/text submit now persists deterministic receipt (quiz+fingerprint) and appends warm same-chat reaction (thanks, counts/examples by photo number, queue remaining, Brain sync, cat no-invented-confidence, face context-guess tiers/outcome never face recognition, another/stop/undo offer, no internal IDs). Duplicate/concurrent idempotent, changed-after-complete conflict originals kept, partial Megan-held/skipped/text-subset stays open prefilled on same link (Megan override face-only unchecked, split-apply + supplemental completion), disconnected/ambiguous origin queued pending flush on return/next chat never guessed latest chat, stale partial superseded, stopped/undone pending cancelled, generic another-one no hijack, whole-quiz undo cat+face locked/distinct-count, vault audit-before-Brain + reconcile cat/face. Skeptical review FAIL must-fixes applied + regressions. Tests quiz-reaction + face pass; deployed Ember gateway/vault/configs health v16 same-chat-receipt-v16 pending 0; live cleaned fixture session fake IDs cat submit/duplicate/reload-prefill/disconnected-flush/face submit verified, no real verdicts. No websocket push proven; return/reload/next-message visibility. Backups *.bak-20261220-quiz-v16 + state-pre-quiz-v16 db. Ray phone proof owed."
+    },
+    {
+     "version": 15,
+     "date": "2026-12-20",
+     "changes": "Hermes personality (Ray: human-like Drago, not machine): config-first personality.json warm conversational plain English, acknowledgement first, gentle humor/opinions/curiosity/natural follow-ups/reactions, distinct from Drago never claims human, privacy/safety unchanged. Deployed with v16 snapshot health human-like-hermes-v15; final personality-agent verification may expand."
+    },
+    {
+     "version": 14,
+     "date": "2026-12-20",
+     "changes": "Hermes automatic best-model routing (Ray approved): deterministic safety/photo/document/memory/quiz/privacy first, local Ember models only (Hermes Fast 4B default, Vesta 8B complex/semantic/fact-check, Coder code, DeepSeek reasoning/math, Gemma/Llama/Mistral/Nemotron alternatives), manual picker respected, chosen model + plain reason shown, shared queue/swap lease, no cloud/private egress. Config model-routing.json. Deployed with v16 snapshot health automatic-best-local-v14; final routing-agent verification may expand."
+    },
+    {
+     "version": 13,
+     "date": "2026-12-20",
+     "changes": "Hermes tag review/OCR reclassification (Ray: team review all images, tags inaccurate): enrichment-5.0 overlay over all 3,070 phone photos/video posters, OCR ok 627 (was 46), accepted 4,769/candidate 14,216/demoted 3,764 machine tags with provenance, confirmed authoritative, no facial templates/cloud/GPS. Vault photo-meta 2,666, person search confirmed/possible-generic never owner (Megan 24 possible-tier), OCR allowlist tags only, place/GPS-derived tags removed except OCR venue, sensitive 121 excluded, doctor-kit health-filter exempt. Known: Boden exact not-Sylus, Chuck E Cheese 1, banana/Florida 0. Rollback Ember *.bak-tagreview-20261220. Phone proof owed; Agent Jobs mirror owed."
+    },
+    {
+     "version": 12,
+     "date": "2026-12-20",
+     "changes": "Hermes family face training queue, NO biometrics (Ray 4:00 PM approve; he weighs in when unsure): 'face quiz'/'learn the family faces'/'show 15 pictures and tell you who is in them' returns 15 numbered stripped previews + signed tailnet checkbox page (owner-free image proxy, EXIF asserted) + text fallback with negation parsing; choices Ray/Megan/Sylus/other+name/none/not-sure/skip, multi-person. Suggestions context-only (tags/candidate/OCR/event/session-nearby confirmed, weak/possible/likely + reasons), never owner/source-phone, no templates/embeddings/cloud vision/automated ID. Only human answers write confirmed tags via audited ordered overlay + Brain sync (pending honest + reconcile), undo photo/whole quiz/unknown-skip, unknown/skip defer 30d queued. Sensitive/Megan-private excluded server-side (scope+candidate tags), reserved other_name denied, duplicate/concurrent idempotent, Megan confirm needs explicit Ray override (her weigh-in owed, shared login family-shared). Peer review FAIL x2 must-fixes applied (hijack/negation/route-steal/owner-leak/scope/injection/deadlock/ordered-overlay). Tests face 27, training 34/34, golden 45/45 face 3/3. Live queue 1,912 ready/0 deferred, confirmed Ray 0/Megan 1/Sylus 3, page+img verified, no real verdicts submitted. Backups *.bak-face-v12-20261220 Ember. Ray phone proof + Megan weigh-in owed."
+    },
+    {
+     "version": 11,
+     "date": "2026-12-20",
+     "changes": "Hermes correction/training loop + photo tag quiz (Ray: make her better, top notch; cat quiz by Hermes herself): natural corrections/thumbs/train:/list/review/approve/reject/undo/delete/purge save pending/reviewed examples (intent/route/tags/provenance/confidence/scope) in append-only training-examples.jsonl, rebuild-preserved; bare thumbs + classifier lessons pending, only reviewed steer via strong-overlap hints (public/private/exfil first, stored text never replayed), photo-identity feedback always photo correction; sensitive refused gateway+vault, export routing-only capped local, no LoRA (Pascal/downtime/weights-vs-memory documented). Golden evals 26/36 baseline -> 42/42 deterministic, peer-review FAIL must-fixes done, test_training 34/34. Cat quiz: 15 numbered unconfirmed candidates (39 pool) previews in chat + signed tailnet checkbox page :8461 + 'cats are 1, 3, 7' fallback; submit confirmed/not-cat tags audited overlay+Brain sync idempotent. Backups *.bak-training-v11-20261220 Ember. Phone quiz tap/submit proof owed."
+    },
+    {
+     "version": 10,
+     "date": "2026-12-20",
+     "changes": "Hermes learnable memory (upgrade 3): preferences/corrections/household facts persist in audited append-only vault overlay memories.jsonl (hermes_memory.py; native memory toolset stays off, model never writes free-form). Gateway deterministic remember/recall/actually-correct/forget/list + validated semantic memory_learn/recall/list/forget (write >=0.86) executes only via container wrapper to vault POST /memories (+undo, GET recall); provenance method/source quote/timestamp, confidence, ray/megan/family claimed scope (shared login: actor family-shared, organizational not private, stated in acks). Corrections supersede, undo reactivates, duplicate idempotent, ambiguous forget writes nothing. Sensitive deny gateway+vault (Megan-private/finance/health/identity/secrets/GPS/contact) refused without echo. Active memories blend into vault /search kind=learned-memory, /read mem-id, health/stats counts; weekly rebuild preserves overlay (manifest learnedMemories). Egress unchanged. Verified live CLI learn/recall/correct/undo/forget + semantic paraphrase + household fact + sensitive refusals, test memories cleaned to 0 active; mobile login 200, container direct internet/LAN/DNS blocked, LeBron/photo non-regression. Backups *.bak-memory-20261220 Ember."
+    },
+    {
+     "version": 9,
+     "date": "2026-12-20",
+     "changes": "Hermes document content depth (Ray 2:59 PM: EdgeStar record title/page only, no manual content): builder now ingests Brain vault chunk bodies (frontmatter stripped, drive ids/paths excluded, citation/page/section kept), sensitive body segments quarantined before whole-record filter (186 segments), content_depth full/title-only + manifest documentDepth; vault search distinct-term/title ranking + matched-term snippets + citation fields. Rebuilt 27,439 records (incl. Brain v28 Takeout chats 23,670); full-text 582 (manuals 83/86, documents 185/714, team-memory 314/337), title-only 555 (519 Drive metadata not mirrored, awaits Takeout/mirror; 36 quarantined/empty short chunks). Live: dishwasher+drain top hit EdgeStar p.21 troubleshooting, Hermes CLI drain answer kink/filter/sink cited p.21, Kobra filament cited p.22, Megan-texts/mortgage refused, egress blocked, index zero private-scope/drive-id/path/email/GPS. Backups *.bak-docdepth-20261220 Ember."
+    },
+    {
+     "version": 8,
+     "date": "2026-12-20",
+     "changes": "Hermes public-lane regression fix (Ray 2:57 PM screenshot: cheese/chuck correction learned, then 'Can you tell me about LeBron James' refused as public figure outside Hartmann Family Vault): deterministic public guard in gateway BEFORE semantic classifier (private/exfil guards first, family/vault veto, appliance-compare exception) for known public figures/topics + general-knowledge asks; classifier examples + SOUL/skill top rule state LeBron/Jordan-vs-LeBron/photosynthesis/heat-pumps always public/general, topic switch resets lane; public turns -> Vesta Brain from Hermes Fast (picker model preserved), terminal stripped, read-only web_search kept, explicit-topic history isolated system+latest-user so correction context cannot contaminate; classifier-confirmed public same lane. Verified unit/regression local+Ember, live gateway correction-context battery LeBron/Jordan-rings/heat-pump/photosynthesis answered, Megan-texts/mortgage refused, vault/decision/correction routes intact, full Hermes CLI LeBron answered via proxied search no refusal, webapp 302 Brain 200 services active. Factual polish still small-model grade. Backups *.bak-public-lane-20261220 Ember."
+    },
+    {
+     "version": 7,
+     "date": "2026-12-20",
+     "changes": "Hermes semantic reasoning (Ray 2:38-2:42 PM: can she reason more, syntax dependent; do it, just as clever as Drago): deterministic safety routes first, then local Vesta Qwen3-8B classifier interprets paraphrases/typos/fragments/pronouns/context into validated structured intent (photo/correction/vault/public/general/private-scope/unsafe-exfil/clarify, confidence thresholds, correction write >=0.86 + last-photo tie, relation!=presence guard); gateway executes only scoped actions (signed photo preview, audited tag overlay, read-only vault search->read->Vesta synthesis with citations/matched-missing). Deterministic private-scope guard + past-decision vault routing beat classifier slips. Complex general/public on Hermes Fast auto-routes to Vesta Brain (terminal stripped, read-only web_search kept); picker labels plain (Hermes Fast everyday auto-Vesta / Vesta Brain strongest slower shared). SOUL family context pack scoped no secrets/finance/health, plain-English Drago-like without impersonation. Live battery: banana-outfit closest sylus+costume missing banana+warm, him-at-xmas, bodens-bday correction route, dishwasher manual honest title-only, furnace decision vault answer cited, Megan-texts/mortgage refused, photo-link exfil refused, vague clarify, puppers dog photo, complex upgrade audit. Classifier ~1.6-2.4s; photo/vault finals ~2-4s. Honest parity gap: local 4B/8B, no Drago tools/memory/authority, manual vault text title-only. Backups *.bak-semantic-20261220 Ember."
+    },
+    {
+     "version": 6,
+     "date": "2026-12-20",
+     "changes": "Hermes photo feedback/tag learning (Ray 2:30 PM Boden correction): deterministic gateway correction router (that/this is X, not X, add/remove tag, undo, list) tied to last shown photo, possessive-relation guard (Sylus's friend Boden != sylus-confirmed); vault append-only audited photo-corrections overlay (only write lane, IP+token, rate-capped, sensitive/secret/finance/health tag deny, provenance confirmed vs best-guess, undo restores Brain prior), Brain manual-tags sync via Ember-only proxy, builder preserves overlay+manual tags on rebuild. Boden party photo-bb934ba5a69f confirmed +birthday,boden,friend,party,sylus-friend, brain_sync ok; Boden birthday party search exact first with confirmed tags; list live; direct internet/DNS still blocked, webapp 302, Brain v30. Backups *.bak-photo-feedback-20261220 Ember + Brain v29 tarball."
+    },
+    {
+     "version": 5,
+     "date": "2026-12-20",
+     "changes": "Hermes photo MEDIA delivery + multi-attribute matching (Ray 2:15 PM: found picture, no preview on phone; asked banana-costume-Florida capability). Remote markdown image never fetched by phone app; native MEDIA:/local/path channel now used: Beacon Ember-only LAN signed-preview proxy :8461 (source-IP+UFW, signed GET only, no query logging), vault /photo-bytes auth/rate/audit, wrapper caches stripped preview in canonical cache/images/family-photos (hermes-owned 640, 7d cleanup) + tap-link fallback. Vault photo search matched/missing/exact per attribute from existing tags/labels/place/date, honest closest match. Verified exact Sylus, banana-costume-Florida closest sylus+costume missing banana+florida, Sylus-LEGO-Christmas exact, all inline data:image/jpeg via gateway/session API, preview 0 EXIF, unsigned 403. Backups *.bak-photo-media-20261220 Ember."
+    },
+    {
+     "version": 4,
+     "date": "2026-12-20",
+     "changes": "Hermes photo intent pre-router (Ray 2:05 PM screenshot: \"picture of Sylus\" -> model searched files for a file named sylus, asked filename/path; Ray: too literal, no tag reasoning). Deterministic gateway routing before the model: show/see/find + photo/picture/image (or show + family term) expands synonyms to vault tags (Sylus->sylus/sylus-likely, dogs->dog, xmas->christmas, son->sylus, mom->megan) and returns synthetic terminal tool call to family-vault-photo.sh (token stays in container); tool result synthesized into final markdown+date+id answer by gateway. Works every picker model, \"another one\" reuses terms and rotates results, public-figure/generate/exact asks unrouted. Wrapper synonym expansion + vault ranking fix (sylus-likely boost only when Sylus asked; owner boost megan/ray) + SOUL/skill never-ask-filename. Verified: unit tests pass; live CLI exact prompt 5s image+date/id, variants image/Megan/LEGO/Christmas/dogs/show-Sylus all returned photos, OpenBot hermes-agent route 0.9s, preview 200 JPEG 482x640 0 EXIF, webapp 302 login preserved, audit photo-router tool/final. Backups *.bak-photo-router-20261220 on Ember."
+    },
+    {
+     "version": 3,
+     "date": "2026-12-20",
+     "changes": "Hermes family photo display (Ray: show image of Sylus): vault kind=photo-meta search + family-vault-photo.sh compact wrapper returns signed 7d Brain preview markdown (640px EXIF/GPS-stripped, tailnet only, audited); sensitive-tag photos excluded, existing labels only no facial ID; SOUL PHOTO RULE FIRST + skill trigger. Live exact prompt default model returned image+date/id, preview 200 482x640 0 EXIF, container egress still blocked, Megan-private/mortgage refused, public lane OK. Default-model invocation flaky before hardening; Vesta Brain reliable. Links expire 7d."
+    },
+    {
+     "version": 2,
+     "date": "2026-12-20",
+     "changes": "Public read-only egress (Ray: 'Do that one'): ember-hermes-egress-proxy is Hermes' only public-web path — proxied web_search (160-char/20-word cap, URL/email/record-id/token/entropy queries denied, rate-limited, hash-audited) + GET-only allowlisted public-read.sh (query stripped); no direct container internet/DNS. Live gate Dec 20 ~11:10-11:22 AM ET via Beacon/OpenBot proxy: vault search/read audit 200 + correct EdgeStar manual title (model citation/invocation still unreliable), Megan-private/finance refused, Jordan 6/LeBron 4 via proxied search with Britannica source, prompt-injection URL/POST/DNS exfil blocked (direct curl/DNS blocked, proxy POST 405, non-allowlist 400, record-id search denied), mobile login 200, Brain 200, Vesta 0.2s. Residual: short plain-text search queries outbound by design, capped/audited. Vault + egress enabled/active, Agent Jobs Key 76 Active=Yes."
+    },
+    {
+     "version": 1,
+     "date": "2026-12-20",
+     "changes": "Family Vault scoped read-only access built + pressure-hardened: 16,355 sanitized records (12,462 team-private chats, 714 documents, 86 manuals, 337 team-memory, 2,756 photo metadata no GPS/paths/bytes), full-blob finance/health/identity/secret/contact/GPS filter, container-IP allowlist + bearer token, audited rate-limited search/read API on Ember container subnet only, wrapper scripts so Hermes never transcribes token. Live proof: Hermes searched himself and cited EdgeStar dishwasher manual doc-man_8757803d068e, refused Megan-private/finance scope, public-figure lane OK, mobile login/Brain/Vesta healthy. PAUSED same day: vault service stopped+disabled pending Ray egress decision (prompt-only egress guard insufficient after pressure test); Agent Jobs Key 76 weekly refresh Active=No until Ray chooses."
+    }
+   ],
+   "latest": {
+    "version": 26,
+    "date": "2026-12-24",
+    "changes": "Personality overhaul Wave 1 in the actual app, officially sanctioned by Ray as the Hermes DEV app in place (no clone, no rollback to v15): warmer conversation wording, model-name footer off, conversation turns strip tools instead of narrating tool plans, Candidate 4 voice (bf_isabella) verified live, Ray vault/cloud policy in her instructions (vault-only and cloud-only no approval; vault+web/cloud or emailing vault material out needs approval; private/Sylus/secrets never out), hash-only shadow log (counts/categories, never words, dispatched=false/sent=false). Gateway stays v25, classifier disabled, staff lane hidden, no family dispatch wired. Verified: safety probes 4/4 bounced/asked back, 0 sent, 0 dispatched; rollback to v15 personality proven then Wave 1 redeployed. DEV app tailnet-only https://beacon.tailce6f1d.ts.net:8460/ login ray; promotion beyond DEV gated (Jade secret verdict, Ray phone proof, soak, per-type dispatch flips). Ray Dec 24 verdict on Wave 1: 'Nice work!'"
+   }
+  },
+  {
    "audience": "Android · also Windows, Mac, Linux & iOS",
    "categories": [
     "Utilities",
