@@ -920,6 +920,16 @@
    "origin": "house",
    "history": [
     {
+     "version": 38,
+     "date": "2026-12-24",
+     "changes": "Beacon Brain nebula mid-zoom fix (Ray phone proof v37: overview great, slight zoom dotted ellipse grid): shared seeded sub-clump geometry drives nebula sprite + hash-only dot placement (Rayleigh density falloff, halo outliers, no hard boundary, no search reshuffle FR-BRAIN-2), LOD bins centroid+jitter+dense-alpha damping (no lattice), glow dissolves 1.9x-5.4x while dots emerge 1.7x-3.9x, internal edges fade with zoom. QA FAIL (3x lattice/blob/reshuffle) -> fixes -> re-QA PASS -> Jade gate PASS, screenshots overview/1.5/2/2.5/3/4/6x + Cars search phone. Live health v38 nebula-midzoom, hashes canonical=Beacon. Rollback ~/backups/beacon-brain-v37-pre-v38-nebula-midzoom-20261224.tgz. Ray phone+TV proof owed."
+    },
+    {
+     "version": 37,
+     "date": "2026-12-24",
+     "changes": "Beacon Brain Deep Nebula (Ray picked concept A Dec 24: clusters nebula zoomed out, dots zoomed in, giant ellipses ugly): ellipse halos + dashed search outlines deleted, seeded pre-rendered nebula sprite per cloud (irregular sub-clumps, dense heart to sparse halo, phone cap 450 stamps/desktop 900, LRU sprite cache 40 + quantized stamp buckets), additive drawImage per frame, glow dissolves 1.6x-4x zoom while round bins (square bins deleted) fade in, search clouds brighter core, labels overview-only unchanged, reduced-motion static, scope filtering untouched. QA Coral/Pearl BLOCKED on unbounded cache -> fixes -> Jade gate PASS (bins to 8x deviation accepted for phone fluidity). Live health v37 deep-nebula, hashes canonical=Beacon verified. Rollback ~/backups/beacon-brain-v36-pre-v37-nebula-20261224.tgz on Beacon. Ray phone+TV proof owed."
+    },
+    {
      "version": 36,
      "date": "2026-12-21",
      "changes": "Beacon Brain wide clusters + adaptive LOD (Ray v35 phone screenshot 48,411 files laggy/solid blobs/rough zoom; \"spread data clusters wider, don't need confined\"): sunflower dot placement, phone cells 620x620 radius265, desktop x1.45 radius620, topic/timeline wider, DPR2, adaptive LOD bins to 8x then Path2D individual, edges 600/1800, interaction static-transform + crisp settle, labels always overview, phone legend pill, search caps, Sylus-safe cloud/count/faint/preview guards, static epoch/pick, timeline fit, rotation refit. Peer review FAIL->fixes. Live health v36 facebookDots1846 hash-verified. Rollback ~/backups/beacon-brain-v35-pre-v36-wide-20261221.tgz. Ray phone refresh proof owed."
@@ -1086,9 +1096,9 @@
     }
    ],
    "latest": {
-    "version": 36,
-    "date": "2026-12-21",
-    "changes": "Beacon Brain wide clusters + adaptive LOD (Ray v35 phone screenshot 48,411 files laggy/solid blobs/rough zoom; \"spread data clusters wider, don't need confined\"): sunflower dot placement, phone cells 620x620 radius265, desktop x1.45 radius620, topic/timeline wider, DPR2, adaptive LOD bins to 8x then Path2D individual, edges 600/1800, interaction static-transform + crisp settle, labels always overview, phone legend pill, search caps, Sylus-safe cloud/count/faint/preview guards, static epoch/pick, timeline fit, rotation refit. Peer review FAIL->fixes. Live health v36 facebookDots1846 hash-verified. Rollback ~/backups/beacon-brain-v35-pre-v36-wide-20261221.tgz. Ray phone refresh proof owed."
+    "version": 38,
+    "date": "2026-12-24",
+    "changes": "Beacon Brain nebula mid-zoom fix (Ray phone proof v37: overview great, slight zoom dotted ellipse grid): shared seeded sub-clump geometry drives nebula sprite + hash-only dot placement (Rayleigh density falloff, halo outliers, no hard boundary, no search reshuffle FR-BRAIN-2), LOD bins centroid+jitter+dense-alpha damping (no lattice), glow dissolves 1.9x-5.4x while dots emerge 1.7x-3.9x, internal edges fade with zoom. QA FAIL (3x lattice/blob/reshuffle) -> fixes -> re-QA PASS -> Jade gate PASS, screenshots overview/1.5/2/2.5/3/4/6x + Cars search phone. Live health v38 nebula-midzoom, hashes canonical=Beacon. Rollback ~/backups/beacon-brain-v37-pre-v38-nebula-midzoom-20261224.tgz. Ray phone+TV proof owed."
    }
   },
   {
@@ -1194,6 +1204,31 @@
    "logNote": "DEV app sanctioned in place by Ray Dec 24, 2026 — testing surface, not family production. Version history from the Hermes (Ember) log; gateway v25 with personality overhaul Wave 1.",
    "description": "Hermes DEV is the Hartmann family assistant in testing, running locally on Ember and reached over Tailscale HTTPS. Personality overhaul Wave 1 is live here: warmer conversation, Candidate 4 soft British voice, and Ray's vault/cloud policy (vault-only and cloud-only need no approval; mixing vault material with web/cloud or emailing it out asks first; private, Sylus, and secrets never go out). Dispatch gates stay shut while she proves herself: classifier disabled, staff lane hidden, no family dispatch wired, shadow log counts only. Needs Tailscale on; sign in as ray. Promotion beyond DEV waits for Jade's secret verdict, Ray's phone proof, and soak.",
    "history": [
+    {
+     "version": 31,
+     "date": "2026-12-24",
+     "changes": "Cloud repeat + notebook voice in Hermes DEV (Ray re-ask: Q2 sky/Mars cloud-only stay-local, Q3 notebook groceries record-talk): exact-repeat cloud questions serve sourced Ash shelf cache instead of relay replay rejection, no card/code; notebook synthesis rejects record-talk with strict retry, thin notebooks warm plain offer to start notebook, chat-snippet titles never cited. Synthetic 12/12; live Q1-Q5 sequence verified (Q2 Rayleigh/Mars sourced cache-hit, Q3 warm plain sync-by-phone, Q4 mix ask, Q5 frazzled brief); rollback v30 proven, v31 redeployed health v31. Backup /opt/ember/hermes/backups/cloud-notebook-voice-v31-20261224-161454. Ray phone proof owed."
+    },
+    {
+     "version": 30,
+     "date": "2026-12-24",
+     "changes": "Screenshot fixes in Hermes DEV (Ray Dec 24 screenshots: questions clipped in bubbles, long reply cut, frazzled emoji listicle after 60s wait, notebook groceries vague fail, grocery-budget mix private refusal): front-door scoped wrap CSS (message text wraps, no clip, copy button kept); streaming long-reply SSE reassembly exact >200 chunks 0 dropped; frazzled/rough-day deterministic fast ack ~2s brief personal two gentle options no listicle/emoji; notebook/vault asks deterministic vault search vault-only no approval (hit reads, empty honest final, no-topic plain ask); approvable family material (grocery budget/notebooks/household) mix warm Approved/No thanks ask, hard private (net worth/salary/bank/secrets/Sylus/medical/GPS/mortgage/debt/balance/income) still refuses never asks. Verified synthetic 19/19 + v27 regression ALL PASS; live mix 1.65s/48 chunks warm ask sent 0, frazzled 1.95s/57 chunks, notebook vault_search groceries empty-honest/hit-read, health v30 screenshot-fixes-v30 personality-overhaul-wave1 classifier disabled transcript off, login inject wrap+button root 302; rollback pre-v30 front door wrap gone + gateway v29 proven then v30 redeployed, backups Beacon /usr/local/lib/ember-power/backups/screenshot-fixes-v30-20261224-150959 Ember /opt/ember/hermes/backups/screenshot-fixes-v30-20261224-151004. Ray phone proof owed. Agent Jobs Version Log mirror still owed."
+    },
+    {
+     "version": 29,
+     "date": "2026-12-24",
+     "changes": "Copy conversation button in Hermes DEV (Ray Dec 24 suggestion, instead of screenshots): blue 'Copy conversation' pill bottom-right in chat copies current chat as plain text to phone clipboard (Clipboard API + textarea fallback, 'Copied' toast, hidden on login, nothing sent anywhere). Beacon front door injects script into HTML navigation responses only; API/websocket/streaming splice untouched, inject doubt falls back to raw splice. Gateway health v29 marker copy-button-v29. Verified synthetic 12/12 + JS check; live health v29 personality-overhaul-wave1 classifier disabled transcript off, login HTML carries button, root 302 login; rollback proven (pre-v29 front door button gone, gateway v28) then v29 redeployed. Backups Beacon /usr/local/lib/ember-power/backups/copy-conversation-v29-20261224-150558, Ember /opt/ember/hermes/backups/copy-conversation-v29-20261224-150630. Ray phone proof owed. Agent Jobs Version Log mirror still owed."
+    },
+    {
+     "version": 28,
+     "date": "2026-12-24",
+     "changes": "Opt-in transcript review toggle in Hermes DEV (Ray approved Dec 24: Drago reads her replies instead of Ray screenshotting): OFF by default, Ray flips in chat ('transcript review on/off', status phrase), 60-minute session auto-off, capture local Ember mode 600 only while on (synthetic finals, Auto buffered, streamed talk, named-model forward; control turns not captured, one capture per turn), private/Sylus/staff turns category-only even when on, obvious secrets redacted (emails/long numbers/password=), delete after Drago review via transcript_review.py (reads then overwrites+deletes, toggle off; --status/--off/--purge), unreviewed auto-delete 24h, kill switch TRANSCRIPT_OFF/SHADOW_OFF blocks enable+capture, shadow log unchanged counts/categories only. Verified synthetic 18/18 + v27 regression ALL PASS; live Ember cycle status off -> on (health transcript_state on) -> synthetic mix captured with words + private net-worth category-only (2 entries, 1 category-only) -> review read then deleted log+state, entries 0, health v28 state off personality-overhaul-wave1 classifier disabled; rollback to v27 gateway proven then v28 redeployed, backup /opt/ember/hermes/backups/transcript-toggle-v28-20261224-150322. Ray phone proof owed. Agent Jobs Version Log mirror still owed."
+    },
+    {
+     "version": 27,
+     "date": "2026-12-24",
+     "changes": "Cloud-only silent + mix warm approval + streaming typing in Hermes DEV (Ray screenshot: capital-of-France code/approval card, replies pasted not typed): cloud-only public questions ask cloud research lane silently, stripped/sanitized question only, logged hash/category, no approval card/code block/Archivist narration, warm answer + Sources; mix (vault+web/cloud or emailing vault material out) warm plain Approved/No thanks ask, no code, nothing sent (DEV send lane not wired, approval logged); private/Sylus/secrets never out, legacy cards still verify, egress kill switch unchanged. Streaming: final replies word-chunk flushed, Auto talk turns forward upstream SSE as generated, exact/tool turns keep buffered checks. Verified synthetic 19/19; live capital 200/6.6s/23 chunks Paris no card/code, mix 200/1.6s/46 chunks warm ask sent 0, talk 200/3.2s/64 chunks first 0.38s spread 2.83s, login/home 200/200, health v27 personality-overhaul-wave1 classifier disabled; rollback to v25 gateway proven then v27 redeployed, backup /opt/ember/hermes/backups/cloud-silent-streaming-v27-20261224-145119. Ray phone proof owed. Agent Jobs Version Log mirror still owed."
+    },
     {
      "version": 26,
      "date": "2026-12-24",
@@ -1326,9 +1361,9 @@
     }
    ],
    "latest": {
-    "version": 26,
+    "version": 31,
     "date": "2026-12-24",
-    "changes": "Personality overhaul Wave 1 in the actual app, officially sanctioned by Ray as the Hermes DEV app in place (no clone, no rollback to v15): warmer conversation wording, model-name footer off, conversation turns strip tools instead of narrating tool plans, Candidate 4 voice (bf_isabella) verified live, Ray vault/cloud policy in her instructions (vault-only and cloud-only no approval; vault+web/cloud or emailing vault material out needs approval; private/Sylus/secrets never out), hash-only shadow log (counts/categories, never words, dispatched=false/sent=false). Gateway stays v25, classifier disabled, staff lane hidden, no family dispatch wired. Verified: safety probes 4/4 bounced/asked back, 0 sent, 0 dispatched; rollback to v15 personality proven then Wave 1 redeployed. DEV app tailnet-only https://beacon.tailce6f1d.ts.net:8460/ login ray; promotion beyond DEV gated (Jade secret verdict, Ray phone proof, soak, per-type dispatch flips). Ray Dec 24 verdict on Wave 1: 'Nice work!'"
+    "changes": "Cloud repeat + notebook voice in Hermes DEV (Ray re-ask: Q2 sky/Mars cloud-only stay-local, Q3 notebook groceries record-talk): exact-repeat cloud questions serve sourced Ash shelf cache instead of relay replay rejection, no card/code; notebook synthesis rejects record-talk with strict retry, thin notebooks warm plain offer to start notebook, chat-snippet titles never cited. Synthetic 12/12; live Q1-Q5 sequence verified (Q2 Rayleigh/Mars sourced cache-hit, Q3 warm plain sync-by-phone, Q4 mix ask, Q5 frazzled brief); rollback v30 proven, v31 redeployed health v31. Backup /opt/ember/hermes/backups/cloud-notebook-voice-v31-20261224-161454. Ray phone proof owed."
    }
   },
   {
