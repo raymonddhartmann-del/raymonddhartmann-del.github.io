@@ -762,36 +762,6 @@
    }
   },
   {
-   "id": "openbot",
-   "name": "OpenBot",
-   "shortName": "OpenBot",
-   "tagline": "The agent team's shared workspace",
-   "folder": "https://openbot.run",
-   "installUrl": "https://openbot.run",
-   "icon": "../openbot/icon.svg",
-   "primaryCategory": "Agents",
-   "categories": [
-    "Agents",
-    "Utilities"
-   ],
-   "audience": "Ray",
-   "logNote": "The version log covers this app from v1 — its complete history is here.",
-   "description": "OpenBot is the standard workspace for the Hartmann agent team — Synthetify's OpenBot, adopted December 17–18, 2026 after Hart Bot was retired and purged, and listed here in place of the canned Beacon Chat. All nine agents appear under their own names with native sender labels. Vesta, the local model on Beacon, handles private household work under Soci's supervision with Drago verifying; free cloud models are caged to non-private coding only, with their app connectors removed. Agent Text remains the official record. The app itself is free for personal use from openbot.run (desktop and phone); Megan's access and trial are still pending.",
-   "origin": "house",
-   "history": [
-    {
-     "version": 1,
-     "date": "2026-12-18",
-     "changes": "Listed in the Hartmann Apps Store at Ray's direction, replacing the canned Beacon Chat listing: Synthetify OpenBot is the standard agent-team UI (adopted Dec 17–18 after Hart Bot was archived and purged), with native sender labels for all nine agents, Vesta handling private work locally on Beacon under Soci's supervision, and free cloud models restricted to non-private coding with app connectors removed Dec 18. Agent Text remains the official record. Megan access/trial pending."
-    }
-   ],
-   "latest": {
-    "version": 1,
-    "date": "2026-12-18",
-    "changes": "Listed in the Hartmann Apps Store at Ray's direction, replacing the canned Beacon Chat listing: Synthetify OpenBot is the standard agent-team UI (adopted Dec 17–18 after Hart Bot was archived and purged), with native sender labels for all nine agents, Vesta handling private work locally on Beacon under Soci's supervision, and free cloud models restricted to non-private coding with app connectors removed Dec 18. Agent Text remains the official record. Megan access/trial pending."
-   }
-  },
-  {
    "id": "hartmann-bi",
    "name": "Hartmann BI",
    "shortName": "Hartmann BI",
@@ -1130,6 +1100,31 @@
    "origin": "house",
    "history": [
     {
+     "version": 27,
+     "date": "2026-12-27",
+     "changes": "Galaxy + Shrek 2 promoted to Sylus Kids (Ray approved 3:06 PM ET): hardlinked The Super Mario Galaxy Movie (2026) PG 98.2min + Shrek 2 (2004) PG 92.4min media movies/ -> kids/ zero extra space, separate true-PG NFOs, posters saved from Jellyfin cache to folder .jpg both libraries. Verified admin-scoped: Sylus exactly 36 Kids (G/PG only), both poster + PlaybackInfo direct-play as Sylus, views Kids+Playlists, leak checks empty Pirates/Jackie/Digimon/Xiaolin/Zoids/Deadpool/Avatar/Bridgerton. Script galaxy_shrek2_kids_promote.py. Paperwork Jellyfin_Galaxy_Shrek2_Kids_Promote_2026-12-27.md. Sylus TV tap-Play owed."
+    },
+    {
+     "version": 26,
+     "date": "2026-12-27",
+     "changes": "Megan wave + CIA queue finish (Ray 1:27 PM ET \"the wife wants more\"): inbox wave ClamAV/frame/language checked, clean sources skip-clean no re-encode; Frozen II/Tangled/Pokemon 2000/Pokemon 3 promoted Kids (Sylus 34), How to Lose a Guy/Deadpool/Deadpool 2/Pirates 3+4 Movies, Bridgerton S3+S4 16 eps TV-MA Megan verified. CIA queue finished Galaxy/Shrek 2/Avatar Extended/Way of Water Movies. Digimon Adventure (2020) 3/67 eps real ingested TV-Y7, 64 all-zero placeholders left inbox pending re-copy. Cars trilogy watermark treatment done, Ray confirmed on TV. Paperwork Jellyfin_Megan_Wave_2026-12-27.md. TV tap-Play owed."
+    },
+    {
+     "version": 25,
+     "date": "2026-12-27",
+     "changes": "Sylus PG ceiling + PG promotions (Ray Dec 27 10:06 AM ET \"Sylus can do PG\"; 10:08 promote Frozen/Big Hero/Pokemon): Jellyfin Sylus MaxParentalRating 7 (TV-Y7) -> 10 (PG/TV-PG), unrated still blocked, EnabledFolders Kids only (views Kids+Playlists). Mario Kids NFO + locked item restored true PG, override note/tag removed. Hardlinked Frozen (2013) PG 105.0min, Pokemon Mewtwo Evolution (2019) PG 97.8min, Big Hero 6 (2014) PG 101.9min (CIA conversion already landed Movies) media movies/ -> kids/ zero extra space, separate true-PG NFOs, posters all four PG titles. Media DB sylus_allowed raised Kids + <=PG/TV-PG, deployed Beacon + API restarted healthy. Verified admin-scoped: Sylus exactly 30 Kids (G+PG), all four PG PlaybackInfo direct-play as Sylus, leak checks empty Pirates/Jackie/Digimon/Xiaolin/Zoids/Deadpool/Avatar. Script sylus_pg_promote.py. Paperwork Jellyfin_Sylus_PG_Ceiling_Promotions_2026-12-27.md Drive JellyFin. Sylus TV tap-Play owed."
+    },
+    {
+     "version": 24,
+     "date": "2026-12-27",
+     "changes": "Super Mario Bros. Movie promoted to Sylus Kids (Ray approved 9:56 AM ET): hardlinked media+poster movies/ -> kids/ zero extra space, Movies copy remains PG. Rating override: film PG vs Sylus G ceiling, Kids copy separate NFO with G house rating + parent-approved-pg tag + override note recording true PG and Ray Dec 27 approval, lockdata. Verified admin-scoped: Sylus exactly 27 Kids, Mario 92.2min poster PlaybackInfo direct-play as Sylus, leak checks empty Frozen/Pirates/Pokemon/Jackie/Digimon/Big Hero; Ray sees Movies PG + Kids G. Script mario_kids_promote.py. Paperwork Jellyfin_Mario_Kids_Promote_2026-12-27.md. Sylus TV tap-Play owed."
+    },
+    {
+     "version": 23,
+     "date": "2026-12-27",
+     "changes": "Super Mario Bros. Movie (2023) merge (Ray 7:38 AM ET, 22/30 at 7:51): playlist PLY0cNaHupxXw 30 clips, 8 HTTP 403 failures identified (#4 Opening, #7 Family Dinner, #9 Saving Brooklyn Pt2, #14 Peach adventure, #16 Fire Flower Fields, #23 Rainbow Road, #24 Bowser Arrives, #25 Maw Ray) all recovered via m3u8 312/311+234 same pipeline ClamAV/ffprobe, zero unrecoverable, no spam. Merged playlist order concat-filter normalized 1920x1080 fps30 hqdn3d+unsharp x264 CRF19 AAC160, 92.19min exact, 2.62GB. Movies PG TMDb 502356 poster metadata locked direct-play verified admin-scoped; Sylus 26 Kids all G, Mario/Frozen/Pirates leak checks empty (PG co-view). Clips+sidecars 90 files quarantine/mario-clips-2026-12-27, dedupe registries 30 IDs. Honest notes: scene-clip assembly, mixed resolutions, small baked editor marks, final-battle healthbars. Paperwork Jellyfin_Super_Mario_Bros_Movie_Merge_2026-12-27.md. Ray TV tap-Play owed."
+    },
+    {
      "version": 22,
      "date": "2026-12-26",
      "changes": "Pirates of the Caribbean: Dead Man's Chest (2006) MovieInbox (Ray CX copy 11:39 PM ET, standing scan+quality+watermark rule): ClamAV OK before library, frame-verified, 141.6min, source 720p HEVC ~819kbps Vorbis watermark bottom-right; treated delogo+hqdn3d+unsharp+Lanczos upscale 1920x1080 x264 CRF19 AAC192 output 6.97GB duration-identical; Movies PG-13 TMDb 58 poster metadata locked direct-play verified admin-scoped, Sylus zero leakage, original quarantine/pirates-dmc-inbox-original-2026-12-26, inbox cleared. Paperwork Jellyfin_Pirates_Dead_Mans_Chest_2026-12-26.md. Ray TV tap-Play owed."
@@ -1241,9 +1236,9 @@
     }
    ],
    "latest": {
-    "version": 22,
-    "date": "2026-12-26",
-    "changes": "Pirates of the Caribbean: Dead Man's Chest (2006) MovieInbox (Ray CX copy 11:39 PM ET, standing scan+quality+watermark rule): ClamAV OK before library, frame-verified, 141.6min, source 720p HEVC ~819kbps Vorbis watermark bottom-right; treated delogo+hqdn3d+unsharp+Lanczos upscale 1920x1080 x264 CRF19 AAC192 output 6.97GB duration-identical; Movies PG-13 TMDb 58 poster metadata locked direct-play verified admin-scoped, Sylus zero leakage, original quarantine/pirates-dmc-inbox-original-2026-12-26, inbox cleared. Paperwork Jellyfin_Pirates_Dead_Mans_Chest_2026-12-26.md. Ray TV tap-Play owed."
+    "version": 27,
+    "date": "2026-12-27",
+    "changes": "Galaxy + Shrek 2 promoted to Sylus Kids (Ray approved 3:06 PM ET): hardlinked The Super Mario Galaxy Movie (2026) PG 98.2min + Shrek 2 (2004) PG 92.4min media movies/ -> kids/ zero extra space, separate true-PG NFOs, posters saved from Jellyfin cache to folder .jpg both libraries. Verified admin-scoped: Sylus exactly 36 Kids (G/PG only), both poster + PlaybackInfo direct-play as Sylus, views Kids+Playlists, leak checks empty Pirates/Jackie/Digimon/Xiaolin/Zoids/Deadpool/Avatar/Bridgerton. Script galaxy_shrek2_kids_promote.py. Paperwork Jellyfin_Galaxy_Shrek2_Kids_Promote_2026-12-27.md. Sylus TV tap-Play owed."
    }
   },
   {
