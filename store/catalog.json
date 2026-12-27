@@ -686,6 +686,16 @@
    "origin": "house",
    "history": [
     {
+     "version": 8,
+     "date": "2026-12-26",
+     "changes": "YouTube playlists (Ray Dec 26): playlist?list= link enumerates flat (yt-dlp --flat-playlist, cap 100), shows playlist title/count queued/skipped, queues each video one at a time through same staging -> ClamAV + ffprobe -> quarantine-or-Jellyfin pipeline into Home Videos/YouTube/<Playlist Title>/ as numbered NN - <Title> [<id>] files with per-item poster + clean-title NFO. Dedupe vs library (recursive), active queue and 10-min failed/quarantined cooldown; private/deleted/nested entries skipped; 20GB disk guard at enqueue and per item; global queue cap 150, single-video cap 10, watch?v=&list= stays single video. Overall playlist progress bar + per-item index/state/pct on page; Cancel queue button (POST /api/yt-cancel, tailnet + CSRF header, invalid scope 400) cancels queued + current download/scan, publish move atomic vs cancel, finished stay, Jellyfin refresh on cancel. FIX: Jellyfin refresh auth X-Emby-Token (401 on Jellyfin 12.4) -> Authorization MediaBrowser Token, verified 204. QA ultra-high FAIL x2 -> must-fixes applied (cancel races, trim never evicts active, routing, cancel-scope, scanning dedupe, run-id status). E2E: 10-video public playlist queued 10, 3 landed numbered ClamAV-clean in Jellyfin folder, 1 transient YouTube 403 queue continued, cancel stopped remaining 6; re-submit dedupe skipped 4/queued 6 then cancelled. Screenshot yt-page-phone-v8.png. Backup launcher.py.bak-pre-youtube-playlists-v8-20261226. Ray phone proof owed. Same-day cancel-atomicity hardening after late QA handoffs: terminal-state guard in _yt_set, proc-attach cancelled recheck/kill, ClamAV/ffprobe subprocesses killable via cancel, quarantine move under publish lock, in-flight counter bounds queue across cancel/requeue cycles; redeployed hash eaa1bab4, dedupe+cancel re-verified live (queued 7/skipped 3, cancelled 7)."
+    },
+    {
+     "version": 7,
+     "date": "2026-12-26",
+     "changes": "YouTube swipe page (Ray Dec 26: own page like Ember/Anvil, downloads to Jellyfin, anti-malware scan before saving): 4th page/tab ▶️ YouTube, paste link + Download, queue/progress/scan status + recent downloads. Backend POST /api/yt-download + GET /api/yt-downloads, tailnet/loopback + X-Beacon-Action CSRF header (LAN 403, headerless 400 verified), validated youtube-host video ID only, canonical URL rebuilt, fixed yt-dlp argv (best ≤1080p mp4, --no-playlist, 8G cap, socket timeout, queue ≤10, one at a time, disk-free + retry-cooldown guards). Downloads stage outside library (/mnt/bulk/beacon/yt-staging), ClamAV 1.5.5 scan (freshclam auto-updates, signatures current) + ffprobe stream validation fail-closed; clean only moves to home-videos/YouTube/<Title> [<id>]/ + poster.jpg, Jellyfin refresh triggered via beacon-owned API key file (600); infected/suspicious held /mnt/bulk/beacon/yt-quarantine (700), Ray belled local ntfy, never auto-deleted. Sylus Kids-only, never Sylus-visible (policy verified). Canonical re-synced from live first (Anvil page was live-only), QA conditional-pass fixes applied (GET guard, staging outside library, full dedupe scan). E2E verified: 'Me at the zoo' downloaded, ClamAV clean, ffprobe video,audio 19s, in Jellyfin Home Videos; EICAR signature FOUND by clamscan. Backup launcher.py.bak-pre-youtube-20261226. Ray phone proof owed."
+    },
+    {
      "version": 6,
      "date": "2026-12-22",
      "changes": "Recovery button at Ray's ask after SSH-path wedge (apps fine, SSH timed out, manual `systemctl restart tailscaled` fixed it): Beacon page System → Recovery card, \"↻ Restart Tailscale + SSH\" with confirm tap + status feedback. Server POST /api/restart-tailscale fixed argv only (`sudo -n /usr/bin/systemctl restart tailscaled ssh`, no client input), tailnet/loopback source only (plain LAN 403), custom-header CSRF guard, 60s rate limit, sudo preflight + journal logging (peer-review must-fix). Scoped sudoers /etc/sudoers.d/beacon-launcher-restart for beacon user, exactly that command, visudo-clean. Serve verified tailnet-only, no Funnel. Deployed /opt/beacon/launcher (backup launcher.py.bak-pre-restart-btn-20261222), service active, page + no-header 400 verified live; actual restart not test-fired (would blip apps) — Ray phone tap is proof. Note: if Tailscale fully down the app won't load; button covers partial wedge only."
@@ -717,9 +727,9 @@
     }
    ],
    "latest": {
-    "version": 6,
-    "date": "2026-12-22",
-    "changes": "Recovery button at Ray's ask after SSH-path wedge (apps fine, SSH timed out, manual `systemctl restart tailscaled` fixed it): Beacon page System → Recovery card, \"↻ Restart Tailscale + SSH\" with confirm tap + status feedback. Server POST /api/restart-tailscale fixed argv only (`sudo -n /usr/bin/systemctl restart tailscaled ssh`, no client input), tailnet/loopback source only (plain LAN 403), custom-header CSRF guard, 60s rate limit, sudo preflight + journal logging (peer-review must-fix). Scoped sudoers /etc/sudoers.d/beacon-launcher-restart for beacon user, exactly that command, visudo-clean. Serve verified tailnet-only, no Funnel. Deployed /opt/beacon/launcher (backup launcher.py.bak-pre-restart-btn-20261222), service active, page + no-header 400 verified live; actual restart not test-fired (would blip apps) — Ray phone tap is proof. Note: if Tailscale fully down the app won't load; button covers partial wedge only."
+    "version": 8,
+    "date": "2026-12-26",
+    "changes": "YouTube playlists (Ray Dec 26): playlist?list= link enumerates flat (yt-dlp --flat-playlist, cap 100), shows playlist title/count queued/skipped, queues each video one at a time through same staging -> ClamAV + ffprobe -> quarantine-or-Jellyfin pipeline into Home Videos/YouTube/<Playlist Title>/ as numbered NN - <Title> [<id>] files with per-item poster + clean-title NFO. Dedupe vs library (recursive), active queue and 10-min failed/quarantined cooldown; private/deleted/nested entries skipped; 20GB disk guard at enqueue and per item; global queue cap 150, single-video cap 10, watch?v=&list= stays single video. Overall playlist progress bar + per-item index/state/pct on page; Cancel queue button (POST /api/yt-cancel, tailnet + CSRF header, invalid scope 400) cancels queued + current download/scan, publish move atomic vs cancel, finished stay, Jellyfin refresh on cancel. FIX: Jellyfin refresh auth X-Emby-Token (401 on Jellyfin 12.4) -> Authorization MediaBrowser Token, verified 204. QA ultra-high FAIL x2 -> must-fixes applied (cancel races, trim never evicts active, routing, cancel-scope, scanning dedupe, run-id status). E2E: 10-video public playlist queued 10, 3 landed numbered ClamAV-clean in Jellyfin folder, 1 transient YouTube 403 queue continued, cancel stopped remaining 6; re-submit dedupe skipped 4/queued 6 then cancelled. Screenshot yt-page-phone-v8.png. Backup launcher.py.bak-pre-youtube-playlists-v8-20261226. Ray phone proof owed. Same-day cancel-atomicity hardening after late QA handoffs: terminal-state guard in _yt_set, proc-attach cancelled recheck/kill, ClamAV/ffprobe subprocesses killable via cancel, quarantine move under publish lock, in-flight counter bounds queue across cancel/requeue cycles; redeployed hash eaa1bab4, dedupe+cancel re-verified live (queued 7/skipped 3, cancelled 7)."
    }
   },
   {
@@ -1120,6 +1130,56 @@
    "origin": "house",
    "history": [
     {
+     "version": 22,
+     "date": "2026-12-26",
+     "changes": "Pirates of the Caribbean: Dead Man's Chest (2006) MovieInbox (Ray CX copy 11:39 PM ET, standing scan+quality+watermark rule): ClamAV OK before library, frame-verified, 141.6min, source 720p HEVC ~819kbps Vorbis watermark bottom-right; treated delogo+hqdn3d+unsharp+Lanczos upscale 1920x1080 x264 CRF19 AAC192 output 6.97GB duration-identical; Movies PG-13 TMDb 58 poster metadata locked direct-play verified admin-scoped, Sylus zero leakage, original quarantine/pirates-dmc-inbox-original-2026-12-26, inbox cleared. Paperwork Jellyfin_Pirates_Dead_Mans_Chest_2026-12-26.md. Ray TV tap-Play owed."
+    },
+    {
+     "version": 21,
+     "date": "2026-12-26",
+     "changes": "Xiaolin Showdown S1-S2 merge (Ray playlist 11:47 PM ET): puller 202 queued, cancelled playlist-scoped (11 done incl opening, 1 HTTP 403, 190 queued), remaining 188 parts 6-worker same pipeline (yt-dlp <=1080, ClamAV before publish, ffprobe, numbered jpg/nfo) 147 done + 41 HTTP 403 recovered via m3u8 270+234, zero final failures. Excluded never downloaded #200 duplicate + #201-202 Street Racing spam (dedupe registries). 39 episodes merged P1-P5 tv/Xiaolin Showdown (2003) S1x15 S2x24 TV-Y7 20.5-21.6min duration-exact, NFO/posters, TMDb 679, metadata locked; watermark frame-check none, S1 1080p/S2 ~720p jitter, lossless concat + AV1/off-size parts crf17, no upscale. S2E12 incomplete P3-P5 only flagged unmerged in Home Videos with opening. Minis quarantined recoverable (195), 39 registries. Verified Jellyfin 39 direct-play samples, Zoids 26 + Jackie 69 untouched, Sylus 26 Kids all G zero leakage. Ray TV tap-Play owed."
+    },
+    {
+     "version": 20,
+     "date": "2026-12-26",
+     "changes": "Digimon A+B enhanced + all Digimon in Movies (Ray approved A+B and Movies move): Digimon: The Movie (2000) PG re-pulled best format (720p AVC ~580kbps+AAC128, 441,511,560 B, ClamAV OK), enhanced hqdn3d+unsharp+Lanczos upscale to 1728x972 picture in 1920x1080 black border (90% safe area), x264 CRF18, audio copy, faststart, 1,568,939,023 B, 82.6min, duration identical to source; installed movies/Digimon The Movie (2000)/ with locked NFO+poster. Digimon Adventure tri. Parts 1-6 (2015-2018, PG-13) moved home-videos/YouTube -> movies/, NFOs locked, dedupe markers for all 7. Starved VP9 original (283kbps) + best-format source + encode logs quarantined quarantine/digimon-movie-starved-original-2026-12-26 (recoverable). NOTE: first encode's staging dir was deleted mid-run by parallel cleanup; source rescued via open fd, re-encoded clean outside yt-staging. Jellyfin refresh verified admin-scoped: Ray exactly 7 Digimon in Movies, The Movie direct-play 1920x1080 h264/AAC, no duplicate; Sylus 0 Digimon, views Kids+Playlists. Media DB movies scan added 15/0 errors. Paperwork Jellyfin_Digimon_AB_Movies_2026-12-26.md. Ray TV tap-Play proof owed."
+    },
+    {
+     "version": 19,
+     "date": "2026-12-26",
+     "changes": "Cars trilogy promoted to Sylus Kids (Ray approved 11:36 PM ET): hardlinked Cars (2006) G/Cars 2 (2011) G/Cars 3 (2017) G media+NFO movies/ -> kids/, Movies copies remain for Ray, no extra space. Jellyfin refresh verified admin-scoped: Sylus exactly 26 Kids all G (23+3), posters present, metadata locked, PlaybackInfo direct-play as Sylus; leak checks empty Mewtwo/Pokemon PG (Movies only), Pirates, Frozen, Jackie. Sylus TV tap-Play owed."
+    },
+    {
+     "version": 18,
+     "date": "2026-12-26",
+     "changes": "Jackie Chan Adventures complete (Ray supplied playlist link 9:57 PM): puller 358 total/259 queued/99 skipped, parallel same-pipeline pull for speed (187 done, 66 HTTP 403, m3u8 retry recovered all 66 incl English-audio format fix), spam #30+#358 quarantined (11 total), 52 new episodes merged incl S02E05 (lossless timescale-normalized concat H264 groups, non-H264 parts re-encoded mixed groups), final 69 eps S1x13 S2x13 S3x17 S4x13 S5x13 TV-Y7 20.0-21.4min, 345 minis quarantined, 69 dedupe registries. Verified Jellyfin 69 PlaybackInfo, Zoids 26, Sylus zero leakage. Ray TV tap-Play owed."
+    },
+    {
+     "version": 17,
+     "date": "2026-12-26",
+     "changes": "Frozen (2013) merge (Ray \"merge them together too\"/\"Frozen is ready\"): 39 chronological playlist clips, queue drained 38 + #39 credits song 403-failed retried once landed clean; merged order 1-39 concat-filter setpts normalized 1280x720 libx264 crf19, 105.0min exact sum, movies/Frozen (2013) PG poster/NFO; mixed source quality noted (sing-along/healthbar/low-res clips); clips quarantined recoverable, dedupe registry in playlist folder. Verified admin-scoped: Jellyfin Frozen PG direct-play, Sylus 23 Kids all G no Frozen. Ray TV tap-Play owed."
+    },
+    {
+     "version": 16,
+     "date": "2026-12-26",
+     "changes": "Jackie Chan Adventures merge (Ray \"pull the rest and merge\"): playlist link/ID not stored in puller, so positions 101-358 NOT pulled (Ray re-paste queues rest, dedupe registry in playlist folder). First 100: 76 landed, 24 HTTP 403 failures; 23 Jackie parts retried via puller (15 landed), last 8 via yt-dlp m3u8 + ClamAV; 99/100 present (missing #30 spam). Every-5th \"Full Episode N\" items are web-hosting spam (9 in Home Videos, excluded, removal recommended). 17 complete episodes S01E01-13 + S02E01-04 merged P1-P5 correct order to tv/Jackie Chan Adventures (2000) TV-Y7 21.2-21.3min, concat-filter setpts libx264 crf17 (lossless concat broke timestamps); minis quarantined recoverable; S02E05 P1-3 unmerged incomplete. Verified admin-scoped: Jellyfin Jackie 17 eps PlaybackInfo playable, Zoids 26 untouched, Sylus 23 Kids all G. Ray TV tap-Play owed."
+    },
+    {
+     "version": 15,
+     "date": "2026-12-26",
+     "changes": "Weekly free family Akili wave 12 live: +2 full episodes / 3.17GB to Kids G (house rating) — Akili and the Dinosaur Eggs (23m21s, 1080p, SHA-256 81f11c21…cae2) and Akili and the Dancing Doll (23m07s, 1080p, SHA-256 e0912e08…94f); Sylus now has 10 full Akili episodes. CC BY-NC-ND, downloaded UNCHANGED from Ubongo Toolkits Dec 26, 2026 (no MEL survey required, next Mar 15, 2027), peer-review PASS, attribution in NFO. Verified admin-scoped: Sylus exactly 23 Kids all G, views Kids+Playlists, zero leakage, PlaybackInfo direct-play both; Ray 72 items (40 movies + 32 episodes). Media DB scan kids added 2/0 errors. Manifest starter-pack-wave12, combined 96. Ray TV tap-Play as Sylus still owed."
+    },
+    {
+     "version": 14,
+     "date": "2026-12-26",
+     "changes": "Sylus race video live (Ray \"Perfect. Add to beacon jellyfin\"): +1 family clip Drago, Forge & Bubba Race with Sylus (15s, 1080p H.264/AAC, Flow take three, unchanged, SHA-256 107d2862…7832 verified) to Kids G 2026 with poster/NFO. New Sylus playlist Team Videos for Sylus (7 Christmas clips + race); Christmas Videos + Llamas and Friends intact. Verified admin-scoped: Sylus exactly 21 Kids all G, views Kids+Playlists, zero leakage, PlaybackInfo direct-play; Ray 70 items (38 movies + 32 episodes); Zoids 26 untouched; zero pre-1990. Manifest family-race-wave11, combined 94. Ray TV tap-Play as Sylus still owed."
+    },
+    {
+     "version": 13,
+     "date": "2026-12-26",
+     "changes": "Family Christmas videos + pre-1990 purge (Ray Dec 26): +7 Ray-uploaded family Christmas clips (10-26s, 720p, unchanged, SHA-256 verified) to Kids G 2026 with posters/NFO (Green Dragon Christmas Presents; Bubba and Aqua - Snowy Christmas; Santa's Sleigh Ride - Merry Christmas, Sylus; Torque Town Cars - Merry Christmas, Sylus; Whole Team Christmas on Ice; Merry Christmas, Sylus - Dragon Friends; Bubba and Aqua - Christmas Cocoa). Removed ALL 52 pre-1990 movies (10 Kids + 42 Movies, 1902-1971 incl. Apollo 15/Big Trains co-view) to Beacon quarantine/pre-1990-removed-2026-12-26 (recoverable, not deleted); Zoids New Century 26 eps untouched/verified. Sylus playlists rebuilt: old 4 removed (backed up in quarantine), new Christmas Videos (7) + Llamas and Friends (Caminandes x3 + Daily Dweebs + Wing It). Verified admin-scoped: Sylus exactly 20 Kids all G (8 Akili + 5 modern shorts + 7 Christmas), zero leakage, PlaybackInfo playable all 7; Ray 69 items (37 movies + 32 episodes); zero pre-1990 remain. Manifests family-christmas-wave10 + pre-1990-removal-2026-12-26, combined 93. Ray TV tap-Play proof owed."
+    },
+    {
      "version": 12,
      "date": "2026-12-22",
      "changes": "Akili and Me Animal Carnival + Shape Train + Start a Band live: Ray approved grabbing 5 more full episodes while Toolkits downloads unlocked; 3 landed, 2 captures (Animal Clothes, Clouds) lost pending Ray re-download decision, not fetched. +3 full episodes / 4.57GB to Kids G (Akili and the Animal Carnival 23.3min, Akili and the Shape Train 23.6min, Akili and Friends Start a Band 24.1min, 1080p); Sylus now has 8 full Akili episodes. CC BY-NC-ND, downloaded UNCHANGED from Ubongo Toolkits, SHA-256 Beacon = downloads, attribution in NFO. Manifest wave9 + combined 86. Media DB scan added 3/0 errors, sylus-safe Akili 8. Jellyfin admin-scoped verification: Sylus exactly 23 all G + 4 playlists intact, zero leakage, PlaybackInfo playable all 3; Sylus stored password stale (direct sign-in not claimed). Phone/TV tap-Play proof owed."
@@ -1181,9 +1241,9 @@
     }
    ],
    "latest": {
-    "version": 12,
-    "date": "2026-12-22",
-    "changes": "Akili and Me Animal Carnival + Shape Train + Start a Band live: Ray approved grabbing 5 more full episodes while Toolkits downloads unlocked; 3 landed, 2 captures (Animal Clothes, Clouds) lost pending Ray re-download decision, not fetched. +3 full episodes / 4.57GB to Kids G (Akili and the Animal Carnival 23.3min, Akili and the Shape Train 23.6min, Akili and Friends Start a Band 24.1min, 1080p); Sylus now has 8 full Akili episodes. CC BY-NC-ND, downloaded UNCHANGED from Ubongo Toolkits, SHA-256 Beacon = downloads, attribution in NFO. Manifest wave9 + combined 86. Media DB scan added 3/0 errors, sylus-safe Akili 8. Jellyfin admin-scoped verification: Sylus exactly 23 all G + 4 playlists intact, zero leakage, PlaybackInfo playable all 3; Sylus stored password stale (direct sign-in not claimed). Phone/TV tap-Play proof owed."
+    "version": 22,
+    "date": "2026-12-26",
+    "changes": "Pirates of the Caribbean: Dead Man's Chest (2006) MovieInbox (Ray CX copy 11:39 PM ET, standing scan+quality+watermark rule): ClamAV OK before library, frame-verified, 141.6min, source 720p HEVC ~819kbps Vorbis watermark bottom-right; treated delogo+hqdn3d+unsharp+Lanczos upscale 1920x1080 x264 CRF19 AAC192 output 6.97GB duration-identical; Movies PG-13 TMDb 58 poster metadata locked direct-play verified admin-scoped, Sylus zero leakage, original quarantine/pirates-dmc-inbox-original-2026-12-26, inbox cleared. Paperwork Jellyfin_Pirates_Dead_Mans_Chest_2026-12-26.md. Ray TV tap-Play owed."
    }
   },
   {
