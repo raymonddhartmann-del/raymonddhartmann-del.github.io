@@ -686,6 +686,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 11,
+     "date": "2026-12-27",
+     "changes": "Home Wi-Fi + Tailscale access (Ray Dec 27): launcher controls/YouTube/Anvil/recovery now accept home LAN 192.168.86.0/24 source as well as tailnet/loopback (CSRF X-Beacon-Action header on every mutating route incl. Anvil proxy POST, Host allowlist anti-DNS-rebinding, Anvil GET source-checked, action POSTs logged with source IP). Metrics :8093 + Learning Shelf :8465 get LAN socat forwarders bound 192.168.86.51 range-restricted to LAN /24 (user units beacon-metrics-lan-forward, kids-shelf-lan-forward) + UFW LAN-only allows; Metrics snapshot 10s cache + Host allowlist. Already LAN: Jellyfin :8096, Navidrome :4533, ntfy :8080, Game Store :8090, Forgejo :3001 (logins unchanged). Exceptions stay Tailscale-only even at home: Brain :8458 (photos/GPS), Hartmann BI :8455 (finance), Hermes :8460/:8461, Tuya keys :8094, Team Memory :8462, AdGuard admin :8453, standalone Anvil (launcher Anvil page is the LAN path). UFW default-deny, Serve tailnet-only no Funnel, WAN ports verified closed from outside. Peer review FAIL -> must-fixes applied (Host guard, Anvil CSRF, camera source check, no Anvil socat, socat range/max-children, metrics cache, logging); PIN for consequential actions + guest-SSID test flagged to Ray. Backups launcher.py.bak-pre-lan-v11-20261227, metrics.py.bak-pre-lan-20261227. Ray phone Wi-Fi proof owed. (v9/v10 rows missing from this table — cap-500/spam-filter deploys Dec 26, backfill owed.)"
+    },
+    {
      "version": 8,
      "date": "2026-12-26",
      "changes": "YouTube playlists (Ray Dec 26): playlist?list= link enumerates flat (yt-dlp --flat-playlist, cap 100), shows playlist title/count queued/skipped, queues each video one at a time through same staging -> ClamAV + ffprobe -> quarantine-or-Jellyfin pipeline into Home Videos/YouTube/<Playlist Title>/ as numbered NN - <Title> [<id>] files with per-item poster + clean-title NFO. Dedupe vs library (recursive), active queue and 10-min failed/quarantined cooldown; private/deleted/nested entries skipped; 20GB disk guard at enqueue and per item; global queue cap 150, single-video cap 10, watch?v=&list= stays single video. Overall playlist progress bar + per-item index/state/pct on page; Cancel queue button (POST /api/yt-cancel, tailnet + CSRF header, invalid scope 400) cancels queued + current download/scan, publish move atomic vs cancel, finished stay, Jellyfin refresh on cancel. FIX: Jellyfin refresh auth X-Emby-Token (401 on Jellyfin 12.4) -> Authorization MediaBrowser Token, verified 204. QA ultra-high FAIL x2 -> must-fixes applied (cancel races, trim never evicts active, routing, cancel-scope, scanning dedupe, run-id status). E2E: 10-video public playlist queued 10, 3 landed numbered ClamAV-clean in Jellyfin folder, 1 transient YouTube 403 queue continued, cancel stopped remaining 6; re-submit dedupe skipped 4/queued 6 then cancelled. Screenshot yt-page-phone-v8.png. Backup launcher.py.bak-pre-youtube-playlists-v8-20261226. Ray phone proof owed. Same-day cancel-atomicity hardening after late QA handoffs: terminal-state guard in _yt_set, proc-attach cancelled recheck/kill, ClamAV/ffprobe subprocesses killable via cancel, quarantine move under publish lock, in-flight counter bounds queue across cancel/requeue cycles; redeployed hash eaa1bab4, dedupe+cancel re-verified live (queued 7/skipped 3, cancelled 7)."
@@ -727,9 +732,9 @@
     }
    ],
    "latest": {
-    "version": 8,
-    "date": "2026-12-26",
-    "changes": "YouTube playlists (Ray Dec 26): playlist?list= link enumerates flat (yt-dlp --flat-playlist, cap 100), shows playlist title/count queued/skipped, queues each video one at a time through same staging -> ClamAV + ffprobe -> quarantine-or-Jellyfin pipeline into Home Videos/YouTube/<Playlist Title>/ as numbered NN - <Title> [<id>] files with per-item poster + clean-title NFO. Dedupe vs library (recursive), active queue and 10-min failed/quarantined cooldown; private/deleted/nested entries skipped; 20GB disk guard at enqueue and per item; global queue cap 150, single-video cap 10, watch?v=&list= stays single video. Overall playlist progress bar + per-item index/state/pct on page; Cancel queue button (POST /api/yt-cancel, tailnet + CSRF header, invalid scope 400) cancels queued + current download/scan, publish move atomic vs cancel, finished stay, Jellyfin refresh on cancel. FIX: Jellyfin refresh auth X-Emby-Token (401 on Jellyfin 12.4) -> Authorization MediaBrowser Token, verified 204. QA ultra-high FAIL x2 -> must-fixes applied (cancel races, trim never evicts active, routing, cancel-scope, scanning dedupe, run-id status). E2E: 10-video public playlist queued 10, 3 landed numbered ClamAV-clean in Jellyfin folder, 1 transient YouTube 403 queue continued, cancel stopped remaining 6; re-submit dedupe skipped 4/queued 6 then cancelled. Screenshot yt-page-phone-v8.png. Backup launcher.py.bak-pre-youtube-playlists-v8-20261226. Ray phone proof owed. Same-day cancel-atomicity hardening after late QA handoffs: terminal-state guard in _yt_set, proc-attach cancelled recheck/kill, ClamAV/ffprobe subprocesses killable via cancel, quarantine move under publish lock, in-flight counter bounds queue across cancel/requeue cycles; redeployed hash eaa1bab4, dedupe+cancel re-verified live (queued 7/skipped 3, cancelled 7)."
+    "version": 11,
+    "date": "2026-12-27",
+    "changes": "Home Wi-Fi + Tailscale access (Ray Dec 27): launcher controls/YouTube/Anvil/recovery now accept home LAN 192.168.86.0/24 source as well as tailnet/loopback (CSRF X-Beacon-Action header on every mutating route incl. Anvil proxy POST, Host allowlist anti-DNS-rebinding, Anvil GET source-checked, action POSTs logged with source IP). Metrics :8093 + Learning Shelf :8465 get LAN socat forwarders bound 192.168.86.51 range-restricted to LAN /24 (user units beacon-metrics-lan-forward, kids-shelf-lan-forward) + UFW LAN-only allows; Metrics snapshot 10s cache + Host allowlist. Already LAN: Jellyfin :8096, Navidrome :4533, ntfy :8080, Game Store :8090, Forgejo :3001 (logins unchanged). Exceptions stay Tailscale-only even at home: Brain :8458 (photos/GPS), Hartmann BI :8455 (finance), Hermes :8460/:8461, Tuya keys :8094, Team Memory :8462, AdGuard admin :8453, standalone Anvil (launcher Anvil page is the LAN path). UFW default-deny, Serve tailnet-only no Funnel, WAN ports verified closed from outside. Peer review FAIL -> must-fixes applied (Host guard, Anvil CSRF, camera source check, no Anvil socat, socat range/max-children, metrics cache, logging); PIN for consequential actions + guest-SSID test flagged to Ray. Backups launcher.py.bak-pre-lan-v11-20261227, metrics.py.bak-pre-lan-20261227. Ray phone Wi-Fi proof owed. (v9/v10 rows missing from this table — cap-500/spam-filter deploys Dec 26, backfill owed.)"
    }
   },
   {
@@ -1100,6 +1105,41 @@
    "origin": "house",
    "history": [
     {
+     "version": 34,
+     "date": "2026-12-27",
+     "changes": "Bridgerton S1 complete (Ray 10:59 PM ET new stuff MovieInbox): S01E01-E08 1.48GB copy-stable, ClamAV clean, h264 640x360 AAC eng 57.1-72.7min, frame checks 15/50/85%, no watermark letterboxed 2:1, hardlinked Season 01, originals quarantined, inbox empty, episode NFOs written. Upscale treatment attempted/stopped (Beacon load ~44-49, CRF19 bloating ~170MB eps toward ~2GB, no detail invented); 360p originals kept, better-source re-copy recommended. Ray+Megan Bridgerton 32 eps S1-S4 complete, direct-play sampled Megan. Metadata gap S1+S2 filename titles/no posters despite NFO+refresh, scrape repair owed. Sylus 0 Bridgerton, 37 Kids G/PG. Paperwork Jellyfin_Bridgerton_S1_2026-12-27.md. TV tap-Play owed."
+    },
+    {
+     "version": 33,
+     "date": "2026-12-27",
+     "changes": "Stranger Things S4 complete (Ray 10:01 PM ET S4 ready MovieInbox): 9/9 eps copy-stable 12.94GB, ClamAV clean, HEVC 1920x960 AAC eng 63.1-142.2min, frame checks 15/50/85%, clean source skip-clean, hardlinked Season 04, originals quarantined, inbox empty. Ray+Megan 42 eps S1-S5 complete (8+9+8+9+8), titles/posters 9/9, direct-play sampled Megan E01/E05/E09. Sylus 0 ST, 37 Kids G/PG leak 0. Script stranger_things_s4_ingest_2026_12_27.py. Paperwork Jellyfin_Stranger_Things_S4_2026-12-27.md. TV tap-Play owed."
+    },
+    {
+     "version": 32,
+     "date": "2026-12-27",
+     "changes": "Night wave + Digimon inbox clear (Ray 8:20 PM ET): 64 Digimon Adventure (2020) placeholders inbox-cx -> quarantine recoverable, inbox Digimon 0 verified. New arrivals 28 eps ClamAV clean, frame/language checks, clean source skip-clean: Stranger Things S5 8 eps HEVC 1080p, Legacies S4 20 eps 720p. Hardlinked, originals quarantined. Ray+Megan ST 33 eps (S4 missing), Legacies 52 eps (S3 missing), titles/posters, direct-play sampled. Sylus 37 Kids G/PG leak 0. Script night_wave_ingest_2026_12_27.py. Paperwork Jellyfin_Night_Wave_2026-12-27.md. TV tap-Play owed."
+    },
+    {
+     "version": 31,
+     "date": "2026-12-27",
+     "changes": "Stranger Things S2 complete (watched MovieInbox 6:50 PM ET, 3/9->9/9 stable 6:56): 9 eps ClamAV clean, h264 720p AAC eng 44.4-60.9min, frame checks 15/50/85%, clean source skip-clean, hardlinked Season 02, originals quarantined evening-wave. Ray+Megan 25 eps total (S1 8+S2 9+S3 8), titles/posters scraped, direct-play Megan sampled, Sylus leak empty. Digimon 2020 placeholders rechecked each poll 64/0 valid none ingested. Script stranger_things_s2_watch_ingest_2026_12_27.py. Paperwork Jellyfin_Stranger_Things_S2_2026-12-27.md. TV tap-Play owed."
+    },
+    {
+     "version": 30,
+     "date": "2026-12-27",
+     "changes": "Digimon Adventure (2020) purge (Ray 6:56 PM ET, junk): moved tv/Digimon Adventure (2020) E02/E05/E45 + tvshow.nfo to quarantine/digimon-2020-purged-2026-12-27 recoverable (hardlinked inbox originals, nothing deleted). Refresh verified search 0 items; Digimon movies untouched 7 (The Movie + tri. 1-6); Sylus 37 Kids before/after. 64 inbox placeholders left for re-copy. Script digimon_2020_purge.py. Paperwork Jellyfin_Digimon_2020_Purge_2026-12-27.md."
+    },
+    {
+     "version": 29,
+     "date": "2026-12-27",
+     "changes": "Megan visible + evening wave (Ray 6:36 PM ET): all users IsHidden=True, login picker empty; unhid Ray/Megan/Sylus (admin stays hidden), /Users/Public=[Megan,Ray,Sylus]. MovieInbox backlog ClamAV/probe/frame checked clean sources: Bridgerton S2 8 eps (24 total), Legacies S1+S2 32 eps TV-14, Stranger Things S1+S3 16 eps TV-14, Pirates Dead Men Tell No Tales PG-13 129.1min 4K poster locked, Pokemon 4Ever G Movies+Kids (Sylus 37), direct-play verified, Megan view verified, Sylus leak checks empty, originals quarantined evening-wave. Remaining inbox: Digimon 2020 64 incomplete placeholders (3/67 real), Stranger Things S2 arriving 2/9. Drive JellyFin no new media. Paperwork Jellyfin_Megan_Visible_Evening_Wave_2026-12-27.md. TV tap-Play owed."
+    },
+    {
+     "version": 28,
+     "date": "2026-12-27",
+     "changes": "Standing protocol full-library treatment (Ray 8:37 AM ET, ALL existing + incoming movies): protocol recorded README + home_media_library_ingest skill (ClamAV flagged=quarantine+notify, identify frame/runtime, watermark corner check, crop bar/delogo in-picture, denoise/sharpen/Lanczos upscale, scrape/lock, verify direct-play+Sylus gate, sample-first only large/unusual, originals quarantine recoverable). Audited all 33 Movies folders at start (ffprobe + 30/65% frames) + TV spot check clean. Treated 10 sequential niced waiting out CIA/Mario contention (load 31-54): Cars crop 1280x544, Cars 2/3 delogo 1920x960, Pokemon Mewtwo delogo 1080p (watermarks verified gone), Black Pearl 1920x810, Frozen 1920x1080, Chincoteague deinterlace 1440x1080, Big Buck Bunny 1280x720, Tears of Steel 1920x800, Elephants Dream 1920x1080; CRF18, durations identical, ClamAV OK, direct-play, metadata locked, originals quarantine/protocol-originals-2026-12-27. Skipped already-treated Digimon The Movie/Dead Man's Chest/Pokemon First + clean 1080p+ + concurrent CIA arrivals (33->50 folders, not double-treated). Kids hardlinks re-pointed incl Pokemon/Frozen promoted mid-run; Sylus 36 Kids 28G+8PG at verify, no PG-13 leakage. Paperwork Jellyfin_Standing_Protocol_Full_Library_Treatment_2026-12-27.md. Ray TV tap-Play owed."
+    },
+    {
      "version": 27,
      "date": "2026-12-27",
      "changes": "Galaxy + Shrek 2 promoted to Sylus Kids (Ray approved 3:06 PM ET): hardlinked The Super Mario Galaxy Movie (2026) PG 98.2min + Shrek 2 (2004) PG 92.4min media movies/ -> kids/ zero extra space, separate true-PG NFOs, posters saved from Jellyfin cache to folder .jpg both libraries. Verified admin-scoped: Sylus exactly 36 Kids (G/PG only), both poster + PlaybackInfo direct-play as Sylus, views Kids+Playlists, leak checks empty Pirates/Jackie/Digimon/Xiaolin/Zoids/Deadpool/Avatar/Bridgerton. Script galaxy_shrek2_kids_promote.py. Paperwork Jellyfin_Galaxy_Shrek2_Kids_Promote_2026-12-27.md. Sylus TV tap-Play owed."
@@ -1236,9 +1276,9 @@
     }
    ],
    "latest": {
-    "version": 27,
+    "version": 34,
     "date": "2026-12-27",
-    "changes": "Galaxy + Shrek 2 promoted to Sylus Kids (Ray approved 3:06 PM ET): hardlinked The Super Mario Galaxy Movie (2026) PG 98.2min + Shrek 2 (2004) PG 92.4min media movies/ -> kids/ zero extra space, separate true-PG NFOs, posters saved from Jellyfin cache to folder .jpg both libraries. Verified admin-scoped: Sylus exactly 36 Kids (G/PG only), both poster + PlaybackInfo direct-play as Sylus, views Kids+Playlists, leak checks empty Pirates/Jackie/Digimon/Xiaolin/Zoids/Deadpool/Avatar/Bridgerton. Script galaxy_shrek2_kids_promote.py. Paperwork Jellyfin_Galaxy_Shrek2_Kids_Promote_2026-12-27.md. Sylus TV tap-Play owed."
+    "changes": "Bridgerton S1 complete (Ray 10:59 PM ET new stuff MovieInbox): S01E01-E08 1.48GB copy-stable, ClamAV clean, h264 640x360 AAC eng 57.1-72.7min, frame checks 15/50/85%, no watermark letterboxed 2:1, hardlinked Season 01, originals quarantined, inbox empty, episode NFOs written. Upscale treatment attempted/stopped (Beacon load ~44-49, CRF19 bloating ~170MB eps toward ~2GB, no detail invented); 360p originals kept, better-source re-copy recommended. Ray+Megan Bridgerton 32 eps S1-S4 complete, direct-play sampled Megan. Metadata gap S1+S2 filename titles/no posters despite NFO+refresh, scrape repair owed. Sylus 0 Bridgerton, 37 Kids G/PG. Paperwork Jellyfin_Bridgerton_S1_2026-12-27.md. TV tap-Play owed."
    }
   },
   {
