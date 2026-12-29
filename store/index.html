@@ -175,9 +175,19 @@
   <div class="muted small" style="text-align:center;margin-top:14px">Our apps' versions &amp; history come straight from the household Version Log. Open-source picks link to their official sources.</div>
 </div>
 
-<script src="catalog.js?v=12"></script>
+<script src="catalog.js?v=23"></script>
 <script>
-  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+  if ('serviceWorker' in navigator) {
+    /* Self-heal after rapid shell updates (v20-v22 Dec 28 left phones on a
+       stale cached shell): force an update check, and reload once when a
+       new worker takes control so the page never sits half-old. */
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloadedForUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !reloadedForUpdate) { reloadedForUpdate = true; location.reload(); }
+    });
+    navigator.serviceWorker.register('sw.js').then(function (reg) { reg.update(); }).catch(function () {});
+  }
 
   /* --- Installed-flag system ---
      Flags are per-device/browser best-effort: a launcher page that finds
