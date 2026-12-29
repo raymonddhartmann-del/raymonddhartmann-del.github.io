@@ -13,4 +13,14 @@ a.btn:active{background:#1a2942}</style>
 <h1>Alerts</h1><p>Where are you?</p>
 <a class="btn" href="http://192.168.86.51:8080/">🏠 At home<small>House Wi-Fi · no Tailscale needed</small></a>
 <a class="btn" href="https://beacon.tailce6f1d.ts.net:8451/">🌍 Away<small>Over Tailscale</small></a>
+<button id="installBtn" style="display:none;max-width:340px;width:100%;margin:22px auto 6px;padding:16px;border-radius:16px;background:#2563eb;border:0;color:#fff;font-size:18px;font-weight:700">⬇ Install app</button>
+<p id="installHelp" style="display:none;max-width:340px;margin:14px auto;color:#93a5bd;font-size:14px">To install: tap ⋮ → Install app. If Install is greyed out, you are in an in-app browser — <a id="openChrome" href="#" style="color:#7dd3fc">open this page in Chrome</a> first.</p>
+<script>
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});
+document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBtn').style.display='none';});
+addEventListener('appinstalled',()=>{document.getElementById('installBtn').style.display='none';document.getElementById('installHelp').style.display='none';});
+if(!matchMedia('(display-mode: standalone)').matches){document.getElementById('installHelp').style.display='block';
+document.getElementById('openChrome').href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';}
+</script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script></body></html>
