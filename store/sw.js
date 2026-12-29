@@ -1,4 +1,4 @@
-const CACHE = 'store-v26'; /* v26 Dec 28, 2026: one tile per app, At home/Away chooser, no wifi duplicates */
+const CACHE = 'store-v27'; /* v27 Dec 29, 2026: chooser apps PWA-installable (manifest+SW+PNG icons) */
 const SHELL = ['./', './index.html', './catalog.js', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
 /* External app icons (icons-ext/*.png) are deliberately NOT in SHELL:
    addAll would fail the whole install if an icon upload is pending.
