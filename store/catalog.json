@@ -1091,7 +1091,7 @@
    "name": "Movies",
    "shortName": "Movies",
    "tagline": "Family movies & TV on Beacon — Jellyfin",
-   "folder": "https://beacon.tailce6f1d.ts.net:8463/",
+   "folder": "../movies/",
    "installUrl": "https://beacon.tailce6f1d.ts.net:8463/",
    "icon": "../movies/icon.svg",
    "primaryCategory": "Lifestyle",
@@ -1104,6 +1104,11 @@
    "description": "Movies is the Hartmann family library on Beacon, served by Jellyfin over Tailscale HTTPS so it plays on phones and the TV with nothing exposed to the public internet. Movies, TV and Kids get posters and details from TMDb public metadata (Ray approved Dec 20, 2026); Home Videos stay local-only with no outside provider. Ray and Megan have their own profiles; Sylus gets a Kids-only profile that hides unrated titles. Needs Tailscale on; media never leaves Beacon and the tailnet.",
    "origin": "house",
    "history": [
+    {
+     "version": 35,
+     "date": "2026-12-28",
+     "changes": "How to Lose a Guy in 10 Days (2003) purge (Ray 6:44 AM ET): moved movies/ folder (mp4 1.93GB + NFO, poster cache-only) to quarantine, then PERMANENTLY deleted Dec 28 6:45 AM ET per Ray 'Nothing recoverable' (quarantine copy + inbox original + frame stills + Beacon script; filename sweep zero). Refresh verified search 0 Ray/Megan/Sylus, Ray/Megan movies 89->88, Sylus 37 Kids unchanged, neighbours untouched. Script how_to_lose_a_guy_purge.py. Paperwork Jellyfin_How_To_Lose_A_Guy_Purge_2026-12-28.md."
+    },
     {
      "version": 34,
      "date": "2026-12-27",
@@ -1276,9 +1281,9 @@
     }
    ],
    "latest": {
-    "version": 34,
-    "date": "2026-12-27",
-    "changes": "Bridgerton S1 complete (Ray 10:59 PM ET new stuff MovieInbox): S01E01-E08 1.48GB copy-stable, ClamAV clean, h264 640x360 AAC eng 57.1-72.7min, frame checks 15/50/85%, no watermark letterboxed 2:1, hardlinked Season 01, originals quarantined, inbox empty, episode NFOs written. Upscale treatment attempted/stopped (Beacon load ~44-49, CRF19 bloating ~170MB eps toward ~2GB, no detail invented); 360p originals kept, better-source re-copy recommended. Ray+Megan Bridgerton 32 eps S1-S4 complete, direct-play sampled Megan. Metadata gap S1+S2 filename titles/no posters despite NFO+refresh, scrape repair owed. Sylus 0 Bridgerton, 37 Kids G/PG. Paperwork Jellyfin_Bridgerton_S1_2026-12-27.md. TV tap-Play owed."
+    "version": 35,
+    "date": "2026-12-28",
+    "changes": "How to Lose a Guy in 10 Days (2003) purge (Ray 6:44 AM ET): moved movies/ folder (mp4 1.93GB + NFO, poster cache-only) to quarantine, then PERMANENTLY deleted Dec 28 6:45 AM ET per Ray 'Nothing recoverable' (quarantine copy + inbox original + frame stills + Beacon script; filename sweep zero). Refresh verified search 0 Ray/Megan/Sylus, Ray/Megan movies 89->88, Sylus 37 Kids unchanged, neighbours untouched. Script how_to_lose_a_guy_purge.py. Paperwork Jellyfin_How_To_Lose_A_Guy_Purge_2026-12-28.md."
    }
   },
   {
