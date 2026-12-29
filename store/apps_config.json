@@ -125,7 +125,7 @@
         "Utilities"
       ],
       "audience": "Ray + Megan",
-      "description": "The control center for the Hartmann retro consoles — Titan (G1 Pro) and Beta (Kamrui) — served from Beacon over Tailscale. The Control Center tab shows each console's status and storage and can wake, reboot, or power it off, sync saves, and swap games; the Game Store tab browses the Beacon game library by system so titles can be added to or sent back from a console. Retro Console absorbed the separate Game Store app on December 11, 2026, so both live here under one listing."
+      "description": "The control center for the Hartmann retro consoles — Titan (G1 Pro) and Beta (Kamrui) — served from Beacon — on house Wi-Fi at home, over Tailscale away. The Control Center tab shows each console's status and storage and can wake, reboot, or power it off, sync saves, and swap games; the Game Store tab browses the Beacon game library by system so titles can be added to or sent back from a console. Retro Console absorbed the separate Game Store app on December 11, 2026, so both live here under one listing."
     },
     {
       "id": "hartmann-bi",

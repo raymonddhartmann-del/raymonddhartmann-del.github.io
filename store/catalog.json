@@ -751,9 +751,14 @@
     "Utilities"
    ],
    "audience": "Ray + Megan",
-   "description": "The control center for the Hartmann retro consoles — Titan (G1 Pro) and Beta (Kamrui) — served from Beacon over Tailscale. The Control Center tab shows each console's status and storage and can wake, reboot, or power it off, sync saves, and swap games; the Game Store tab browses the Beacon game library by system so titles can be added to or sent back from a console. Retro Console absorbed the separate Game Store app on December 11, 2026, so both live here under one listing.",
+   "description": "The control center for the Hartmann retro consoles — Titan (G1 Pro) and Beta (Kamrui) — served from Beacon — on house Wi-Fi at home, over Tailscale away. The Control Center tab shows each console's status and storage and can wake, reboot, or power it off, sync saves, and swap games; the Game Store tab browses the Beacon game library by system so titles can be added to or sent back from a console. Retro Console absorbed the separate Game Store app on December 11, 2026, so both live here under one listing.",
    "origin": "house",
    "history": [
+    {
+     "version": 2,
+     "date": "2026-12-28",
+     "changes": "Home Wi-Fi + Tailscale chooser (Ray Dec 28, same pattern as Beacon/Movies): Apps Store tile now opens At home (house Wi-Fi http://192.168.86.51:8091/, no Tailscale) / Away (Tailscale :8446) instead of auto-redirecting to Tailscale. Service already answered on LAN (0.0.0.0:8091, UFW LAN /24 allow) — verified live 200 on LAN address; no service/firewall change, nothing public. Controls have no PIN on home Wi-Fi (same open-at-home choice Ray made Dec 27 for Beacon controls). Ray phone Wi-Fi proof owed."
+    },
     {
      "version": 1,
      "date": "2026-12-11",
@@ -761,9 +766,9 @@
     }
    ],
    "latest": {
-    "version": 1,
-    "date": "2026-12-11",
-    "changes": "Retro Console listed in the Hartmann Apps Store: Titan (G1 Pro) + Beta (Kamrui) status/storage, Wake-on-LAN, kill-emulator, reboot, power off, save sync, and game swapping. Same evening it absorbed the separate Game Store at Ray direction (Control Center tab + Game Store tab) and the Game Store listing was removed. Section added Dec 18, 2026: the store config previously pointed Retro Console at the Beacon section, so its listing showed Beacon's version history and no description."
+    "version": 2,
+    "date": "2026-12-28",
+    "changes": "Home Wi-Fi + Tailscale chooser (Ray Dec 28, same pattern as Beacon/Movies): Apps Store tile now opens At home (house Wi-Fi http://192.168.86.51:8091/, no Tailscale) / Away (Tailscale :8446) instead of auto-redirecting to Tailscale. Service already answered on LAN (0.0.0.0:8091, UFW LAN /24 allow) — verified live 200 on LAN address; no service/firewall change, nothing public. Controls have no PIN on home Wi-Fi (same open-at-home choice Ray made Dec 27 for Beacon controls). Ray phone Wi-Fi proof owed."
    }
   },
   {
