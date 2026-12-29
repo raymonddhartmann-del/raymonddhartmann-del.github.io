@@ -1,4 +1,4 @@
-const CACHE = 'store-v22'; /* v22 Dec 28, 2026: visible home Wi-Fi copies */
+const CACHE = 'store-v23'; /* v23 Dec 28, 2026: self-heal stale shell after rapid v20-v22 */
 const SHELL = ['./', './index.html', './catalog.js', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
 /* External app icons (icons-ext/*.png) are deliberately NOT in SHELL:
    addAll would fail the whole install if an icon upload is pending.
@@ -22,8 +22,8 @@ self.addEventListener('fetch', e => {
   if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request, e.request.mode === 'navigate' ? { cache: 'reload' } : undefined).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      if (res.ok) { const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {}); }
       return res;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
