@@ -69,11 +69,11 @@ def main():
                 "changes": ext["latestNote"],
             }
             apps.append(ext)
-    for wifi in _cfg.get("wifiApps", []):
+    for wifi in _cfg.get("chooserApps", []):
         wifi = dict(wifi)
         wifi["origin"] = "house"
         wifi["history"] = []
-        wifi["latest"] = {"version": 1, "date": "2026-12-28", "changes": "Home Wi-Fi copy — no Tailscale needed at home."}
+        wifi["latest"] = {"version": 1, "date": "2026-12-28", "changes": "One tile with At home / Away chooser."}
         apps.append(wifi)
     for dev in _cfg.get("devApps", []):
         dev = dict(dev)
