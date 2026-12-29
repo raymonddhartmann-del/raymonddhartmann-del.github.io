@@ -54,7 +54,7 @@ def main():
             raise SystemExit(f"no history rows for {meta['section']}")
         app = dict(meta)
         app.pop("section")
-        app["origin"] = "house"
+        app["origin"] = meta.get("origin", "house")
         app["history"] = history
         app["latest"] = history[0]
         apps.append(app)
@@ -69,6 +69,18 @@ def main():
                 "changes": ext["latestNote"],
             }
             apps.append(ext)
+    for wifi in _cfg.get("wifiApps", []):
+        wifi = dict(wifi)
+        wifi["origin"] = "house"
+        wifi["history"] = []
+        wifi["latest"] = {"version": 1, "date": "2026-12-28", "changes": "Home Wi-Fi copy — no Tailscale needed at home."}
+        apps.append(wifi)
+    for dev in _cfg.get("devApps", []):
+        dev = dict(dev)
+        dev["origin"] = "dev"
+        dev["history"] = []
+        dev["latest"] = {"version": dev.pop("latestVersion"), "date": dev.pop("versionDate"), "changes": dev.pop("latestNote")}
+        apps.append(dev)
     catalog = {"generatedFrom": "apps-script/VERSIONS.md + external_apps.json", "categories": CATEGORIES, "apps": apps}
     (HERE / "catalog.json").write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (HERE / "catalog.js").write_text(

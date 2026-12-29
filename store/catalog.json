@@ -775,7 +775,7 @@
    "id": "hartmann-bi",
    "name": "Hartmann BI",
    "shortName": "Hartmann BI",
-   "tagline": "Household reports, Power BI style — on Beacon",
+   "tagline": "Household reports, Power BI style — on Beacon · 🔒 Tailscale only",
    "folder": "https://beacon.tailce6f1d.ts.net:8455/",
    "installUrl": "https://beacon.tailce6f1d.ts.net:8455/",
    "icon": "../hartmann-bi/icon.svg",
@@ -895,7 +895,7 @@
    "id": "beacon-brain",
    "name": "Beacon Brain",
    "shortName": "Brain",
-   "tagline": "Every file one dot — the family constellation",
+   "tagline": "Every file one dot — the family constellation · 🔒 Tailscale only",
    "folder": "https://beacon.tailce6f1d.ts.net:8458/",
    "installUrl": "https://beacon.tailce6f1d.ts.net:8458/",
    "icon": "../beacon-brain/icon.svg",
@@ -1095,7 +1095,7 @@
    "id": "hermes-dev",
    "name": "Hermes DEV",
    "shortName": "Hermes DEV",
-   "tagline": "Family assistant in testing — personality Wave 1",
+   "tagline": "Family assistant in testing — personality Wave 1 · 🔒 Tailscale only",
    "folder": "https://beacon.tailce6f1d.ts.net:8460/",
    "installUrl": "https://beacon.tailce6f1d.ts.net:8460/",
    "icon": "../hermes/icon.svg",
@@ -1435,6 +1435,182 @@
     "version": "2026.11.11-39-FDroid",
     "date": "2026-11-17",
     "changes": "Version 2026.11.11-39-FDroid is the current build in the main F-Droid catalog (added Nov 17, 2026) — the '-FDroid' suffix is just how F-Droid labels its own build of the Nov 11, 2026 release."
+   }
+  },
+  {
+   "id": "beacon-home",
+   "name": "🏠 Beacon (Home Wi-Fi)",
+   "shortName": "Beacon 🏠",
+   "tagline": "House Wi-Fi copy — no Tailscale needed",
+   "folder": "http://192.168.86.51/",
+   "installUrl": "http://192.168.86.51/",
+   "icon": "../beacon/icon.svg",
+   "primaryCategory": "Utilities",
+   "categories": [
+    "Utilities"
+   ],
+   "audience": "Ray + Megan",
+   "description": "House Wi-Fi copy — no Tailscale needed. Opens directly on the home network; away from home use the Tailscale copy.",
+   "origin": "house",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-28",
+    "changes": "Home Wi-Fi copy — no Tailscale needed at home."
+   }
+  },
+  {
+   "id": "retro-home",
+   "name": "🏠 Retro Console (Home Wi-Fi)",
+   "shortName": "Retro 🏠",
+   "tagline": "House Wi-Fi copy — no Tailscale needed",
+   "folder": "http://192.168.86.51:8091/",
+   "installUrl": "http://192.168.86.51:8091/",
+   "icon": "../retro-console/icon.svg",
+   "primaryCategory": "Games",
+   "categories": [
+    "Games"
+   ],
+   "audience": "Ray + Megan",
+   "description": "House Wi-Fi copy — no Tailscale needed. Opens directly on the home network; away from home use the Tailscale copy.",
+   "origin": "house",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-28",
+    "changes": "Home Wi-Fi copy — no Tailscale needed at home."
+   }
+  },
+  {
+   "id": "metrics-home",
+   "name": "🏠 Beacon Metrics (Home Wi-Fi)",
+   "shortName": "Metrics 🏠",
+   "tagline": "House Wi-Fi copy — no Tailscale needed",
+   "folder": "http://192.168.86.51:8093/",
+   "installUrl": "http://192.168.86.51:8093/",
+   "icon": "../beacon/icon.svg",
+   "primaryCategory": "Metrics",
+   "categories": [
+    "Metrics"
+   ],
+   "audience": "Ray + Megan",
+   "description": "House Wi-Fi copy — no Tailscale needed. Opens directly on the home network; away from home use the Tailscale copy.",
+   "origin": "house",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-28",
+    "changes": "Home Wi-Fi copy — no Tailscale needed at home."
+   }
+  },
+  {
+   "id": "learning-home",
+   "name": "🏠 Learning Shelf (Home Wi-Fi)",
+   "shortName": "Learning 🏠",
+   "tagline": "Sylus's shelf on house Wi-Fi — no Tailscale",
+   "folder": "http://192.168.86.51:8465/",
+   "installUrl": "http://192.168.86.51:8465/",
+   "icon": "../beacon/icon.svg",
+   "primaryCategory": "Lifestyle",
+   "categories": [
+    "Lifestyle"
+   ],
+   "audience": "Ray + Megan",
+   "description": "Sylus's shelf on house Wi-Fi — no Tailscale. Opens directly on the home network; away from home use the Tailscale copy.",
+   "origin": "house",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-28",
+    "changes": "Home Wi-Fi copy — no Tailscale needed at home."
+   }
+  },
+  {
+   "id": "music-home",
+   "name": "🏠 Music (Home Wi-Fi)",
+   "shortName": "Music 🏠",
+   "tagline": "Navidrome on house Wi-Fi — no Tailscale",
+   "folder": "http://192.168.86.51:4533/",
+   "installUrl": "http://192.168.86.51:4533/",
+   "icon": "../beacon/icon.svg",
+   "primaryCategory": "Lifestyle",
+   "categories": [
+    "Lifestyle"
+   ],
+   "audience": "Ray + Megan",
+   "description": "Navidrome on house Wi-Fi — no Tailscale. Opens directly on the home network; away from home use the Tailscale copy.",
+   "origin": "house",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-28",
+    "changes": "Home Wi-Fi copy — no Tailscale needed at home."
+   }
+  },
+  {
+   "id": "alerts-home",
+   "name": "🏠 Alerts (Home Wi-Fi)",
+   "shortName": "Alerts 🏠",
+   "tagline": "ntfy on house Wi-Fi — no Tailscale",
+   "folder": "http://192.168.86.51:8080/",
+   "installUrl": "http://192.168.86.51:8080/",
+   "icon": "../beacon/icon.svg",
+   "primaryCategory": "Utilities",
+   "categories": [
+    "Utilities"
+   ],
+   "audience": "Ray + Megan",
+   "description": "ntfy on house Wi-Fi — no Tailscale. Opens directly on the home network; away from home use the Tailscale copy.",
+   "origin": "house",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-28",
+    "changes": "Home Wi-Fi copy — no Tailscale needed at home."
+   }
+  },
+  {
+   "id": "git-home",
+   "name": "🏠 Git (Home Wi-Fi)",
+   "shortName": "Git 🏠",
+   "tagline": "Forgejo on house Wi-Fi — no Tailscale",
+   "folder": "http://192.168.86.51:3001/",
+   "installUrl": "http://192.168.86.51:3001/",
+   "icon": "../beacon/icon.svg",
+   "primaryCategory": "Utilities",
+   "categories": [
+    "Utilities"
+   ],
+   "audience": "Ray + Megan",
+   "description": "Forgejo on house Wi-Fi — no Tailscale. Opens directly on the home network; away from home use the Tailscale copy.",
+   "origin": "house",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-28",
+    "changes": "Home Wi-Fi copy — no Tailscale needed at home."
+   }
+  },
+  {
+   "id": "gamestore-home",
+   "name": "🏠 Game Store (Home Wi-Fi)",
+   "shortName": "Games 🏠",
+   "tagline": "House Wi-Fi copy — no Tailscale needed",
+   "folder": "http://192.168.86.51:8090/",
+   "installUrl": "http://192.168.86.51:8090/",
+   "icon": "../retro-console/icon.svg",
+   "primaryCategory": "Games",
+   "categories": [
+    "Games"
+   ],
+   "audience": "Ray + Megan",
+   "description": "House Wi-Fi copy — no Tailscale needed. Opens directly on the home network; away from home use the Tailscale copy.",
+   "origin": "house",
+   "history": [],
+   "latest": {
+    "version": 1,
+    "date": "2026-12-28",
+    "changes": "Home Wi-Fi copy — no Tailscale needed at home."
    }
   },
   {
