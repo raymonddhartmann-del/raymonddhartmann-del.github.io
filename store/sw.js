@@ -1,4 +1,4 @@
-const CACHE = 'store-v23'; /* v23 Dec 28, 2026: self-heal stale shell after rapid v20-v22 */
+const CACHE = 'store-v24'; /* v24 Dec 28, 2026: wifi tiles keep http scheme in GET intent */
 const SHELL = ['./', './index.html', './catalog.js', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './icon-maskable-512.png'];
 /* External app icons (icons-ext/*.png) are deliberately NOT in SHELL:
    addAll would fail the whole install if an icon upload is pending.

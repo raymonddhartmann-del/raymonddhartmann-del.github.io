@@ -215,7 +215,8 @@
       return '<a class="btn open' + (big ? ' big' : '') + '" href="' + app.folder + '" data-stop>OPEN</a>';
     }
     var u=app.installUrl; if(u.indexOf('http')!==0)u=new URL(u,location.href).href;
-    var intent='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+    var scheme=u.indexOf('https://')===0?'https':'http';
+    var intent='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme='+scheme+';package=com.android.chrome;end';
     return '<a class="btn' + (big ? ' big' : '') + '" href="' + intent + '" data-stop>GET</a>';
   }
 
