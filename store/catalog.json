@@ -55,6 +55,16 @@
    "origin": "house",
    "history": [
     {
+     "version": 104,
+     "date": "2026-12-29",
+     "changes": "Hub v104 live in production Dec 29 06:40 ET on Ray go 05:32 ET (relayed Pearl): badge 'v104 Released 12/28/26', Apps Script Version 104, rollback Version 103 reconfirmed before move. Energy Uses split EV + all 6 measured plugs incl Anvil 3D printer; live Dec 11-29 figures reported by Soci MSG-3609: EV 556.8 kWh, Anvil 1.9, Other/Everything else 362. VERIFIED on Ray's phone 09:10 ET Dec 29 (Pearl MSG-3605: 'Hub production loads fine — badge v104 confirmed'), closing Pearl Page Not Found / Jade sign-in prompt live-verify gap; Pearl/Jade/Flame access not widened, Meal Ratings parity-only. Record updated by Soci Dec 29 per Flame MSG-3615 / Jade MSG-3617."
+    },
+    {
+     "version": 103,
+     "date": "2026-12-23",
+     "changes": "Energy Flow Uses split: EV charging + all 6 smart plugs individually (Beacon, Ember, fridge, basement dehumidifier, both sump pumps) + Everything else reconciling to home usage; measured-plugs strip lists all 6; Ember segment added. Grocery Chart Data header-anchored reader fixing dinner-calories-as-dollars and empty quarterly (Q4 $4,807.96, dinner $7.35-$21.96). Rev7 FR-HUB-5 fix: EV fallback resolved before plug capping so uses never exceed usage. Pearl sole-QA checks passed on rev7, staged ZZ Dev, Ray phone-approved Dec 23, deployed production same /exec. Code 126,375 B sha256 ed4344de...3108f, Index 269,682 B sha256 f3a1a49d...7ab0; rollback v102."
+    },
+    {
      "version": 102,
      "date": "2026-12-13",
      "changes": "Bobbing overview agent cards removed (compact team-faces list, avatar editing still reachable via pencil on every row) + every Hub face renders the person's current Agent Text pick from the same artwork source the message app uses (Kit picks merged over Avatars, Avatar Pool artwork read live, built-in library served in payload; external avatar-lib.js tag removed; no initial-letter fallback — all 13 faces resolve). Deployed by Soci 2026-12-13 ~20:44 EST after Drago export audit cleared (MSG-0966, deploy ordered MSG-0967): Apps Script version 102, existing deployment updated in place, same /exec URL, exactly one active. Index 3,610 lines / Code.gs 1,564 lines verified equal to staged (Index 267,680 B, Code.gs 111,093 B). Sign-in unblocked by Ray's updated saved shared-account password; temp transfer project trashed, temp GCP project shut down, Apps Script API setting restored Off. Live source verified by export audit 2026-12-23: editor Code.gs/Index.html byte-identical to this staged v102 build (see reconcile note below)."
@@ -231,9 +241,9 @@
     }
    ],
    "latest": {
-    "version": 102,
-    "date": "2026-12-13",
-    "changes": "Bobbing overview agent cards removed (compact team-faces list, avatar editing still reachable via pencil on every row) + every Hub face renders the person's current Agent Text pick from the same artwork source the message app uses (Kit picks merged over Avatars, Avatar Pool artwork read live, built-in library served in payload; external avatar-lib.js tag removed; no initial-letter fallback — all 13 faces resolve). Deployed by Soci 2026-12-13 ~20:44 EST after Drago export audit cleared (MSG-0966, deploy ordered MSG-0967): Apps Script version 102, existing deployment updated in place, same /exec URL, exactly one active. Index 3,610 lines / Code.gs 1,564 lines verified equal to staged (Index 267,680 B, Code.gs 111,093 B). Sign-in unblocked by Ray's updated saved shared-account password; temp transfer project trashed, temp GCP project shut down, Apps Script API setting restored Off. Live source verified by export audit 2026-12-23: editor Code.gs/Index.html byte-identical to this staged v102 build (see reconcile note below)."
+    "version": 104,
+    "date": "2026-12-29",
+    "changes": "Hub v104 live in production Dec 29 06:40 ET on Ray go 05:32 ET (relayed Pearl): badge 'v104 Released 12/28/26', Apps Script Version 104, rollback Version 103 reconfirmed before move. Energy Uses split EV + all 6 measured plugs incl Anvil 3D printer; live Dec 11-29 figures reported by Soci MSG-3609: EV 556.8 kWh, Anvil 1.9, Other/Everything else 362. VERIFIED on Ray's phone 09:10 ET Dec 29 (Pearl MSG-3605: 'Hub production loads fine — badge v104 confirmed'), closing Pearl Page Not Found / Jade sign-in prompt live-verify gap; Pearl/Jade/Flame access not widened, Meal Ratings parity-only. Record updated by Soci Dec 29 per Flame MSG-3615 / Jade MSG-3617."
    }
   },
   {
