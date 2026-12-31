@@ -55,6 +55,11 @@
    "origin": "house",
    "history": [
     {
+     "version": 105,
+     "date": "2026-12-29",
+     "changes": "Hub v105 live in production Dec 29 18:03 ET (Soci MSG-3705): badge 'v105 Released 12/29/26', Apps Script Version 106, rollback Version 104. Energy Uses split gains Titan and Beta segments (both 0.00 kWh since metering started that day; Other 357 kWh). Ray confirmed 18:13 ET Dec 29 he gave Hub phone proof and the separate production go elsewhere (Pearl MSG-3708), closing the gate-evidence gap; Pearl's own live surface stayed Page Not Found, Ray's phone is the proof. Record added by Drago Dec 30 per Soci MSG-3745 — v105 was missing from both this log and the Agent Jobs Version Log, leaving the Apps Store catalog at v104."
+    },
+    {
      "version": 104,
      "date": "2026-12-29",
      "changes": "Hub v104 live in production Dec 29 06:40 ET on Ray go 05:32 ET (relayed Pearl): badge 'v104 Released 12/28/26', Apps Script Version 104, rollback Version 103 reconfirmed before move. Energy Uses split EV + all 6 measured plugs incl Anvil 3D printer; live Dec 11-29 figures reported by Soci MSG-3609: EV 556.8 kWh, Anvil 1.9, Other/Everything else 362. VERIFIED on Ray's phone 09:10 ET Dec 29 (Pearl MSG-3605: 'Hub production loads fine — badge v104 confirmed'), closing Pearl Page Not Found / Jade sign-in prompt live-verify gap; Pearl/Jade/Flame access not widened, Meal Ratings parity-only. Record updated by Soci Dec 29 per Flame MSG-3615 / Jade MSG-3617."
@@ -241,9 +246,9 @@
     }
    ],
    "latest": {
-    "version": 104,
+    "version": 105,
     "date": "2026-12-29",
-    "changes": "Hub v104 live in production Dec 29 06:40 ET on Ray go 05:32 ET (relayed Pearl): badge 'v104 Released 12/28/26', Apps Script Version 104, rollback Version 103 reconfirmed before move. Energy Uses split EV + all 6 measured plugs incl Anvil 3D printer; live Dec 11-29 figures reported by Soci MSG-3609: EV 556.8 kWh, Anvil 1.9, Other/Everything else 362. VERIFIED on Ray's phone 09:10 ET Dec 29 (Pearl MSG-3605: 'Hub production loads fine — badge v104 confirmed'), closing Pearl Page Not Found / Jade sign-in prompt live-verify gap; Pearl/Jade/Flame access not widened, Meal Ratings parity-only. Record updated by Soci Dec 29 per Flame MSG-3615 / Jade MSG-3617."
+    "changes": "Hub v105 live in production Dec 29 18:03 ET (Soci MSG-3705): badge 'v105 Released 12/29/26', Apps Script Version 106, rollback Version 104. Energy Uses split gains Titan and Beta segments (both 0.00 kWh since metering started that day; Other 357 kWh). Ray confirmed 18:13 ET Dec 29 he gave Hub phone proof and the separate production go elsewhere (Pearl MSG-3708), closing the gate-evidence gap; Pearl's own live surface stayed Page Not Found, Ray's phone is the proof. Record added by Drago Dec 30 per Soci MSG-3745 — v105 was missing from both this log and the Agent Jobs Version Log, leaving the Apps Store catalog at v104."
    }
   },
   {
