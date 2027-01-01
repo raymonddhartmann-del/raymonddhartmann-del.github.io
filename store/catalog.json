@@ -307,7 +307,7 @@
     }
    ],
    "latest": {
-    "version": 34,
+    "version": 34.1,
     "date": "2026-12-05",
     "changes": "Statement-mode PDF generation (Code.gs): statement pages are assembled into ONE PDF via a temporary Google Doc (one image per page, scaled to fit, exported as PDF, temp Doc trashed) and filed in Account Statements as the archival record — named from the extracted data (\"Statement - <institution> <account> (<statement date> - <period end>).pdf\", timestamp fallback). Loose page images are no longer filed for statements; Bill mode unchanged; figures still log to Bills & Statements. New helpers makeStatementPdf_ / statementPdfName_. DocumentApp scope consented by the owner at transfer. Export audit 0-diff; node --check passed. Verified live end-to-end with a fake test statement: PDF created with the exact expected name, opened and confirmed to hold the page image, no loose .jpg added; test PDF and test sheet row cleaned up after."
    }
@@ -552,7 +552,7 @@
     }
    ],
    "latest": {
-    "version": 30,
+    "version": 33,
     "date": "2026-12-20",
     "changes": "Scroll-to-latest fix (Ray MSG-1657: had to scroll all the way down to see latest): render() captures scroll position, opens/switches thread at latest, follows new messages only if near bottom (<120px), preserves scrolled-up history position, cancel-on-wheel/touchstart with thread guard (Flame skeptical review FAIL then PASS on exact ported diff MSG-1689/1695; Drago gate MSG-1694/1699). Soci held Dev-base verbatim deploy (would strip PIN/remember-device), ported hunks to production base; live deploy applied verified 3-hunk diff to live v29 editor file (Drive viewer truncation made whole-file paste inexact; caught, undone, not deployed) + Config.gs v30 tag whole-file. Deployed in place Apps Script Version 31 Dec 20 evening, description Agent Text v30 scroll fix (shared account), exactly one active, same /exec https://script.google.com/macros/s/AKfycbzJXHKm1GTcIblLPfCrMEeov4iW07d9IqSP5QQo_Wuahs-BWaCTp5pQ4ymZTJeMDzLHYw/exec . Marker audit verified (v30 tag, _cancelScrollPin x4, PIN/agentTextSession intact, blank-thread filter intact); byte/hash export audit not feasible in editor (no export offered) - not claimed. Live /exec loads PIN screen with v30 badge. Rollback v29 Index sha256 315ffccb5a80f0f4130ff8cca93751c2a7dd321351d512bd222a664605559c30 saved locally. Ray phone check final proof - not done until he confirms."
    }
@@ -901,7 +901,7 @@
     }
    ],
    "latest": {
-    "version": 13,
+    "version": 14,
     "date": "2026-12-17",
     "changes": "Command Prompt & Environment Setup course added (Ray via Agent Text MSG-1232): 16 lessons/4 phases, Foundations of Code (now 6 courses), terminal medallion icon. 25 courses, 409 lessons. Course JSON uploaded to Drive folder; Dev copy first (v13 DEV, deployment Version 2), then production surgical Find & Replace, export audit identical vs canonical, deployment Version 18, same /exec. Device-surface verification pending Ray device browser availability."
    }
