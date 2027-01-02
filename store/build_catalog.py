@@ -38,9 +38,10 @@ def parse_history(text, section):
         if not line.startswith("|"):
             continue
         cells = [c.strip() for c in line.strip("|").split("|")]
-        if len(cells) < 3 or not cells[0].isdigit():
+        if len(cells) < 3 or not cells[0].replace(".", "", 1).isdigit():
             continue
-        rows.append({"version": int(cells[0]), "date": cells[1], "changes": cells[2]})
+        v = float(cells[0])
+        rows.append({"version": int(v) if v.is_integer() else v, "date": cells[1], "changes": cells[2]})
     rows.sort(key=lambda r: r["version"], reverse=True)
     return rows
 
